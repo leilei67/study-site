@@ -1,0 +1,1682 @@
+{
+ "code": "C06",
+ "mode": "uni",
+ "book": "Calculus",
+ "course": "Calculus",
+ "title": "Series, power series and Taylor’s theorem",
+ "chapter": null,
+ "chapterTitle": "Sheet 6 · Series, power series and Taylor’s theorem",
+ "target": [
+  37,
+  59
+ ],
+ "total": 94,
+ "updated": "2026-12-23",
+ "hasPdf": true,
+ "reading": "Calculus and Applications I, Sheet 6. Review Chapters 13, 14 and 16, and section 15.1. State the ratio test (13.27), root test (13.31), integral test (13.23), alternating series test (13.14) and comparison test (13.16). State term-by-term differentiation and integration of power series (14.10, 14.11), Taylor’s theorem with the integral remainder (16.4) and the Lagrange form (16.5).",
+ "topics": [
+  {
+   "head": "What does a test leave open?",
+   "text": "The ratio and root tests compare a series with a geometric one. A limit of exactly \\(1\\) says nothing. That is what happens at the ends of an interval of convergence, so the endpoints always need a separate argument."
+  },
+  {
+   "head": "What is a Taylor polynomial worth?",
+   "text": "On its own, nothing. Write \\(f(x)=P_n(x)+R_n(x)\\) and say how large \\(R_n\\) can be. The series converges to \\(f(x)\\) exactly when \\(R_n(x)\\to0\\). A convergent Taylor series can still have the wrong sum."
+  },
+  {
+   "head": "Which form of the remainder?",
+   "text": "The Lagrange form is quickest when a derivative is easy to bound. Its sign tells you whether \\(P_n\\) is too big or too small. The integral form keeps more information and survives in places where the Lagrange bound blows up."
+  }
+ ],
+ "recipe": "To approximate a number with a guaranteed error, make four choices in this order. Choose the function, then a centre where every derivative is known exactly, then a bound for the next derivative on the whole interval between the centre and the point, and only then the degree. Substitute into a known series before you differentiate anything complicated.",
+ "warning": "“The next term is small” is not an error bound. It is one for an alternating series whose terms decrease to zero. Otherwise you need the remainder, or a geometric series that dominates the tail. Rounding to \\(d\\) decimal places needs an error below \\(\\tfrac12\\cdot10^{-d}\\), and even then you should check which side of a rounding boundary you are on.",
+ "examples": [
+  {
+   "code": "C6EDGE",
+   "n": 1,
+   "title": "On the edge of the interval",
+   "source": "Original walkthrough, using Stirling’s formula from Sheet 6",
+   "statement": "Question 10(2) says that \\(\\sum_{n\\ge1}\\dfrac{n^n}{n!}x^n\\) has radius of convergence \\(1/e\\). Decide what happens at \\(x=1/e\\) and at \\(x=-1/e\\).",
+   "fig": null,
+   "intro": "The ratio test found the radius. Can it also settle the two endpoints?",
+   "steps": [
+    "Put \\(a_n=\\dfrac{n^n}{n!\\,e^n}\\), the size of the \\(n\\)th term at either endpoint. Compute \\(a_{n+1}/a_n\\) and its limit. What does the ratio test tell you?",
+    "Stirling’s formula says \\(n!=\\sqrt{2\\pi n}\\,n^ne^{-n}e^{\\theta/12n}\\) with \\(0\\le\\theta\\le1\\). Use it to trap \\(a_n\\) between two multiples of \\(1/\\sqrt n\\), for every \\(n\\ge1\\).",
+    "What happens at \\(x=1/e\\)? Which half of your bound do you need?",
+    "At \\(x=-1/e\\) the signs alternate. Which two facts about \\(a_n\\) do you need, and why is each true?",
+    "Is the convergence at \\(x=-1/e\\) absolute? State the full interval of convergence."
+   ],
+   "after": "",
+   "solution": "<b>Step 1.</b> \\(\\dfrac{a_{n+1}}{a_n}=\\dfrac{(n+1)^{n+1}}{(n+1)!\\,e^{n+1}}\\cdot\\dfrac{n!\\,e^n}{n^n}=\\dfrac1e\\Bigl(1+\\dfrac1n\\Bigr)^n\\to1.\\) The limit is exactly \\(1\\), so the ratio test is inconclusive at both endpoints.<br><b>Step 2.</b> Substituting gives \\(a_n=\\dfrac{e^{-\\theta/12n}}{\\sqrt{2\\pi n}}\\). Since \\(0\\le\\theta/12n\\le1/12\\), we get \\(\\dfrac{e^{-1/12}}{\\sqrt{2\\pi n}}\\le a_n\\le\\dfrac1{\\sqrt{2\\pi n}}\\) for every \\(n\\ge1\\).<br><b>Step 3.</b> The lower bound. The series at \\(1/e\\) is \\(\\sum a_n\\) with \\(a_n\\ge C/\\sqrt n\\) and \\(C&gt;0\\). Since \\(\\sum1/\\sqrt n\\) diverges, so does \\(\\sum a_n\\), by comparison.<br><b>Step 4.</b> The alternating series test needs \\(a_n\\to0\\) and \\(a_n\\) decreasing. The upper bound in the second step gives \\(a_n\\to0\\). For the second fact, \\(\\log(1+u)&lt;u\\) for \\(u&gt;0\\), so \\(n\\log(1+1/n)&lt;1\\) and \\((1+1/n)^n&lt;e\\). Hence \\(a_{n+1}/a_n&lt;1\\) for every \\(n\\). The series converges at \\(x=-1/e\\).<br><b>Step 5.</b> No. The series of absolute values is \\(\\sum a_n\\), which diverges by the third step, so the convergence is conditional. The series converges exactly for \\(-1/e\\le x&lt;1/e\\).",
+   "solutionFig": null
+  },
+  {
+   "code": "EULERE",
+   "n": 2,
+   "title": "Why e is irrational",
+   "source": "Classical (Euler, Fourier), arranged as a remainder exercise",
+   "statement": "Use Taylor’s theorem for \\(e^x\\), with its remainder, to prove that \\(e\\) is irrational. You may use \\(2&lt;e&lt;4\\) from the notes.",
+   "fig": null,
+   "intro": "A remainder bound usually says that an approximation is good. Here it says that the approximation is too good for a fraction.",
+   "steps": [
+    "Write \\(e=S_n+R_n\\) with \\(S_n=\\sum_{k=0}^n\\frac1{k!}\\). Give the Lagrange form of \\(R_n\\). Between which two positive numbers does it lie?",
+    "Suppose \\(e=p/q\\) with \\(p,q\\) positive integers. Multiply \\(e=S_n+R_n\\) by \\(n!\\). For which \\(n\\) are \\(n!\\,e\\) and \\(n!\\,S_n\\) both integers?",
+    "What does this force \\(n!\\,R_n\\) to be? What does the first step say about its size?",
+    "Choose \\(n\\) to reach a contradiction.",
+    "Where did the proof need the lower bound for \\(R_n\\)? What would go wrong with only \\(|R_n|&lt;4/(n+1)!\\)?"
+   ],
+   "after": "",
+   "solution": "<b>Step 1.</b> Taylor’s theorem for \\(f(x)=e^x\\) about \\(0\\) at \\(x=1\\) gives \\(R_n=\\dfrac{e^c}{(n+1)!}\\) for some \\(0&lt;c&lt;1\\). Since \\(1&lt;e^c&lt;e&lt;4\\), we have \\(\\dfrac1{(n+1)!}&lt;R_n&lt;\\dfrac4{(n+1)!}\\).<br><b>Step 2.</b> \\(n!\\,S_n=\\sum_{k=0}^n n!/k!\\) is an integer for every \\(n\\), because \\(k!\\) divides \\(n!\\) when \\(k\\le n\\). The number \\(n!\\,e=n!\\,p/q\\) is an integer whenever \\(n\\ge q\\), because \\(q\\) is then one of the factors of \\(n!\\).<br><b>Step 3.</b> \\(n!\\,R_n=n!\\,e-n!\\,S_n\\) is a difference of integers, so it is an integer for \\(n\\ge q\\). The first step gives \\(\\dfrac1{n+1}&lt;n!\\,R_n&lt;\\dfrac4{n+1}\\).<br><b>Step 4.</b> Take \\(n=\\max(q,3)\\). Then \\(n!\\,R_n\\) is an integer, but \\(0&lt;n!\\,R_n&lt;\\dfrac4{n+1}\\le1\\). No integer lies strictly between \\(0\\) and \\(1\\), so \\(e\\) is irrational.<br><b>Step 5.</b> The lower bound rules out \\(n!\\,R_n=0\\). With only the upper bound, the integer \\(n!\\,R_n\\) could be \\(0\\) and there would be no contradiction. The sign of the remainder matters here as well as its size.",
+   "solutionFig": null
+  }
+ ],
+ "problems": [
+  {
+   "code": "C6RATS",
+   "n": 1,
+   "sec": "Original Sheet 6",
+   "title": "Every fraction in order",
+   "source": "Sheet 6, Q1",
+   "link": null,
+   "D": 1,
+   "points": 2,
+   "required": false,
+   "statement": "Let \\(\\{r_n\\}\\) denote the rational numbers in the interval \\((0,1)\\) arranged in the sequence whose first few terms are \\(\\frac12,\\frac13,\\frac23,\\frac14,\\frac24,\\frac34,\\ldots\\). Prove that the series \\(\\sum_1^\\infty r_n\\) diverges.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "If \\(\\sum r_n\\) converged, what would the individual terms have to do?<details><summary>Show answer</summary>They would have to tend to zero. So it is enough to show that \\(r_n\\not\\to0\\).</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "Theorem",
+     "html": "The necessary condition for convergence (Thm 13.8).<details><summary>Show answer</summary>It says that \\(\\sum a_n\\) convergent implies \\(a_n\\to0\\). We use the contrapositive: if \\(r_n\\not\\to0\\) then \\(\\sum r_n\\) diverges.</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "Key step",
+     "html": "Group the terms by denominator. Look at the last term of each group.<details><summary>Show answer</summary>The group with denominator \\(k\\ge2\\) is \\(\\frac1k,\\ldots,\\frac{k-1}k\\). Its last term is \\(\\frac{k-1}k=1-\\frac1k\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "What do these last terms say about \\(\\lim r_n\\)?<details><summary>Show answer</summary>They form a subsequence with limit \\(1\\). If \\(r_n\\to0\\) then every subsequence would tend to \\(0\\), so \\(r_n\\not\\to0\\).</details>"
+    }
+   ],
+   "key": "Terms close to \\(1\\) keep coming back, so the terms cannot tend to zero.",
+   "insights": [],
+   "solution": "The terms with denominator \\(k\\ge2\\) are \\(\\frac1k,\\ldots,\\frac{k-1}k\\), a block of \\(k-1\\) terms. The last one is \\(r_{n_k}=1-\\frac1k\\), where \\(n_k=1+2+\\cdots+(k-1)=\\frac{k(k-1)}2\\).<br>If \\(\\sum r_n\\) converged then \\(r_n\\to0\\) (Thm 13.8), so every subsequence would tend to \\(0\\). But \\(r_{n_k}\\to1\\). Hence the series diverges.<br><b>Source check.</b> The official solution says \\(r_n\\to1\\). That is not true, since the first terms \\(\\frac1k\\) of the blocks tend to \\(0\\). The sequence has no limit, which is all the proof needs.<br><b>Marks</b> · Necessary condition 1, subsequence identified 2, conclusion 1.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Divergence",
+    "Thm 13.8"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $\\{r_n\\}$ denote the rational numbers in the interval $(0,1)$ arranged in the sequence whose first few terms are $\\frac12,\\frac13,\\frac23,\\frac14,\\frac24,\\frac34,\\ldots$. Prove that the series $\\sum_1^\\infty r_n$ diverges.",
+    "key": "Terms close to $1$ keep coming back, so the terms cannot tend to zero.",
+    "solution": "The terms with denominator $k\\ge2$ are $\\frac1k,\\ldots,\\frac{k-1}k$, a block of $k-1$ terms. The last one is $r_{n_k}=1-\\frac1k$, where $n_k=1+2+\\cdots+(k-1)=\\frac{k(k-1)}2$.\nIf $\\sum r_n$ converged then $r_n\\to0$ (Thm 13.8), so every subsequence would tend to $0$. But $r_{n_k}\\to1$. Hence the series diverges.\nSource check. The official solution says $r_n\\to1$. That is not true, since the first terms $\\frac1k$ of the blocks tend to $0$. The sequence has no limit, which is all the proof needs.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "If $\\sum r_n$ converged, what would the individual terms have to do?\nAnswer: They would have to tend to zero. So it is enough to show that $r_n\\not\\to0$."
+     },
+     {
+      "pct": 30,
+      "text": "The necessary condition for convergence (Thm 13.8).\nAnswer: It says that $\\sum a_n$ convergent implies $a_n\\to0$. We use the contrapositive: if $r_n\\not\\to0$ then $\\sum r_n$ diverges."
+     },
+     {
+      "pct": 60,
+      "text": "Group the terms by denominator. Look at the last term of each group.\nAnswer: The group with denominator $k\\ge2$ is $\\frac1k,\\ldots,\\frac{k-1}k$. Its last term is $\\frac{k-1}k=1-\\frac1k$."
+     },
+     {
+      "pct": 90,
+      "text": "What do these last terms say about $\\lim r_n$?\nAnswer: They form a subsequence with limit $1$. If $r_n\\to0$ then every subsequence would tend to $0$, so $r_n\\not\\to0$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6TESTS",
+   "n": 2,
+   "sec": "Original Sheet 6",
+   "title": "Choosing a test",
+   "source": "Sheet 6, Q2",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "Determine the convergence or divergence of the following infinite series:<br>(a) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{(n!)^2}{(2n)!}\\) \\(\\quad\\) (b) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{(n!)^2}{(2n)!}5^n\\) \\(\\quad\\) (c) \\(\\displaystyle\\sum_{n=1}^\\infty\\Bigl(\\frac n{n+1}\\Bigr)^{n^2}\\) \\(\\quad\\) (d) \\(\\displaystyle\\sum_{n=1}^\\infty\\Bigl(\\frac n{n+1}\\Bigr)^{n^2}4^n\\)<br>(d) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n-1}}{\\sqrt n}\\) \\(\\quad\\) (e) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac1n\\bigl(\\sqrt{n+1}-\\sqrt n\\bigr)\\) \\(\\quad\\) (f) \\(\\displaystyle\\sum_{n=2}^\\infty\\frac1{(\\log n)^{\\log n}}\\)<br>(g) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{2^n}{(2n+1)!}\\) \\(\\quad\\) (h) \\(\\displaystyle\\sum_1^\\infty\\frac{2^{n^2}}{n!}\\) \\(\\quad\\) (i) \\(\\displaystyle\\sum_{n=1}^\\infty\\Bigl(\\frac1n-\\frac1{\\sqrt n}\\Bigr)\\)",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "All parts · Start",
+     "html": "Before you pick a test, say what controls the size of each term: factorials, an \\(n\\)th power, alternating signs, a cancellation, or a logarithm.<details><summary>Show answer</summary>Factorials: (a), (b), (g), (h). A power with exponent \\(n^2\\): (c) and the first (d). Alternating signs: the second (d). Cancellation between roots or fractions: (e), (i). A logarithm: (f).</details>"
+    },
+    {
+     "pct": 20,
+     "kw": "(a), (b), (g), (h) Theorem",
+     "html": "The ratio test (Thm 13.27).<details><summary>Show answer</summary>The ratios \\(a_{n+1}/a_n\\) tend to \\(\\frac14\\) in (a), \\(\\frac54\\) in (b), \\(0\\) in (g), and they grow without bound in (h). So (a) and (g) converge while (b) and (h) diverge.</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "(c), (d, first) Theorem",
+     "html": "The root test (Thm 13.31).<details><summary>Show answer</summary>Taking an \\(n\\)th root leaves \\(\\bigl(\\frac n{n+1}\\bigr)^n=\\bigl(1+\\frac1n\\bigr)^{-n}\\to\\frac1e\\) in (c), which is below \\(1\\). In (d) the limit is \\(\\frac4e&gt;1\\).</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "(d, second) Theorem",
+     "html": "The alternating series test (Thm 13.14).<details><summary>Show answer</summary>\\(\\frac1{\\sqrt n}\\) is positive, decreasing and tends to \\(0\\), so the series converges. The convergence is conditional, since \\(\\sum n^{-1/2}\\) diverges.</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(e), (i) Key step",
+     "html": "Rationalise in (e). In (i), decide which of the two fractions wins for large \\(n\\).<details><summary>Show answer</summary>In (e), \\(\\sqrt{n+1}-\\sqrt n=\\frac1{\\sqrt{n+1}+\\sqrt n}&lt;\\frac1{2\\sqrt n}\\), so the terms are below \\(\\frac12n^{-3/2}\\). In (i), \\(\\frac1{\\sqrt n}\\) wins: for \\(n\\ge4\\) we have \\(\\frac1n\\le\\frac1{2\\sqrt n}\\), so each term is at most \\(-\\frac1{2\\sqrt n}\\).</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "(f) Key step",
+     "html": "Write \\((\\log n)^{\\log n}\\) as a power of \\(n\\).<details><summary>Show answer</summary>\\((\\log n)^{\\log n}=e^{\\log n\\,\\log\\log n}=n^{\\log\\log n}\\). Once \\(\\log\\log n\\ge2\\) this is at least \\(n^2\\).</details>"
+    }
+   ],
+   "key": "Let the shape of the term choose the test: factorials suggest ratios, \\(n\\)th powers suggest roots, and everything else is compared with \\(\\sum n^{-p}\\).",
+   "insights": [],
+   "solution": "Write \\(a_n\\) for the \\(n\\)th term.<br><b>(a)</b> \\(\\dfrac{a_{n+1}}{a_n}=\\dfrac{(n+1)^2}{(2n+2)(2n+1)}\\to\\dfrac14&lt;1\\). Converges by the ratio test.<br><b>(b)</b> The ratio gains a factor \\(5\\), so its limit is \\(\\frac54&gt;1\\). Diverges.<br><b>(c)</b> \\(a_n^{1/n}=\\bigl(1+\\frac1n\\bigr)^{-n}\\to\\frac1e&lt;1\\). Converges by the root test.<br><b>(d), first</b> \\(a_n^{1/n}\\to\\frac4e&gt;1\\). Diverges.<br><b>(d), second</b> \\(1/\\sqrt n\\) is positive and decreases to \\(0\\). Converges by the alternating series test, conditionally because \\(\\sum n^{-1/2}\\) diverges.<br><b>(e)</b> \\(0&lt;a_n=\\dfrac1{n(\\sqrt{n+1}+\\sqrt n)}&lt;\\dfrac1{2n^{3/2}}\\). Converges by comparison with \\(\\sum n^{-3/2}\\).<br><b>(f)</b> \\((\\log n)^{\\log n}=n^{\\log\\log n}\\ge n^2\\) as soon as \\(\\log\\log n\\ge2\\). So \\(0&lt;a_n\\le n^{-2}\\) for all \\(n\\ge e^{e^2}\\). Converges by comparison, since finitely many terms do not matter.<br><b>(g)</b> \\(\\dfrac{a_{n+1}}{a_n}=\\dfrac2{(2n+3)(2n+2)}\\to0\\). Converges.<br><b>(h)</b> \\(\\dfrac{a_{n+1}}{a_n}=\\dfrac{2^{2n+1}}{n+1}\\to\\infty\\). Diverges.<br><b>(i)</b> For \\(n\\ge4\\) we have \\(\\sqrt n\\ge2\\), so \\(\\frac1n\\le\\frac1{2\\sqrt n}\\) and \\(a_n\\le-\\frac1{2\\sqrt n}\\). The partial sums tend to \\(-\\infty\\). Diverges.<br><b>Source check.</b> The official solution to the first (d) replaces \\(e^{-n}4^n\\) by \\((4-e)^n\\). It should be \\((4/e)^n\\). The conclusion is the same because \\(4/e&gt;1\\). In (i) the comparison integral tends to \\(-\\infty\\), not \\(+\\infty\\).<br><b>Marks</b> · Parts (a) to (i) with both (d)s are ten parts, giving a correct test or bound 10, giving a justified conclusion 10.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Convergence tests",
+    "Thm 13.27",
+    "Thm 13.31",
+    "Thm 13.14",
+    "Thm 13.16"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Determine the convergence or divergence of the following infinite series:\n(a) $\\displaystyle\\sum_{n=1}^\\infty\\frac{(n!)^2}{(2n)!}$ $\\quad$ (b) $\\displaystyle\\sum_{n=1}^\\infty\\frac{(n!)^2}{(2n)!}5^n$ $\\quad$ (c) $\\displaystyle\\sum_{n=1}^\\infty\\Bigl(\\frac n{n+1}\\Bigr)^{n^2}$ $\\quad$ (d) $\\displaystyle\\sum_{n=1}^\\infty\\Bigl(\\frac n{n+1}\\Bigr)^{n^2}4^n$\n(d) $\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n-1}}{\\sqrt n}$ $\\quad$ (e) $\\displaystyle\\sum_{n=1}^\\infty\\frac1n\\bigl(\\sqrt{n+1}-\\sqrt n\\bigr)$ $\\quad$ (f) $\\displaystyle\\sum_{n=2}^\\infty\\frac1{(\\log n)^{\\log n}}$\n(g) $\\displaystyle\\sum_{n=1}^\\infty\\frac{2^n}{(2n+1)!}$ $\\quad$ (h) $\\displaystyle\\sum_1^\\infty\\frac{2^{n^2}}{n!}$ $\\quad$ (i) $\\displaystyle\\sum_{n=1}^\\infty\\Bigl(\\frac1n-\\frac1{\\sqrt n}\\Bigr)$",
+    "key": "Let the shape of the term choose the test: factorials suggest ratios, $n$th powers suggest roots, and everything else is compared with $\\sum n^{-p}$.",
+    "solution": "Write $a_n$ for the $n$th term.\n(a) $\\dfrac{a_{n+1}}{a_n}=\\dfrac{(n+1)^2}{(2n+2)(2n+1)}\\to\\dfrac14<1$. Converges by the ratio test.\n(b) The ratio gains a factor $5$, so its limit is $\\frac54>1$. Diverges.\n(c) $a_n^{1/n}=\\bigl(1+\\frac1n\\bigr)^{-n}\\to\\frac1e<1$. Converges by the root test.\n(d), first $a_n^{1/n}\\to\\frac4e>1$. Diverges.\n(d), second $1/\\sqrt n$ is positive and decreases to $0$. Converges by the alternating series test, conditionally because $\\sum n^{-1/2}$ diverges.\n(e) $0<a_n=\\dfrac1{n(\\sqrt{n+1}+\\sqrt n)}<\\dfrac1{2n^{3/2}}$. Converges by comparison with $\\sum n^{-3/2}$.\n(f) $(\\log n)^{\\log n}=n^{\\log\\log n}\\ge n^2$ as soon as $\\log\\log n\\ge2$. So $0<a_n\\le n^{-2}$ for all $n\\ge e^{e^2}$. Converges by comparison, since finitely many terms do not matter.\n(g) $\\dfrac{a_{n+1}}{a_n}=\\dfrac2{(2n+3)(2n+2)}\\to0$. Converges.\n(h) $\\dfrac{a_{n+1}}{a_n}=\\dfrac{2^{2n+1}}{n+1}\\to\\infty$. Diverges.\n(i) For $n\\ge4$ we have $\\sqrt n\\ge2$, so $\\frac1n\\le\\frac1{2\\sqrt n}$ and $a_n\\le-\\frac1{2\\sqrt n}$. The partial sums tend to $-\\infty$. Diverges.\nSource check. The official solution to the first (d) replaces $e^{-n}4^n$ by $(4-e)^n$. It should be $(4/e)^n$. The conclusion is the same because $4/e>1$. In (i) the comparison integral tends to $-\\infty$, not $+\\infty$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Before you pick a test, say what controls the size of each term: factorials, an $n$th power, alternating signs, a cancellation, or a logarithm.\nAnswer: Factorials: (a), (b), (g), (h). A power with exponent $n^2$: (c) and the first (d). Alternating signs: the second (d). Cancellation between roots or fractions: (e), (i). A logarithm: (f)."
+     },
+     {
+      "pct": 20,
+      "text": "The ratio test (Thm 13.27).\nAnswer: The ratios $a_{n+1}/a_n$ tend to $\\frac14$ in (a), $\\frac54$ in (b), $0$ in (g), and they grow without bound in (h). So (a) and (g) converge while (b) and (h) diverge."
+     },
+     {
+      "pct": 35,
+      "text": "The root test (Thm 13.31).\nAnswer: Taking an $n$th root leaves $\\bigl(\\frac n{n+1}\\bigr)^n=\\bigl(1+\\frac1n\\bigr)^{-n}\\to\\frac1e$ in (c), which is below $1$. In (d) the limit is $\\frac4e>1$."
+     },
+     {
+      "pct": 50,
+      "text": "The alternating series test (Thm 13.14).\nAnswer: $\\frac1{\\sqrt n}$ is positive, decreasing and tends to $0$, so the series converges. The convergence is conditional, since $\\sum n^{-1/2}$ diverges."
+     },
+     {
+      "pct": 65,
+      "text": "Rationalise in (e). In (i), decide which of the two fractions wins for large $n$.\nAnswer: In (e), $\\sqrt{n+1}-\\sqrt n=\\frac1{\\sqrt{n+1}+\\sqrt n}<\\frac1{2\\sqrt n}$, so the terms are below $\\frac12n^{-3/2}$. In (i), $\\frac1{\\sqrt n}$ wins: for $n\\ge4$ we have $\\frac1n\\le\\frac1{2\\sqrt n}$, so each term is at most $-\\frac1{2\\sqrt n}$."
+     },
+     {
+      "pct": 85,
+      "text": "Write $(\\log n)^{\\log n}$ as a power of $n$.\nAnswer: $(\\log n)^{\\log n}=e^{\\log n\\,\\log\\log n}=n^{\\log\\log n}$. Once $\\log\\log n\\ge2$ this is at least $n^2$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6TELE",
+   "n": 3,
+   "sec": "Original Sheet 6",
+   "title": "Sums you can finish",
+   "source": "Sheet 6, Q3",
+   "link": null,
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "statement": "(a) Prove that the series\\[\\sum_{n=1}^\\infty\\frac1{n(n+1)}=\\frac1{1\\cdot2}+\\frac1{2\\cdot3}+\\ldots=1.\\]Use the result to prove that \\(\\sum_{n=1}^\\infty\\frac1{n^2}\\) converges, and obtain upper and lower bounds for this sum.<br>(b) Find the sum of the series \\(\\sum_{n=1}^\\infty\\frac n{(n+1)!}\\).<br>(c) Find the sum \\(\\sum_{n=1}^\\infty\\frac{1+n}{2^n}\\). [Hint: Differentiate a certain power series, justifying any operations.]",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a), (b) Start",
+     "html": "Can each term be written as a difference \\(u_n-u_{n+1}\\)?<details><summary>Show answer</summary>Yes. \\(\\frac1{n(n+1)}=\\frac1n-\\frac1{n+1}\\) and \\(\\frac n{(n+1)!}=\\frac{(n+1)-1}{(n+1)!}=\\frac1{n!}-\\frac1{(n+1)!}\\).</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "(a) Key step",
+     "html": "Where does \\(\\frac1{n(n+1)}\\) sit between \\(\\frac1{(n+1)^2}\\) and \\(\\frac1{n^2}\\)?<details><summary>Show answer</summary>\\(\\frac1{(n+1)^2}&lt;\\frac1{n(n+1)}&lt;\\frac1{n^2}\\). Summing the left inequality bounds \\(\\sum1/n^2\\) from above and the right one bounds it from below.</details>"
+    },
+    {
+     "pct": 55,
+     "kw": "(c) Theorem",
+     "html": "Term-by-term differentiation of a power series (Thm 14.10).<details><summary>Show answer</summary>For \\(|x|&lt;1\\) the geometric series \\(\\sum_{n\\ge0}x^n\\) may be differentiated term by term. The result is \\(\\sum_{n\\ge1}nx^{n-1}=\\sum_{n\\ge0}(n+1)x^n=\\frac1{(1-x)^2}\\).</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "(c) Finish",
+     "html": "Put \\(x=\\frac12\\). Which term must you remove?<details><summary>Show answer</summary>The series \\(\\sum_{n\\ge0}(n+1)2^{-n}=4\\) starts at \\(n=0\\). Remove its first term, \\(1\\).</details>"
+    }
+   ],
+   "key": "Telescope where you can. Otherwise recognise the terms as the values of a differentiated geometric series.",
+   "insights": [],
+   "solution": "<b>(a)</b> \\(S_N=\\sum_{n=1}^N\\bigl(\\frac1n-\\frac1{n+1}\\bigr)=1-\\frac1{N+1}\\to1\\).<br>For every \\(n\\ge1\\) we have \\(\\frac1{(n+1)^2}&lt;\\frac1{n(n+1)}&lt;\\frac1{n^2}\\). By comparison \\(\\sum\\frac1{(n+1)^2}\\) converges, hence so does \\(S=\\sum\\frac1{n^2}\\). Summing the left inequality gives \\(S-1&lt;1\\) and the right one gives \\(1&lt;S\\). So \\(1&lt;S&lt;2\\).<br><b>(b)</b> \\(\\frac n{(n+1)!}=\\frac1{n!}-\\frac1{(n+1)!}\\), so \\(S_N=1-\\frac1{(N+1)!}\\to1\\).<br><b>(c)</b> For \\(|x|&lt;1\\) the series \\(\\sum_{n\\ge0}x^n=\\frac1{1-x}\\) converges absolutely, so it may be differentiated term by term: \\(\\sum_{n\\ge0}(n+1)x^n=\\frac1{(1-x)^2}\\). At \\(x=\\frac12\\) this gives \\(\\sum_{n\\ge0}\\frac{n+1}{2^n}=4\\). The \\(n=0\\) term is \\(1\\), so the required sum is \\(3\\).<br><b>Marks</b> · Telescoping in (a) 2, convergence of the squares 1, both bounds 2, part (b) 2, justified differentiation 2, value 1.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Exact sums",
+    "Ex 13.3",
+    "Thm 13.16",
+    "Thm 14.10"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "(a) Prove that the series\n$$\\sum_{n=1}^\\infty\\frac1{n(n+1)}=\\frac1{1\\cdot2}+\\frac1{2\\cdot3}+\\ldots=1.$$\nUse the result to prove that $\\sum_{n=1}^\\infty\\frac1{n^2}$ converges, and obtain upper and lower bounds for this sum.\n(b) Find the sum of the series $\\sum_{n=1}^\\infty\\frac n{(n+1)!}$.\n(c) Find the sum $\\sum_{n=1}^\\infty\\frac{1+n}{2^n}$. [Hint: Differentiate a certain power series, justifying any operations.]",
+    "key": "Telescope where you can. Otherwise recognise the terms as the values of a differentiated geometric series.",
+    "solution": "(a) $S_N=\\sum_{n=1}^N\\bigl(\\frac1n-\\frac1{n+1}\\bigr)=1-\\frac1{N+1}\\to1$.\nFor every $n\\ge1$ we have $\\frac1{(n+1)^2}<\\frac1{n(n+1)}<\\frac1{n^2}$. By comparison $\\sum\\frac1{(n+1)^2}$ converges, hence so does $S=\\sum\\frac1{n^2}$. Summing the left inequality gives $S-1<1$ and the right one gives $1<S$. So $1<S<2$.\n(b) $\\frac n{(n+1)!}=\\frac1{n!}-\\frac1{(n+1)!}$, so $S_N=1-\\frac1{(N+1)!}\\to1$.\n(c) For $|x|<1$ the series $\\sum_{n\\ge0}x^n=\\frac1{1-x}$ converges absolutely, so it may be differentiated term by term: $\\sum_{n\\ge0}(n+1)x^n=\\frac1{(1-x)^2}$. At $x=\\frac12$ this gives $\\sum_{n\\ge0}\\frac{n+1}{2^n}=4$. The $n=0$ term is $1$, so the required sum is $3$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Can each term be written as a difference $u_n-u_{n+1}$?\nAnswer: Yes. $\\frac1{n(n+1)}=\\frac1n-\\frac1{n+1}$ and $\\frac n{(n+1)!}=\\frac{(n+1)-1}{(n+1)!}=\\frac1{n!}-\\frac1{(n+1)!}$."
+     },
+     {
+      "pct": 35,
+      "text": "Where does $\\frac1{n(n+1)}$ sit between $\\frac1{(n+1)^2}$ and $\\frac1{n^2}$?\nAnswer: $\\frac1{(n+1)^2}<\\frac1{n(n+1)}<\\frac1{n^2}$. Summing the left inequality bounds $\\sum1/n^2$ from above and the right one bounds it from below."
+     },
+     {
+      "pct": 55,
+      "text": "Term-by-term differentiation of a power series (Thm 14.10).\nAnswer: For $|x|<1$ the geometric series $\\sum_{n\\ge0}x^n$ may be differentiated term by term. The result is $\\sum_{n\\ge1}nx^{n-1}=\\sum_{n\\ge0}(n+1)x^n=\\frac1{(1-x)^2}$."
+     },
+     {
+      "pct": 85,
+      "text": "Put $x=\\frac12$. Which term must you remove?\nAnswer: The series $\\sum_{n\\ge0}(n+1)2^{-n}=4$ starts at $n=0$. Remove its first term, $1$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6NAN",
+   "n": 4,
+   "sec": "Original Sheet 6",
+   "title": "Terms of a convergent decreasing series",
+   "source": "Sheet 6, Q4",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": false,
+   "statement": "Suppose that \\(\\{a_n\\}\\) is a decreasing sequence of positive terms such that \\(\\sum_{n=1}^\\infty a_n\\) converges. Prove that \\(na_n\\to0\\) as \\(n\\to\\infty\\). [Hint - consider the sum \\(a_{n+1}+a_{n+2}+\\ldots+a_{2n}\\).]",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "The hint is a block of \\(n\\) terms. Which of them is the smallest?<details><summary>Show answer</summary>The last one, \\(a_{2n}\\), because the sequence decreases.</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "First move",
+     "html": "Bound the block from below by a multiple of \\(a_{2n}\\).<details><summary>Show answer</summary>There are \\(n\\) terms, each at least \\(a_{2n}\\), so \\(a_{n+1}+\\cdots+a_{2n}\\ge na_{2n}\\).</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "Key step",
+     "html": "Write the block as a difference of partial sums.<details><summary>Show answer</summary>The block equals \\(S_{2n}-S_n\\). Both partial sums have the same limit, so it tends to \\(0\\). Hence \\(2na_{2n}\\to0\\) by squeezing.</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "You have dealt with even indices only. How do you reach \\(a_{2n+1}\\)?<details><summary>Show answer</summary>\\(0&lt;(2n+1)a_{2n+1}\\le(2n+1)a_{2n}\\le\\frac32\\cdot2na_{2n}\\to0\\) for \\(n\\ge1\\), since \\(\\frac{2n+1}{2n}\\le\\frac32\\).</details>"
+    }
+   ],
+   "key": "A block of \\(n\\) terms is at least \\(n\\) copies of its last term, and blocks far out in a convergent series are small.",
+   "insights": [],
+   "solution": "Let \\(S_N=\\sum_{k=1}^Na_k\\to S\\). Since the sequence decreases,\\[0&lt;na_{2n}\\le a_{n+1}+a_{n+2}+\\cdots+a_{2n}=S_{2n}-S_n\\to S-S=0.\\]So \\(2na_{2n}\\to0\\), which is the claim along even indices.<br>For odd indices, \\(0&lt;(2n+1)a_{2n+1}\\le(2n+1)a_{2n}=\\frac{2n+1}{2n}\\cdot2na_{2n}\\le\\frac32\\cdot2na_{2n}\\to0\\).<br>Even and odd indices together cover every \\(n\\), so \\(na_n\\to0\\).<br><b>Source check.</b> The official solution stops after the even indices and says “hence”. The odd case is short, but it needs the monotonicity again.<br><b>Marks</b> · Block bound 2, difference of partial sums 2, even indices 2, odd indices 2.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Decay of terms",
+    "Prop 13.12",
+    "Prop 13.10"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Suppose that $\\{a_n\\}$ is a decreasing sequence of positive terms such that $\\sum_{n=1}^\\infty a_n$ converges. Prove that $na_n\\to0$ as $n\\to\\infty$. [Hint - consider the sum $a_{n+1}+a_{n+2}+\\ldots+a_{2n}$.]",
+    "key": "A block of $n$ terms is at least $n$ copies of its last term, and blocks far out in a convergent series are small.",
+    "solution": "Let $S_N=\\sum_{k=1}^Na_k\\to S$. Since the sequence decreases,\n$$0<na_{2n}\\le a_{n+1}+a_{n+2}+\\cdots+a_{2n}=S_{2n}-S_n\\to S-S=0.$$\nSo $2na_{2n}\\to0$, which is the claim along even indices.\nFor odd indices, $0<(2n+1)a_{2n+1}\\le(2n+1)a_{2n}=\\frac{2n+1}{2n}\\cdot2na_{2n}\\le\\frac32\\cdot2na_{2n}\\to0$.\nEven and odd indices together cover every $n$, so $na_n\\to0$.\nSource check. The official solution stops after the even indices and says “hence”. The odd case is short, but it needs the monotonicity again.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "The hint is a block of $n$ terms. Which of them is the smallest?\nAnswer: The last one, $a_{2n}$, because the sequence decreases."
+     },
+     {
+      "pct": 30,
+      "text": "Bound the block from below by a multiple of $a_{2n}$.\nAnswer: There are $n$ terms, each at least $a_{2n}$, so $a_{n+1}+\\cdots+a_{2n}\\ge na_{2n}$."
+     },
+     {
+      "pct": 60,
+      "text": "Write the block as a difference of partial sums.\nAnswer: The block equals $S_{2n}-S_n$. Both partial sums have the same limit, so it tends to $0$. Hence $2na_{2n}\\to0$ by squeezing."
+     },
+     {
+      "pct": 90,
+      "text": "You have dealt with even indices only. How do you reach $a_{2n+1}$?\nAnswer: $0<(2n+1)a_{2n+1}\\le(2n+1)a_{2n}\\le\\frac32\\cdot2na_{2n}\\to0$ for $n\\ge1$, since $\\frac{2n+1}{2n}\\le\\frac32$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6LOGS",
+   "n": 5,
+   "sec": "Original Sheet 6",
+   "title": "Logarithms in the denominator",
+   "source": "Sheet 6, Q5",
+   "link": null,
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "statement": "(a) For what values of \\(\\alpha\\) do the following series converge or diverge\\[(i)\\ \\sum_{n=2}^\\infty\\frac1{n(\\log n)^\\alpha}\\qquad(ii)\\ \\sum_{n=3}^\\infty\\frac1{n\\log n(\\log\\log n)^\\alpha}\\](b) Show that the following series converges\\[\\sum_{n=2}^\\infty\\frac{\\log(n+1)-\\log n}{(\\log n)^2}.\\]",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "The ratio test gives a limit of \\(1\\) here. Which test handles slowly varying terms?<details><summary>Show answer</summary>The terms are positive and eventually decreasing for \\(\\alpha\\ge0\\), and they are easy to integrate. That points to an integral.</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "(a) Theorem",
+     "html": "The integral test (Thm 13.23).<details><summary>Show answer</summary>For \\(\\alpha\\ge0\\) the function \\(\\frac1{x(\\log x)^\\alpha}\\) is positive and decreasing on \\(x\\ge2\\), so the series and the integral converge or diverge together.</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "(a) Key step",
+     "html": "Which substitution turns each integral into \\(\\int u^{-\\alpha}\\,du\\)?<details><summary>Show answer</summary>Use \\(u=\\log x\\) in (i) and \\(u=\\log\\log x\\) in (ii). Both reduce to \\(\\int^\\infty u^{-\\alpha}du\\), which converges exactly when \\(\\alpha&gt;1\\).</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "(b) Key step",
+     "html": "Combine the logarithms. How does \\(\\log(1+u)\\) compare with \\(u\\)?<details><summary>Show answer</summary>The numerator is \\(\\log(1+\\frac1n)&lt;\\frac1n\\), because \\(\\log(1+u)&lt;u\\) for \\(u&gt;0\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(b) Finish",
+     "html": "Have you already met the series that is left?<details><summary>Show answer</summary>The terms are below \\(\\frac1{n(\\log n)^2}\\). That is (a)(i) with \\(\\alpha=2\\), which converges.</details>"
+    }
+   ],
+   "key": "Substitute \\(u=\\log x\\) (or \\(\\log\\log x\\)) to reach the \\(p\\)-integral, then reuse the answer as a comparison series.",
+   "insights": [],
+   "solution": "<b>(a)(i)</b> For \\(\\alpha\\ge0\\) the function \\(\\frac1{x(\\log x)^\\alpha}\\) is positive and decreasing on \\([2,\\infty)\\). With \\(u=\\log x\\),\\[\\int_2^M\\frac{dx}{x(\\log x)^\\alpha}=\\int_{\\log2}^{\\log M}\\frac{du}{u^\\alpha},\\]which has a finite limit as \\(M\\to\\infty\\) exactly when \\(\\alpha&gt;1\\). For \\(\\alpha&lt;0\\) the terms are at least \\(\\frac1n\\) once \\(\\log n\\ge1\\), so the series diverges. It converges if and only if \\(\\alpha&gt;1\\).<br><b>(ii)</b> For \\(\\alpha\\ge0\\) use \\(u=\\log\\log x\\), so that \\(du=\\frac{dx}{x\\log x}\\). The integral becomes \\(\\int u^{-\\alpha}du\\) again. For \\(\\alpha&lt;0\\) the terms are at least \\(\\frac1{n\\log n}\\) once \\(\\log\\log n\\ge1\\), and that series diverges by (i). It converges if and only if \\(\\alpha&gt;1\\).<br><b>(b)</b> The numerator is \\(\\log\\bigl(1+\\frac1n\\bigr)\\). For \\(u&gt;0\\), \\(\\log(1+u)=\\int_0^u\\frac{dt}{1+t}&lt;u\\). Hence\\[0&lt;\\frac{\\log(n+1)-\\log n}{(\\log n)^2}&lt;\\frac1{n(\\log n)^2},\\]and the right-hand series converges by (a)(i) with \\(\\alpha=2\\).<br><b>Marks</b> · Integral test with hypotheses 2, part (i) 2, part (ii) 2, logarithm inequality 2, comparison 2.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Integral test",
+    "Thm 13.23",
+    "Ex 13.26",
+    "Thm 13.16"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "(a) For what values of $\\alpha$ do the following series converge or diverge\n$$(i)\\ \\sum_{n=2}^\\infty\\frac1{n(\\log n)^\\alpha}\\qquad(ii)\\ \\sum_{n=3}^\\infty\\frac1{n\\log n(\\log\\log n)^\\alpha}$$\n(b) Show that the following series converges\n$$\\sum_{n=2}^\\infty\\frac{\\log(n+1)-\\log n}{(\\log n)^2}.$$",
+    "key": "Substitute $u=\\log x$ (or $\\log\\log x$) to reach the $p$-integral, then reuse the answer as a comparison series.",
+    "solution": "(a)(i) For $\\alpha\\ge0$ the function $\\frac1{x(\\log x)^\\alpha}$ is positive and decreasing on $[2,\\infty)$. With $u=\\log x$,\n$$\\int_2^M\\frac{dx}{x(\\log x)^\\alpha}=\\int_{\\log2}^{\\log M}\\frac{du}{u^\\alpha},$$\nwhich has a finite limit as $M\\to\\infty$ exactly when $\\alpha>1$. For $\\alpha<0$ the terms are at least $\\frac1n$ once $\\log n\\ge1$, so the series diverges. It converges if and only if $\\alpha>1$.\n(ii) For $\\alpha\\ge0$ use $u=\\log\\log x$, so that $du=\\frac{dx}{x\\log x}$. The integral becomes $\\int u^{-\\alpha}du$ again. For $\\alpha<0$ the terms are at least $\\frac1{n\\log n}$ once $\\log\\log n\\ge1$, and that series diverges by (i). It converges if and only if $\\alpha>1$.\n(b) The numerator is $\\log\\bigl(1+\\frac1n\\bigr)$. For $u>0$, $\\log(1+u)=\\int_0^u\\frac{dt}{1+t}<u$. Hence\n$$0<\\frac{\\log(n+1)-\\log n}{(\\log n)^2}<\\frac1{n(\\log n)^2},$$\nand the right-hand series converges by (a)(i) with $\\alpha=2$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "The ratio test gives a limit of $1$ here. Which test handles slowly varying terms?\nAnswer: The terms are positive and eventually decreasing for $\\alpha\\ge0$, and they are easy to integrate. That points to an integral."
+     },
+     {
+      "pct": 25,
+      "text": "The integral test (Thm 13.23).\nAnswer: For $\\alpha\\ge0$ the function $\\frac1{x(\\log x)^\\alpha}$ is positive and decreasing on $x\\ge2$, so the series and the integral converge or diverge together."
+     },
+     {
+      "pct": 50,
+      "text": "Which substitution turns each integral into $\\int u^{-\\alpha}\\,du$?\nAnswer: Use $u=\\log x$ in (i) and $u=\\log\\log x$ in (ii). Both reduce to $\\int^\\infty u^{-\\alpha}du$, which converges exactly when $\\alpha>1$."
+     },
+     {
+      "pct": 75,
+      "text": "Combine the logarithms. How does $\\log(1+u)$ compare with $u$?\nAnswer: The numerator is $\\log(1+\\frac1n)<\\frac1n$, because $\\log(1+u)<u$ for $u>0$."
+     },
+     {
+      "pct": 90,
+      "text": "Have you already met the series that is left?\nAnswer: The terms are below $\\frac1{n(\\log n)^2}$. That is (a)(i) with $\\alpha=2$, which converges."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6POWER",
+   "n": 6,
+   "sec": "Original Sheet 6",
+   "title": "An exponent against a power",
+   "source": "Sheet 6, Q6",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "For what values \\(p&gt;0\\) does the series \\(\\sum_{n=1}^\\infty\\bigl(1-\\frac1{n^p}\\bigr)^n\\) converge.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Take the logarithm of the \\(n\\)th term. Roughly how big is it?<details><summary>Show answer</summary>\\(n\\log(1-n^{-p})\\approx-n^{1-p}\\). So the size of \\(1-p\\) should decide the answer.</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "What do the terms tend to when \\(p=1\\), and when \\(p&gt;1\\)?<details><summary>Show answer</summary>When \\(p=1\\) they tend to \\(e^{-1}\\). When \\(p&gt;1\\) they tend to \\(1\\), since \\(n\\cdot n^{-p}\\to0\\). In both cases the terms do not tend to \\(0\\), so the series diverges.</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "Key step",
+     "html": "For \\(0&lt;p&lt;1\\), replace the approximation by an inequality that holds for every \\(n\\).<details><summary>Show answer</summary>\\(\\log(1-u)\\le-u\\) for \\(0\\le u&lt;1\\), so the \\(n\\)th term is at most \\(\\exp(-n^{1-p})\\) for \\(n\\ge2\\).</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "Next step",
+     "html": "Why is \\(\\exp(-n^q)\\) smaller than \\(C/n^2\\) when \\(q&gt;0\\)?<details><summary>Show answer</summary>For \\(y&gt;0\\) the exponential series gives \\(e^y\\ge y^k/k!\\), so \\(e^{-y}\\le k!/y^k\\). Put \\(y=n^q\\) and choose an integer \\(k\\ge2/q\\). Then \\(e^{-n^q}\\le k!/n^{kq}\\le k!/n^2\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "State the answer with a reason for each range of \\(p\\).<details><summary>Show answer</summary>It converges for \\(0&lt;p&lt;1\\) by comparison with \\(\\sum k!/n^2\\). It diverges for \\(p\\ge1\\) because the terms do not tend to \\(0\\).</details>"
+    }
+   ],
+   "key": "The \\(n\\)th term behaves like \\(\\exp(-n^{1-p})\\), so everything depends on the sign of \\(1-p\\).",
+   "insights": [],
+   "solution": "Let \\(a_n=(1-n^{-p})^n\\), so \\(a_1=0\\) and \\(\\log a_n=n\\log(1-n^{-p})\\) for \\(n\\ge2\\).<br><b>Case \\(p\\ge1\\).</b> Since \\(\\log(1-u)=-u+O(u^2)\\) as \\(u\\to0\\), \\(\\log a_n=-n^{1-p}+O(n^{1-2p})\\). This tends to \\(-1\\) if \\(p=1\\) and to \\(0\\) if \\(p&gt;1\\). So \\(a_n\\to e^{-1}\\) or \\(a_n\\to1\\). The terms do not tend to \\(0\\) and the series diverges.<br><b>Case \\(0&lt;p&lt;1\\).</b> Put \\(q=1-p&gt;0\\). For \\(0\\le u&lt;1\\) we have \\(\\log(1-u)\\le-u\\), so \\(0\\le a_n\\le e^{-n^q}\\). For \\(y&gt;0\\) and any positive integer \\(k\\), \\(e^y\\ge y^k/k!\\). Choose \\(k\\ge2/q\\) and take \\(y=n^q\\):\\[0\\le a_n\\le\\frac{k!}{n^{kq}}\\le\\frac{k!}{n^2}.\\]The series converges by comparison with \\(\\sum n^{-2}\\).<br>So the series converges exactly for \\(0&lt;p&lt;1\\).<br><b>Marks</b> · Case p equal to one 2, case p above one 1, inequality for the logarithm 2, polynomial comparison 3, conclusion 1.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Convergence tests",
+    "Thm 13.8",
+    "Thm 13.16"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "For what values $p>0$ does the series $\\sum_{n=1}^\\infty\\bigl(1-\\frac1{n^p}\\bigr)^n$ converge.",
+    "key": "The $n$th term behaves like $\\exp(-n^{1-p})$, so everything depends on the sign of $1-p$.",
+    "solution": "Let $a_n=(1-n^{-p})^n$, so $a_1=0$ and $\\log a_n=n\\log(1-n^{-p})$ for $n\\ge2$.\nCase $p\\ge1$. Since $\\log(1-u)=-u+O(u^2)$ as $u\\to0$, $\\log a_n=-n^{1-p}+O(n^{1-2p})$. This tends to $-1$ if $p=1$ and to $0$ if $p>1$. So $a_n\\to e^{-1}$ or $a_n\\to1$. The terms do not tend to $0$ and the series diverges.\nCase $0<p<1$. Put $q=1-p>0$. For $0\\le u<1$ we have $\\log(1-u)\\le-u$, so $0\\le a_n\\le e^{-n^q}$. For $y>0$ and any positive integer $k$, $e^y\\ge y^k/k!$. Choose $k\\ge2/q$ and take $y=n^q$:\n$$0\\le a_n\\le\\frac{k!}{n^{kq}}\\le\\frac{k!}{n^2}.$$\nThe series converges by comparison with $\\sum n^{-2}$.\nSo the series converges exactly for $0<p<1$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Take the logarithm of the $n$th term. Roughly how big is it?\nAnswer: $n\\log(1-n^{-p})\\approx-n^{1-p}$. So the size of $1-p$ should decide the answer."
+     },
+     {
+      "pct": 25,
+      "text": "What do the terms tend to when $p=1$, and when $p>1$?\nAnswer: When $p=1$ they tend to $e^{-1}$. When $p>1$ they tend to $1$, since $n\\cdot n^{-p}\\to0$. In both cases the terms do not tend to $0$, so the series diverges."
+     },
+     {
+      "pct": 50,
+      "text": "For $0<p<1$, replace the approximation by an inequality that holds for every $n$.\nAnswer: $\\log(1-u)\\le-u$ for $0\\le u<1$, so the $n$th term is at most $\\exp(-n^{1-p})$ for $n\\ge2$."
+     },
+     {
+      "pct": 75,
+      "text": "Why is $\\exp(-n^q)$ smaller than $C/n^2$ when $q>0$?\nAnswer: For $y>0$ the exponential series gives $e^y\\ge y^k/k!$, so $e^{-y}\\le k!/y^k$. Put $y=n^q$ and choose an integer $k\\ge2/q$. Then $e^{-n^q}\\le k!/n^{kq}\\le k!/n^2$."
+     },
+     {
+      "pct": 90,
+      "text": "State the answer with a reason for each range of $p$.\nAnswer: It converges for $0<p<1$ by comparison with $\\sum k!/n^2$. It diverges for $p\\ge1$ because the terms do not tend to $0$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6ATAN",
+   "n": 7,
+   "sec": "Original Sheet 6",
+   "title": "The series for the inverse tangent",
+   "source": "Sheet 6, Q7",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "This problem follows closely the derivation in class for the power series expansion for \\(\\log(1+x)\\).<br>(a) Write down the sum of the geometric series \\(\\sum_{k=0}^nr^k\\).<br>(b) Use (a) to show that\\[\\frac1{1+t^2}=1-t^2+t^4-\\ldots+(-1)^{n-1}t^{2n-2}+(-1)^n\\frac{t^{2n}}{1+t^2}.\\](c) Use (b) to show that\\[\\tan^{-1}x=x-\\frac{x^3}3+\\frac{x^5}5-\\ldots+(-1)^{n-1}\\frac{x^{2n-1}}{2n-1}+R_n,\\tag{1}\\]where \\(R_n\\) is the remainder which you should express as an integral involving \\(x\\).<br>(d) Show that the power series for \\(\\tan^{-1}x\\) converges absolutely for \\(x\\) in the closed interval \\([-1,1]\\).<br>(e) Use the power series to show that \\(\\frac\\pi4=1-\\frac13+\\frac15-\\frac17+\\ldots\\). How many terms do we have to keep in this series in order to estimate \\(\\pi\\) with accuracy to 10 decimal places, i.e. with error less than \\(10^{-10}\\)?<br><b>Handout note.</b> The claim in (d) is too strong as printed. Prove convergence to \\(\\tan^{-1}x\\) on the whole of \\([-1,1]\\), and find exactly where the convergence is absolute.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a), (b) Start",
+     "html": "Which ratio \\(r\\) turns the geometric sum into \\(1-t^2+t^4-\\cdots\\)? How many terms are there?<details><summary>Show answer</summary>\\(r=-t^2\\) with \\(n\\) terms, from \\(k=0\\) to \\(n-1\\). So use \\(1+r+\\cdots+r^{n-1}=\\frac{1-r^n}{1-r}\\) and solve for \\(\\frac1{1-r}\\).</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "(c) First move",
+     "html": "Which integral of the left side of (b) gives \\(\\tan^{-1}x\\)?<details><summary>Show answer</summary>\\(\\int_0^x\\frac{dt}{1+t^2}=\\tan^{-1}x\\). The finite sum integrates term by term, leaving \\(R_n=(-1)^n\\int_0^x\\frac{t^{2n}}{1+t^2}dt\\).</details>"
+    },
+    {
+     "pct": 55,
+     "kw": "(d) Key step",
+     "html": "Bound \\(R_n\\) by dropping something harmless from the denominator. Then test \\(\\sum\\frac{|x|^{2n-1}}{2n-1}\\) separately at \\(|x|=1\\).<details><summary>Show answer</summary>Since \\(1+t^2\\ge1\\), \\(|R_n|\\le\\frac{|x|^{2n+1}}{2n+1}\\to0\\) for \\(|x|\\le1\\). But at \\(|x|=1\\) the series of absolute values is \\(\\sum\\frac1{2n-1}\\), which diverges.</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "(e) Finish",
+     "html": "The error in \\(\\pi\\) is \\(4|R_n(1)|\\). Bound it from above, and also from below.<details><summary>Show answer</summary>On \\([0,1]\\) we have \\(1\\le1+t^2\\le2\\), so \\(\\frac2{2n+1}\\le4|R_n(1)|\\le\\frac4{2n+1}\\). Taking \\(n=2\\times10^{10}\\) is enough, and fewer than about \\(10^{10}\\) terms is not.</details>"
+    }
+   ],
+   "key": "Keep the exact remainder. A bound on it gives convergence on all of \\([-1,1]\\), even where absolute convergence fails.",
+   "insights": [],
+   "solution": "<b>(a)</b> For \\(r\\ne1\\), \\(\\sum_{k=0}^nr^k=\\frac{1-r^{n+1}}{1-r}\\). For \\(r=1\\) the sum is \\(n+1\\).<br><b>(b)</b> With \\(n\\) terms, \\(\\frac1{1-r}=1+r+\\cdots+r^{n-1}+\\frac{r^n}{1-r}\\). Put \\(r=-t^2\\), which is never \\(1\\).<br><b>(c)</b> Integrate (b) from \\(0\\) to \\(x\\). This gives (1) with\\[R_n=(-1)^n\\int_0^x\\frac{t^{2n}}{1+t^2}\\,dt.\\]<b>(d)</b> Since \\(1+t^2\\ge1\\), \\(|R_n|\\le\\bigl|\\int_0^xt^{2n}dt\\bigr|=\\frac{|x|^{2n+1}}{2n+1}\\). For \\(|x|\\le1\\) this tends to \\(0\\), so the series converges to \\(\\tan^{-1}x\\) on all of \\([-1,1]\\).<br>For \\(|x|&lt;1\\) the ratio of consecutive absolute terms tends to \\(x^2&lt;1\\), so the convergence is absolute. At \\(x=\\pm1\\) the absolute values are \\(\\frac1{2n-1}\\ge\\frac1{2n}\\) and \\(\\sum\\frac1{2n}\\) diverges. So the convergence at \\(\\pm1\\) is only conditional.<br><b>(e)</b> Put \\(x=1\\) in (1) and use \\(R_n(1)\\to0\\). The error in \\(\\pi\\) after \\(n\\) terms is \\(4|R_n(1)|=4\\int_0^1\\frac{t^{2n}}{1+t^2}dt\\). Since \\(1\\le1+t^2\\le2\\) on \\([0,1]\\),\\[\\frac2{2n+1}\\le4|R_n(1)|\\le\\frac4{2n+1}.\\]The upper bound is below \\(10^{-10}\\) when \\(2n+1&gt;4\\times10^{10}\\), so \\(n=2\\times10^{10}\\) terms are enough. The lower bound shows that at least about \\(10^{10}\\) terms are really needed.<br><b>Source check.</b> The official solution to (d) argues that \\(R_n\\to0\\) gives absolute convergence. It gives convergence only. Compare \\(\\sum(-1)^{n-1}/n\\).<br><b>Marks</b> · Geometric sum 1, part (b) 2, remainder in (c) 2, bound for the remainder 2, absolute convergence inside 1, conditional convergence at the ends 2, value of the series 1, number of terms 3.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Remainders",
+    "Thm 16.12",
+    "Def 13.19",
+    "Thm 13.14"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "This problem follows closely the derivation in class for the power series expansion for $\\log(1+x)$.\n(a) Write down the sum of the geometric series $\\sum_{k=0}^nr^k$.\n(b) Use (a) to show that\n$$\\frac1{1+t^2}=1-t^2+t^4-\\ldots+(-1)^{n-1}t^{2n-2}+(-1)^n\\frac{t^{2n}}{1+t^2}.$$\n(c) Use (b) to show that\n$$\\tan^{-1}x=x-\\frac{x^3}3+\\frac{x^5}5-\\ldots+(-1)^{n-1}\\frac{x^{2n-1}}{2n-1}+R_n,\\tag{1}$$\nwhere $R_n$ is the remainder which you should express as an integral involving $x$.\n(d) Show that the power series for $\\tan^{-1}x$ converges absolutely for $x$ in the closed interval $[-1,1]$.\n(e) Use the power series to show that $\\frac\\pi4=1-\\frac13+\\frac15-\\frac17+\\ldots$. How many terms do we have to keep in this series in order to estimate $\\pi$ with accuracy to 10 decimal places, i.e. with error less than $10^{-10}$?\nHandout note. The claim in (d) is too strong as printed. Prove convergence to $\\tan^{-1}x$ on the whole of $[-1,1]$, and find exactly where the convergence is absolute.",
+    "key": "Keep the exact remainder. A bound on it gives convergence on all of $[-1,1]$, even where absolute convergence fails.",
+    "solution": "(a) For $r\\ne1$, $\\sum_{k=0}^nr^k=\\frac{1-r^{n+1}}{1-r}$. For $r=1$ the sum is $n+1$.\n(b) With $n$ terms, $\\frac1{1-r}=1+r+\\cdots+r^{n-1}+\\frac{r^n}{1-r}$. Put $r=-t^2$, which is never $1$.\n(c) Integrate (b) from $0$ to $x$. This gives (1) with\n$$R_n=(-1)^n\\int_0^x\\frac{t^{2n}}{1+t^2}\\,dt.$$\n(d) Since $1+t^2\\ge1$, $|R_n|\\le\\bigl|\\int_0^xt^{2n}dt\\bigr|=\\frac{|x|^{2n+1}}{2n+1}$. For $|x|\\le1$ this tends to $0$, so the series converges to $\\tan^{-1}x$ on all of $[-1,1]$.\nFor $|x|<1$ the ratio of consecutive absolute terms tends to $x^2<1$, so the convergence is absolute. At $x=\\pm1$ the absolute values are $\\frac1{2n-1}\\ge\\frac1{2n}$ and $\\sum\\frac1{2n}$ diverges. So the convergence at $\\pm1$ is only conditional.\n(e) Put $x=1$ in (1) and use $R_n(1)\\to0$. The error in $\\pi$ after $n$ terms is $4|R_n(1)|=4\\int_0^1\\frac{t^{2n}}{1+t^2}dt$. Since $1\\le1+t^2\\le2$ on $[0,1]$,\n$$\\frac2{2n+1}\\le4|R_n(1)|\\le\\frac4{2n+1}.$$\nThe upper bound is below $10^{-10}$ when $2n+1>4\\times10^{10}$, so $n=2\\times10^{10}$ terms are enough. The lower bound shows that at least about $10^{10}$ terms are really needed.\nSource check. The official solution to (d) argues that $R_n\\to0$ gives absolute convergence. It gives convergence only. Compare $\\sum(-1)^{n-1}/n$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which ratio $r$ turns the geometric sum into $1-t^2+t^4-\\cdots$? How many terms are there?\nAnswer: $r=-t^2$ with $n$ terms, from $k=0$ to $n-1$. So use $1+r+\\cdots+r^{n-1}=\\frac{1-r^n}{1-r}$ and solve for $\\frac1{1-r}$."
+     },
+     {
+      "pct": 30,
+      "text": "Which integral of the left side of (b) gives $\\tan^{-1}x$?\nAnswer: $\\int_0^x\\frac{dt}{1+t^2}=\\tan^{-1}x$. The finite sum integrates term by term, leaving $R_n=(-1)^n\\int_0^x\\frac{t^{2n}}{1+t^2}dt$."
+     },
+     {
+      "pct": 55,
+      "text": "Bound $R_n$ by dropping something harmless from the denominator. Then test $\\sum\\frac{|x|^{2n-1}}{2n-1}$ separately at $|x|=1$.\nAnswer: Since $1+t^2\\ge1$, $|R_n|\\le\\frac{|x|^{2n+1}}{2n+1}\\to0$ for $|x|\\le1$. But at $|x|=1$ the series of absolute values is $\\sum\\frac1{2n-1}$, which diverges."
+     },
+     {
+      "pct": 80,
+      "text": "The error in $\\pi$ is $4|R_n(1)|$. Bound it from above, and also from below.\nAnswer: On $[0,1]$ we have $1\\le1+t^2\\le2$, so $\\frac2{2n+1}\\le4|R_n(1)|\\le\\frac4{2n+1}$. Taking $n=2\\times10^{10}$ is enough, and fewer than about $10^{10}$ terms is not."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6MACHIN",
+   "n": 8,
+   "sec": "Original Sheet 6",
+   "title": "Faster formulas for pi",
+   "source": "Sheet 6, Q8",
+   "link": null,
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "statement": "Following up from the calculation of \\(\\pi\\) above, here is a much more efficient way.<br>(a) Starting from the addition formula for the tangent\\[\\tan(x+y)=\\frac{\\tan x+\\tan y}{1-\\tan x\\tan y},\\]introduce the inverse functions \\(x=\\tan^{-1}u\\) and \\(y=\\tan^{-1}v\\) to show that\\[\\tan^{-1}u+\\tan^{-1}v=\\tan^{-1}\\Bigl(\\frac{u+v}{1-uv}\\Bigr).\\tag{2}\\](b) Show that choosing \\((u+v)/(1-uv)=1\\) in expression (2), we have the following formula for \\(\\pi\\),\\[\\frac\\pi4=\\tan^{-1}u+\\tan^{-1}v,\\tag{3}\\]and that restricting \\(u\\) and \\(v\\) to be in the interval \\((0,1)\\) we can express them as the one-parameter family\\[u=\\frac{1-p}{1+p},\\qquad v=p,\\qquad0&lt;p&lt;1,\\tag{4}\\]or equivalently\\[u=\\frac{n-m}{n+m},\\qquad v=\\frac mn,\\qquad0&lt;m&lt;n,\\tag{5}\\]where we picked \\(p\\) to be the rational number \\(p=m/n\\).<br>Use your earlier findings regarding the power series for \\(\\tan^{-1}x\\) (equation (1)) to explain why the choices (4)-(5) are useful.<br>(c) Hence show that (first derived and used by Euler)\\[\\frac\\pi4=\\tan^{-1}\\frac12+\\tan^{-1}\\frac13.\\tag{6}\\]Noting that \\(\\frac{\\frac13+\\frac17}{1-\\frac1{21}}=\\frac12\\), show that \\(\\tan^{-1}\\frac12=\\tan^{-1}\\frac13+\\tan^{-1}\\frac17\\), which when combined with (6) gives the formula (used by Jurij Vega, 1754-1802, a Slovenian mathematician who got 140 digits accuracy to \\(\\pi\\) using this formula)\\[\\frac\\pi4=2\\tan^{-1}\\frac13+\\tan^{-1}\\frac17,\\tag{7}\\]and on use of \\(\\frac{\\frac15+\\frac18}{1-\\frac1{40}}=\\frac13\\) and previous results we also have\\[\\frac\\pi4=2\\tan^{-1}\\frac15+\\tan^{-1}\\frac17+2\\tan^{-1}\\frac18.\\tag{8}\\](d) If we use the expressions (6), (7) and (8), respectively, how many terms in the expansion (1) do we need to compute \\(\\pi\\) to 10 decimals accuracy? Compare with your answer to question 8(e).<br><b>Handout note.</b> “Question 8(e)” means Question 7(e).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "\\(\\tan A=\\tan B\\) does not force \\(A=B\\). What do you need to know about \\(x+y\\)?<details><summary>Show answer</summary>You need \\(x+y\\in(-\\frac\\pi2,\\frac\\pi2)\\), where \\(\\tan\\) is one-to-one. For \\(u,v&gt;0\\) this holds exactly when \\(uv&lt;1\\).</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "(b) First move",
+     "html": "Solve \\(u+v=1-uv\\) for \\(u\\).<details><summary>Show answer</summary>\\(u(1+v)=1-v\\), so \\(u=\\frac{1-v}{1+v}\\). With \\(v=p\\in(0,1)\\) this lies in \\((0,1)\\) too.</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "(b) Key step",
+     "html": "Compare how fast \\(\\frac{x^{2n+1}}{2n+1}\\) shrinks when \\(x=1\\) and when \\(x\\le q&lt;1\\).<details><summary>Show answer</summary>At \\(x=1\\) the error bound is \\(\\frac1{2n+1}\\), which is painfully slow. For \\(0&lt;x\\le q&lt;1\\) it is at most \\(\\frac{q^{2n+1}}{2n+1}\\), which shrinks geometrically.</details>"
+    },
+    {
+     "pct": 70,
+     "kw": "(c) Next step",
+     "html": "Use (2) with \\(u=\\frac12,v=\\frac13\\), then replace one angle at a time.<details><summary>Show answer</summary>The three substitutions give \\(\\tan^{-1}\\frac12=\\tan^{-1}\\frac13+\\tan^{-1}\\frac17\\) and \\(\\tan^{-1}\\frac13=\\tan^{-1}\\frac15+\\tan^{-1}\\frac18\\). Insert the first in (6) to get (7), then the second in (7) to get (8).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(d) Finish",
+     "html": "Keep the factor \\(4\\) and the multiples of each angle in the error bound.<details><summary>Show answer</summary>For (8) the bound is \\(\\frac4{2n+1}\\bigl(2\\cdot5^{-(2n+1)}+7^{-(2n+1)}+2\\cdot8^{-(2n+1)}\\bigr)\\). It first drops below \\(10^{-10}\\) at \\(n=7\\). The same test gives \\(n=15\\) for (6) and \\(n=10\\) for (7).</details>"
+    }
+   ],
+   "key": "Trade one evaluation at \\(x=1\\), where the terms fall like \\(1/n\\), for several at small \\(x\\), where they fall geometrically.",
+   "insights": [],
+   "solution": "<b>(a)</b> Put \\(x=\\tan^{-1}u\\) and \\(y=\\tan^{-1}v\\). The formula says \\(\\tan(x+y)=\\frac{u+v}{1-uv}\\). Taking \\(\\tan^{-1}\\) of both sides gives (2) provided \\(-\\frac\\pi2&lt;x+y&lt;\\frac\\pi2\\). For \\(u,v&gt;0\\) this holds exactly when \\(uv&lt;1\\), since then \\(\\tan^{-1}u&lt;\\tan^{-1}\\frac1v=\\frac\\pi2-\\tan^{-1}v\\). Every use below has \\(0&lt;u,v&lt;1\\).<br><b>(b)</b> The right side of (2) becomes \\(\\tan^{-1}1=\\frac\\pi4\\). Solving \\(u+v=1-uv\\) gives \\(u=\\frac{1-v}{1+v}\\), and \\(v=p\\in(0,1)\\) gives \\(u\\in(0,1)\\). With \\(p=\\frac mn\\), \\(u=\\frac{n-m}{n+m}\\).<br>By Question 7 the error after \\(n\\) terms at \\(x\\) is at most \\(\\frac{|x|^{2n+1}}{2n+1}\\). Now both arguments are strictly inside \\((0,1)\\), so the errors shrink geometrically. At \\(x=1\\) they only fall like \\(1/n\\).<br><b>(c)</b> \\(u=\\frac12\\), \\(v=\\frac13\\): \\(\\frac{5/6}{1-1/6}=1\\), which is (6). The given identities and (2) yield \\(\\tan^{-1}\\frac12=\\tan^{-1}\\frac13+\\tan^{-1}\\frac17\\) and \\(\\tan^{-1}\\frac13=\\tan^{-1}\\frac15+\\tan^{-1}\\frac18\\). Substituting the first into (6) gives (7). Substituting the second into (7) gives (8).<br><b>(d)</b> Using \\(n\\) terms for every angle, the error in \\(\\pi\\) is at most\\[\\frac4{2n+1}\\Bigl(\\frac1{2^{2n+1}}+\\frac1{3^{2n+1}}\\Bigr),\\quad\\frac4{2n+1}\\Bigl(\\frac2{3^{2n+1}}+\\frac1{7^{2n+1}}\\Bigr),\\]\\[\\frac4{2n+1}\\Bigl(\\frac2{5^{2n+1}}+\\frac1{7^{2n+1}}+\\frac2{8^{2n+1}}\\Bigr)\\]for (6), (7) and (8). These first drop below \\(10^{-10}\\) at \\(n=15\\), \\(n=10\\) and \\(n=7\\). The bounds there are \\(6.0\\times10^{-11}\\), \\(3.6\\times10^{-11}\\) and \\(1.8\\times10^{-11}\\). Question 7(e) needed about \\(10^{10}\\) terms.<br><b>Source check.</b> The official solution drops the multipliers and gives 17, 10 and 6. For (8), six terms leave an error near \\(5\\times10^{-10}\\), so seven are needed. For (6), fifteen are enough.<br><b>Marks</b> · Range condition in (a) 2, family in (b) 2, geometric error explained 2, three identities 3, bounds with multipliers 2, counts 1.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Remainders",
+    "Prop 16.7"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Following up from the calculation of $\\pi$ above, here is a much more efficient way.\n(a) Starting from the addition formula for the tangent\n$$\\tan(x+y)=\\frac{\\tan x+\\tan y}{1-\\tan x\\tan y},$$\nintroduce the inverse functions $x=\\tan^{-1}u$ and $y=\\tan^{-1}v$ to show that\n$$\\tan^{-1}u+\\tan^{-1}v=\\tan^{-1}\\Bigl(\\frac{u+v}{1-uv}\\Bigr).\\tag{2}$$\n(b) Show that choosing $(u+v)/(1-uv)=1$ in expression (2), we have the following formula for $\\pi$,\n$$\\frac\\pi4=\\tan^{-1}u+\\tan^{-1}v,\\tag{3}$$\nand that restricting $u$ and $v$ to be in the interval $(0,1)$ we can express them as the one-parameter family\n$$u=\\frac{1-p}{1+p},\\qquad v=p,\\qquad0<p<1,\\tag{4}$$\nor equivalently\n$$u=\\frac{n-m}{n+m},\\qquad v=\\frac mn,\\qquad0<m<n,\\tag{5}$$\nwhere we picked $p$ to be the rational number $p=m/n$.\nUse your earlier findings regarding the power series for $\\tan^{-1}x$ (equation (1)) to explain why the choices (4)-(5) are useful.\n(c) Hence show that (first derived and used by Euler)\n$$\\frac\\pi4=\\tan^{-1}\\frac12+\\tan^{-1}\\frac13.\\tag{6}$$\nNoting that $\\frac{\\frac13+\\frac17}{1-\\frac1{21}}=\\frac12$, show that $\\tan^{-1}\\frac12=\\tan^{-1}\\frac13+\\tan^{-1}\\frac17$, which when combined with (6) gives the formula (used by Jurij Vega, 1754-1802, a Slovenian mathematician who got 140 digits accuracy to $\\pi$ using this formula)\n$$\\frac\\pi4=2\\tan^{-1}\\frac13+\\tan^{-1}\\frac17,\\tag{7}$$\nand on use of $\\frac{\\frac15+\\frac18}{1-\\frac1{40}}=\\frac13$ and previous results we also have\n$$\\frac\\pi4=2\\tan^{-1}\\frac15+\\tan^{-1}\\frac17+2\\tan^{-1}\\frac18.\\tag{8}$$\n(d) If we use the expressions (6), (7) and (8), respectively, how many terms in the expansion (1) do we need to compute $\\pi$ to 10 decimals accuracy? Compare with your answer to question 8(e).\nHandout note. “Question 8(e)” means Question 7(e).",
+    "key": "Trade one evaluation at $x=1$, where the terms fall like $1/n$, for several at small $x$, where they fall geometrically.",
+    "solution": "(a) Put $x=\\tan^{-1}u$ and $y=\\tan^{-1}v$. The formula says $\\tan(x+y)=\\frac{u+v}{1-uv}$. Taking $\\tan^{-1}$ of both sides gives (2) provided $-\\frac\\pi2<x+y<\\frac\\pi2$. For $u,v>0$ this holds exactly when $uv<1$, since then $\\tan^{-1}u<\\tan^{-1}\\frac1v=\\frac\\pi2-\\tan^{-1}v$. Every use below has $0<u,v<1$.\n(b) The right side of (2) becomes $\\tan^{-1}1=\\frac\\pi4$. Solving $u+v=1-uv$ gives $u=\\frac{1-v}{1+v}$, and $v=p\\in(0,1)$ gives $u\\in(0,1)$. With $p=\\frac mn$, $u=\\frac{n-m}{n+m}$.\nBy Question 7 the error after $n$ terms at $x$ is at most $\\frac{|x|^{2n+1}}{2n+1}$. Now both arguments are strictly inside $(0,1)$, so the errors shrink geometrically. At $x=1$ they only fall like $1/n$.\n(c) $u=\\frac12$, $v=\\frac13$: $\\frac{5/6}{1-1/6}=1$, which is (6). The given identities and (2) yield $\\tan^{-1}\\frac12=\\tan^{-1}\\frac13+\\tan^{-1}\\frac17$ and $\\tan^{-1}\\frac13=\\tan^{-1}\\frac15+\\tan^{-1}\\frac18$. Substituting the first into (6) gives (7). Substituting the second into (7) gives (8).\n(d) Using $n$ terms for every angle, the error in $\\pi$ is at most\n$$\\frac4{2n+1}\\Bigl(\\frac1{2^{2n+1}}+\\frac1{3^{2n+1}}\\Bigr),\\quad\\frac4{2n+1}\\Bigl(\\frac2{3^{2n+1}}+\\frac1{7^{2n+1}}\\Bigr),$$\n$$\\frac4{2n+1}\\Bigl(\\frac2{5^{2n+1}}+\\frac1{7^{2n+1}}+\\frac2{8^{2n+1}}\\Bigr)$$\nfor (6), (7) and (8). These first drop below $10^{-10}$ at $n=15$, $n=10$ and $n=7$. The bounds there are $6.0\\times10^{-11}$, $3.6\\times10^{-11}$ and $1.8\\times10^{-11}$. Question 7(e) needed about $10^{10}$ terms.\nSource check. The official solution drops the multipliers and gives 17, 10 and 6. For (8), six terms leave an error near $5\\times10^{-10}$, so seven are needed. For (6), fifteen are enough.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "$\\tan A=\\tan B$ does not force $A=B$. What do you need to know about $x+y$?\nAnswer: You need $x+y\\in(-\\frac\\pi2,\\frac\\pi2)$, where $\\tan$ is one-to-one. For $u,v>0$ this holds exactly when $uv<1$."
+     },
+     {
+      "pct": 30,
+      "text": "Solve $u+v=1-uv$ for $u$.\nAnswer: $u(1+v)=1-v$, so $u=\\frac{1-v}{1+v}$. With $v=p\\in(0,1)$ this lies in $(0,1)$ too."
+     },
+     {
+      "pct": 50,
+      "text": "Compare how fast $\\frac{x^{2n+1}}{2n+1}$ shrinks when $x=1$ and when $x\\le q<1$.\nAnswer: At $x=1$ the error bound is $\\frac1{2n+1}$, which is painfully slow. For $0<x\\le q<1$ it is at most $\\frac{q^{2n+1}}{2n+1}$, which shrinks geometrically."
+     },
+     {
+      "pct": 70,
+      "text": "Use (2) with $u=\\frac12,v=\\frac13$, then replace one angle at a time.\nAnswer: The three substitutions give $\\tan^{-1}\\frac12=\\tan^{-1}\\frac13+\\tan^{-1}\\frac17$ and $\\tan^{-1}\\frac13=\\tan^{-1}\\frac15+\\tan^{-1}\\frac18$. Insert the first in (6) to get (7), then the second in (7) to get (8)."
+     },
+     {
+      "pct": 90,
+      "text": "Keep the factor $4$ and the multiples of each angle in the error bound.\nAnswer: For (8) the bound is $\\frac4{2n+1}\\bigl(2\\cdot5^{-(2n+1)}+7^{-(2n+1)}+2\\cdot8^{-(2n+1)}\\bigr)$. It first drops below $10^{-10}$ at $n=7$. The same test gives $n=15$ for (6) and $n=10$ for (7)."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6BINOM",
+   "n": 9,
+   "sec": "Original Sheet 6",
+   "title": "The binomial series",
+   "source": "Sheet 6, Q9",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": true,
+   "statement": "(a) Binomial Theorem. Let \\(f(x)=(1+x)^s\\) where \\(s\\) is a real number. Use induction arguments to show that \\(f^{(n)}(x)=s(s-1)\\ldots(s-n+1)(1+x)^{s-n}\\) and hence write down the Taylor series for \\(f(x)\\) including the remainder term. Hence show that \\((1+x)^s\\) converges uniformly (i.e. it is analytic) for \\(|x|&lt;1\\).<br>(b) Use the Binomial Theorem to compute \\((126)^{1/3}\\) and \\(\\sqrt{96}\\) to 4 decimals.<br>(c) Write out the Maclaurin series for \\(1/\\sqrt{1+x^2}\\) using the binomial series. What is \\(\\frac{d^{20}}{dx^{20}}\\Bigl(\\frac1{\\sqrt{1+x^2}}\\Bigr)\\Bigr|_{x=0}\\)?<br>(d) Find the Maclaurin series for \\(g(x)=\\sqrt{1+x}+\\sqrt{1-x}\\), and hence calculate \\(g^{(20)}(0)\\) and \\(g^{(2001)}(0)\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "The ratio test shows that the series converges for \\(|x|&lt;1\\). Does it show that the sum is \\((1+x)^s\\)?<details><summary>Show answer</summary>No. It only gives convergence to some function \\(S(x)\\). A separate argument must show \\(S(x)=(1+x)^s\\).</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "(a) First move",
+     "html": "Find a differential equation satisfied by \\((1+x)^s\\) and test the series in it.<details><summary>Show answer</summary>\\((1+x)y'=sy\\). With \\(c_n=\\binom sn\\) we have \\((n+1)c_{n+1}+nc_n=sc_n\\), so \\(S\\) satisfies the same equation for \\(|x|&lt;1\\).</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "(a) Key step",
+     "html": "Differentiate \\(S(x)(1+x)^{-s}\\).<details><summary>Show answer</summary>The derivative is \\((1+x)^{-s-1}\\bigl[(1+x)S'-sS\\bigr]=0\\). The value at \\(0\\) is \\(1\\), so \\(S(x)=(1+x)^s\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(b) Next step",
+     "html": "Pull out a perfect cube or square close to the number. Which sign do the later terms have?<details><summary>Show answer</summary>\\(126=125\\bigl(1+\\frac1{125}\\bigr)\\) and \\(96=100\\bigl(1-\\frac1{25}\\bigr)\\). For the cube root the terms alternate from the second one on. For the square root every later term is negative, so bound the tail by a geometric series.</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "(c), (d) Finish",
+     "html": "How do you read \\(h^{(20)}(0)\\) from the coefficient of \\(x^{20}\\)? Which powers survive in \\(g\\)?<details><summary>Show answer</summary>\\(h^{(20)}(0)=20!\\times[x^{20}]h\\). In (c) that is the \\(n=10\\) term of the binomial series in \\(x^2\\). In (d) odd powers cancel, so \\(g^{(2001)}(0)=0\\) and \\(g^{(20)}(0)\\) is twice the coefficient product for \\(\\sqrt{1+x}\\).</details>"
+    }
+   ],
+   "key": "Convergence of the series and equality with \\((1+x)^s\\) are two different claims. After that, read derivatives at \\(0\\) from coefficients.",
+   "insights": [],
+   "solution": "<b>(a)</b> For \\(n=1\\), \\(f'(x)=s(1+x)^{s-1}\\). If the formula holds for \\(n\\), differentiating once more brings down the factor \\(s-n\\) and lowers the exponent, which is the formula for \\(n+1\\).<br>With \\(\\binom sk=\\frac{s(s-1)\\cdots(s-k+1)}{k!}\\), Taylor’s theorem gives, for some \\(\\xi\\) between \\(0\\) and \\(x\\),\\[(1+x)^s=\\sum_{k=0}^n\\binom skx^k+\\binom s{n+1}(1+\\xi)^{s-n-1}x^{n+1}.\\]<b>Convergence.</b> If \\(s\\) is a non-negative integer the series is finite. Otherwise \\(\\bigl|\\frac{\\binom s{n+1}x^{n+1}}{\\binom snx^n}\\bigr|=\\frac{|s-n|}{n+1}|x|\\to|x|\\). So the series converges absolutely for \\(|x|&lt;1\\). On \\(|x|\\le\\rho&lt;1\\) its terms are at most \\(\\bigl|\\binom sn\\bigr|\\rho^n\\), a convergent series, so the convergence is uniform there.<br><b>The sum is \\((1+x)^s\\).</b> Let \\(S(x)\\) be the sum. Inside \\(|x|&lt;1\\) differentiate term by term. The coefficient of \\(x^n\\) in \\((1+x)S'\\) is \\((n+1)\\binom s{n+1}+n\\binom sn=(s-n)\\binom sn+n\\binom sn=s\\binom sn\\), so \\((1+x)S'=sS\\). Hence \\(\\frac d{dx}\\bigl[S(1+x)^{-s}\\bigr]=0\\). At \\(x=0\\) the bracket is \\(1\\), so \\(S(x)=(1+x)^s\\).<br><b>(b)</b> \\(126^{1/3}=5\\bigl(1+\\frac1{125}\\bigr)^{1/3}=5+\\frac1{75}-\\frac5{9\\cdot125^2}+\\cdots\\). From the second term on, the terms alternate and decrease in size, so the sum lies between \\(5+\\frac1{75}-3.6\\times10^{-5}\\) and \\(5+\\frac1{75}\\), that is between \\(5.01329\\) and \\(5.01334\\). Both round to \\(5.0133\\).<br>\\(\\sqrt{96}=10\\bigl(1-\\frac1{25}\\bigr)^{1/2}=10-\\frac15-\\frac1{500}-T\\). All terms of the tail are negative, and its first term is \\(\\frac{10}{16\\cdot25^3}=4\\times10^{-5}\\). The binomial coefficients decrease in size, so \\(4\\times10^{-5}&lt;T&lt;4\\times10^{-5}\\cdot\\frac1{1-1/25}&lt;4.2\\times10^{-5}\\). So \\(\\sqrt{96}\\) lies between \\(9.797958\\) and \\(9.797960\\), which rounds to \\(9.7980\\).<br><b>(c)</b> With \\(s=-\\frac12\\) and \\(x^2\\) in place of \\(x\\),\\[\\frac1{\\sqrt{1+x^2}}=\\sum_{n=0}^\\infty\\binom{-1/2}nx^{2n}=1-\\frac12x^2+\\frac38x^4-\\cdots,\\qquad|x|&lt;1.\\]The \\(x^{20}\\) term has \\(n=10\\) and \\(\\binom{-1/2}{10}=\\frac{1\\cdot3\\cdots19}{2^{10}\\,10!}\\), positive because there are ten negative factors. So the derivative is\\[20!\\cdot\\frac{1\\cdot3\\cdots19}{2^{10}\\,10!}=(1\\cdot3\\cdot5\\cdots19)^2.\\]<b>(d)</b> Odd powers cancel: \\(g(x)=2\\sum_{k\\ge0}\\binom{1/2}{2k}x^{2k}\\) for \\(|x|&lt;1\\). So \\(g^{(2001)}(0)=0\\) and\\[g^{(20)}(0)=2\\cdot\\tfrac12\\bigl(-\\tfrac12\\bigr)\\bigl(-\\tfrac32\\bigr)\\cdots\\bigl(-\\tfrac{37}2\\bigr)=-\\frac{1\\cdot3\\cdot5\\cdots37}{2^{19}}.\\]<b>Source check.</b> The convergence is uniform on each \\([-\\rho,\\rho]\\) with \\(\\rho&lt;1\\), but in general not on all of \\((-1,1)\\). For \\(s=-1\\) the partial sums are bounded there and \\(\\frac1{1+x}\\) is not. The official solution stops at the ratio test, and its remainder is missing the factor \\(x^{n+1}\\).<br><b>Marks</b> · Induction 2, Taylor formula with remainder 2, convergence 2, sum identified 3, both numerical values with error control 4, part (c) 3, part (d) 2.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Binomial series",
+    "Prop 16.14",
+    "Prop 15.2",
+    "Prop 16.5"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "(a) Binomial Theorem. Let $f(x)=(1+x)^s$ where $s$ is a real number. Use induction arguments to show that $f^{(n)}(x)=s(s-1)\\ldots(s-n+1)(1+x)^{s-n}$ and hence write down the Taylor series for $f(x)$ including the remainder term. Hence show that $(1+x)^s$ converges uniformly (i.e. it is analytic) for $|x|<1$.\n(b) Use the Binomial Theorem to compute $(126)^{1/3}$ and $\\sqrt{96}$ to 4 decimals.\n(c) Write out the Maclaurin series for $1/\\sqrt{1+x^2}$ using the binomial series. What is $\\frac{d^{20}}{dx^{20}}\\Bigl(\\frac1{\\sqrt{1+x^2}}\\Bigr)\\Bigr|_{x=0}$?\n(d) Find the Maclaurin series for $g(x)=\\sqrt{1+x}+\\sqrt{1-x}$, and hence calculate $g^{(20)}(0)$ and $g^{(2001)}(0)$.",
+    "key": "Convergence of the series and equality with $(1+x)^s$ are two different claims. After that, read derivatives at $0$ from coefficients.",
+    "solution": "(a) For $n=1$, $f'(x)=s(1+x)^{s-1}$. If the formula holds for $n$, differentiating once more brings down the factor $s-n$ and lowers the exponent, which is the formula for $n+1$.\nWith $\\binom sk=\\frac{s(s-1)\\cdots(s-k+1)}{k!}$, Taylor’s theorem gives, for some $\\xi$ between $0$ and $x$,\n$$(1+x)^s=\\sum_{k=0}^n\\binom skx^k+\\binom s{n+1}(1+\\xi)^{s-n-1}x^{n+1}.$$\nConvergence. If $s$ is a non-negative integer the series is finite. Otherwise $\\bigl|\\frac{\\binom s{n+1}x^{n+1}}{\\binom snx^n}\\bigr|=\\frac{|s-n|}{n+1}|x|\\to|x|$. So the series converges absolutely for $|x|<1$. On $|x|\\le\\rho<1$ its terms are at most $\\bigl|\\binom sn\\bigr|\\rho^n$, a convergent series, so the convergence is uniform there.\nThe sum is $(1+x)^s$. Let $S(x)$ be the sum. Inside $|x|<1$ differentiate term by term. The coefficient of $x^n$ in $(1+x)S'$ is $(n+1)\\binom s{n+1}+n\\binom sn=(s-n)\\binom sn+n\\binom sn=s\\binom sn$, so $(1+x)S'=sS$. Hence $\\frac d{dx}\\bigl[S(1+x)^{-s}\\bigr]=0$. At $x=0$ the bracket is $1$, so $S(x)=(1+x)^s$.\n(b) $126^{1/3}=5\\bigl(1+\\frac1{125}\\bigr)^{1/3}=5+\\frac1{75}-\\frac5{9\\cdot125^2}+\\cdots$. From the second term on, the terms alternate and decrease in size, so the sum lies between $5+\\frac1{75}-3.6\\times10^{-5}$ and $5+\\frac1{75}$, that is between $5.01329$ and $5.01334$. Both round to $5.0133$.\n$\\sqrt{96}=10\\bigl(1-\\frac1{25}\\bigr)^{1/2}=10-\\frac15-\\frac1{500}-T$. All terms of the tail are negative, and its first term is $\\frac{10}{16\\cdot25^3}=4\\times10^{-5}$. The binomial coefficients decrease in size, so $4\\times10^{-5}<T<4\\times10^{-5}\\cdot\\frac1{1-1/25}<4.2\\times10^{-5}$. So $\\sqrt{96}$ lies between $9.797958$ and $9.797960$, which rounds to $9.7980$.\n(c) With $s=-\\frac12$ and $x^2$ in place of $x$,\n$$\\frac1{\\sqrt{1+x^2}}=\\sum_{n=0}^\\infty\\binom{-1/2}nx^{2n}=1-\\frac12x^2+\\frac38x^4-\\cdots,\\qquad|x|<1.$$\nThe $x^{20}$ term has $n=10$ and $\\binom{-1/2}{10}=\\frac{1\\cdot3\\cdots19}{2^{10}\\,10!}$, positive because there are ten negative factors. So the derivative is\n$$20!\\cdot\\frac{1\\cdot3\\cdots19}{2^{10}\\,10!}=(1\\cdot3\\cdot5\\cdots19)^2.$$\n(d) Odd powers cancel: $g(x)=2\\sum_{k\\ge0}\\binom{1/2}{2k}x^{2k}$ for $|x|<1$. So $g^{(2001)}(0)=0$ and\n$$g^{(20)}(0)=2\\cdot\\tfrac12\\bigl(-\\tfrac12\\bigr)\\bigl(-\\tfrac32\\bigr)\\cdots\\bigl(-\\tfrac{37}2\\bigr)=-\\frac{1\\cdot3\\cdot5\\cdots37}{2^{19}}.$$\nSource check. The convergence is uniform on each $[-\\rho,\\rho]$ with $\\rho<1$, but in general not on all of $(-1,1)$. For $s=-1$ the partial sums are bounded there and $\\frac1{1+x}$ is not. The official solution stops at the ratio test, and its remainder is missing the factor $x^{n+1}$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "The ratio test shows that the series converges for $|x|<1$. Does it show that the sum is $(1+x)^s$?\nAnswer: No. It only gives convergence to some function $S(x)$. A separate argument must show $S(x)=(1+x)^s$."
+     },
+     {
+      "pct": 25,
+      "text": "Find a differential equation satisfied by $(1+x)^s$ and test the series in it.\nAnswer: $(1+x)y'=sy$. With $c_n=\\binom sn$ we have $(n+1)c_{n+1}+nc_n=sc_n$, so $S$ satisfies the same equation for $|x|<1$."
+     },
+     {
+      "pct": 45,
+      "text": "Differentiate $S(x)(1+x)^{-s}$.\nAnswer: The derivative is $(1+x)^{-s-1}\\bigl[(1+x)S'-sS\\bigr]=0$. The value at $0$ is $1$, so $S(x)=(1+x)^s$."
+     },
+     {
+      "pct": 65,
+      "text": "Pull out a perfect cube or square close to the number. Which sign do the later terms have?\nAnswer: $126=125\\bigl(1+\\frac1{125}\\bigr)$ and $96=100\\bigl(1-\\frac1{25}\\bigr)$. For the cube root the terms alternate from the second one on. For the square root every later term is negative, so bound the tail by a geometric series."
+     },
+     {
+      "pct": 85,
+      "text": "How do you read $h^{(20)}(0)$ from the coefficient of $x^{20}$? Which powers survive in $g$?\nAnswer: $h^{(20)}(0)=20!\\times[x^{20}]h$. In (c) that is the $n=10$ term of the binomial series in $x^2$. In (d) odd powers cancel, so $g^{(2001)}(0)=0$ and $g^{(20)}(0)$ is twice the coefficient product for $\\sqrt{1+x}$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6RADII",
+   "n": 10,
+   "sec": "Original Sheet 6",
+   "title": "Sixteen radii",
+   "source": "Sheet 6, Q10",
+   "link": null,
+   "D": 2,
+   "points": 5,
+   "required": false,
+   "statement": "Find the radius of convergence of the following series:<br>(1) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{(2n)!}{(n!)^2}x^n\\) \\(\\quad\\) (2) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{n^n}{(n!)}x^n\\) \\(\\quad\\) (3) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{(n!)^3}{(3n)!}x^n\\) \\(\\quad\\) (4) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{n^{5n}}{(2n)!\\,n^{3n}}x^n\\)<br>(5) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{(3n)!}{(n!)^2}x^n\\) \\(\\quad\\) (6) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{\\sin(n\\pi/2)}{2^n}x^n\\) \\(\\quad\\) (7) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{\\log n}{2^n}x^n\\) \\(\\quad\\) (8) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{1+\\cos2\\pi n}{3^n}x^n\\)<br>(9) \\(\\displaystyle\\sum_{n=1}^\\infty n\\,x^n\\) \\(\\quad\\) (10) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{\\sin(2\\pi n)}{n!}x^n\\) \\(\\quad\\) (11) \\(\\displaystyle\\sum_{n=1}^\\infty n^2x^n\\) \\(\\quad\\) (12) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{\\cos n^2}{n^n}x^n\\)<br>(13) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac n{\\log n}x^n\\) \\(\\quad\\) (14) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^n}{n!-1}x^n\\) \\(\\quad\\) (15) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{n!}{n^n}x^n\\) \\(\\quad\\) (16) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^n+1}{n!}x^n\\)<br>You may use Stirling’s formula\\[n!=(2\\pi n)^{1/2}n^ne^{-n}e^{\\theta/12n},\\qquad0\\le\\theta\\le1,\\]in its appropriate form for large \\(n\\).<br>[<b>Answers:</b> (1) 1/4, (2) \\(1/e\\), (3) 27, (4) \\(4/e^2\\), (5) 0, (6) 2, (7) 2, (8) 3, (9) 1, (10) \\(\\infty\\), (11) 1, (12) \\(\\infty\\), (13) 1, (14) \\(\\infty\\), (15) \\(e\\), (16) \\(\\infty\\).]<br><b>Handout note.</b> The \\(n=1\\) terms of (13) and (14) are undefined. Start both series at \\(n=2\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "All parts · Start",
+     "html": "Sort the sixteen first. Which have factorials, which have only \\(n\\)th powers, and which have some coefficients equal to zero?<details><summary>Show answer</summary>Factorials: (1) to (5), (14), (15), (16). Only powers and slow factors: (6) to (9), (11), (12), (13). Zero coefficients: all of them in (10), the even ones in (6), the odd ones in (16).</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "(1)–(5), (14), (15) Theorem",
+     "html": "The ratio test for power series (Thm 14.5).<details><summary>Show answer</summary>If \\(\\bigl|\\frac{a_{n+1}}{a_n}\\bigr|\\to L\\) then \\(R=1/L\\), with \\(R=\\infty\\) when \\(L=0\\) and \\(R=0\\) when \\(L=\\infty\\). For example (1) has \\(L=4\\) and (3) has \\(L=\\frac1{27}\\).</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "(4) Key step",
+     "html": "Simplify the coefficient before taking a ratio.<details><summary>Show answer</summary>\\(\\frac{n^{5n}}{(2n)!\\,n^{3n}}=\\frac{n^{2n}}{(2n)!}\\). The ratio is \\(\\bigl(1+\\frac1n\\bigr)^{2n}\\frac{(n+1)^2}{(2n+2)(2n+1)}\\to\\frac{e^2}4\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(6), (10), (16) Key step",
+     "html": "The ratio test needs nonzero coefficients. Evaluate the trigonometric factor or the bracket for each parity.<details><summary>Show answer</summary>In (6) only odd \\(n\\) survive, so it is a geometric-type series in \\(x^2/4\\). In (10) every coefficient is \\(0\\). In (16) only even \\(n\\) survive, leaving \\(\\sum\\frac{2x^{2k}}{(2k)!}\\).</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "(7), (12), (13) Finish",
+     "html": "Use \\(n\\)th roots, or a comparison that ignores the bounded factor.<details><summary>Show answer</summary>\\((\\log n)^{1/n}\\to1\\) and \\(n^{1/n}\\to1\\), so (7) gives \\(R=2\\) and (13) gives \\(R=1\\). In (12), \\(|\\cos n^2|\\le1\\), so the \\(n\\)th root of the \\(n\\)th term is at most \\(|x|/n\\to0\\).</details>"
+    }
+   ],
+   "key": "Only the exponential growth rate of the coefficients matters. Polynomial and logarithmic factors have \\(n\\)th root tending to \\(1\\).",
+   "insights": [],
+   "solution": "Write \\(a_n\\) for the coefficient of \\(x^n\\) and \\(L=\\lim|a_{n+1}/a_n|\\) where it exists, so \\(R=1/L\\).<br><b>(1)</b> \\(\\frac{(2n+2)(2n+1)}{(n+1)^2}\\to4\\), \\(R=\\frac14\\).<br><b>(2)</b> \\(\\bigl(1+\\frac1n\\bigr)^n\\to e\\), \\(R=\\frac1e\\).<br><b>(3)</b> \\(\\frac{(n+1)^3}{(3n+3)(3n+2)(3n+1)}\\to\\frac1{27}\\), \\(R=27\\).<br><b>(4)</b> \\(a_n=\\frac{n^{2n}}{(2n)!}\\), so the ratio is \\(\\bigl(1+\\frac1n\\bigr)^{2n}\\frac{(n+1)^2}{(2n+2)(2n+1)}\\to\\frac{e^2}4\\), \\(R=\\frac4{e^2}\\).<br><b>(5)</b> \\(\\frac{(3n+3)(3n+2)(3n+1)}{(n+1)^2}\\to\\infty\\), \\(R=0\\).<br><b>(6)</b> Only odd \\(n\\) survive, giving \\(\\sum_{k\\ge0}(-1)^k\\bigl(\\frac x2\\bigr)^{2k+1}\\). This is geometric with ratio \\(-\\frac{x^2}4\\), \\(R=2\\).<br><b>(7)</b> \\(\\frac{\\log(n+1)}{2\\log n}\\to\\frac12\\), \\(R=2\\).<br><b>(8)</b> \\(\\cos2\\pi n=1\\), so \\(a_n=2\\cdot3^{-n}\\), \\(R=3\\).<br><b>(9)</b> \\(\\frac{n+1}n\\to1\\), \\(R=1\\).<br><b>(10)</b> \\(\\sin(2\\pi n)=0\\) for every integer \\(n\\), so the series is identically \\(0\\), \\(R=\\infty\\).<br><b>(11)</b> \\(\\frac{(n+1)^2}{n^2}\\to1\\), \\(R=1\\).<br><b>(12)</b> \\(\\bigl|\\frac{\\cos n^2}{n^n}x^n\\bigr|^{1/n}\\le\\frac{|x|}n\\to0\\), so the series converges for every \\(x\\), \\(R=\\infty\\).<br><b>(13)</b> From \\(n=2\\): \\(\\frac{(n+1)\\log n}{n\\log(n+1)}\\to1\\), \\(R=1\\).<br><b>(14)</b> From \\(n=2\\): \\(\\frac{n!-1}{(n+1)!-1}\\to0\\), \\(R=\\infty\\).<br><b>(15)</b> The reciprocal of (2): \\(\\bigl(1+\\frac1n\\bigr)^{-n}\\to\\frac1e\\), \\(R=e\\).<br><b>(16)</b> Only even \\(n\\) survive, giving \\(\\sum_{k\\ge1}\\frac{2x^{2k}}{(2k)!}\\), whose ratio is \\(\\frac{x^2}{(2k+2)(2k+1)}\\to0\\), \\(R=\\infty\\).<br><b>Source check.</b> In (12) the official solution claims that \\(|\\cos n^2|\\) stays away from \\(0\\) and uses a ratio. That claim is not justified, and the \\(n\\)th root avoids it.<br><b>Marks</b> · One mark for each of the sixteen parts, with a reason 16.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Radius of convergence",
+    "Thm 14.5",
+    "Thm 14.6",
+    "Def 14.4"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Find the radius of convergence of the following series:\n(1) $\\displaystyle\\sum_{n=1}^\\infty\\frac{(2n)!}{(n!)^2}x^n$ $\\quad$ (2) $\\displaystyle\\sum_{n=1}^\\infty\\frac{n^n}{(n!)}x^n$ $\\quad$ (3) $\\displaystyle\\sum_{n=1}^\\infty\\frac{(n!)^3}{(3n)!}x^n$ $\\quad$ (4) $\\displaystyle\\sum_{n=1}^\\infty\\frac{n^{5n}}{(2n)!\\,n^{3n}}x^n$\n(5) $\\displaystyle\\sum_{n=1}^\\infty\\frac{(3n)!}{(n!)^2}x^n$ $\\quad$ (6) $\\displaystyle\\sum_{n=1}^\\infty\\frac{\\sin(n\\pi/2)}{2^n}x^n$ $\\quad$ (7) $\\displaystyle\\sum_{n=1}^\\infty\\frac{\\log n}{2^n}x^n$ $\\quad$ (8) $\\displaystyle\\sum_{n=1}^\\infty\\frac{1+\\cos2\\pi n}{3^n}x^n$\n(9) $\\displaystyle\\sum_{n=1}^\\infty n\\,x^n$ $\\quad$ (10) $\\displaystyle\\sum_{n=1}^\\infty\\frac{\\sin(2\\pi n)}{n!}x^n$ $\\quad$ (11) $\\displaystyle\\sum_{n=1}^\\infty n^2x^n$ $\\quad$ (12) $\\displaystyle\\sum_{n=1}^\\infty\\frac{\\cos n^2}{n^n}x^n$\n(13) $\\displaystyle\\sum_{n=1}^\\infty\\frac n{\\log n}x^n$ $\\quad$ (14) $\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^n}{n!-1}x^n$ $\\quad$ (15) $\\displaystyle\\sum_{n=1}^\\infty\\frac{n!}{n^n}x^n$ $\\quad$ (16) $\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^n+1}{n!}x^n$\nYou may use Stirling’s formula\n$$n!=(2\\pi n)^{1/2}n^ne^{-n}e^{\\theta/12n},\\qquad0\\le\\theta\\le1,$$\nin its appropriate form for large $n$.\n[Answers: (1) 1/4, (2) $1/e$, (3) 27, (4) $4/e^2$, (5) 0, (6) 2, (7) 2, (8) 3, (9) 1, (10) $\\infty$, (11) 1, (12) $\\infty$, (13) 1, (14) $\\infty$, (15) $e$, (16) $\\infty$.]\nHandout note. The $n=1$ terms of (13) and (14) are undefined. Start both series at $n=2$.",
+    "key": "Only the exponential growth rate of the coefficients matters. Polynomial and logarithmic factors have $n$th root tending to $1$.",
+    "solution": "Write $a_n$ for the coefficient of $x^n$ and $L=\\lim|a_{n+1}/a_n|$ where it exists, so $R=1/L$.\n(1) $\\frac{(2n+2)(2n+1)}{(n+1)^2}\\to4$, $R=\\frac14$.\n(2) $\\bigl(1+\\frac1n\\bigr)^n\\to e$, $R=\\frac1e$.\n(3) $\\frac{(n+1)^3}{(3n+3)(3n+2)(3n+1)}\\to\\frac1{27}$, $R=27$.\n(4) $a_n=\\frac{n^{2n}}{(2n)!}$, so the ratio is $\\bigl(1+\\frac1n\\bigr)^{2n}\\frac{(n+1)^2}{(2n+2)(2n+1)}\\to\\frac{e^2}4$, $R=\\frac4{e^2}$.\n(5) $\\frac{(3n+3)(3n+2)(3n+1)}{(n+1)^2}\\to\\infty$, $R=0$.\n(6) Only odd $n$ survive, giving $\\sum_{k\\ge0}(-1)^k\\bigl(\\frac x2\\bigr)^{2k+1}$. This is geometric with ratio $-\\frac{x^2}4$, $R=2$.\n(7) $\\frac{\\log(n+1)}{2\\log n}\\to\\frac12$, $R=2$.\n(8) $\\cos2\\pi n=1$, so $a_n=2\\cdot3^{-n}$, $R=3$.\n(9) $\\frac{n+1}n\\to1$, $R=1$.\n(10) $\\sin(2\\pi n)=0$ for every integer $n$, so the series is identically $0$, $R=\\infty$.\n(11) $\\frac{(n+1)^2}{n^2}\\to1$, $R=1$.\n(12) $\\bigl|\\frac{\\cos n^2}{n^n}x^n\\bigr|^{1/n}\\le\\frac{|x|}n\\to0$, so the series converges for every $x$, $R=\\infty$.\n(13) From $n=2$: $\\frac{(n+1)\\log n}{n\\log(n+1)}\\to1$, $R=1$.\n(14) From $n=2$: $\\frac{n!-1}{(n+1)!-1}\\to0$, $R=\\infty$.\n(15) The reciprocal of (2): $\\bigl(1+\\frac1n\\bigr)^{-n}\\to\\frac1e$, $R=e$.\n(16) Only even $n$ survive, giving $\\sum_{k\\ge1}\\frac{2x^{2k}}{(2k)!}$, whose ratio is $\\frac{x^2}{(2k+2)(2k+1)}\\to0$, $R=\\infty$.\nSource check. In (12) the official solution claims that $|\\cos n^2|$ stays away from $0$ and uses a ratio. That claim is not justified, and the $n$th root avoids it.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Sort the sixteen first. Which have factorials, which have only $n$th powers, and which have some coefficients equal to zero?\nAnswer: Factorials: (1) to (5), (14), (15), (16). Only powers and slow factors: (6) to (9), (11), (12), (13). Zero coefficients: all of them in (10), the even ones in (6), the odd ones in (16)."
+     },
+     {
+      "pct": 25,
+      "text": "The ratio test for power series (Thm 14.5).\nAnswer: If $\\bigl|\\frac{a_{n+1}}{a_n}\\bigr|\\to L$ then $R=1/L$, with $R=\\infty$ when $L=0$ and $R=0$ when $L=\\infty$. For example (1) has $L=4$ and (3) has $L=\\frac1{27}$."
+     },
+     {
+      "pct": 45,
+      "text": "Simplify the coefficient before taking a ratio.\nAnswer: $\\frac{n^{5n}}{(2n)!\\,n^{3n}}=\\frac{n^{2n}}{(2n)!}$. The ratio is $\\bigl(1+\\frac1n\\bigr)^{2n}\\frac{(n+1)^2}{(2n+2)(2n+1)}\\to\\frac{e^2}4$."
+     },
+     {
+      "pct": 65,
+      "text": "The ratio test needs nonzero coefficients. Evaluate the trigonometric factor or the bracket for each parity.\nAnswer: In (6) only odd $n$ survive, so it is a geometric-type series in $x^2/4$. In (10) every coefficient is $0$. In (16) only even $n$ survive, leaving $\\sum\\frac{2x^{2k}}{(2k)!}$."
+     },
+     {
+      "pct": 85,
+      "text": "Use $n$th roots, or a comparison that ignores the bounded factor.\nAnswer: $(\\log n)^{1/n}\\to1$ and $n^{1/n}\\to1$, so (7) gives $R=2$ and (13) gives $R=1$. In (12), $|\\cos n^2|\\le1$, so the $n$th root of the $n$th term is at most $|x|/n\\to0$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6XLOGX",
+   "n": 11,
+   "sec": "Original Sheet 6",
+   "title": "Two series near one",
+   "source": "Sheet 6, Q11",
+   "link": null,
+   "D": 2,
+   "points": 2,
+   "required": false,
+   "statement": "Find the Taylor series of the function \\(f(x)=\\int_1^x\\log t\\,dt\\) for \\(x\\) near 1. Do the same for the function \\(x\\log x\\) and compare the two. What do you conclude?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Which new variable makes “near \\(1\\)” mean “near \\(0\\)”?<details><summary>Show answer</summary>\\(y=x-1\\). Then use the series for \\(\\log(1+y)\\).</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "First move",
+     "html": "Integrate the series for \\(\\log t\\) about \\(1\\) term by term.<details><summary>Show answer</summary>\\(\\log(1+y)=\\sum_{n\\ge1}(-1)^{n-1}\\frac{y^n}n\\), so \\(f=\\sum_{n\\ge1}(-1)^{n-1}\\frac{y^{n+1}}{n(n+1)}=\\frac{y^2}2-\\frac{y^3}6+\\frac{y^4}{12}-\\cdots\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "Key step",
+     "html": "Write \\(x\\log x=(1+y)\\log(1+y)\\) and collect powers.<details><summary>Show answer</summary>The coefficient of \\(y^n\\) for \\(n\\ge2\\) is \\(\\frac{(-1)^{n-1}}n+\\frac{(-1)^{n-2}}{n-1}=\\frac{(-1)^n}{n(n-1)}\\). The coefficient of \\(y\\) is \\(1\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Subtract the two series. Can you confirm the result with a direct integration?<details><summary>Show answer</summary>\\(x\\log x-f(x)=x-1\\). Integration by parts gives \\(\\int_1^x\\log t\\,dt=x\\log x-(x-1)\\).</details>"
+    }
+   ],
+   "key": "The two series differ only by \\(x-1\\), which is integration by parts seen through coefficients.",
+   "insights": [],
+   "solution": "Put \\(y=x-1\\). For \\(|y|&lt;1\\), \\(\\log(1+y)=\\sum_{n\\ge1}(-1)^{n-1}\\frac{y^n}n\\). Integrating term by term from \\(0\\) to \\(y\\),\\[f(x)=\\sum_{n=2}^\\infty\\frac{(-1)^n}{n(n-1)}(x-1)^n=\\frac{(x-1)^2}2-\\frac{(x-1)^3}6+\\frac{(x-1)^4}{12}-\\cdots.\\]Next, \\(x\\log x=(1+y)\\log(1+y)\\). The coefficient of \\(y\\) is \\(1\\). For \\(n\\ge2\\) the coefficient of \\(y^n\\) is \\(\\frac{(-1)^{n-1}}n+\\frac{(-1)^{n-2}}{n-1}=\\frac{(-1)^n}{n(n-1)}\\). So\\[x\\log x=(x-1)+\\sum_{n=2}^\\infty\\frac{(-1)^n}{n(n-1)}(x-1)^n.\\]The series agree except for the term \\(x-1\\). Hence \\(\\int_1^x\\log t\\,dt=x\\log x-(x-1)\\) for \\(|x-1|&lt;1\\). Integration by parts confirms this for every \\(x&gt;0\\).<br><b>Marks</b> · Series for f 2, series for x log x 2, comparison and conclusion 2.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Taylor series",
+    "Def 16.1",
+    "Thm 14.11"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Find the Taylor series of the function $f(x)=\\int_1^x\\log t\\,dt$ for $x$ near 1. Do the same for the function $x\\log x$ and compare the two. What do you conclude?",
+    "key": "The two series differ only by $x-1$, which is integration by parts seen through coefficients.",
+    "solution": "Put $y=x-1$. For $|y|<1$, $\\log(1+y)=\\sum_{n\\ge1}(-1)^{n-1}\\frac{y^n}n$. Integrating term by term from $0$ to $y$,\n$$f(x)=\\sum_{n=2}^\\infty\\frac{(-1)^n}{n(n-1)}(x-1)^n=\\frac{(x-1)^2}2-\\frac{(x-1)^3}6+\\frac{(x-1)^4}{12}-\\cdots.$$\nNext, $x\\log x=(1+y)\\log(1+y)$. The coefficient of $y$ is $1$. For $n\\ge2$ the coefficient of $y^n$ is $\\frac{(-1)^{n-1}}n+\\frac{(-1)^{n-2}}{n-1}=\\frac{(-1)^n}{n(n-1)}$. So\n$$x\\log x=(x-1)+\\sum_{n=2}^\\infty\\frac{(-1)^n}{n(n-1)}(x-1)^n.$$\nThe series agree except for the term $x-1$. Hence $\\int_1^x\\log t\\,dt=x\\log x-(x-1)$ for $|x-1|<1$. Integration by parts confirms this for every $x>0$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which new variable makes “near $1$” mean “near $0$”?\nAnswer: $y=x-1$. Then use the series for $\\log(1+y)$."
+     },
+     {
+      "pct": 35,
+      "text": "Integrate the series for $\\log t$ about $1$ term by term.\nAnswer: $\\log(1+y)=\\sum_{n\\ge1}(-1)^{n-1}\\frac{y^n}n$, so $f=\\sum_{n\\ge1}(-1)^{n-1}\\frac{y^{n+1}}{n(n+1)}=\\frac{y^2}2-\\frac{y^3}6+\\frac{y^4}{12}-\\cdots$."
+     },
+     {
+      "pct": 65,
+      "text": "Write $x\\log x=(1+y)\\log(1+y)$ and collect powers.\nAnswer: The coefficient of $y^n$ for $n\\ge2$ is $\\frac{(-1)^{n-1}}n+\\frac{(-1)^{n-2}}{n-1}=\\frac{(-1)^n}{n(n-1)}$. The coefficient of $y$ is $1$."
+     },
+     {
+      "pct": 90,
+      "text": "Subtract the two series. Can you confirm the result with a direct integration?\nAnswer: $x\\log x-f(x)=x-1$. Integration by parts gives $\\int_1^x\\log t\\,dt=x\\log x-(x-1)$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6FOUR",
+   "n": 12,
+   "sec": "Original Sheet 6",
+   "title": "Four terms of six series",
+   "source": "Sheet 6, Q12",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "Find the first four non-vanishing terms of the Maclaurin series for the following functions:<br>(a) \\(x\\cot x\\) \\(\\qquad\\) (b) \\(e^{\\sin x}\\), \\(\\qquad\\) (c) \\(\\dfrac{\\sqrt{\\sin x}}{\\sqrt x}\\)<br>(d) \\(e^{e^x}\\), \\(\\qquad\\) (e) \\(\\sec x\\), \\(\\qquad\\) (f) \\(\\log\\sin x-\\log x\\)",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "All parts · Start",
+     "html": "Check parity first. Which powers can appear, and up to which power must you therefore work?<details><summary>Show answer</summary>(a), (c), (e) and (f) are even, so you need powers up to \\(x^6\\), \\(x^6\\), \\(x^6\\) and \\(x^8\\). In (f) the constant term is \\(0\\). In (b) and (d) all powers may appear.</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "(a), (c), (e), (f) First move",
+     "html": "Factor each function so that one bracket has the form \\(1-u\\) with \\(u\\) small.<details><summary>Show answer</summary>\\(\\frac{\\sin x}x=1-u\\) with \\(u=\\frac{x^2}6-\\frac{x^4}{120}+\\frac{x^6}{5040}-\\frac{x^8}{362880}+\\cdots\\). Then (a) is \\(\\cos x\\,(1-u)^{-1}\\), (c) is \\((1-u)^{1/2}\\) and (f) is \\(\\log(1-u)\\). For (e) use \\(\\cos x=1-v\\) with \\(v=\\frac{x^2}2-\\frac{x^4}{24}+\\frac{x^6}{720}-\\cdots\\).</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "(a), (c), (e), (f) Key step",
+     "html": "Write \\(u^2\\) and \\(u^3\\) to the order you need before you combine anything.<details><summary>Show answer</summary>\\(u^2=\\frac{x^4}{36}-\\frac{x^6}{360}+\\frac{x^8}{14400}+\\frac{x^8}{15120}+\\cdots\\), \\(u^3=\\frac{x^6}{216}-\\frac{x^8}{1440}+\\cdots\\), \\(u^4=\\frac{x^8}{1296}+\\cdots\\).</details>"
+    },
+    {
+     "pct": 70,
+     "kw": "(b) Key step",
+     "html": "Put \\(s=\\sin x=x-\\frac{x^3}6+\\cdots\\) in \\(e^s\\). Watch the \\(x^3\\) coefficient.<details><summary>Show answer</summary>The \\(x^3\\) terms are \\(-\\frac16\\) from \\(s\\) and \\(+\\frac16\\) from \\(s^3/6\\), which cancel. So you must go on to \\(x^4\\): \\(\\frac{s^2}2\\) gives \\(-\\frac16\\) and \\(\\frac{s^4}{24}\\) gives \\(\\frac1{24}\\). The total is \\(-\\frac18\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(d) Finish",
+     "html": "Write \\(e^{e^x}=e\\cdot e^{w}\\) with \\(w=e^x-1\\).<details><summary>Show answer</summary>\\(w=x+\\frac{x^2}2+\\frac{x^3}6+\\cdots\\), so \\(1+w+\\frac{w^2}2+\\frac{w^3}6=1+x+x^2+\\frac56x^3+\\cdots\\). Multiply by \\(e\\).</details>"
+    }
+   ],
+   "key": "Substitute one known series into another and keep track of the highest power you need. Repeated differentiation is slower and easier to get wrong.",
+   "insights": [],
+   "solution": "Let \\(u=1-\\frac{\\sin x}x=\\frac{x^2}6-\\frac{x^4}{120}+\\frac{x^6}{5040}-\\frac{x^8}{362880}+\\cdots\\). Then\\[u^2=\\frac{x^4}{36}-\\frac{x^6}{360}+\\Bigl(\\frac1{14400}+\\frac1{15120}\\Bigr)x^8+\\cdots,\\]\\[u^3=\\frac{x^6}{216}-\\frac{x^8}{1440}+\\cdots,\\quad u^4=\\frac{x^8}{1296}+\\cdots.\\]<b>(a)</b> \\(x\\cot x=\\cos x\\,(1-u)^{-1}=\\cos x\\,(1+u+u^2+u^3+\\cdots)\\). Here \\((1-u)^{-1}=1+\\frac{x^2}6+\\frac{7x^4}{360}+\\frac{31x^6}{15120}+\\cdots\\). Multiplying by \\(\\cos x=1-\\frac{x^2}2+\\frac{x^4}{24}-\\frac{x^6}{720}+\\cdots\\),\\[x\\cot x=1-\\frac{x^2}3-\\frac{x^4}{45}-\\frac{2x^6}{945}+\\cdots.\\]<b>(b)</b> With \\(s=\\sin x\\): \\(s=x-\\frac{x^3}6+\\cdots\\), \\(s^2=x^2-\\frac{x^4}3+\\cdots\\), \\(s^3=x^3+\\cdots\\), \\(s^4=x^4+\\cdots\\). In \\(1+s+\\frac{s^2}2+\\frac{s^3}6+\\frac{s^4}{24}+\\cdots\\) the \\(x^3\\) terms cancel and\\[e^{\\sin x}=1+x+\\frac{x^2}2-\\frac{x^4}8+\\cdots.\\]<b>(c)</b> \\((1-u)^{1/2}=1-\\frac u2-\\frac{u^2}8-\\frac{u^3}{16}-\\cdots\\), so\\[\\sqrt{\\frac{\\sin x}x}=1-\\frac{x^2}{12}+\\frac{x^4}{1440}-\\frac{x^6}{24192}+\\cdots.\\]<b>(d)</b> With \\(w=e^x-1=x+\\frac{x^2}2+\\frac{x^3}6+\\cdots\\), \\(e^{e^x}=e\\,e^w\\) and\\[e^{e^x}=e\\Bigl(1+x+x^2+\\frac{5x^3}6+\\cdots\\Bigr).\\]<b>(e)</b> With \\(v=1-\\cos x=\\frac{x^2}2-\\frac{x^4}{24}+\\frac{x^6}{720}-\\cdots\\), \\(\\sec x=1+v+v^2+v^3+\\cdots\\), where \\(v^2=\\frac{x^4}4-\\frac{x^6}{24}+\\cdots\\) and \\(v^3=\\frac{x^6}8+\\cdots\\). Hence\\[\\sec x=1+\\frac{x^2}2+\\frac{5x^4}{24}+\\frac{61x^6}{720}+\\cdots.\\]<b>(f)</b> For \\(0&lt;x&lt;\\pi\\), \\(\\log\\sin x-\\log x=\\log(1-u)=-u-\\frac{u^2}2-\\frac{u^3}3-\\frac{u^4}4-\\cdots\\), so\\[\\log\\sin x-\\log x=-\\frac{x^2}6-\\frac{x^4}{180}-\\frac{x^6}{2835}-\\frac{x^8}{37800}-\\cdots.\\]<b>Source check.</b> The official answer to (b) ends with \\(-3x^3/3!\\). The \\(x^3\\) coefficient is \\(0\\), and the fourth term is \\(-3x^4/4!=-\\frac{x^4}8\\).<br><b>Marks</b> · Three marks for each of the six parts, method one and coefficients two 18.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Combining series",
+    "Thm 14.14",
+    "Prop 16.14",
+    "Def 16.1"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Find the first four non-vanishing terms of the Maclaurin series for the following functions:\n(a) $x\\cot x$ $\\qquad$ (b) $e^{\\sin x}$, $\\qquad$ (c) $\\dfrac{\\sqrt{\\sin x}}{\\sqrt x}$\n(d) $e^{e^x}$, $\\qquad$ (e) $\\sec x$, $\\qquad$ (f) $\\log\\sin x-\\log x$",
+    "key": "Substitute one known series into another and keep track of the highest power you need. Repeated differentiation is slower and easier to get wrong.",
+    "solution": "Let $u=1-\\frac{\\sin x}x=\\frac{x^2}6-\\frac{x^4}{120}+\\frac{x^6}{5040}-\\frac{x^8}{362880}+\\cdots$. Then\n$$u^2=\\frac{x^4}{36}-\\frac{x^6}{360}+\\Bigl(\\frac1{14400}+\\frac1{15120}\\Bigr)x^8+\\cdots,$$\n$$u^3=\\frac{x^6}{216}-\\frac{x^8}{1440}+\\cdots,\\quad u^4=\\frac{x^8}{1296}+\\cdots.$$\n(a) $x\\cot x=\\cos x\\,(1-u)^{-1}=\\cos x\\,(1+u+u^2+u^3+\\cdots)$. Here $(1-u)^{-1}=1+\\frac{x^2}6+\\frac{7x^4}{360}+\\frac{31x^6}{15120}+\\cdots$. Multiplying by $\\cos x=1-\\frac{x^2}2+\\frac{x^4}{24}-\\frac{x^6}{720}+\\cdots$,\n$$x\\cot x=1-\\frac{x^2}3-\\frac{x^4}{45}-\\frac{2x^6}{945}+\\cdots.$$\n(b) With $s=\\sin x$: $s=x-\\frac{x^3}6+\\cdots$, $s^2=x^2-\\frac{x^4}3+\\cdots$, $s^3=x^3+\\cdots$, $s^4=x^4+\\cdots$. In $1+s+\\frac{s^2}2+\\frac{s^3}6+\\frac{s^4}{24}+\\cdots$ the $x^3$ terms cancel and\n$$e^{\\sin x}=1+x+\\frac{x^2}2-\\frac{x^4}8+\\cdots.$$\n(c) $(1-u)^{1/2}=1-\\frac u2-\\frac{u^2}8-\\frac{u^3}{16}-\\cdots$, so\n$$\\sqrt{\\frac{\\sin x}x}=1-\\frac{x^2}{12}+\\frac{x^4}{1440}-\\frac{x^6}{24192}+\\cdots.$$\n(d) With $w=e^x-1=x+\\frac{x^2}2+\\frac{x^3}6+\\cdots$, $e^{e^x}=e\\,e^w$ and\n$$e^{e^x}=e\\Bigl(1+x+x^2+\\frac{5x^3}6+\\cdots\\Bigr).$$\n(e) With $v=1-\\cos x=\\frac{x^2}2-\\frac{x^4}{24}+\\frac{x^6}{720}-\\cdots$, $\\sec x=1+v+v^2+v^3+\\cdots$, where $v^2=\\frac{x^4}4-\\frac{x^6}{24}+\\cdots$ and $v^3=\\frac{x^6}8+\\cdots$. Hence\n$$\\sec x=1+\\frac{x^2}2+\\frac{5x^4}{24}+\\frac{61x^6}{720}+\\cdots.$$\n(f) For $0<x<\\pi$, $\\log\\sin x-\\log x=\\log(1-u)=-u-\\frac{u^2}2-\\frac{u^3}3-\\frac{u^4}4-\\cdots$, so\n$$\\log\\sin x-\\log x=-\\frac{x^2}6-\\frac{x^4}{180}-\\frac{x^6}{2835}-\\frac{x^8}{37800}-\\cdots.$$\nSource check. The official answer to (b) ends with $-3x^3/3!$. The $x^3$ coefficient is $0$, and the fourth term is $-3x^4/4!=-\\frac{x^4}8$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Check parity first. Which powers can appear, and up to which power must you therefore work?\nAnswer: (a), (c), (e) and (f) are even, so you need powers up to $x^6$, $x^6$, $x^6$ and $x^8$. In (f) the constant term is $0$. In (b) and (d) all powers may appear."
+     },
+     {
+      "pct": 25,
+      "text": "Factor each function so that one bracket has the form $1-u$ with $u$ small.\nAnswer: $\\frac{\\sin x}x=1-u$ with $u=\\frac{x^2}6-\\frac{x^4}{120}+\\frac{x^6}{5040}-\\frac{x^8}{362880}+\\cdots$. Then (a) is $\\cos x\\,(1-u)^{-1}$, (c) is $(1-u)^{1/2}$ and (f) is $\\log(1-u)$. For (e) use $\\cos x=1-v$ with $v=\\frac{x^2}2-\\frac{x^4}{24}+\\frac{x^6}{720}-\\cdots$."
+     },
+     {
+      "pct": 50,
+      "text": "Write $u^2$ and $u^3$ to the order you need before you combine anything.\nAnswer: $u^2=\\frac{x^4}{36}-\\frac{x^6}{360}+\\frac{x^8}{14400}+\\frac{x^8}{15120}+\\cdots$, $u^3=\\frac{x^6}{216}-\\frac{x^8}{1440}+\\cdots$, $u^4=\\frac{x^8}{1296}+\\cdots$."
+     },
+     {
+      "pct": 70,
+      "text": "Put $s=\\sin x=x-\\frac{x^3}6+\\cdots$ in $e^s$. Watch the $x^3$ coefficient.\nAnswer: The $x^3$ terms are $-\\frac16$ from $s$ and $+\\frac16$ from $s^3/6$, which cancel. So you must go on to $x^4$: $\\frac{s^2}2$ gives $-\\frac16$ and $\\frac{s^4}{24}$ gives $\\frac1{24}$. The total is $-\\frac18$."
+     },
+     {
+      "pct": 90,
+      "text": "Write $e^{e^x}=e\\cdot e^{w}$ with $w=e^x-1$.\nAnswer: $w=x+\\frac{x^2}2+\\frac{x^3}6+\\cdots$, so $1+w+\\frac{w^2}2+\\frac{w^3}6=1+x+x^2+\\frac56x^3+\\cdots$. Multiply by $e$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6HOLE",
+   "n": 13,
+   "sec": "Original Sheet 6",
+   "title": "Filling a hole smoothly",
+   "source": "Sheet 6, Q13",
+   "link": null,
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "statement": "Consider the function \\(h(x)\\) defined on the interval \\([-\\pi,\\pi]\\) and given by\\[h(x)=\\begin{cases}\\dfrac1x-\\dfrac1{2\\sin(x/2)}&amp;x\\ne0\\\\[4pt]0&amp;x=0\\end{cases}\\]Use a Maclaurin expansion to show that \\(h(x)\\) is continuous and has a continuous first derivative at \\(x=0\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Both fractions blow up at \\(0\\). Put them over a common denominator before expanding.<details><summary>Show answer</summary>\\(h(x)=\\frac{2\\sin(x/2)-x}{2x\\sin(x/2)}\\). The numerator starts at \\(x^3\\) and the denominator at \\(x^2\\).</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "First move",
+     "html": "Write \\(2\\sin(x/2)=x\\,\\varphi(x)\\). What is \\(\\varphi\\) near \\(0\\)?<details><summary>Show answer</summary>\\(\\varphi(x)=1-\\frac{x^2}{24}+\\frac{x^4}{1920}-\\cdots\\). It is a power series converging for every \\(x\\) and \\(\\varphi(0)=1\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "Key step",
+     "html": "Express \\(h\\) using \\(\\varphi\\) alone. Which part is still a power series after dividing by \\(x\\)?<details><summary>Show answer</summary>\\(h(x)=\\frac{\\varphi(x)-1}{x\\,\\varphi(x)}\\) for \\(x\\ne0\\). The function \\(\\psi(x)=\\frac{\\varphi(x)-1}x=-\\frac x{24}+\\frac{x^3}{1920}-\\cdots\\) is again a power series.</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "What do you know about a quotient of two smooth functions whose denominator is not zero?<details><summary>Show answer</summary>It is smooth. So \\(h=\\psi/\\varphi\\) has a continuous derivative near \\(0\\), with \\(h(0)=\\psi(0)=0\\) and \\(h'(0)=\\psi'(0)=-\\frac1{24}\\).</details>"
+    }
+   ],
+   "key": "After cancelling the factor \\(x\\), \\(h\\) is a quotient of two power series with nonzero denominator.",
+   "insights": [],
+   "solution": "Write \\(2\\sin(x/2)=x\\,\\varphi(x)\\), where\\[\\varphi(x)=1-\\frac{x^2}{24}+\\frac{x^4}{1920}-\\cdots\\]converges for every \\(x\\). For \\(0&lt;|x|\\le\\pi\\), \\(\\varphi(x)=\\frac{2\\sin(x/2)}x&gt;0\\), and \\(\\varphi(0)=1\\). So \\(\\varphi\\) has no zero on \\([-\\pi,\\pi]\\).<br>For \\(x\\ne0\\),\\[h(x)=\\frac1x-\\frac1{x\\varphi(x)}=\\frac{\\psi(x)}{\\varphi(x)},\\]\\[\\psi(x)=\\frac{\\varphi(x)-1}x=-\\frac x{24}+\\frac{x^3}{1920}-\\cdots.\\]\\(\\psi\\) is also a power series converging everywhere, with \\(\\psi(0)=0\\). So the formula \\(h=\\psi/\\varphi\\) holds at \\(x=0\\) as well.<br>Power series can be differentiated any number of times, and \\(\\varphi\\ne0\\). By the quotient rule \\(h\\) has continuous derivatives of every order on \\([-\\pi,\\pi]\\). In particular \\(h(x)\\to0=h(0)\\) and\\[h'(0)=\\frac{\\psi'(0)\\varphi(0)-\\psi(0)\\varphi'(0)}{\\varphi(0)^2}=-\\frac1{24}.\\]<br><b>Marks</b> · Expansion of the sine 2, factor cancelled 2, continuity 1, continuous derivative justified 2.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Removable singularity",
+    "Thm 14.14",
+    "Note 14.11"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Consider the function $h(x)$ defined on the interval $[-\\pi,\\pi]$ and given by\n$$h(x)=\\begin{cases}\\dfrac1x-\\dfrac1{2\\sin(x/2)}&x\\ne0\\\\[4pt]0&x=0\\end{cases}$$\nUse a Maclaurin expansion to show that $h(x)$ is continuous and has a continuous first derivative at $x=0$.",
+    "key": "After cancelling the factor $x$, $h$ is a quotient of two power series with nonzero denominator.",
+    "solution": "Write $2\\sin(x/2)=x\\,\\varphi(x)$, where\n$$\\varphi(x)=1-\\frac{x^2}{24}+\\frac{x^4}{1920}-\\cdots$$\nconverges for every $x$. For $0<|x|\\le\\pi$, $\\varphi(x)=\\frac{2\\sin(x/2)}x>0$, and $\\varphi(0)=1$. So $\\varphi$ has no zero on $[-\\pi,\\pi]$.\nFor $x\\ne0$,\n$$h(x)=\\frac1x-\\frac1{x\\varphi(x)}=\\frac{\\psi(x)}{\\varphi(x)},$$\n$$\\psi(x)=\\frac{\\varphi(x)-1}x=-\\frac x{24}+\\frac{x^3}{1920}-\\cdots.$$\n$\\psi$ is also a power series converging everywhere, with $\\psi(0)=0$. So the formula $h=\\psi/\\varphi$ holds at $x=0$ as well.\nPower series can be differentiated any number of times, and $\\varphi\\ne0$. By the quotient rule $h$ has continuous derivatives of every order on $[-\\pi,\\pi]$. In particular $h(x)\\to0=h(0)$ and\n$$h'(0)=\\frac{\\psi'(0)\\varphi(0)-\\psi(0)\\varphi'(0)}{\\varphi(0)^2}=-\\frac1{24}.$$",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Both fractions blow up at $0$. Put them over a common denominator before expanding.\nAnswer: $h(x)=\\frac{2\\sin(x/2)-x}{2x\\sin(x/2)}$. The numerator starts at $x^3$ and the denominator at $x^2$."
+     },
+     {
+      "pct": 35,
+      "text": "Write $2\\sin(x/2)=x\\,\\varphi(x)$. What is $\\varphi$ near $0$?\nAnswer: $\\varphi(x)=1-\\frac{x^2}{24}+\\frac{x^4}{1920}-\\cdots$. It is a power series converging for every $x$ and $\\varphi(0)=1$."
+     },
+     {
+      "pct": 65,
+      "text": "Express $h$ using $\\varphi$ alone. Which part is still a power series after dividing by $x$?\nAnswer: $h(x)=\\frac{\\varphi(x)-1}{x\\,\\varphi(x)}$ for $x\\ne0$. The function $\\psi(x)=\\frac{\\varphi(x)-1}x=-\\frac x{24}+\\frac{x^3}{1920}-\\cdots$ is again a power series."
+     },
+     {
+      "pct": 90,
+      "text": "What do you know about a quotient of two smooth functions whose denominator is not zero?\nAnswer: It is smooth. So $h=\\psi/\\varphi$ has a continuous derivative near $0$, with $h(0)=\\psi(0)=0$ and $h'(0)=\\psi'(0)=-\\frac1{24}$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6SUMS",
+   "n": 14,
+   "sec": "Original Sheet 6",
+   "title": "Coefficients that add up",
+   "source": "Sheet 6, Q14",
+   "link": null,
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "statement": "Let \\(f(x)=\\sum_{n=0}^\\infty a_nx^n\\) and \\(g(x)=f(x)/(1-x)\\).<br>(a) By multiplying the power series of \\(f(x)\\) and \\(1/(1-x)\\), show that \\(g(x)=\\sum_{n=0}^\\infty b_nx^n\\), where \\(b_n=a_0+\\ldots+a_n\\) is the \\(n\\)th partial sum of the series \\(\\sum_{n=0}^\\infty a_n\\).<br>(b) Suppose that the radius of convergence of \\(f(x)\\) is greater than 1 and that \\(f(1)\\ne0\\). Show that \\(\\lim_{n\\to\\infty}b_n\\) exists and is not equal to zero. What does this tell you about the radius of convergence of \\(g(x)\\)?<br>(c) Let \\(\\frac{e^x}{1-x}=\\sum_{n=0}^\\infty b_nx^n\\). What is \\(\\lim_{n\\to\\infty}b_n\\)?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "Which pairs of terms from the two series multiply to give \\(x^n\\)?<details><summary>Show answer</summary>\\(a_kx^k\\) from \\(f\\) with \\(x^{n-k}\\) from \\(\\frac1{1-x}\\), for \\(k=0,\\ldots,n\\).</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "(a) First move",
+     "html": "Collect them. What is the coefficient, and for which \\(x\\) is the product allowed?<details><summary>Show answer</summary>The coefficient is \\(\\sum_{k=0}^na_k\\cdot1=b_n\\). The product formula (Thm 14.14) holds where both series converge absolutely, so for \\(|x|&lt;\\min(R,1)\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(b) Key step",
+     "html": "What does \\(R&gt;1\\) say about \\(\\sum a_n\\)? Then test \\(\\sum b_nx^n\\) at \\(x=1\\).<details><summary>Show answer</summary>\\(x=1\\) is inside the interval of convergence, so \\(b_n\\to\\sum a_n=f(1)\\ne0\\). The terms of \\(\\sum b_nx^n\\) at \\(x=1\\) do not tend to \\(0\\), so \\(R_g\\le1\\). A convergent sequence is bounded, so the series converges for \\(|x|&lt;1\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(c) Finish",
+     "html": "Identify \\(f\\) and check the two hypotheses.<details><summary>Show answer</summary>\\(f(x)=e^x\\) has infinite radius and \\(f(1)=e\\ne0\\). So \\(b_n\\to e\\).</details>"
+    }
+   ],
+   "key": "Dividing by \\(1-x\\) turns coefficients into partial sums, so \\(b_n\\to f(1)\\).",
+   "insights": [],
+   "solution": "<b>(a)</b> For \\(|x|&lt;\\min(R,1)\\) both series converge absolutely and may be multiplied (Thm 14.14). The coefficient of \\(x^n\\) in \\(\\bigl(\\sum a_kx^k\\bigr)\\bigl(\\sum x^j\\bigr)\\) collects the pairs \\(k+j=n\\), so it equals \\(a_0+\\cdots+a_n=b_n\\).<br><b>(b)</b> Since \\(R&gt;1\\), the series for \\(f\\) converges at \\(x=1\\). So \\(b_n=\\sum_{k=0}^na_k\\to f(1)\\ne0\\).<br>A convergent sequence is bounded, say \\(|b_n|\\le M\\). Then \\(|b_nx^n|\\le M|x|^n\\) and \\(\\sum b_nx^n\\) converges for \\(|x|&lt;1\\). At \\(x=1\\) its terms \\(b_n\\) do not tend to \\(0\\), so it diverges. The radius of convergence of \\(g\\) is exactly \\(1\\).<br><b>(c)</b> Take \\(f(x)=e^x\\). Its radius is \\(\\infty&gt;1\\) and \\(f(1)=e\\ne0\\). So \\(\\lim b_n=e\\). Directly, \\(b_n=\\sum_{k=0}^n\\frac1{k!}\\).<br><b>Marks</b> · Product formula 2, range of validity 1, limit exists and is nonzero 2, radius exactly one 3, part (c) 1.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Products of series",
+    "Thm 14.14",
+    "Thm 14.3"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $f(x)=\\sum_{n=0}^\\infty a_nx^n$ and $g(x)=f(x)/(1-x)$.\n(a) By multiplying the power series of $f(x)$ and $1/(1-x)$, show that $g(x)=\\sum_{n=0}^\\infty b_nx^n$, where $b_n=a_0+\\ldots+a_n$ is the $n$th partial sum of the series $\\sum_{n=0}^\\infty a_n$.\n(b) Suppose that the radius of convergence of $f(x)$ is greater than 1 and that $f(1)\\ne0$. Show that $\\lim_{n\\to\\infty}b_n$ exists and is not equal to zero. What does this tell you about the radius of convergence of $g(x)$?\n(c) Let $\\frac{e^x}{1-x}=\\sum_{n=0}^\\infty b_nx^n$. What is $\\lim_{n\\to\\infty}b_n$?",
+    "key": "Dividing by $1-x$ turns coefficients into partial sums, so $b_n\\to f(1)$.",
+    "solution": "(a) For $|x|<\\min(R,1)$ both series converge absolutely and may be multiplied (Thm 14.14). The coefficient of $x^n$ in $\\bigl(\\sum a_kx^k\\bigr)\\bigl(\\sum x^j\\bigr)$ collects the pairs $k+j=n$, so it equals $a_0+\\cdots+a_n=b_n$.\n(b) Since $R>1$, the series for $f$ converges at $x=1$. So $b_n=\\sum_{k=0}^na_k\\to f(1)\\ne0$.\nA convergent sequence is bounded, say $|b_n|\\le M$. Then $|b_nx^n|\\le M|x|^n$ and $\\sum b_nx^n$ converges for $|x|<1$. At $x=1$ its terms $b_n$ do not tend to $0$, so it diverges. The radius of convergence of $g$ is exactly $1$.\n(c) Take $f(x)=e^x$. Its radius is $\\infty>1$ and $f(1)=e\\ne0$. So $\\lim b_n=e$. Directly, $b_n=\\sum_{k=0}^n\\frac1{k!}$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which pairs of terms from the two series multiply to give $x^n$?\nAnswer: $a_kx^k$ from $f$ with $x^{n-k}$ from $\\frac1{1-x}$, for $k=0,\\ldots,n$."
+     },
+     {
+      "pct": 35,
+      "text": "Collect them. What is the coefficient, and for which $x$ is the product allowed?\nAnswer: The coefficient is $\\sum_{k=0}^na_k\\cdot1=b_n$. The product formula (Thm 14.14) holds where both series converge absolutely, so for $|x|<\\min(R,1)$."
+     },
+     {
+      "pct": 65,
+      "text": "What does $R>1$ say about $\\sum a_n$? Then test $\\sum b_nx^n$ at $x=1$.\nAnswer: $x=1$ is inside the interval of convergence, so $b_n\\to\\sum a_n=f(1)\\ne0$. The terms of $\\sum b_nx^n$ at $x=1$ do not tend to $0$, so $R_g\\le1$. A convergent sequence is bounded, so the series converges for $|x|<1$."
+     },
+     {
+      "pct": 90,
+      "text": "Identify $f$ and check the two hypotheses.\nAnswer: $f(x)=e^x$ has infinite radius and $f(1)=e\\ne0$. So $b_n\\to e$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "C6INVERT",
+   "n": 15,
+   "sec": "Original Sheet 6",
+   "title": "Series for inverse functions",
+   "source": "Sheet 6, Q15",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "(a) Write the Maclaurin series for the functions \\(1/\\sqrt{1-x^2}\\) and \\(\\sin^{-1}x\\). For what values of \\(x\\) do they converge?<br>(b) Find the terms up to and including \\(x^3\\) in the series for \\(\\sin^{-1}(\\sin x)\\) by substituting the series for \\(\\sin x\\) into the series for \\(\\sin^{-1}x\\).<br>(c) Use the substitution method from part (b) to obtain the first five terms of the series for \\(\\sin^{-1}x\\) by using the relation \\(\\sin^{-1}(\\sin x)=x\\) and solving for \\(a_0\\) to \\(a_5\\).<br>(d) Find the terms up to and including \\(x^5\\) of the Maclaurin series for the inverse function \\(g(s)\\) of \\(f(x)=x^3+x\\). [Hint: Use the relation \\(g(f(x))=x\\) and solve for the coefficients in the series for \\(g\\).]",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "Which of the two series can you write down, and how do you get the other from it?<details><summary>Show answer</summary>\\((1-x^2)^{-1/2}\\) is a binomial series in \\(-x^2\\). Integrate it term by term from \\(0\\) to \\(x\\) to get \\(\\sin^{-1}x\\).</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "(a) First move",
+     "html": "Write the coefficient as \\(c_n=\\frac{1\\cdot3\\cdots(2n-1)}{2\\cdot4\\cdots(2n)}\\). The ratio test gives \\(R=1\\). How big is \\(c_n\\) at the endpoints?<details><summary>Show answer</summary>Squaring and pairing factors gives \\(\\frac1{4n}\\le c_n^2\\le\\frac1{2n+1}\\). So \\(\\sum c_n\\) diverges, while \\(\\sum\\frac{c_n}{2n+1}\\) converges.</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "(b) Key step",
+     "html": "In \\(\\sin^{-1}s=s+\\frac{s^3}6+\\cdots\\), what does each term contribute up to \\(x^3\\)?<details><summary>Show answer</summary>\\(s=x-\\frac{x^3}6+\\cdots\\) and \\(\\frac{s^3}6=\\frac{x^3}6+\\cdots\\). The cubic terms cancel, leaving \\(x\\).</details>"
+    },
+    {
+     "pct": 70,
+     "kw": "(c) Next step",
+     "html": "Use parity to remove unknowns, then compare coefficients of \\(x\\), \\(x^3\\) and \\(x^5\\).<details><summary>Show answer</summary>\\(\\sin^{-1}\\) is odd, so \\(a_0=a_2=a_4=0\\). Then \\(a_1=1\\), \\(a_3-\\frac{a_1}6=0\\) and \\(a_5-\\frac{a_3}2+\\frac{a_1}{120}=0\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(d) Finish",
+     "html": "The same method works. What are \\((x+x^3)^3\\) and \\((x+x^3)^5\\) up to \\(x^5\\)?<details><summary>Show answer</summary>\\(x^3+3x^5+\\cdots\\) and \\(x^5+\\cdots\\). So \\(a_1=1\\), \\(a_1+a_3=0\\) and \\(3a_3+a_5=0\\), giving \\(a_3=-1\\) and \\(a_5=3\\).</details>"
+    }
+   ],
+   "key": "Integrate the binomial series for \\(\\sin^{-1}\\). For an inverse function in general, substitute and compare coefficients from the lowest power up.",
+   "insights": [],
+   "solution": "<b>(a)</b> With \\(c_n=\\frac{1\\cdot3\\cdots(2n-1)}{2\\cdot4\\cdots(2n)}\\) and \\(c_0=1\\), the binomial series gives\\[\\frac1{\\sqrt{1-x^2}}=\\sum_{n=0}^\\infty c_nx^{2n},\\]\\[\\sin^{-1}x=\\int_0^x\\frac{dt}{\\sqrt{1-t^2}}=\\sum_{n=0}^\\infty\\frac{c_n}{2n+1}x^{2n+1}=x+\\frac{x^3}6+\\frac{3x^5}{40}+\\cdots.\\]Since \\(\\frac{c_{n+1}}{c_n}=\\frac{2n+1}{2n+2}\\to1\\), both have radius \\(1\\). For the endpoints,\\[c_n^2=\\frac12\\cdot\\frac{3\\cdot3}{2\\cdot4}\\cdots\\frac{(2n-1)(2n-1)}{(2n-2)(2n)}\\cdot\\frac1{2n}\\ge\\frac1{4n},\\]\\[c_n^2=\\frac{1\\cdot3}{2^2}\\cdot\\frac{3\\cdot5}{4^2}\\cdots\\frac{(2n-1)(2n+1)}{(2n)^2}\\cdot\\frac1{2n+1}\\le\\frac1{2n+1}.\\]So \\(\\sum c_n\\ge\\sum\\frac1{2\\sqrt n}\\) diverges, and the first series converges exactly for \\(|x|&lt;1\\). The second has \\(\\frac{c_n}{2n+1}\\le(2n+1)^{-3/2}\\) at \\(x=\\pm1\\), so it converges exactly for \\(|x|\\le1\\).<br><b>(b)</b> Put \\(s=\\sin x=x-\\frac{x^3}6+\\cdots\\). Then \\(s+\\frac{s^3}6=x-\\frac{x^3}6+\\frac{x^3}6+\\cdots=x+0\\cdot x^3+\\cdots\\).<br><b>(c)</b> Let \\(\\sin^{-1}y=a_0+a_1y+\\cdots+a_5y^5+\\cdots\\). The function is odd, so \\(a_0=a_2=a_4=0\\). With \\(y=\\sin x\\) we have \\(y=x-\\frac{x^3}6+\\frac{x^5}{120}-\\cdots\\), \\(y^3=x^3-\\frac{x^5}2+\\cdots\\) and \\(y^5=x^5+\\cdots\\). Comparing with \\(x\\):\\[x:\\ a_1=1,\\qquad x^3:\\ -\\frac{a_1}6+a_3=0,\\qquad x^5:\\ \\frac{a_1}{120}-\\frac{a_3}2+a_5=0.\\]So \\(a_3=\\frac16\\) and \\(a_5=\\frac1{12}-\\frac1{120}=\\frac3{40}\\), in agreement with (a).<br><b>(d)</b> \\(f\\) is odd and strictly increasing, so \\(g\\) exists and is odd: \\(g(s)=a_1s+a_3s^3+a_5s^5+\\cdots\\). With \\(s=x+x^3\\) we have \\(s^3=x^3+3x^5+\\cdots\\) and \\(s^5=x^5+\\cdots\\). Then \\(a_1=1\\), \\(a_1+a_3=0\\) and \\(3a_3+a_5=0\\). So\\[g(s)=s-s^3+3s^5-\\cdots.\\]<br><b>Marks</b> · Both series 3, interior convergence 1, endpoints 3, part (b) 2, coefficients in (c) 4, part (d) 3.",
+   "solutionSource": "Independent solution for C06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Inverse series",
+    "Prop 16.14",
+    "Thm 14.11",
+    "Thm 14.14"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "(a) Write the Maclaurin series for the functions $1/\\sqrt{1-x^2}$ and $\\sin^{-1}x$. For what values of $x$ do they converge?\n(b) Find the terms up to and including $x^3$ in the series for $\\sin^{-1}(\\sin x)$ by substituting the series for $\\sin x$ into the series for $\\sin^{-1}x$.\n(c) Use the substitution method from part (b) to obtain the first five terms of the series for $\\sin^{-1}x$ by using the relation $\\sin^{-1}(\\sin x)=x$ and solving for $a_0$ to $a_5$.\n(d) Find the terms up to and including $x^5$ of the Maclaurin series for the inverse function $g(s)$ of $f(x)=x^3+x$. [Hint: Use the relation $g(f(x))=x$ and solve for the coefficients in the series for $g$.]",
+    "key": "Integrate the binomial series for $\\sin^{-1}$. For an inverse function in general, substitute and compare coefficients from the lowest power up.",
+    "solution": "(a) With $c_n=\\frac{1\\cdot3\\cdots(2n-1)}{2\\cdot4\\cdots(2n)}$ and $c_0=1$, the binomial series gives\n$$\\frac1{\\sqrt{1-x^2}}=\\sum_{n=0}^\\infty c_nx^{2n},$$\n$$\\sin^{-1}x=\\int_0^x\\frac{dt}{\\sqrt{1-t^2}}=\\sum_{n=0}^\\infty\\frac{c_n}{2n+1}x^{2n+1}=x+\\frac{x^3}6+\\frac{3x^5}{40}+\\cdots.$$\nSince $\\frac{c_{n+1}}{c_n}=\\frac{2n+1}{2n+2}\\to1$, both have radius $1$. For the endpoints,\n$$c_n^2=\\frac12\\cdot\\frac{3\\cdot3}{2\\cdot4}\\cdots\\frac{(2n-1)(2n-1)}{(2n-2)(2n)}\\cdot\\frac1{2n}\\ge\\frac1{4n},$$\n$$c_n^2=\\frac{1\\cdot3}{2^2}\\cdot\\frac{3\\cdot5}{4^2}\\cdots\\frac{(2n-1)(2n+1)}{(2n)^2}\\cdot\\frac1{2n+1}\\le\\frac1{2n+1}.$$\nSo $\\sum c_n\\ge\\sum\\frac1{2\\sqrt n}$ diverges, and the first series converges exactly for $|x|<1$. The second has $\\frac{c_n}{2n+1}\\le(2n+1)^{-3/2}$ at $x=\\pm1$, so it converges exactly for $|x|\\le1$.\n(b) Put $s=\\sin x=x-\\frac{x^3}6+\\cdots$. Then $s+\\frac{s^3}6=x-\\frac{x^3}6+\\frac{x^3}6+\\cdots=x+0\\cdot x^3+\\cdots$.\n(c) Let $\\sin^{-1}y=a_0+a_1y+\\cdots+a_5y^5+\\cdots$. The function is odd, so $a_0=a_2=a_4=0$. With $y=\\sin x$ we have $y=x-\\frac{x^3}6+\\frac{x^5}{120}-\\cdots$, $y^3=x^3-\\frac{x^5}2+\\cdots$ and $y^5=x^5+\\cdots$. Comparing with $x$:\n$$x:\\ a_1=1,\\qquad x^3:\\ -\\frac{a_1}6+a_3=0,\\qquad x^5:\\ \\frac{a_1}{120}-\\frac{a_3}2+a_5=0.$$\nSo $a_3=\\frac16$ and $a_5=\\frac1{12}-\\frac1{120}=\\frac3{40}$, in agreement with (a).\n(d) $f$ is odd and strictly increasing, so $g$ exists and is odd: $g(s)=a_1s+a_3s^3+a_5s^5+\\cdots$. With $s=x+x^3$ we have $s^3=x^3+3x^5+\\cdots$ and $s^5=x^5+\\cdots$. Then $a_1=1$, $a_1+a_3=0$ and $3a_3+a_5=0$. So\n$$g(s)=s-s^3+3s^5-\\cdots.$$",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which of the two series can you write down, and how do you get the other from it?\nAnswer: $(1-x^2)^{-1/2}$ is a binomial series in $-x^2$. Integrate it term by term from $0$ to $x$ to get $\\sin^{-1}x$."
+     },
+     {
+      "pct": 30,
+      "text": "Write the coefficient as $c_n=\\frac{1\\cdot3\\cdots(2n-1)}{2\\cdot4\\cdots(2n)}$. The ratio test gives $R=1$. How big is $c_n$ at the endpoints?\nAnswer: Squaring and pairing factors gives $\\frac1{4n}\\le c_n^2\\le\\frac1{2n+1}$. So $\\sum c_n$ diverges, while $\\sum\\frac{c_n}{2n+1}$ converges."
+     },
+     {
+      "pct": 50,
+      "text": "In $\\sin^{-1}s=s+\\frac{s^3}6+\\cdots$, what does each term contribute up to $x^3$?\nAnswer: $s=x-\\frac{x^3}6+\\cdots$ and $\\frac{s^3}6=\\frac{x^3}6+\\cdots$. The cubic terms cancel, leaving $x$."
+     },
+     {
+      "pct": 70,
+      "text": "Use parity to remove unknowns, then compare coefficients of $x$, $x^3$ and $x^5$.\nAnswer: $\\sin^{-1}$ is odd, so $a_0=a_2=a_4=0$. Then $a_1=1$, $a_3-\\frac{a_1}6=0$ and $a_5-\\frac{a_3}2+\\frac{a_1}{120}=0$."
+     },
+     {
+      "pct": 90,
+      "text": "The same method works. What are $(x+x^3)^3$ and $(x+x^3)^5$ up to $x^5$?\nAnswer: $x^3+3x^5+\\cdots$ and $x^5+\\cdots$. So $a_1=1$, $a_1+a_3=0$ and $3a_3+a_5=0$, giving $a_3=-1$ and $a_5=3$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "DITABLE",
+   "n": "S1",
+   "sec": "Supplementary practice",
+   "title": "Taylor’s theorem from one table",
+   "source": "DI method, after the author’s own derivation",
+   "link": null,
+   "D": 4,
+   "points": 9,
+   "required": true,
+   "statement": "Let \\(f\\) have \\(n+1\\) continuous derivatives on the closed interval between \\(x_0\\) and \\(x\\). Derive Taylor’s theorem with a DI table, which records repeated integration by parts in two columns. Keep your notes closed.<br>(a) Start from \\(f(x)=f(x_0)+\\int_{x_0}^xf'(t)\\cdot1\\,dt\\). Put \\(f'(t)\\) in the D column and \\(1\\) in the I column. Which antiderivative of \\(1\\) should you write in the next row, and what goes wrong with the obvious choice \\(t\\)?<br>(b) Write the first three rows and the rows containing \\(f^{(n)}(t)\\) and \\(f^{(n+1)}(t)\\), with their signs. Read off the boundary terms and the integral that is left.<br>(c) Remove the alternating signs, evaluate the boundary terms, and conclude that\\[f(x)=\\sum_{k=0}^n\\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+\\int_{x_0}^x\\frac{(x-t)^n}{n!}f^{(n+1)}(t)\\,dt.\\](d) The dots in the table hide an induction. Suppose \\(f\\) has one more continuous derivative, and prove the step from \\(n\\) to \\(n+1\\).<br>(e) Deduce that the remainder is \\(\\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}\\) for some \\(c\\) between \\(x_0\\) and \\(x\\). Cover the case \\(x&lt;x_0\\). If \\(f\\) is infinitely differentiable, when does its Taylor series at \\(x\\) converge to \\(f(x)\\)?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "You want coefficients \\(f^{(k)}(x_0)\\), not \\(f^{(k)}(x)\\). At which end should the boundary terms vanish?<details><summary>Show answer</summary>At \\(t=x\\). So every entry of the I column after the first should be zero at \\(t=x\\).</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "(a) First move",
+     "html": "Antiderivatives of \\(1\\) are \\(t+C\\). Treat \\(x\\) as a constant and choose \\(C\\).<details><summary>Show answer</summary>Take \\(t-x\\), which is zero at \\(t=x\\). With \\(t\\) alone the first boundary term is \\(xf'(x)-x_0f'(x_0)\\), which brings in the unknown value \\(f'(x)\\).</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "(b) Key step",
+     "html": "Differentiate down D, integrate down I and alternate the signs. Which products are diagonal, and which goes straight across?<details><summary>Show answer</summary>The diagonals give \\(+f'(t)(t-x)\\), \\(-f''(t)\\frac{(t-x)^2}{2!}\\), and so on to \\((-1)^{n-1}f^{(n)}(t)\\frac{(t-x)^n}{n!}\\). The last row goes straight across and stays inside an integral: \\((-1)^n\\int f^{(n+1)}(t)\\frac{(t-x)^n}{n!}dt\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(c) Next step",
+     "html": "Write \\(t-x=(-1)(x-t)\\). What happens to each sign?<details><summary>Show answer</summary>The \\(k\\)th boundary term has sign \\((-1)^{k-1}(-1)^k=-1\\), and the integral has sign \\((-1)^n(-1)^n=+1\\). At \\(t=x\\) every boundary term is \\(0\\). Subtracting the value at \\(t=x_0\\) turns each minus into a plus.</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "(d) Key step",
+     "html": "Integrate the remainder by parts once. Which factor do you integrate?<details><summary>Show answer</summary>Integrate \\(\\frac{(x-t)^n}{n!}\\) to \\(-\\frac{(x-t)^{n+1}}{(n+1)!}\\) and differentiate \\(f^{(n+1)}\\). The boundary term at \\(t=x_0\\) is the next Taylor term, and the new integral is the next remainder.</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(e) Theorem",
+     "html": "The mean value theorem for integrals, in the version with a weight of constant sign.<details><summary>Show answer</summary>If \\(w\\) is continuous with constant sign on the interval, then \\(\\int Fw=F(c)\\int w\\) for some \\(c\\). Use \\(F=f^{(n+1)}\\) and \\(w(t)=\\frac{(x-t)^n}{n!}\\), which does not change sign between \\(x_0\\) and \\(x\\).</details>"
+    }
+   ],
+   "key": "Choose the antiderivative \\(t-x\\) so that every boundary term dies at \\(t=x\\). The other end supplies the Taylor polynomial, and the last row is the remainder.",
+   "insights": [],
+   "solution": "<video controls preload=\"metadata\" poster=\"/videos/taylor-di.jpg\" src=\"/videos/taylor-di.mp4\" style=\"width:100%;border-radius:8px\"></video><a href=\"http://localhost:3100/videos/taylor-di.mp4\" target=\"_blank\" rel=\"noreferrer\">Open the DI video in its own tab</a><br><b>(a)</b> Use \\(t-x\\). Here \\(x\\) is fixed and \\(t\\) is the variable, so \\(\\frac d{dt}(t-x)=1\\), and \\(t-x\\) vanishes at \\(t=x\\). With \\(t\\) instead, the first step gives \\(\\bigl[tf'(t)\\bigr]_{x_0}^x=xf'(x)-x_0f'(x_0)\\). That identity is true but useless here, because it contains \\(f'(x)\\) and not only derivatives at \\(x_0\\).<br><b>(b)</b> The figure shows the table. Its \\(k\\)th row, for \\(k=1,\\ldots,n+1\\), has sign \\((-1)^{k-1}\\), D entry \\(f^{(k)}(t)\\) and I entry \\(\\frac{(t-x)^{k-1}}{(k-1)!}\\). Going down one row differentiates the D entry and integrates the I entry, always with the constant that makes it vanish at \\(t=x\\).<br>Each diagonal multiplies a sign, its D entry and the I entry one row lower. The last row is multiplied straight across and stays inside the integral:\\[\\int_{x_0}^xf'(t)\\,dt=\\Bigl[\\sum_{k=1}^n(-1)^{k-1}f^{(k)}(t)\\frac{(t-x)^k}{k!}\\Bigr]_{x_0}^x\\]\\[{}+(-1)^n\\int_{x_0}^xf^{(n+1)}(t)\\frac{(t-x)^n}{n!}\\,dt.\\]<b>(c)</b> Substitute \\((t-x)^k=(-1)^k(x-t)^k\\). Each boundary term gets the sign \\((-1)^{k-1}(-1)^k=-1\\) and the integral gets \\((-1)^n(-1)^n=+1\\):\\[f(x)=f(x_0)+\\Bigl[-\\sum_{k=1}^nf^{(k)}(t)\\frac{(x-t)^k}{k!}\\Bigr]_{x_0}^x+\\int_{x_0}^x\\frac{(x-t)^n}{n!}f^{(n+1)}(t)\\,dt.\\]At \\(t=x\\) every factor \\((x-x)^k\\) is \\(0\\) because \\(k\\ge1\\). Subtracting the value at \\(t=x_0\\) gives \\(+\\sum_{k=1}^nf^{(k)}(x_0)\\frac{(x-x_0)^k}{k!}\\). The term \\(f(x_0)\\) is the case \\(k=0\\), which proves the formula.<br><b>(d)</b> For \\(n=0\\) the formula is the fundamental theorem of calculus. Assume it for \\(n\\), and let \\(f\\) have \\(n+2\\) continuous derivatives. Integrating by parts,\\[\\int_{x_0}^x\\frac{(x-t)^n}{n!}f^{(n+1)}(t)\\,dt=\\Bigl[-\\frac{(x-t)^{n+1}}{(n+1)!}f^{(n+1)}(t)\\Bigr]_{x_0}^x\\]\\[{}+\\int_{x_0}^x\\frac{(x-t)^{n+1}}{(n+1)!}f^{(n+2)}(t)\\,dt.\\]The bracket equals \\(\\frac{f^{(n+1)}(x_0)}{(n+1)!}(x-x_0)^{n+1}\\), the next Taylor term. The new integral is the next remainder. So the formula holds for \\(n+1\\).<br><b>(e)</b> For \\(t\\) between \\(x_0\\) and \\(x\\), the weight \\(\\frac{(x-t)^n}{n!}\\) has constant sign: it is \\(\\ge0\\) if \\(x&gt;x_0\\) and has the sign of \\((-1)^n\\) if \\(x&lt;x_0\\). Since \\(f^{(n+1)}\\) is continuous, the weighted mean value theorem for integrals gives a \\(c\\) between \\(x_0\\) and \\(x\\) with\\[R_n=f^{(n+1)}(c)\\int_{x_0}^x\\frac{(x-t)^n}{n!}\\,dt=\\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}.\\]The \\(n\\)th partial sum of the Taylor series at \\(x\\) is \\(f(x)-R_n(x)\\). So the series converges to \\(f(x)\\) exactly when \\(R_n(x)\\to0\\). Convergence of the series alone is not enough.<br><b>Marks</b> · Antiderivative chosen and justified 2, table with signs 3, diagonals and last row 2, signs removed and ends evaluated 3, induction step 2, Lagrange form with constant sign 2, criterion for equality 1.",
+   "solutionSource": "The author’s DI table derivation (TaylorDI video), written out for C06. The theorem is Thm 16.4 of the lecture notes.",
+   "themes": [
+    "Deriving Taylor’s theorem",
+    "Thm 16.4",
+    "Note 16.4",
+    "Prop 16.5",
+    "Thm 10.2"
+   ],
+   "solutionFig": "c6di.svg",
+   "tutor": {
+    "statement": "Let $f$ have $n+1$ continuous derivatives on the closed interval between $x_0$ and $x$. Derive Taylor’s theorem with a DI table, which records repeated integration by parts in two columns. Keep your notes closed.\n(a) Start from $f(x)=f(x_0)+\\int_{x_0}^xf'(t)\\cdot1\\,dt$. Put $f'(t)$ in the D column and $1$ in the I column. Which antiderivative of $1$ should you write in the next row, and what goes wrong with the obvious choice $t$?\n(b) Write the first three rows and the rows containing $f^{(n)}(t)$ and $f^{(n+1)}(t)$, with their signs. Read off the boundary terms and the integral that is left.\n(c) Remove the alternating signs, evaluate the boundary terms, and conclude that\n$$f(x)=\\sum_{k=0}^n\\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+\\int_{x_0}^x\\frac{(x-t)^n}{n!}f^{(n+1)}(t)\\,dt.$$\n(d) The dots in the table hide an induction. Suppose $f$ has one more continuous derivative, and prove the step from $n$ to $n+1$.\n(e) Deduce that the remainder is $\\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}$ for some $c$ between $x_0$ and $x$. Cover the case $x<x_0$. If $f$ is infinitely differentiable, when does its Taylor series at $x$ converge to $f(x)$?",
+    "key": "Choose the antiderivative $t-x$ so that every boundary term dies at $t=x$. The other end supplies the Taylor polynomial, and the last row is the remainder.",
+    "solution": "DI video: http://localhost:3100/videos/taylor-di.mp4\n(a) Use $t-x$. Here $x$ is fixed and $t$ is the variable, so $\\frac d{dt}(t-x)=1$, and $t-x$ vanishes at $t=x$. With $t$ instead, the first step gives $\\bigl[tf'(t)\\bigr]_{x_0}^x=xf'(x)-x_0f'(x_0)$. That identity is true but useless here, because it contains $f'(x)$ and not only derivatives at $x_0$.\n(b) The figure shows the table. Its $k$th row, for $k=1,\\ldots,n+1$, has sign $(-1)^{k-1}$, D entry $f^{(k)}(t)$ and I entry $\\frac{(t-x)^{k-1}}{(k-1)!}$. Going down one row differentiates the D entry and integrates the I entry, always with the constant that makes it vanish at $t=x$.\nEach diagonal multiplies a sign, its D entry and the I entry one row lower. The last row is multiplied straight across and stays inside the integral:\n$$\\int_{x_0}^xf'(t)\\,dt=\\Bigl[\\sum_{k=1}^n(-1)^{k-1}f^{(k)}(t)\\frac{(t-x)^k}{k!}\\Bigr]_{x_0}^x$$\n$${}+(-1)^n\\int_{x_0}^xf^{(n+1)}(t)\\frac{(t-x)^n}{n!}\\,dt.$$\n(c) Substitute $(t-x)^k=(-1)^k(x-t)^k$. Each boundary term gets the sign $(-1)^{k-1}(-1)^k=-1$ and the integral gets $(-1)^n(-1)^n=+1$:\n$$f(x)=f(x_0)+\\Bigl[-\\sum_{k=1}^nf^{(k)}(t)\\frac{(x-t)^k}{k!}\\Bigr]_{x_0}^x+\\int_{x_0}^x\\frac{(x-t)^n}{n!}f^{(n+1)}(t)\\,dt.$$\nAt $t=x$ every factor $(x-x)^k$ is $0$ because $k\\ge1$. Subtracting the value at $t=x_0$ gives $+\\sum_{k=1}^nf^{(k)}(x_0)\\frac{(x-x_0)^k}{k!}$. The term $f(x_0)$ is the case $k=0$, which proves the formula.\n(d) For $n=0$ the formula is the fundamental theorem of calculus. Assume it for $n$, and let $f$ have $n+2$ continuous derivatives. Integrating by parts,\n$$\\int_{x_0}^x\\frac{(x-t)^n}{n!}f^{(n+1)}(t)\\,dt=\\Bigl[-\\frac{(x-t)^{n+1}}{(n+1)!}f^{(n+1)}(t)\\Bigr]_{x_0}^x$$\n$${}+\\int_{x_0}^x\\frac{(x-t)^{n+1}}{(n+1)!}f^{(n+2)}(t)\\,dt.$$\nThe bracket equals $\\frac{f^{(n+1)}(x_0)}{(n+1)!}(x-x_0)^{n+1}$, the next Taylor term. The new integral is the next remainder. So the formula holds for $n+1$.\n(e) For $t$ between $x_0$ and $x$, the weight $\\frac{(x-t)^n}{n!}$ has constant sign: it is $\\ge0$ if $x>x_0$ and has the sign of $(-1)^n$ if $x<x_0$. Since $f^{(n+1)}$ is continuous, the weighted mean value theorem for integrals gives a $c$ between $x_0$ and $x$ with\n$$R_n=f^{(n+1)}(c)\\int_{x_0}^x\\frac{(x-t)^n}{n!}\\,dt=\\frac{f^{(n+1)}(c)}{(n+1)!}(x-x_0)^{n+1}.$$\nThe $n$th partial sum of the Taylor series at $x$ is $f(x)-R_n(x)$. So the series converges to $f(x)$ exactly when $R_n(x)\\to0$. Convergence of the series alone is not enough.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "You want coefficients $f^{(k)}(x_0)$, not $f^{(k)}(x)$. At which end should the boundary terms vanish?\nAnswer: At $t=x$. So every entry of the I column after the first should be zero at $t=x$."
+     },
+     {
+      "pct": 25,
+      "text": "Antiderivatives of $1$ are $t+C$. Treat $x$ as a constant and choose $C$.\nAnswer: Take $t-x$, which is zero at $t=x$. With $t$ alone the first boundary term is $xf'(x)-x_0f'(x_0)$, which brings in the unknown value $f'(x)$."
+     },
+     {
+      "pct": 45,
+      "text": "Differentiate down D, integrate down I and alternate the signs. Which products are diagonal, and which goes straight across?\nAnswer: The diagonals give $+f'(t)(t-x)$, $-f''(t)\\frac{(t-x)^2}{2!}$, and so on to $(-1)^{n-1}f^{(n)}(t)\\frac{(t-x)^n}{n!}$. The last row goes straight across and stays inside an integral: $(-1)^n\\int f^{(n+1)}(t)\\frac{(t-x)^n}{n!}dt$."
+     },
+     {
+      "pct": 65,
+      "text": "Write $t-x=(-1)(x-t)$. What happens to each sign?\nAnswer: The $k$th boundary term has sign $(-1)^{k-1}(-1)^k=-1$, and the integral has sign $(-1)^n(-1)^n=+1$. At $t=x$ every boundary term is $0$. Subtracting the value at $t=x_0$ turns each minus into a plus."
+     },
+     {
+      "pct": 80,
+      "text": "Integrate the remainder by parts once. Which factor do you integrate?\nAnswer: Integrate $\\frac{(x-t)^n}{n!}$ to $-\\frac{(x-t)^{n+1}}{(n+1)!}$ and differentiate $f^{(n+1)}$. The boundary term at $t=x_0$ is the next Taylor term, and the new integral is the next remainder."
+     },
+     {
+      "pct": 90,
+      "text": "The mean value theorem for integrals, in the version with a weight of constant sign.\nAnswer: If $w$ is continuous with constant sign on the interval, then $\\int Fw=F(c)\\int w$ for some $c$. Use $F=f^{(n+1)}$ and $w(t)=\\frac{(x-t)^n}{n!}$, which does not change sign between $x_0$ and $x$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "BRACKET",
+   "n": "S2",
+   "sec": "Supplementary practice",
+   "title": "Trapped between two fractions",
+   "source": "Original",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "In this question every error bound must be proved. A calculator may only check your answer.<br>(a) Find a rational number \\(q\\) with \\(0&lt;17^{1/4}-q&lt;3\\times10^{-5}\\) by using a Taylor polynomial of \\(x^{1/4}\\) about a centre of your choice. How do you know the sign of the error?<br>(b) Show that \\(\\log\\dfrac{1+x}{1-x}=2\\Bigl(x+\\dfrac{x^3}3+\\dfrac{x^5}5+\\cdots\\Bigr)\\) for \\(|x|&lt;1\\). Use it to find a rational number within \\(10^{-3}\\) of \\(\\log3\\). Why does the alternating series estimate not apply here, and what replaces it?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "At which point near \\(17\\) are \\(x^{1/4}\\) and all its derivatives rational?<details><summary>Show answer</summary>At \\(x_0=16\\), since \\(16^{1/4}=2\\) and every derivative is a rational multiple of a power of \\(2\\).</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "(a) First move",
+     "html": "Write down three derivatives. Which degree makes the next one small enough?<details><summary>Show answer</summary>\\(f'=\\frac14x^{-3/4}\\), \\(f''=-\\frac3{16}x^{-7/4}\\), \\(f'''=\\frac{21}{64}x^{-11/4}\\). On \\([16,17]\\), \\(0&lt;f'''\\le\\frac{21}{64}\\cdot2^{-11}\\), so \\(R_2\\le\\frac16\\cdot\\frac{21}{2^{17}}&lt;3\\times10^{-5}\\). Degree \\(2\\) is enough.</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "(a) Key step",
+     "html": "What is the sign of \\(f'''(c)\\) in the Lagrange form?<details><summary>Show answer</summary>Positive. So \\(R_2=\\frac{f'''(c)}{3!}\\cdot1^3&gt;0\\) and the polynomial value lies strictly below \\(17^{1/4}\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(b) Next step",
+     "html": "Which \\(x\\) gives \\(\\log3\\)? Are the terms alternating?<details><summary>Show answer</summary>\\(\\frac{1+x}{1-x}=3\\) gives \\(x=\\frac12\\). All terms are positive, so the partial sums only increase, and the first omitted term is smaller than the true error.</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "(b) Finish",
+     "html": "Dominate the tail by a geometric series.<details><summary>Show answer</summary>After \\(N\\) terms the tail is \\(2\\sum_{k\\ge N}\\frac{x^{2k+1}}{2k+1}&lt;\\frac{2x^{2N+1}}{(2N+1)(1-x^2)}\\). At \\(x=\\frac12\\) this is \\(\\frac8{3(2N+1)2^{2N+1}}\\). For \\(N=4\\) it is below \\(6\\times10^{-4}\\).</details>"
+    }
+   ],
+   "key": "The centre makes the arithmetic exact, the Lagrange form gives the size and the sign, and a geometric series controls a tail that does not alternate.",
+   "insights": [],
+   "solution": "<b>(a)</b> Let \\(f(x)=x^{1/4}\\) and expand about \\(16\\). The derivatives are \\(f'(x)=\\frac14x^{-3/4}\\), \\(f''(x)=-\\frac3{16}x^{-7/4}\\) and \\(f'''(x)=\\frac{21}{64}x^{-11/4}\\). So \\(f(16)=2\\), \\(f'(16)=\\frac1{32}\\) and \\(f''(16)=-\\frac3{2048}\\). For some \\(16&lt;c&lt;17\\),\\[17^{1/4}=2+\\frac1{32}-\\frac3{4096}+\\frac{f'''(c)}6,\\qquad0&lt;f'''(c)&lt;\\frac{21}{64}\\cdot16^{-11/4}=\\frac{21}{2^{17}}.\\]Take \\(q=2+\\frac1{32}-\\frac3{4096}=\\frac{8317}{4096}\\). Then \\(0&lt;17^{1/4}-q&lt;\\frac{21}{6\\cdot2^{17}}=\\frac7{262144}&lt;2.7\\times10^{-5}\\). The error is positive because \\(f'''&gt;0\\) on the whole interval.<br><b>(b)</b> For \\(|x|&lt;1\\), \\(\\log(1+x)=x-\\frac{x^2}2+\\frac{x^3}3-\\cdots\\) and \\(\\log(1-x)=-x-\\frac{x^2}2-\\frac{x^3}3-\\cdots\\). Subtracting, the even powers cancel and the odd ones double.<br>Setting \\(\\frac{1+x}{1-x}=3\\) gives \\(x=\\frac12\\). After \\(N\\) terms the omitted part is\\[0&lt;2\\sum_{k=N}^\\infty\\frac{x^{2k+1}}{2k+1}&lt;\\frac{2x^{2N+1}}{2N+1}\\bigl(1+x^2+x^4+\\cdots\\bigr)=\\frac{2x^{2N+1}}{(2N+1)(1-x^2)}.\\]At \\(x=\\frac12\\) and \\(N=4\\) this is \\(\\frac8{3\\cdot9\\cdot2^9}&lt;5.8\\times10^{-4}&lt;10^{-3}\\). So\\[\\log3\\approx2\\Bigl(\\frac12+\\frac1{24}+\\frac1{160}+\\frac1{896}\\Bigr)=\\frac{7379}{6720}\\approx1.0981\\]is within \\(10^{-3}\\), and it is too small. The alternating estimate needs terms of alternating sign. Here every term is positive, so the first omitted term underestimates the error. The geometric series supplies the missing factor \\(\\frac1{1-x^2}=\\frac43\\).<br>Putting \\(x=2\\) in the series for \\(\\log(1+x)\\) would not work at all, because that series diverges at \\(x=2\\).<br><b>Marks</b> · Centre and derivatives 2, degree justified 2, sign of the error 1, series in (b) 2, choice of x 1, geometric tail bound 2, value 1.",
+   "solutionSource": "Original question for C06.",
+   "themes": [
+    "Bounding a remainder",
+    "Prop 16.5",
+    "Prop 16.7",
+    "Prop 13.29"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "In this question every error bound must be proved. A calculator may only check your answer.\n(a) Find a rational number $q$ with $0<17^{1/4}-q<3\\times10^{-5}$ by using a Taylor polynomial of $x^{1/4}$ about a centre of your choice. How do you know the sign of the error?\n(b) Show that $\\log\\dfrac{1+x}{1-x}=2\\Bigl(x+\\dfrac{x^3}3+\\dfrac{x^5}5+\\cdots\\Bigr)$ for $|x|<1$. Use it to find a rational number within $10^{-3}$ of $\\log3$. Why does the alternating series estimate not apply here, and what replaces it?",
+    "key": "The centre makes the arithmetic exact, the Lagrange form gives the size and the sign, and a geometric series controls a tail that does not alternate.",
+    "solution": "(a) Let $f(x)=x^{1/4}$ and expand about $16$. The derivatives are $f'(x)=\\frac14x^{-3/4}$, $f''(x)=-\\frac3{16}x^{-7/4}$ and $f'''(x)=\\frac{21}{64}x^{-11/4}$. So $f(16)=2$, $f'(16)=\\frac1{32}$ and $f''(16)=-\\frac3{2048}$. For some $16<c<17$,\n$$17^{1/4}=2+\\frac1{32}-\\frac3{4096}+\\frac{f'''(c)}6,\\qquad0<f'''(c)<\\frac{21}{64}\\cdot16^{-11/4}=\\frac{21}{2^{17}}.$$\nTake $q=2+\\frac1{32}-\\frac3{4096}=\\frac{8317}{4096}$. Then $0<17^{1/4}-q<\\frac{21}{6\\cdot2^{17}}=\\frac7{262144}<2.7\\times10^{-5}$. The error is positive because $f'''>0$ on the whole interval.\n(b) For $|x|<1$, $\\log(1+x)=x-\\frac{x^2}2+\\frac{x^3}3-\\cdots$ and $\\log(1-x)=-x-\\frac{x^2}2-\\frac{x^3}3-\\cdots$. Subtracting, the even powers cancel and the odd ones double.\nSetting $\\frac{1+x}{1-x}=3$ gives $x=\\frac12$. After $N$ terms the omitted part is\n$$0<2\\sum_{k=N}^\\infty\\frac{x^{2k+1}}{2k+1}<\\frac{2x^{2N+1}}{2N+1}\\bigl(1+x^2+x^4+\\cdots\\bigr)=\\frac{2x^{2N+1}}{(2N+1)(1-x^2)}.$$\nAt $x=\\frac12$ and $N=4$ this is $\\frac8{3\\cdot9\\cdot2^9}<5.8\\times10^{-4}<10^{-3}$. So\n$$\\log3\\approx2\\Bigl(\\frac12+\\frac1{24}+\\frac1{160}+\\frac1{896}\\Bigr)=\\frac{7379}{6720}\\approx1.0981$$\nis within $10^{-3}$, and it is too small. The alternating estimate needs terms of alternating sign. Here every term is positive, so the first omitted term underestimates the error. The geometric series supplies the missing factor $\\frac1{1-x^2}=\\frac43$.\nPutting $x=2$ in the series for $\\log(1+x)$ would not work at all, because that series diverges at $x=2$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "At which point near $17$ are $x^{1/4}$ and all its derivatives rational?\nAnswer: At $x_0=16$, since $16^{1/4}=2$ and every derivative is a rational multiple of a power of $2$."
+     },
+     {
+      "pct": 25,
+      "text": "Write down three derivatives. Which degree makes the next one small enough?\nAnswer: $f'=\\frac14x^{-3/4}$, $f''=-\\frac3{16}x^{-7/4}$, $f'''=\\frac{21}{64}x^{-11/4}$. On $[16,17]$, $0<f'''\\le\\frac{21}{64}\\cdot2^{-11}$, so $R_2\\le\\frac16\\cdot\\frac{21}{2^{17}}<3\\times10^{-5}$. Degree $2$ is enough."
+     },
+     {
+      "pct": 50,
+      "text": "What is the sign of $f'''(c)$ in the Lagrange form?\nAnswer: Positive. So $R_2=\\frac{f'''(c)}{3!}\\cdot1^3>0$ and the polynomial value lies strictly below $17^{1/4}$."
+     },
+     {
+      "pct": 65,
+      "text": "Which $x$ gives $\\log3$? Are the terms alternating?\nAnswer: $\\frac{1+x}{1-x}=3$ gives $x=\\frac12$. All terms are positive, so the partial sums only increase, and the first omitted term is smaller than the true error."
+     },
+     {
+      "pct": 85,
+      "text": "Dominate the tail by a geometric series.\nAnswer: After $N$ terms the tail is $2\\sum_{k\\ge N}\\frac{x^{2k+1}}{2k+1}<\\frac{2x^{2N+1}}{(2N+1)(1-x^2)}$. At $x=\\frac12$ this is $\\frac8{3(2N+1)2^{2N+1}}$. For $N=4$ it is below $6\\times10^{-4}$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "FRESNEL",
+   "n": "S3",
+   "sec": "Supplementary practice",
+   "title": "Integrate the error too",
+   "source": "Classical integral, arranged for C06",
+   "link": null,
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "statement": "(a) Find a rational number within \\(10^{-4}\\) of \\(\\displaystyle\\int_0^1\\sin(x^2)\\,dx\\), and prove that it is.<br>(b) Prove that \\(\\displaystyle\\int_0^1\\sin(x^2)\\,dx=\\sum_{k=0}^\\infty\\frac{(-1)^k}{(2k+1)!\\,(4k+3)}\\) by bounding a remainder. Do not quote a theorem about integrating series term by term.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "Would you rather differentiate \\(\\sin(x^2)\\) seven times, or \\(\\sin u\\)?<details><summary>Show answer</summary>\\(\\sin u\\). Every derivative of \\(\\sin u\\) is at most \\(1\\) in size, so its remainder is easy. Substitute \\(u=x^2\\) afterwards.</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "(a) First move",
+     "html": "Write \\(\\sin u=P(u)+E(u)\\) with \\(P\\) of degree \\(5\\). Bound \\(E(u)\\) for \\(u\\ge0\\).<details><summary>Show answer</summary>\\(P(u)=u-\\frac{u^3}6+\\frac{u^5}{120}\\). The degree \\(6\\) term is zero, so \\(|E(u)|\\le\\frac{u^7}{7!}\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(a) Key step",
+     "html": "Put \\(u=x^2\\) and integrate the bound as well as the polynomial.<details><summary>Show answer</summary>\\(\\int_0^1|E(x^2)|dx\\le\\int_0^1\\frac{x^{14}}{5040}dx=\\frac1{75600}&lt;10^{-4}\\). The polynomial gives \\(\\frac13-\\frac1{42}+\\frac1{1320}\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(b) Finish",
+     "html": "Do the same with \\(N\\) terms. What must tend to zero?<details><summary>Show answer</summary>The error is at most \\(\\int_0^1\\frac{x^{4N+2}}{(2N+1)!}dx=\\frac1{(2N+1)!\\,(4N+3)}\\), which tends to \\(0\\).</details>"
+    }
+   ],
+   "key": "Bound the remainder for \\(\\sin u\\) first, substitute \\(u=x^2\\), then integrate the inequality.",
+   "insights": [],
+   "solution": "<b>(a)</b> For \\(u\\ge0\\), Taylor’s theorem for \\(\\sin\\) to degree \\(6\\) gives \\(\\sin u=u-\\frac{u^3}6+\\frac{u^5}{120}+E(u)\\) with \\(|E(u)|\\le\\frac{u^7}{7!}\\). The degree \\(6\\) coefficient is \\(0\\) and every derivative of \\(\\sin\\) is at most \\(1\\) in size. Put \\(u=x^2\\) and integrate over \\([0,1]\\):\\[\\int_0^1\\sin(x^2)\\,dx=\\frac13-\\frac1{6\\cdot7}+\\frac1{120\\cdot11}+\\int_0^1E(x^2)\\,dx,\\]\\[\\Bigl|\\int_0^1E(x^2)\\,dx\\Bigr|\\le\\int_0^1\\frac{x^{14}}{5040}\\,dx=\\frac1{75600}.\\]So \\(\\frac13-\\frac1{42}+\\frac1{1320}=\\frac{2867}{9240}\\approx0.3103\\) is within \\(1.4\\times10^{-5}&lt;10^{-4}\\). Two terms would not be enough with this method, because the bound would be \\(\\frac1{1320}\\).<br><b>(b)</b> In the same way, for each \\(N\\ge1\\),\\[\\sin u=\\sum_{k=0}^{N-1}\\frac{(-1)^ku^{2k+1}}{(2k+1)!}+E_N(u),\\qquad|E_N(u)|\\le\\frac{u^{2N+1}}{(2N+1)!}.\\]Only a finite sum is integrated, so\\[\\Bigl|\\int_0^1\\sin(x^2)\\,dx-\\sum_{k=0}^{N-1}\\frac{(-1)^k}{(2k+1)!\\,(4k+3)}\\Bigr|\\]\\[{}\\le\\int_0^1\\frac{x^{4N+2}}{(2N+1)!}\\,dx=\\frac1{(2N+1)!\\,(4N+3)}\\to0.\\]<br><b>Marks</b> · Expansion in u with bound 2, substitution and integration 2, number of terms justified 1, general remainder 2, limit 1.",
+   "solutionSource": "Classical Fresnel-type integral, arranged for C06.",
+   "themes": [
+    "Bounding a remainder",
+    "Prop 16.7",
+    "Ex 16.2",
+    "Thm 14.11"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "(a) Find a rational number within $10^{-4}$ of $\\displaystyle\\int_0^1\\sin(x^2)\\,dx$, and prove that it is.\n(b) Prove that $\\displaystyle\\int_0^1\\sin(x^2)\\,dx=\\sum_{k=0}^\\infty\\frac{(-1)^k}{(2k+1)!\\,(4k+3)}$ by bounding a remainder. Do not quote a theorem about integrating series term by term.",
+    "key": "Bound the remainder for $\\sin u$ first, substitute $u=x^2$, then integrate the inequality.",
+    "solution": "(a) For $u\\ge0$, Taylor’s theorem for $\\sin$ to degree $6$ gives $\\sin u=u-\\frac{u^3}6+\\frac{u^5}{120}+E(u)$ with $|E(u)|\\le\\frac{u^7}{7!}$. The degree $6$ coefficient is $0$ and every derivative of $\\sin$ is at most $1$ in size. Put $u=x^2$ and integrate over $[0,1]$:\n$$\\int_0^1\\sin(x^2)\\,dx=\\frac13-\\frac1{6\\cdot7}+\\frac1{120\\cdot11}+\\int_0^1E(x^2)\\,dx,$$\n$$\\Bigl|\\int_0^1E(x^2)\\,dx\\Bigr|\\le\\int_0^1\\frac{x^{14}}{5040}\\,dx=\\frac1{75600}.$$\nSo $\\frac13-\\frac1{42}+\\frac1{1320}=\\frac{2867}{9240}\\approx0.3103$ is within $1.4\\times10^{-5}<10^{-4}$. Two terms would not be enough with this method, because the bound would be $\\frac1{1320}$.\n(b) In the same way, for each $N\\ge1$,\n$$\\sin u=\\sum_{k=0}^{N-1}\\frac{(-1)^ku^{2k+1}}{(2k+1)!}+E_N(u),\\qquad|E_N(u)|\\le\\frac{u^{2N+1}}{(2N+1)!}.$$\nOnly a finite sum is integrated, so\n$$\\Bigl|\\int_0^1\\sin(x^2)\\,dx-\\sum_{k=0}^{N-1}\\frac{(-1)^k}{(2k+1)!\\,(4k+3)}\\Bigr|$$\n$${}\\le\\int_0^1\\frac{x^{4N+2}}{(2N+1)!}\\,dx=\\frac1{(2N+1)!\\,(4N+3)}\\to0.$$",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Would you rather differentiate $\\sin(x^2)$ seven times, or $\\sin u$?\nAnswer: $\\sin u$. Every derivative of $\\sin u$ is at most $1$ in size, so its remainder is easy. Substitute $u=x^2$ afterwards."
+     },
+     {
+      "pct": 35,
+      "text": "Write $\\sin u=P(u)+E(u)$ with $P$ of degree $5$. Bound $E(u)$ for $u\\ge0$.\nAnswer: $P(u)=u-\\frac{u^3}6+\\frac{u^5}{120}$. The degree $6$ term is zero, so $|E(u)|\\le\\frac{u^7}{7!}$."
+     },
+     {
+      "pct": 65,
+      "text": "Put $u=x^2$ and integrate the bound as well as the polynomial.\nAnswer: $\\int_0^1|E(x^2)|dx\\le\\int_0^1\\frac{x^{14}}{5040}dx=\\frac1{75600}<10^{-4}$. The polynomial gives $\\frac13-\\frac1{42}+\\frac1{1320}$."
+     },
+     {
+      "pct": 90,
+      "text": "Do the same with $N$ terms. What must tend to zero?\nAnswer: The error is at most $\\int_0^1\\frac{x^{4N+2}}{(2N+1)!}dx=\\frac1{(2N+1)!\\,(4N+3)}$, which tends to $0$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "LAGFAIL",
+   "n": "S4",
+   "sec": "Supplementary practice",
+   "title": "When the Lagrange form is too blunt",
+   "source": "Classical, arranged for C06",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(f(x)=-\\log(1-x)\\) for \\(0\\le x&lt;1\\).<br>(a) Find \\(f^{(k)}(x)\\) for \\(k\\ge1\\). Write Taylor’s formula about \\(0\\) with remainder \\(R_n(x)\\), giving \\(R_n(x)\\) in both the integral form and the Lagrange form.<br>(b) What is the best bound for \\(R_n(x)\\) that you can get from the Lagrange form if you know only that \\(0&lt;c&lt;x\\)? For which \\(x\\) does this bound tend to \\(0\\)?<br>(c) Show that \\(0\\le\\dfrac{x-t}{1-t}\\le x\\) for \\(0\\le t\\le x\\). Use the integral form to prove that \\(R_n(x)\\to0\\) for every \\(x\\in[0,1)\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "Differentiate a few times. What is the pattern, and what is \\(f^{(k)}(0)\\)?<details><summary>Show answer</summary>\\(f^{(k)}(x)=\\frac{(k-1)!}{(1-x)^k}\\), so \\(\\frac{f^{(k)}(0)}{k!}=\\frac1k\\). The polynomial is \\(\\sum_{k=1}^n\\frac{x^k}k\\).</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "(b) First move",
+     "html": "Where in \\((0,x)\\) is \\(\\frac1{(1-c)^{n+1}}\\) largest?<details><summary>Show answer</summary>Near \\(c=x\\). So the best general bound is \\(R_n(x)\\le\\frac1{n+1}\\bigl(\\frac x{1-x}\\bigr)^{n+1}\\).</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "(b) Key step",
+     "html": "For which \\(x\\) is \\(\\frac x{1-x}\\le1\\)?<details><summary>Show answer</summary>For \\(x\\le\\frac12\\). If \\(x&gt;\\frac12\\), the bound grows exponentially, even though \\(R_n(x)\\) itself may be small.</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "(c) Finish",
+     "html": "Split the integrand into \\(\\bigl(\\frac{x-t}{1-t}\\bigr)^n\\) and what is left over.<details><summary>Show answer</summary>\\(R_n(x)=\\int_0^x\\bigl(\\frac{x-t}{1-t}\\bigr)^n\\frac{dt}{1-t}\\le x^n\\int_0^x\\frac{dt}{1-t}=-x^n\\log(1-x)\\to0\\).</details>"
+    }
+   ],
+   "key": "The Lagrange form hides the balance between \\((x-t)^n\\) and the derivative. The integral form lets you use it.",
+   "insights": [],
+   "solution": "<b>(a)</b> \\(f'(x)=\\frac1{1-x}\\), and by induction \\(f^{(k)}(x)=\\frac{(k-1)!}{(1-x)^k}\\). So \\(f^{(k)}(0)=(k-1)!\\) and\\[-\\log(1-x)=\\sum_{k=1}^n\\frac{x^k}k+R_n(x),\\]\\[R_n(x)=\\int_0^x\\frac{(x-t)^n}{(1-t)^{n+1}}\\,dt=\\frac{x^{n+1}}{(n+1)(1-c)^{n+1}}\\]for some \\(0&lt;c&lt;x\\) when \\(x&gt;0\\). In both forms the factor \\(n!\\) from the derivative cancels.<br><b>(b)</b> The right side increases with \\(c\\), so all we can say in general is \\(0\\le R_n(x)\\le\\frac1{n+1}\\bigl(\\frac x{1-x}\\bigr)^{n+1}\\). This tends to \\(0\\) exactly when \\(\\frac x{1-x}\\le1\\), that is for \\(0\\le x\\le\\frac12\\). For \\(\\frac12&lt;x&lt;1\\) the bound tends to infinity and proves nothing.<br><b>(c)</b> For \\(0\\le t\\le x&lt;1\\) the quotient is non-negative, and \\(x(1-t)-(x-t)=t(1-x)\\ge0\\), so \\(\\frac{x-t}{1-t}\\le x\\). Therefore\\[0\\le R_n(x)=\\int_0^x\\Bigl(\\frac{x-t}{1-t}\\Bigr)^n\\frac{dt}{1-t}\\le x^n\\int_0^x\\frac{dt}{1-t}=-x^n\\log(1-x)\\to0\\]for every \\(x\\in[0,1)\\). So \\(-\\log(1-x)=\\sum_{k\\ge1}\\frac{x^k}k\\) on the whole of \\([0,1)\\).<br>The remainder was small all along for \\(x&gt;\\frac12\\). Only the Lagrange bound failed. The same inequality proves the binomial series in Question 9 directly from Taylor’s theorem.<br><b>Marks</b> · Derivatives and polynomial 2, both remainder forms 2, best Lagrange bound 1, range of x 1, inequality in (c) 2, limit 2.",
+   "solutionSource": "Classical comparison of remainder forms, arranged for C06.",
+   "themes": [
+    "Choosing the remainder",
+    "Thm 16.4",
+    "Prop 16.5",
+    "Prop 16.6"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $f(x)=-\\log(1-x)$ for $0\\le x<1$.\n(a) Find $f^{(k)}(x)$ for $k\\ge1$. Write Taylor’s formula about $0$ with remainder $R_n(x)$, giving $R_n(x)$ in both the integral form and the Lagrange form.\n(b) What is the best bound for $R_n(x)$ that you can get from the Lagrange form if you know only that $0<c<x$? For which $x$ does this bound tend to $0$?\n(c) Show that $0\\le\\dfrac{x-t}{1-t}\\le x$ for $0\\le t\\le x$. Use the integral form to prove that $R_n(x)\\to0$ for every $x\\in[0,1)$.",
+    "key": "The Lagrange form hides the balance between $(x-t)^n$ and the derivative. The integral form lets you use it.",
+    "solution": "(a) $f'(x)=\\frac1{1-x}$, and by induction $f^{(k)}(x)=\\frac{(k-1)!}{(1-x)^k}$. So $f^{(k)}(0)=(k-1)!$ and\n$$-\\log(1-x)=\\sum_{k=1}^n\\frac{x^k}k+R_n(x),$$\n$$R_n(x)=\\int_0^x\\frac{(x-t)^n}{(1-t)^{n+1}}\\,dt=\\frac{x^{n+1}}{(n+1)(1-c)^{n+1}}$$\nfor some $0<c<x$ when $x>0$. In both forms the factor $n!$ from the derivative cancels.\n(b) The right side increases with $c$, so all we can say in general is $0\\le R_n(x)\\le\\frac1{n+1}\\bigl(\\frac x{1-x}\\bigr)^{n+1}$. This tends to $0$ exactly when $\\frac x{1-x}\\le1$, that is for $0\\le x\\le\\frac12$. For $\\frac12<x<1$ the bound tends to infinity and proves nothing.\n(c) For $0\\le t\\le x<1$ the quotient is non-negative, and $x(1-t)-(x-t)=t(1-x)\\ge0$, so $\\frac{x-t}{1-t}\\le x$. Therefore\n$$0\\le R_n(x)=\\int_0^x\\Bigl(\\frac{x-t}{1-t}\\Bigr)^n\\frac{dt}{1-t}\\le x^n\\int_0^x\\frac{dt}{1-t}=-x^n\\log(1-x)\\to0$$\nfor every $x\\in[0,1)$. So $-\\log(1-x)=\\sum_{k\\ge1}\\frac{x^k}k$ on the whole of $[0,1)$.\nThe remainder was small all along for $x>\\frac12$. Only the Lagrange bound failed. The same inequality proves the binomial series in Question 9 directly from Taylor’s theorem.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Differentiate a few times. What is the pattern, and what is $f^{(k)}(0)$?\nAnswer: $f^{(k)}(x)=\\frac{(k-1)!}{(1-x)^k}$, so $\\frac{f^{(k)}(0)}{k!}=\\frac1k$. The polynomial is $\\sum_{k=1}^n\\frac{x^k}k$."
+     },
+     {
+      "pct": 35,
+      "text": "Where in $(0,x)$ is $\\frac1{(1-c)^{n+1}}$ largest?\nAnswer: Near $c=x$. So the best general bound is $R_n(x)\\le\\frac1{n+1}\\bigl(\\frac x{1-x}\\bigr)^{n+1}$."
+     },
+     {
+      "pct": 60,
+      "text": "For which $x$ is $\\frac x{1-x}\\le1$?\nAnswer: For $x\\le\\frac12$. If $x>\\frac12$, the bound grows exponentially, even though $R_n(x)$ itself may be small."
+     },
+     {
+      "pct": 85,
+      "text": "Split the integrand into $\\bigl(\\frac{x-t}{1-t}\\bigr)^n$ and what is left over.\nAnswer: $R_n(x)=\\int_0^x\\bigl(\\frac{x-t}{1-t}\\bigr)^n\\frac{dt}{1-t}\\le x^n\\int_0^x\\frac{dt}{1-t}=-x^n\\log(1-x)\\to0$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CUBELIM",
+   "n": "S5",
+   "sec": "Supplementary practice",
+   "title": "Choose the constants",
+   "source": "Original",
+   "link": null,
+   "D": 3,
+   "points": 3,
+   "required": true,
+   "statement": "(a) Find all real \\(a,b\\) for which\\[L=\\lim_{x\\to0}\\frac{\\log(1+ax)-\\sin x+bx^2}{x^3}\\]exists and is finite, and find \\(L\\).<br>(b) For these \\(a,b\\), prove that the quotient differs from \\(L\\) by at most \\(\\dfrac x3\\) when \\(0&lt;x\\le1\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "To which power must you expand the numerator?<details><summary>Show answer</summary>To \\(x^3\\). Any surviving \\(x\\) or \\(x^2\\) term makes the quotient unbounded.</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "(a) Key step",
+     "html": "Collect the coefficients of \\(x\\) and \\(x^2\\) and make them zero.<details><summary>Show answer</summary>The numerator is \\((a-1)x+\\bigl(b-\\frac{a^2}2\\bigr)x^2+\\bigl(\\frac{a^3}3+\\frac16\\bigr)x^3+O(x^4)\\). So \\(a=1\\) and \\(b=\\frac12\\), which gives \\(L=\\frac13+\\frac16=\\frac12\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(b) First move",
+     "html": "Replace each \\(O(x^4)\\) by a proved bound for \\(0&lt;x\\le1\\).<details><summary>Show answer</summary>\\(\\bigl|\\log(1+x)-x+\\frac{x^2}2-\\frac{x^3}3\\bigr|\\le\\frac{x^4}4\\) and \\(\\bigl|\\sin x-x+\\frac{x^3}6\\bigr|\\le\\frac{x^5}{120}\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(b) Finish",
+     "html": "Add the two errors and divide by \\(x^3\\).<details><summary>Show answer</summary>The difference is at most \\(\\frac x4+\\frac{x^2}{120}\\le\\bigl(\\frac14+\\frac1{120}\\bigr)x=\\frac{31}{120}x&lt;\\frac x3\\) for \\(0&lt;x\\le1\\).</details>"
+    }
+   ],
+   "key": "The low powers must cancel for a finite limit. Explicit remainders then turn the limit into an inequality.",
+   "insights": [],
+   "solution": "<b>(a)</b> As \\(x\\to0\\), \\(\\log(1+ax)=ax-\\frac{a^2x^2}2+\\frac{a^3x^3}3+O(x^4)\\) and \\(\\sin x=x-\\frac{x^3}6+O(x^5)\\). So the quotient is\\[\\frac{a-1}{x^2}+\\frac{b-\\frac12a^2}x+\\frac{a^3}3+\\frac16+O(x).\\]If \\(a\\ne1\\), the first term dominates and the quotient is unbounded. If \\(a=1\\) and \\(b\\ne\\frac12\\), the second term is unbounded. So a finite limit exists exactly when \\(a=1\\) and \\(b=\\frac12\\), and then \\(L=\\frac13+\\frac16=\\frac12\\).<br><b>(b)</b> Let \\(0&lt;x\\le1\\). From the exact formula for the logarithm, \\(\\log(1+x)=x-\\frac{x^2}2+\\frac{x^3}3+E_1\\) with \\(|E_1|=\\int_0^x\\frac{t^3}{1+t}dt\\le\\frac{x^4}4\\). From Taylor’s theorem to degree \\(4\\), \\(\\sin x=x-\\frac{x^3}6+E_2\\) with \\(|E_2|\\le\\frac{x^5}{120}\\). The numerator is therefore \\(\\frac{x^3}2+E_1-E_2\\), and\\[\\Bigl|\\frac{\\log(1+x)-\\sin x+\\frac12x^2}{x^3}-\\frac12\\Bigr|\\le\\frac x4+\\frac{x^2}{120}\\le\\frac{31}{120}x&lt;\\frac x3.\\]<br><b>Marks</b> · Expansions 2, both conditions with reasons 2, value of L 1, two explicit remainders 2, final inequality 1.",
+   "solutionSource": "Original question for C06.",
+   "themes": [
+    "Limits by Taylor series",
+    "Ex 16.15",
+    "Prop 16.7",
+    "Thm 16.12"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "(a) Find all real $a,b$ for which\n$$L=\\lim_{x\\to0}\\frac{\\log(1+ax)-\\sin x+bx^2}{x^3}$$\nexists and is finite, and find $L$.\n(b) For these $a,b$, prove that the quotient differs from $L$ by at most $\\dfrac x3$ when $0<x\\le1$.",
+    "key": "The low powers must cancel for a finite limit. Explicit remainders then turn the limit into an inequality.",
+    "solution": "(a) As $x\\to0$, $\\log(1+ax)=ax-\\frac{a^2x^2}2+\\frac{a^3x^3}3+O(x^4)$ and $\\sin x=x-\\frac{x^3}6+O(x^5)$. So the quotient is\n$$\\frac{a-1}{x^2}+\\frac{b-\\frac12a^2}x+\\frac{a^3}3+\\frac16+O(x).$$\nIf $a\\ne1$, the first term dominates and the quotient is unbounded. If $a=1$ and $b\\ne\\frac12$, the second term is unbounded. So a finite limit exists exactly when $a=1$ and $b=\\frac12$, and then $L=\\frac13+\\frac16=\\frac12$.\n(b) Let $0<x\\le1$. From the exact formula for the logarithm, $\\log(1+x)=x-\\frac{x^2}2+\\frac{x^3}3+E_1$ with $|E_1|=\\int_0^x\\frac{t^3}{1+t}dt\\le\\frac{x^4}4$. From Taylor’s theorem to degree $4$, $\\sin x=x-\\frac{x^3}6+E_2$ with $|E_2|\\le\\frac{x^5}{120}$. The numerator is therefore $\\frac{x^3}2+E_1-E_2$, and\n$$\\Bigl|\\frac{\\log(1+x)-\\sin x+\\frac12x^2}{x^3}-\\frac12\\Bigr|\\le\\frac x4+\\frac{x^2}{120}\\le\\frac{31}{120}x<\\frac x3.$$",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "To which power must you expand the numerator?\nAnswer: To $x^3$. Any surviving $x$ or $x^2$ term makes the quotient unbounded."
+     },
+     {
+      "pct": 35,
+      "text": "Collect the coefficients of $x$ and $x^2$ and make them zero.\nAnswer: The numerator is $(a-1)x+\\bigl(b-\\frac{a^2}2\\bigr)x^2+\\bigl(\\frac{a^3}3+\\frac16\\bigr)x^3+O(x^4)$. So $a=1$ and $b=\\frac12$, which gives $L=\\frac13+\\frac16=\\frac12$."
+     },
+     {
+      "pct": 65,
+      "text": "Replace each $O(x^4)$ by a proved bound for $0<x\\le1$.\nAnswer: $\\bigl|\\log(1+x)-x+\\frac{x^2}2-\\frac{x^3}3\\bigr|\\le\\frac{x^4}4$ and $\\bigl|\\sin x-x+\\frac{x^3}6\\bigr|\\le\\frac{x^5}{120}$."
+     },
+     {
+      "pct": 90,
+      "text": "Add the two errors and divide by $x^3$.\nAnswer: The difference is at most $\\frac x4+\\frac{x^2}{120}\\le\\bigl(\\frac14+\\frac1{120}\\bigr)x=\\frac{31}{120}x<\\frac x3$ for $0<x\\le1$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "SINGAP",
+   "n": "S6",
+   "sec": "Supplementary practice",
+   "title": "Remainders decide convergence",
+   "source": "Original synthesis",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "(a) Prove that \\(\\dfrac{x^3}6-\\dfrac{x^5}{120}\\le x-\\sin x\\le\\dfrac{x^3}6\\) for all \\(x\\ge0\\).<br>(b) For which real \\(p&gt;0\\) does \\(\\displaystyle\\sum_{n=1}^\\infty\\Bigl(\\frac1n-\\sin\\frac1n\\Bigr)^p\\) converge?<br>(c) Use the sign of a Taylor remainder to decide whether \\(\\displaystyle\\sum_{n=1}^\\infty\\bigl(n^{1/n}-1\\bigr)\\) converges.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "The two bounds come from Taylor’s theorem stopped at two different degrees. Which ones?<details><summary>Show answer</summary>Degree \\(2\\) for the upper bound, with a remainder in \\(x^3\\). Degree \\(4\\) for the lower bound, with a remainder in \\(x^5\\).</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "(a) Key step",
+     "html": "Write the Lagrange remainders. What do you know about \\(\\cos c\\)?<details><summary>Show answer</summary>\\(\\sin x=x-\\frac{\\cos c}6x^3\\) and \\(\\sin x=x-\\frac{x^3}6+\\frac{\\cos c'}{120}x^5\\). Use \\(\\cos\\le1\\) both times, with \\(x\\ge0\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(b) Key step",
+     "html": "Put \\(x=\\frac1n\\). Trap the \\(n\\)th term between two multiples of the same power of \\(n\\).<details><summary>Show answer</summary>\\(\\frac{19}{120n^3}\\le\\frac1n-\\sin\\frac1n\\le\\frac1{6n^3}\\) for \\(n\\ge1\\). Raising to the power \\(p\\) gives multiples of \\(n^{-3p}\\) on both sides.</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(c) Finish",
+     "html": "Write \\(n^{1/n}=e^{(\\log n)/n}\\) and compare \\(e^u\\) with \\(1+u\\).<details><summary>Show answer</summary>\\(e^u=1+u+\\frac{e^c}2u^2\\ge1+u\\). So the terms are at least \\(\\frac{\\log n}n\\ge\\frac1n\\) for \\(n\\ge3\\), and the series diverges.</details>"
+    }
+   ],
+   "key": "An upper bound can only prove convergence and a lower bound can only prove divergence. Taylor’s theorem supplies both.",
+   "insights": [],
+   "solution": "<b>(a)</b> Let \\(x\\ge0\\). Taylor’s theorem about \\(0\\) to degree \\(2\\) gives \\(\\sin x=x-\\frac{\\cos c}6x^3\\) for some \\(c\\) between \\(0\\) and \\(x\\). Hence \\(x-\\sin x=\\frac{\\cos c}6x^3\\le\\frac{x^3}6\\). To degree \\(4\\), \\(\\sin x=x-\\frac{x^3}6+\\frac{\\cos c'}{120}x^5\\), so \\(x-\\sin x=\\frac{x^3}6-\\frac{\\cos c'}{120}x^5\\ge\\frac{x^3}6-\\frac{x^5}{120}\\).<br><b>(b)</b> With \\(x=\\frac1n\\le1\\) we have \\(x^5\\le x^3\\), so\\[\\frac{19}{120}\\cdot\\frac1{n^3}\\le\\frac1n-\\sin\\frac1n\\le\\frac16\\cdot\\frac1{n^3}.\\]All terms are positive. Raising to the power \\(p&gt;0\\) traps the \\(n\\)th term between constant multiples of \\(n^{-3p}\\). By comparison in both directions the series converges exactly when \\(3p&gt;1\\), that is for \\(p&gt;\\frac13\\).<br><b>(c)</b> For \\(u\\ge0\\), \\(e^u=1+u+\\frac{e^c}2u^2\\ge1+u\\). With \\(u=\\frac{\\log n}n\\), \\(n^{1/n}-1=e^u-1\\ge\\frac{\\log n}n\\ge\\frac1n\\) for \\(n\\ge3\\). The series diverges by comparison with the harmonic series, even though its terms tend to \\(0\\).<br><b>Marks</b> · Upper bound 1, lower bound 2, two-sided estimate at 1/n 2, answer for p with both directions 2, inequality for the exponential 1, divergence 1.",
+   "solutionSource": "Original synthesis for C06.",
+   "themes": [
+    "Taylor bounds and series",
+    "Prop 16.5",
+    "Thm 13.16",
+    "Ex 13.25"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "(a) Prove that $\\dfrac{x^3}6-\\dfrac{x^5}{120}\\le x-\\sin x\\le\\dfrac{x^3}6$ for all $x\\ge0$.\n(b) For which real $p>0$ does $\\displaystyle\\sum_{n=1}^\\infty\\Bigl(\\frac1n-\\sin\\frac1n\\Bigr)^p$ converge?\n(c) Use the sign of a Taylor remainder to decide whether $\\displaystyle\\sum_{n=1}^\\infty\\bigl(n^{1/n}-1\\bigr)$ converges.",
+    "key": "An upper bound can only prove convergence and a lower bound can only prove divergence. Taylor’s theorem supplies both.",
+    "solution": "(a) Let $x\\ge0$. Taylor’s theorem about $0$ to degree $2$ gives $\\sin x=x-\\frac{\\cos c}6x^3$ for some $c$ between $0$ and $x$. Hence $x-\\sin x=\\frac{\\cos c}6x^3\\le\\frac{x^3}6$. To degree $4$, $\\sin x=x-\\frac{x^3}6+\\frac{\\cos c'}{120}x^5$, so $x-\\sin x=\\frac{x^3}6-\\frac{\\cos c'}{120}x^5\\ge\\frac{x^3}6-\\frac{x^5}{120}$.\n(b) With $x=\\frac1n\\le1$ we have $x^5\\le x^3$, so\n$$\\frac{19}{120}\\cdot\\frac1{n^3}\\le\\frac1n-\\sin\\frac1n\\le\\frac16\\cdot\\frac1{n^3}.$$\nAll terms are positive. Raising to the power $p>0$ traps the $n$th term between constant multiples of $n^{-3p}$. By comparison in both directions the series converges exactly when $3p>1$, that is for $p>\\frac13$.\n(c) For $u\\ge0$, $e^u=1+u+\\frac{e^c}2u^2\\ge1+u$. With $u=\\frac{\\log n}n$, $n^{1/n}-1=e^u-1\\ge\\frac{\\log n}n\\ge\\frac1n$ for $n\\ge3$. The series diverges by comparison with the harmonic series, even though its terms tend to $0$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "The two bounds come from Taylor’s theorem stopped at two different degrees. Which ones?\nAnswer: Degree $2$ for the upper bound, with a remainder in $x^3$. Degree $4$ for the lower bound, with a remainder in $x^5$."
+     },
+     {
+      "pct": 35,
+      "text": "Write the Lagrange remainders. What do you know about $\\cos c$?\nAnswer: $\\sin x=x-\\frac{\\cos c}6x^3$ and $\\sin x=x-\\frac{x^3}6+\\frac{\\cos c'}{120}x^5$. Use $\\cos\\le1$ both times, with $x\\ge0$."
+     },
+     {
+      "pct": 65,
+      "text": "Put $x=\\frac1n$. Trap the $n$th term between two multiples of the same power of $n$.\nAnswer: $\\frac{19}{120n^3}\\le\\frac1n-\\sin\\frac1n\\le\\frac1{6n^3}$ for $n\\ge1$. Raising to the power $p$ gives multiples of $n^{-3p}$ on both sides."
+     },
+     {
+      "pct": 90,
+      "text": "Write $n^{1/n}=e^{(\\log n)/n}$ and compare $e^u$ with $1+u$.\nAnswer: $e^u=1+u+\\frac{e^c}2u^2\\ge1+u$. So the terms are at least $\\frac{\\log n}n\\ge\\frac1n$ for $n\\ge3$, and the series diverges."
+     }
+    ]
+   }
+  },
+  {
+   "code": "ARCSQ",
+   "n": "S7",
+   "sec": "Supplementary practice",
+   "title": "A series from a differential equation",
+   "source": "Classical (Euler), arranged for C06",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(y(x)=(\\sin^{-1}x)^2\\) for \\(|x|&lt;1\\).<br>(a) Show that \\((1-x^2)y''-xy'=2\\), with \\(y(0)=y'(0)=0\\).<br>(b) Find a power series \\(S(x)=\\sum_{n\\ge0}a_nx^n\\) that satisfies the same equation and initial conditions. Give the recursion and the radius of convergence, and show that\\[S(x)=\\frac12\\sum_{n=1}^\\infty\\frac{(2x)^{2n}}{n^2\\binom{2n}n}.\\](c) Prove that \\(S(x)=(\\sin^{-1}x)^2\\) for \\(|x|&lt;1\\).<br>(d) Evaluate \\(\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2\\binom{2n}n}\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "Clear the square root before you differentiate a second time.<details><summary>Show answer</summary>\\(\\sqrt{1-x^2}\\,y'=2\\sin^{-1}x\\). Differentiate this and multiply by \\(\\sqrt{1-x^2}\\).</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "(b) First move",
+     "html": "Substitute the series. What is the coefficient of \\(x^n\\) on each side?<details><summary>Show answer</summary>\\((n+2)(n+1)a_{n+2}-n(n-1)a_n-na_n\\), which equals \\(2\\) for \\(n=0\\) and \\(0\\) for \\(n\\ge1\\). So \\(a_2=1\\) and \\(a_{n+2}=\\frac{n^2}{(n+1)(n+2)}a_n\\) for \\(n\\ge1\\).</details>"
+    },
+    {
+     "pct": 55,
+     "kw": "(b) Key step",
+     "html": "Check the closed form through the ratio of consecutive even coefficients.<details><summary>Show answer</summary>With \\(u_n=\\frac{2^{2n-1}}{n^2\\binom{2n}n}\\) we get \\(u_1=1\\) and \\(\\frac{u_{n+1}}{u_n}=\\frac{4n^2}{(2n+1)(2n+2)}\\). This is the recursion with \\(2n\\) in place of \\(n\\).</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "(c) Key step",
+     "html": "Let \\(w=y-S\\). Write the equation for \\(w\\) as an exact derivative.<details><summary>Show answer</summary>\\((1-x^2)w''-xw'=0\\) means \\(\\frac d{dx}\\bigl(\\sqrt{1-x^2}\\,w'\\bigr)=0\\). Since \\(w'(0)=0\\) and \\(w(0)=0\\), \\(w=0\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(d) Finish",
+     "html": "Which \\(x\\) makes \\((2x)^{2n}\\) equal to \\(1\\)?<details><summary>Show answer</summary>\\(x=\\frac12\\). Then \\(\\bigl(\\frac\\pi6\\bigr)^2=\\frac12\\sum\\frac1{n^2\\binom{2n}n}\\), so the sum is \\(\\frac{\\pi^2}{18}\\).</details>"
+    }
+   ],
+   "key": "Turn the function into a differential equation, the equation into a recursion, and a uniqueness argument back into the function.",
+   "insights": [],
+   "solution": "<b>(a)</b> \\(y'=\\frac{2\\sin^{-1}x}{\\sqrt{1-x^2}}\\), so \\(\\sqrt{1-x^2}\\,y'=2\\sin^{-1}x\\). Differentiating, \\(\\sqrt{1-x^2}\\,y''-\\frac x{\\sqrt{1-x^2}}y'=\\frac2{\\sqrt{1-x^2}}\\). Multiply by \\(\\sqrt{1-x^2}\\). Clearly \\(y(0)=y'(0)=0\\).<br><b>(b)</b> The initial conditions give \\(a_0=a_1=0\\). Comparing coefficients of \\(x^n\\) in \\((1-x^2)S''-xS'=2\\),\\[(n+2)(n+1)a_{n+2}-\\bigl[n(n-1)+n\\bigr]a_n=\\begin{cases}2,&amp;n=0,\\\\0,&amp;n\\ge1.\\end{cases}\\]So \\(a_2=1\\) and \\(a_{n+2}=\\frac{n^2}{(n+1)(n+2)}a_n\\) for \\(n\\ge1\\). Odd coefficients vanish because \\(a_1=0\\).<br>Let \\(u_n=\\frac{2^{2n-1}}{n^2\\binom{2n}n}\\). Then \\(u_1=1=a_2\\), and since \\(\\binom{2n+2}{n+1}=\\frac{2(2n+1)}{n+1}\\binom{2n}n\\),\\[\\frac{u_{n+1}}{u_n}=\\frac{4n^2}{(n+1)^2}\\cdot\\frac{n+1}{2(2n+1)}=\\frac{(2n)^2}{(2n+1)(2n+2)}.\\]This is the recursion for \\(a_{2n}\\), so \\(a_{2n}=u_n\\) and \\(S\\) has the stated form. The ratio of consecutive terms tends to \\(x^2\\), so the radius of convergence is \\(1\\). Inside it, term-by-term differentiation is allowed, and \\(S\\) satisfies the equation.<br><b>(c)</b> Let \\(w=y-S\\) on \\(|x|&lt;1\\). Then \\((1-x^2)w''-xw'=0\\) and \\(w(0)=w'(0)=0\\). Dividing by \\(\\sqrt{1-x^2}\\) gives \\(\\frac d{dx}\\bigl(\\sqrt{1-x^2}\\,w'\\bigr)=0\\). So \\(\\sqrt{1-x^2}\\,w'\\) is constant, equal to its value \\(0\\) at \\(x=0\\). Hence \\(w'=0\\) and \\(w=0\\).<br><b>(d)</b> Put \\(x=\\frac12\\). Then \\(\\bigl(\\sin^{-1}\\frac12\\bigr)^2=\\frac{\\pi^2}{36}=\\frac12\\sum_{n\\ge1}\\frac1{n^2\\binom{2n}n}\\), so the sum is \\(\\frac{\\pi^2}{18}\\).<br><b>Marks</b> · Differential equation 2, recursion 3, closed form 2, radius 1, uniqueness argument 2, value 2.",
+   "solutionSource": "Classical series of Euler, arranged for C06.",
+   "themes": [
+    "Power series and ODEs",
+    "Prop 15.2",
+    "Ex 15.5",
+    "Thm 14.5",
+    "Thm 14.10"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $y(x)=(\\sin^{-1}x)^2$ for $|x|<1$.\n(a) Show that $(1-x^2)y''-xy'=2$, with $y(0)=y'(0)=0$.\n(b) Find a power series $S(x)=\\sum_{n\\ge0}a_nx^n$ that satisfies the same equation and initial conditions. Give the recursion and the radius of convergence, and show that\n$$S(x)=\\frac12\\sum_{n=1}^\\infty\\frac{(2x)^{2n}}{n^2\\binom{2n}n}.$$\n(c) Prove that $S(x)=(\\sin^{-1}x)^2$ for $|x|<1$.\n(d) Evaluate $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2\\binom{2n}n}$.",
+    "key": "Turn the function into a differential equation, the equation into a recursion, and a uniqueness argument back into the function.",
+    "solution": "(a) $y'=\\frac{2\\sin^{-1}x}{\\sqrt{1-x^2}}$, so $\\sqrt{1-x^2}\\,y'=2\\sin^{-1}x$. Differentiating, $\\sqrt{1-x^2}\\,y''-\\frac x{\\sqrt{1-x^2}}y'=\\frac2{\\sqrt{1-x^2}}$. Multiply by $\\sqrt{1-x^2}$. Clearly $y(0)=y'(0)=0$.\n(b) The initial conditions give $a_0=a_1=0$. Comparing coefficients of $x^n$ in $(1-x^2)S''-xS'=2$,\n$$(n+2)(n+1)a_{n+2}-\\bigl[n(n-1)+n\\bigr]a_n=\\begin{cases}2,&n=0,\\\\0,&n\\ge1.\\end{cases}$$\nSo $a_2=1$ and $a_{n+2}=\\frac{n^2}{(n+1)(n+2)}a_n$ for $n\\ge1$. Odd coefficients vanish because $a_1=0$.\nLet $u_n=\\frac{2^{2n-1}}{n^2\\binom{2n}n}$. Then $u_1=1=a_2$, and since $\\binom{2n+2}{n+1}=\\frac{2(2n+1)}{n+1}\\binom{2n}n$,\n$$\\frac{u_{n+1}}{u_n}=\\frac{4n^2}{(n+1)^2}\\cdot\\frac{n+1}{2(2n+1)}=\\frac{(2n)^2}{(2n+1)(2n+2)}.$$\nThis is the recursion for $a_{2n}$, so $a_{2n}=u_n$ and $S$ has the stated form. The ratio of consecutive terms tends to $x^2$, so the radius of convergence is $1$. Inside it, term-by-term differentiation is allowed, and $S$ satisfies the equation.\n(c) Let $w=y-S$ on $|x|<1$. Then $(1-x^2)w''-xw'=0$ and $w(0)=w'(0)=0$. Dividing by $\\sqrt{1-x^2}$ gives $\\frac d{dx}\\bigl(\\sqrt{1-x^2}\\,w'\\bigr)=0$. So $\\sqrt{1-x^2}\\,w'$ is constant, equal to its value $0$ at $x=0$. Hence $w'=0$ and $w=0$.\n(d) Put $x=\\frac12$. Then $\\bigl(\\sin^{-1}\\frac12\\bigr)^2=\\frac{\\pi^2}{36}=\\frac12\\sum_{n\\ge1}\\frac1{n^2\\binom{2n}n}$, so the sum is $\\frac{\\pi^2}{18}$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Clear the square root before you differentiate a second time.\nAnswer: $\\sqrt{1-x^2}\\,y'=2\\sin^{-1}x$. Differentiate this and multiply by $\\sqrt{1-x^2}$."
+     },
+     {
+      "pct": 30,
+      "text": "Substitute the series. What is the coefficient of $x^n$ on each side?\nAnswer: $(n+2)(n+1)a_{n+2}-n(n-1)a_n-na_n$, which equals $2$ for $n=0$ and $0$ for $n\\ge1$. So $a_2=1$ and $a_{n+2}=\\frac{n^2}{(n+1)(n+2)}a_n$ for $n\\ge1$."
+     },
+     {
+      "pct": 55,
+      "text": "Check the closed form through the ratio of consecutive even coefficients.\nAnswer: With $u_n=\\frac{2^{2n-1}}{n^2\\binom{2n}n}$ we get $u_1=1$ and $\\frac{u_{n+1}}{u_n}=\\frac{4n^2}{(2n+1)(2n+2)}$. This is the recursion with $2n$ in place of $n$."
+     },
+     {
+      "pct": 75,
+      "text": "Let $w=y-S$. Write the equation for $w$ as an exact derivative.\nAnswer: $(1-x^2)w''-xw'=0$ means $\\frac d{dx}\\bigl(\\sqrt{1-x^2}\\,w'\\bigr)=0$. Since $w'(0)=0$ and $w(0)=0$, $w=0$."
+     },
+     {
+      "pct": 90,
+      "text": "Which $x$ makes $(2x)^{2n}$ equal to $1$?\nAnswer: $x=\\frac12$. Then $\\bigl(\\frac\\pi6\\bigr)^2=\\frac12\\sum\\frac1{n^2\\binom{2n}n}$, so the sum is $\\frac{\\pi^2}{18}$."
+     }
+    ]
+   }
+  }
+ ]
+}

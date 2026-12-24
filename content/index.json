@@ -1,0 +1,158 @@
+{
+ "books": [
+  {
+   "title": "Analysis",
+   "chapters": [
+    {
+     "number": null,
+     "title": "Series: comparison, grouping, decay",
+     "units": [
+      {
+       "code": "SER",
+       "title": "Series: comparison, grouping, decay",
+       "target": [
+        20,
+        30
+       ],
+       "total": 49,
+       "problems": 10,
+       "required": 2
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "title": "Sheet 6 · Absolute convergence and power series",
+     "units": [
+      {
+       "code": "A06",
+       "mode": "uni",
+       "title": "Absolute convergence and power series",
+       "target": [
+        29,
+        43
+       ],
+       "total": 58,
+       "problems": 13,
+       "required": 5
+      }
+     ]
+    },
+    {
+     "number": 5,
+     "title": "Sheet 7 · Uniform continuity and compactness",
+     "units": [
+      {
+       "code": "A07",
+       "mode": "uni",
+       "title": "Uniform continuity and compactness",
+       "target": [
+        24,
+        40
+       ],
+       "total": 67,
+       "problems": 13,
+       "required": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Calculus",
+   "chapters": [
+    {
+     "number": null,
+     "title": "Sheet 6 · Series, power series and Taylor’s theorem",
+     "units": [
+      {
+       "code": "C06",
+       "mode": "uni",
+       "title": "Series, power series and Taylor’s theorem",
+       "target": [
+        37,
+        59
+       ],
+       "total": 94,
+       "problems": 22,
+       "required": 7
+      }
+     ]
+    },
+    {
+     "number": null,
+     "title": "Sheet 7 · Fourier series",
+     "units": [
+      {
+       "code": "C07",
+       "mode": "uni",
+       "title": "Fourier series",
+       "target": [
+        34,
+        50
+       ],
+       "total": 66,
+       "problems": 14,
+       "required": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CSES Problem Set",
+   "chapters": [
+    {
+     "number": 3,
+     "title": "Dynamic Programming",
+     "units": [
+      {
+       "code": "DPA",
+       "title": "DP I: states and transitions",
+       "target": [
+        19,
+        28
+       ],
+       "total": 47,
+       "problems": 12,
+       "required": 2
+      },
+      {
+       "code": "DPB",
+       "title": "DP II: richer states",
+       "target": [
+        26,
+        39
+       ],
+       "total": 65,
+       "problems": 11,
+       "required": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "USACO Bronze",
+   "chapters": [
+    {
+     "number": 4,
+     "title": "Basic Complete Search",
+     "units": [
+      {
+       "code": "BCS",
+       "title": "Basic Complete Search",
+       "target": [
+        40,
+        56
+       ],
+       "total": 78,
+       "problems": 19,
+       "required": 8
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

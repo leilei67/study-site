@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { feedbackHtml, markingPrompt, readMarking, withMark } from "../src/lib/paper-marking.ts";
+
+test("the prompt starts with the chat name and has every path", () => {
+  const job = { course: "Analysis", title: "2020 01 January Test", total: 40, saveTo: "/s/r.typ", questions: "/s/q.pdf", solutions: "/s/a.pdf" };
+  const text = markingPrompt(job);
+  assert.ok(text.startsWith('Name this chat "Analysis 2020 Jan".'));
+  for (const part of ["Paper: /s/q.pdf", "Mark scheme: /s/a.pdf", "Save the result in: /s/r.typ", "Mark: <my marks>/40"]) assert.ok(text.includes(part), part);
+  const bare = markingPrompt({ ...job, total: null, solutions: undefined });
+  assert.ok(bare.includes("Mark scheme: none") && bare.includes("Mark: <my marks>/<total>") && !/undefined|null/.test(bare.replace("/dev/null", "")));
+});
+
+test("the mark is read however the AI writes its line, and an impossible one is ignored", () => {
+  for (const line of ["Mark: 31.5/40", "**Mark:** 31.5 / 40 (79%)", "# Mark: 31.5/40", "\n- **Mark**: 31.5/40", "*Mark:* 31.5/40", "= Mark: 31.5/40"]) {
+    assert.deepEqual(readMarking(`${line}\n\n- Good.\n`), { mark: { score: 31.5, total: 40 }, feedback: "- Good." }, line);
+  }
+  assert.deepEqual(readMarking("Mark: 41/40\n\n- Good."), { mark: null, feedback: "- Good." });
+  assert.deepEqual(readMarking("- Marks lost on 3/4 questions."), { mark: null, feedback: "- Marks lost on 3/4 questions." });
+  assert.deepEqual(readMarking(""), { mark: null, feedback: "" });
+});
+
+test("typing a mark keeps the feedback, and clearing everything leaves no file", () => {
+  assert.equal(withMark("", { score: 20, total: 40 }), "Mark: 20/40\n");
+  assert.equal(withMark("Mark: 31/40\n\n- Good.\n", { score: 20, total: 40 }), "Mark: 20/40\n\n- Good.\n");
+  assert.equal(withMark("Mark: 31/40\n\n- Good.\n", null), "- Good.\n");
+  assert.equal(withMark("Mark: 31/40\n", null), "");
+});
+
+test("feedback is escaped, and Haskell's $ is not taken for maths", () => {
+  assert.equal(feedbackHtml("## Next\n- **Q1:** say $a<b$\n  first\n- `f $ x` beats `g $ y`\nBye <script>"),
+    "<h3>Next</h3><ul><li><b>Q1:</b> say \\(a&lt;b\\) first</li><li><code>f $ x</code> beats <code>g $ y</code></li></ul><p>Bye &lt;script&gt;</p>");
+});
+
+test("reports show examiner comments, script page links, maths, quotes and the original totals", () => {
+  const report = [
+    "Mark: 5/6", "", "## Mark breakdown", "| Part | Mark | Comment |", "| --- | :---: | --- |",
+    "| Q1 | 5/6 | Check $|x|$ and `x | y` |", "### Q1 [p. 2]", "> $x<0$ <img>", "$$", "x=1", "$$",
+  ].join("\n");
+  const html = feedbackHtml(readMarking(report).feedback, "/files/open/PPQs/a.pdf");
+  assert.ok(html.includes('<th scope="row">Q1</th><td>5/6</td><td>Check \\(|x|\\) and <code>x | y</code></td>'));
+  assert.ok(html.includes('href="/files/open/PPQs/a.pdf#page=2"'));
+  assert.ok(html.includes("<blockquote>\\(x&lt;0\\) &lt;img&gt;</blockquote>"));
+  assert.ok(html.includes("\\[ x=1 \\]"));
+  assert.ok(!feedbackHtml(report).includes("href="));
+  assert.equal(withMark(report, { score: 6, total: 6 }).trim(), report.replace("Mark: 5/6", "Mark: 6/6"));
+});
+
+test("new reports ask for a saved script and all deductions, existing scripts are reused", () => {
+  const job = { course: "Analysis", title: "2021 01 January Test", total: 40, saveTo: "/s/r.typ", questions: "/s/q.pdf", scriptPath: "/s/script.pdf" };
+  const prompt = markingPrompt(job);
+  for (const part of ["Save a copy of my script at: /s/script.pdf", "Examiner's comment", "= Where you lost marks", "= What to practise next", "[p. 1]", '--format html "/s/r.typ"']) assert.ok(prompt.includes(part));
+  assert.ok(markingPrompt({ ...job, answers: "/s/already.pdf" }).includes("My answers: /s/already.pdf"));
+  assert.ok(!markingPrompt({ ...job, answers: "/s/already.pdf" }).includes("Save a copy"));
+});

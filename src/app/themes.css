@@ -1,0 +1,147 @@
+/* Themes, chosen on /settings (src/components/theme.tsx) and set as <html data-theme>.
+   Classic has no data-theme, so nothing below the picker touches it. */
+
+/* The picker on /settings */
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; }
+.themes button { display: flex; align-items: center; gap: .9rem; padding: .85rem 1rem; border: 1px solid var(--line);
+  border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.themes button:hover { background: var(--soft); }
+.themes [aria-pressed=true] { border-color: var(--brand2); box-shadow: inset 0 0 0 1px var(--brand2); }
+.swatch { flex-shrink: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid #0006; }
+.swatch.classic { background: linear-gradient(90deg, #5266c0 50%, #72fee1 50%); }
+.swatch.plum-light { background: linear-gradient(90deg, #5266c0 50%, #d5ccf0 50%); }
+.swatch.plum-dark { background: linear-gradient(90deg, #5266c0 50%, #211c38 50%); border-color: #fff8; }
+
+/* Plum: Classic with its mint page, frame and sidebar swapped for the lavender and plum of haskell-prep.vercel.app */
+html[data-theme=plum-light] {
+  --bg: #f4f2f9; --mint: #d5ccf0; --mint-line: #5e5086; --side: #ebe7f4; --side-line: #c9bfe2;
+}
+html[data-theme=plum-dark] {
+  color-scheme: dark;
+  --bg: #17132a; --mint: #3b3458; --mint-line: #8a7cc4; --side: #2b2547; --side-line: #4d4472;
+  --card: #211c38; --ink: #ece8f7; --muted: #b9b2d0; --line: #3b3458; --soft: #2b2547; --sunk: #1a1630;
+  --link: #8db8ff; --head: #bccaff; --purple: #e39be0; --brand-dark: #8db8ff; --on: #fff;
+  --accent: #f08a95; --ok: #6fd0b5; --warn: #e6b84f;
+  --ok-bg: #17322b; --warn-bg: #3a2f12; --err-bg: #3b1a20; --info: #8db8ff; --info-bg: #1f2f55;
+  --club: #0d6efd; --heart: #198754; --spade: #ae610f; --diam: #b3202f;
+}
+
+html[data-theme^=plum] {
+  body { background: var(--bg); color: var(--ink); }
+  .side { background: var(--side); }
+  .reflection { background: var(--side); }
+  .reflection b { color: #453a62; }
+}
+
+/* Plum dark: the rest of Classic, relit for a dark panel */
+html[data-theme=plum-dark] {
+  accent-color: var(--brand2); caret-color: var(--brand2); scrollbar-color: var(--mint-line) transparent;
+  ::selection { background: var(--brand2); color: var(--on); }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+  body { background: var(--bg); color: var(--ink); } /* again, because Next's 404 page sets its own */
+  a, .rank, .text-action, .toggles button { color: var(--link); }
+  a { text-underline-offset: .18em; }
+  h1, h2, h3, h1.archcode, .maincard > .title { color: var(--head); }
+
+  /* levels */
+  .sbar .track, .bar { background: var(--sunk); }
+  .sbar .track { box-shadow: inset 0 0 0 1px var(--line); }
+  .sbar .fill { color: var(--on); }
+  .c-club { --suit: var(--club); } .c-heart { --suit: var(--heart); }
+  .c-spade { --suit: var(--spade); } .c-diam { --suit: var(--diam); }
+  .bar .tick { background: var(--ink); }
+  .bar .tick.t2 { background: var(--muted); }
+
+  /* controls */
+  .btn { color: var(--on); }
+  .btn.gray, .btn.dark { background: transparent; border-color: var(--mint-line); color: var(--ink); }
+  .btn.out { background: transparent; color: var(--ink); border-color: var(--mint-line); }
+  .btn.danger { color: var(--accent); border-color: var(--accent); }
+  .toggles [aria-pressed=true], .hint-steps a[aria-current] { background: var(--brand2); border-color: var(--brand2); color: var(--on); }
+  input:not([type=checkbox], [type=radio]), textarea, select { background: var(--card); color: var(--ink); border-color: var(--mint-line); }
+  ::placeholder { color: var(--muted); opacity: 1; }
+
+  /* boxes and lists */
+  .stmtbox, .archhint, .card.soft, .study-panel.idea { background: var(--soft); border-color: var(--line); }
+  .hint, .hint-row { background: var(--card); color: var(--ink); border-color: var(--line); }
+  .hint-row:hover, .hint-row:focus-visible { background: var(--soft); border-color: var(--mint-line); }
+  .hint.seen, .hint-row.seen { background: var(--sunk); }
+  .seen .hint-status { color: var(--ok); }
+  .archhint .hp > span { color: var(--muted); }
+  .reflection { background: var(--soft); }
+  .reflection b { color: var(--head); }
+  .flash { background: var(--ok-bg); border-color: transparent; }
+  .flash.err, .msg.error { background: var(--err-bg); border-color: transparent; }
+  .msg.user { color: var(--on); }
+  .msg.assistant { background: var(--soft); }
+  .arch, a.arch:hover { color: var(--ok); }
+  hr.sep { border-color: var(--line); }
+  pre.code, pre.code.io, :not(pre) > code { background: var(--sunk); }
+  .property-note { background: var(--card); }
+  .note-popover img { filter: invert(1); } /* black formulas on a clear background */
+
+  table.t th { background: none; }
+  table.t td.num { font-variant-numeric: tabular-nums; }
+  table.problems td[colspan="5"] { background: var(--sunk) !important; } /* the page sets this colour inline */
+
+  .badge { background: var(--sunk); color: var(--ink); }
+  .badge.req { background: var(--err-bg); color: var(--accent); }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.blue { background: var(--info-bg); color: var(--info); }
+  .lvl.easy { --hue: #7fdcae; } .lvl.medium { --hue: #8db8ff; } .lvl.hard { --hue: #cfa6ff; } .lvl.very-hard { --hue: #ff9aa5; }
+  .star { color: var(--link); }
+
+  .expand, .nm a { color: var(--ink); }
+  .expand:hover { background: var(--soft); }
+  .sub { color: var(--muted); }
+  .module-list { background: none; }
+
+  .activity .day { background: var(--sunk); }
+  .activity .l1 { background: color-mix(in oklab, var(--brand2) 28%, var(--card)); }
+  .activity .l2 { background: color-mix(in oklab, var(--brand2) 50%, var(--card)); }
+  .activity .l3 { background: color-mix(in oklab, var(--brand2) 74%, var(--card)); }
+  .activity .l4 { background: var(--brand2); }
+}
+
+html[data-theme=plum-dark] {
+  .banner { border-color: #2233b2; }
+  .banner a { color: #fff; }
+  .panel { background: var(--card); border-color: #5e5086; }
+  .side .sec { color: var(--muted); }
+  .side a:hover { background: var(--side-line); }
+  .sbar, .quiet { color: inherit; }
+  h2, .assign-form legend { color: var(--purple); }
+  h3 { color: var(--ink); }
+  .sbar .cap b { color: color-mix(in oklab, var(--suit) 45%, #fff); }
+  .btn.green { background: #198754; border-color: #198754; }
+  .btn.red { background: #bb202f; border-color: #bb202f; }
+  .btn.gray { background: #5c6470; border-color: #5c6470; color: #fff; }
+  .reflection b { color: var(--ok); }
+  /* sheet and unit rows keep Classic's bright colours, so they need its dark text too */
+  .module { color: #212529; }
+  .expand { color: #163d37; }
+  .expand:hover { background: #ffffff75; }
+  .nm a { color: #102b40; }
+  .sub { color: #2a4146; }
+  .module-list { background: #ffffffbf; }
+  .module-list a { color: #095acc; }
+  .activity .l1 { background: #1f5a3c; } .activity .l2 { background: #2a8a52; } .activity .l3 { background: #3cb56a; } .activity .l4 { background: #7be89c; }
+}
+
+/* Module wiki on plum dark. Its unit rows keep their bright colours and dark text, like the dashboard's. */
+html[data-theme=plum-dark] {
+  .chips a { border-color: var(--line); }
+  .wiki-module { color: #212529; }
+  .wiki-module .btn.out { color: #102b40; border-color: #102b40; }
+  .wiki-list li { border-color: var(--line); }
+  .wiki-list p { color: var(--muted); }
+  .wiki-thumb, .infobox { background: var(--sunk); }
+  .infobox h2 { color: var(--head); }
+  .infobox-icon { background: none; }
+  .subcode, .subcode.new { color: var(--muted); }
+  .subcode.done { color: var(--ok); }
+  .subcode.started { color: var(--link); }
+  .unit-quote { background: var(--soft); }
+}

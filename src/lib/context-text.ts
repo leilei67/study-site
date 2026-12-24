@@ -1,0 +1,98 @@
+import { counts, topicStates, type Profile } from "./learner/core.ts";
+import { refOf } from "./ai-log.ts";
+import { nameChat } from "./paper-marks.ts";
+
+// The texts an AI outside this site is given, so that it need not work anything out itself. Pure functions.
+
+const list = (title: string, items: string[]) => (items.length ? `${title}\n${items.map((i) => `- ${i}`).join("\n")}\n` : "");
+
+/** What I know, in one course or all: results per topic, open gaps, cards I keep forgetting. */
+export function knowText(p: Profile, forgotten: string[], course = ""): string {
+  const here = (x: { course: string }) => !course || x.course === course, states = topicStates(p).filter(here), of = (s: string) => states.filter((t) => t.state === s).slice(0, 25).map((t) => `${t.course}: ${t.topic}`);
+  const gaps = p.gaps.filter((g) => !g.closed && here(g)).sort((a, b) => b.seen.length - a.seen.length || b.at.localeCompare(a.at)).slice(0, 15);
+  return [
+    list("Secure (do not reteach):", of("secure")), list("Still learning:", of("learning")), list("Shaky (last attempt failed):", of("shaky")),
+    list("Mistakes to watch for:", gaps.map((g) => `${g.course}, ${g.topic}: ${g.text}`)), list("Anki cards I keep forgetting:", forgotten),
+  ].filter(Boolean).join("\n") || "Nothing recorded yet.\n";
+}
+
+const RULES = `- Help me solve it myself. Ask what I have tried first, then give the smallest useful push, as a question, one step at a time.
+- The longer I am stuck, the more direct you may be. Follow the order of the hints.
+- When I show a solution, mark it like a careful examiner: say whether it is correct, name the first line that fails and why, and let me repair it. Check that every theorem's hypotheses are stated and hold. If it is right, ask me for the key idea in one sentence.
+- Solutions and hints here are for you only. Never quote them or write out the solution unless I say I have given up.
+- Use my lecture notes' names and cite results by number, for example "Thm 5.35 (p. 35)".
+- Keep replies short. Write maths in LaTeX, even where my material uses Typst notation.`;
+
+/** How to teach me: the rules, my wishes, and which ways of explaining worked. */
+export function teachText(p: Profile): string {
+  const tried = p.approaches.map((a) => ({ text: a.text, ...counts(a) }));
+  const line = (a: (typeof tried)[number]) => `${a.text} (worked ${a.worked}, failed ${a.failed})`;
+  return [
+    [p.about && `I am: ${p.about}`, p.prefs && `I asked for: ${p.prefs}`, RULES].filter(Boolean).join("\n") + "\n",
+    list("Ways of explaining that work for me:", tried.filter((a) => a.worked > a.failed).sort((a, b) => b.worked - a.worked).slice(0, 10).map(line)),
+    list("Ways of explaining to avoid:", tried.filter((a) => a.failed > a.worked).slice(-8).map(line)),
+  ].filter(Boolean).join("\n");
+}
+
+export type PackQuestion = { label: string; topic: string; status: string; statement: string; hints: { pct: number; text: string }[]; solution: string; soFar: string };
+export type Pack = { key: string; name: string; title: string; course: string; questions: PackQuestion[]; notes: string };
+
+/** Everything about one unit. */
+export function packText(s: Pack): string {
+  return [
+    `# ${s.title} (${s.course})\n\n${refOf(s.key)}\n`,
+    "## Questions\n",
+    ...s.questions.map((q) => [
+      `### Question ${q.label}${q.topic && ` (${q.topic})`}`, `My progress: ${q.status}${q.soFar && `. ${q.soFar}`}`, q.statement,
+      q.hints.length ? `Hints, for you only (how far into the solution):\n${q.hints.map((h) => `- ${h.pct}%: ${h.text}`).join("\n")}` : "",
+      q.solution && `Solution, for you only:\n${q.solution}`,
+    ].filter(Boolean).join("\n\n") + "\n"),
+    s.notes ? `## Results from my lecture notes and Anki deck\n\n${s.notes}\n` : "",
+  ].filter(Boolean).join("\n");
+}
+
+/** One message for a new chat in ChatGPT or Claude: how to teach me, what I know, and the unit. */
+export const chatText = (p: Profile, s: Pack, forgotten: string[]) => `${nameChat(s.name)}
+
+You are my tutor for these problems. Everything you need is below, so do not search for more. Start by asking ${s.questions.length > 1 ? "which question I am on and " : ""}what I have tried; I may attach my working as photos or a PDF.
+
+## How to teach me
+
+${teachText(p)}
+## What I know
+
+${knowText(p, forgotten, s.course)}
+${packText(s)}`;
+
+export type Project = { name: string; about: string; key: string; question: string; files: [what: string, path: string][]; solutions: boolean };
+
+/** One message for a chat that can open files on this Mac: what to call it, and where everything is. */
+export const projectText = (p: Project) => `${nameChat(p.name)}
+
+Help me with ${p.about}. These are the files:
+
+${p.files.map(([what, file]) => `- ${what}: ${file}`).join("\n")}
+
+${refOf(p.key)}
+
+1. Read how to teach me, and follow it.
+2. ${p.question ? `I am on question ${p.question}. Read it in the files above, then ask what I have tried.` : "Ask which question I am on and what I have tried. Then read that question in the files above."}
+3. ${p.solutions ? "When I send an answer, mark it against the solutions." : "There are no solutions on file, so solve the question yourself before you help me or mark my answer."}
+`;
+
+/** AGENTS.md of the study folder, which ChatGPT and Claude Code read by themselves when they work there. */
+export const agentsText = (know: string, teach: string) => `# My study folder
+
+The study site writes this file and the AI folder; edits here are lost.
+
+When I ask about a sheet or a past paper:
+1. Read \`AI/<course>/<title>.md\`. It has the questions, hints, solutions, my progress and the matching lecture-note results. If I name a question, read only its section ("### Question 3") and the lecture-note results at the end. Do not open the PDFs, my notes or Anki as well.
+2. If that file does not exist, read the paper's "Questions" PDF and its "Solutions" PDF if there is one, under \`Problem sheets/<course>\` or \`PPQs/<course>\`.
+3. For a result that is not listed, search \`AI/<course>/lecture-notes.md\` (one result per line, with its proof). Never read that file whole.
+
+## How to teach me
+
+${teach}
+## What I know
+
+${know}`;

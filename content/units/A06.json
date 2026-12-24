@@ -1,0 +1,1119 @@
+{
+ "code": "A06",
+ "mode": "uni",
+ "book": "Analysis",
+ "course": "Analysis",
+ "title": "Absolute convergence and power series",
+ "chapter": 4,
+ "chapterTitle": "Sheet 6 · Absolute convergence and power series",
+ "target": [
+  29,
+  43
+ ],
+ "total": 58,
+ "updated": "2026-12-23",
+ "hasPdf": true,
+ "reading": "Analysis 1, Sheet 6. Review Chapter 4, sections 4.2 to 4.4. State the comparison test (4.12), the Leibniz test (4.16), the ratio test (4.19), the root test (4.21) and the Dirichlet test (4.30). State the definition of the convergence radius (4.26) and what it guarantees (4.27). Recall that a bounded increasing sequence converges to its supremum (2.26), and that \\(n^{1/n}\\to1\\) (Sheet 5, Question 2).",
+ "topics": [
+  {
+   "head": "What does absolute convergence buy?",
+   "text": "Permission to forget the signs and the order. Comparison, the ratio test and the root test all work on \\(|a_n|\\). A series that converges only because of cancellation has none of these privileges, so a small change to its terms, or to their order, can change the answer."
+  },
+  {
+   "head": "Who chooses the point?",
+   "text": "You do, once, at the start. A power series is a different series for each \\(z\\). Fix \\(z\\), test the terms \\(a_nz^n\\), and only then ask how the answer depends on \\(|z|\\)."
+  },
+  {
+   "head": "What does the radius not say?",
+   "text": "Inside the circle \\(|z|=R\\) the series converges absolutely. Outside it diverges. On the circle anything can happen, and the ratio and root tests are silent there. Each point needs its own argument."
+  }
+ ],
+ "recipe": "Look at the terms before choosing a test. If they do not tend to zero, stop. If powers or factorials dominate, use the ratio test. If you only know bounds for the terms, use comparison or the root test. If the size of the terms is not summable, look for cancellation, and check the hypotheses of the Leibniz or Dirichlet test one at a time.",
+ "warning": "“Eventually” is part of every comparison. A limit controls the terms only from some \\(N\\) onwards, so say where your bound starts. Comparison needs non-negative terms. If the signs vary, compare absolute values, or do not compare at all.",
+ "examples": [
+  {
+   "code": "GAPPY",
+   "n": 1,
+   "title": "A series full of gaps",
+   "source": "Original walkthrough",
+   "statement": "Find the radius of convergence \\(R\\) of \\(\\displaystyle\\sum_{n=0}^\\infty2^nz^{n^2}=1+2z+4z^4+8z^9+\\cdots\\), and decide what happens on the circle \\(|z|=R\\).",
+   "fig": null,
+   "intro": "Most powers of \\(z\\) are missing. Which of your tests still apply?",
+   "steps": [
+    "Write the series as \\(\\sum_{k\\ge0}c_kz^k\\). What is \\(c_k\\)? Why can you not apply the power series ratio test (Prop 4.28) to \\((c_k)\\)?",
+    "Fix \\(z\\ne0\\) and put \\(u_n=2^nz^{n^2}\\). Why may you use the ordinary ratio test (Prop 4.19) on \\((u_n)\\)? Why does \\(\\sum u_n\\) converge exactly when the power series does?",
+    "Compute \\(|u_{n+1}/u_n|\\). What is its limit when \\(|z|&lt;1\\), and when \\(|z|&gt;1\\)? What do you conclude in each case?",
+    "State \\(R\\). Which definition are you using?",
+    "What happens when \\(|z|=1\\)? Do you need a new test?",
+    "Replace \\(2^n\\) by \\(n!\\). Example 4.29 says that \\(\\sum n!\\,z^n\\) has radius \\(0\\). What is the radius of \\(\\sum n!\\,z^{n^2}\\)? Explain the difference."
+   ],
+   "after": "",
+   "solution": "<b>Step 1.</b> \\(c_k=2^n\\) if \\(k=n^2\\) for some \\(n\\ge0\\), and \\(c_k=0\\) otherwise. Prop 4.28 needs \\(c_k\\ne0\\) for every \\(k\\), because it divides by \\(c_k\\). Here most of the \\(c_k\\) are zero.<br><b>Step 2.</b> Each \\(u_n\\) is non-zero, which is all that Prop 4.19 asks. The partial sums of \\(\\sum c_kz^k\\) are those of \\(\\sum u_n\\) with repetitions, since adding a zero term changes nothing. A sequence and the same sequence with each term repeated finitely many times have the same limit, or both have none.<br><b>Step 3.</b> Since \\((n+1)^2-n^2=2n+1\\), we get \\(\\left|\\dfrac{u_{n+1}}{u_n}\\right|=2|z|^{2n+1}\\). If \\(0&lt;|z|&lt;1\\) this tends to \\(0&lt;1\\), so the series converges absolutely. If \\(|z|&gt;1\\) it tends to \\(\\infty\\), so the series diverges. At \\(z=0\\) the series is just \\(1\\).<br><b>Step 4.</b> \\(R=1\\). By Def 4.26, \\(R\\) is the supremum of \\(|z|\\) over all \\(z\\) where the series converges. It converges whenever \\(|z|&lt;1\\), so \\(R\\ge1\\). It converges for no \\(z\\) with \\(|z|&gt;1\\), so \\(R\\le1\\).<br><b>Step 5.</b> No new test. On the circle \\(|u_n|=2^n\\), which does not tend to \\(0\\). By Prop 4.8 the series diverges at every point of the circle.<br><b>Step 6.</b> Now \\(|u_{n+1}/u_n|=(n+1)|z|^{2n+1}\\). For \\(0&lt;|z|&lt;1\\) this still tends to \\(0\\), because \\(nq^n\\to0\\) when \\(0\\le q&lt;1\\). For \\(|z|&gt;1\\) it tends to \\(\\infty\\). So the radius is still \\(1\\). The coefficient \\(n!\\) is the same in both series. Here it sits in front of \\(z^{n^2}\\) instead of \\(z^n\\), and for \\(|z|&lt;1\\) the factor \\(|z|^{n^2}\\) shrinks much faster than \\(n!\\) grows. The position of a coefficient matters as much as its size.",
+   "solutionFig": null
+  },
+  {
+   "code": "HALVED",
+   "n": 2,
+   "title": "Half of itself",
+   "source": "Classical rearrangement of the alternating harmonic series",
+   "statement": "Let \\(S=1-\\frac12+\\frac13-\\frac14+\\cdots\\). Keep the same terms but take one positive term, then two negative terms, and repeat:\\[T=1-\\tfrac12-\\tfrac14+\\tfrac13-\\tfrac16-\\tfrac18+\\tfrac15-\\tfrac1{10}-\\tfrac1{12}+\\cdots.\\]Does this series converge? Is its sum \\(S\\)?",
+   "fig": null,
+   "intro": "With finitely many terms the order cannot matter. Watch for the step where “finitely many” is used.",
+   "steps": [
+    "Why does \\(S\\) exist? Why is \\(S\\ne0\\)?",
+    "Write down the \\(k\\)th block of three terms in \\(T\\). Check that every term of \\(S\\) is used exactly once.",
+    "Combine the first two terms of the block. What do you notice?",
+    "Let \\(T_n\\) be the sum of the first \\(n\\) terms of the new series. Find \\(T_{3m}\\) and its limit.",
+    "Why is that not yet a proof that the new series converges? Finish the proof.",
+    "Now suppose that \\(\\sum a_n=A\\) converges <i>absolutely</i> and that \\((b_n)\\) lists the same terms in another order. Given \\(\\varepsilon&gt;0\\), choose \\(N\\) with \\(\\sum_{n&gt;N}|a_n|&lt;\\varepsilon\\). Prove that \\(\\sum b_n=A\\). Where would the proof fail for \\(S\\)?"
+   ],
+   "after": "",
+   "solution": "<b>Step 1.</b> The sequence \\(1/n\\) decreases to \\(0\\), so the Leibniz test (Prop 4.16) gives convergence. The even partial sums satisfy \\(s_{2m+2}-s_{2m}=\\frac1{2m+1}-\\frac1{2m+2}&gt;0\\), so they increase. Hence \\(S\\ge s_2=\\frac12&gt;0\\).<br><b>Step 2.</b> The \\(k\\)th block is \\(\\dfrac1{2k-1}-\\dfrac1{4k-2}-\\dfrac1{4k}\\). The positive terms run through every odd denominator once. The negative terms have denominators \\(4k-2\\) and \\(4k\\) for \\(k\\ge1\\), and these are all the even numbers, each once.<br><b>Step 3.</b> \\(\\dfrac1{2k-1}-\\dfrac1{2(2k-1)}=\\dfrac1{2(2k-1)}\\). So the block equals \\(\\dfrac1{2(2k-1)}-\\dfrac1{4k}=\\dfrac12\\Bigl(\\dfrac1{2k-1}-\\dfrac1{2k}\\Bigr)\\), which is half of two consecutive terms of \\(S\\).<br><b>Step 4.</b> Adding \\(m\\) blocks gives \\(T_{3m}=\\dfrac12\\sum_{k=1}^m\\Bigl(\\dfrac1{2k-1}-\\dfrac1{2k}\\Bigr)=\\dfrac12s_{2m}\\to\\dfrac S2\\).<br><b>Step 5.</b> We only know the limit along the subsequence \\(T_3,T_6,T_9,\\ldots\\). The others are \\(T_{3m+1}=T_{3m}+\\dfrac1{2m+1}\\) and \\(T_{3m+2}=T_{3m+1}-\\dfrac1{4m+2}\\). The added terms tend to \\(0\\), so both of these also tend to \\(S/2\\). Every index has one of the three forms, so \\(T_n\\to S/2\\). Since \\(S\\ne0\\), the sum has changed.<br><b>Step 6.</b> Choose \\(M\\) so large that \\(a_1,\\ldots,a_N\\) all appear among \\(b_1,\\ldots,b_M\\). For \\(m\\ge M\\), the difference \\(\\sum_{n\\le m}b_n-\\sum_{n\\le N}a_n\\) is a finite sum of terms \\(a_j\\) with distinct \\(j&gt;N\\), so its size is less than \\(\\varepsilon\\). Also \\(\\bigl|A-\\sum_{n\\le N}a_n\\bigr|\\le\\sum_{n&gt;N}|a_n|&lt;\\varepsilon\\). Hence \\(\\bigl|\\sum_{n\\le m}b_n-A\\bigr|&lt;2\\varepsilon\\) for all \\(m\\ge M\\). For \\(S\\) there is no such \\(N\\). The late terms have \\(\\sum_{n&gt;N}\\frac1n=\\infty\\), so collecting late terms of one sign early can move the partial sums a long way.",
+   "solutionFig": null
+  }
+ ],
+ "problems": [
+  {
+   "code": "A6QUOT",
+   "n": 1,
+   "sec": "Original",
+   "title": "A limiting quotient",
+   "source": "Sheet 6, Q1",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "Let \\(a_n,b_n\\) be sequences of real numbers such that \\(b_n\\ne0\\) and \\(a_n/b_n\\to r\\in\\mathbb R\\).<br>• Prove that if \\(\\sum b_n\\) is absolutely convergent, then so is \\(\\sum a_n\\).<br>• † Give examples (for any \\(r\\)) for which \\(\\sum b_n\\) is convergent but \\(\\sum a_n\\) diverges.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "First bullet: Start",
+     "html": "For large \\(n\\), how big can \\(|a_n|\\) be compared with \\(|b_n|\\)?<details><summary>Show answer</summary>At most a fixed multiple. The quotients \\(a_n/b_n\\) converge, so they are bounded. If \\(|a_n/b_n|\\le K\\) then \\(|a_n|\\le K|b_n|\\).</details>"
+    },
+    {
+     "pct": 20,
+     "kw": "First bullet: Theorem",
+     "html": "Comparison test (Prop 4.12)<details><summary>Show answer</summary>Compare the non-negative terms \\(|a_n|\\) with \\(K|b_n|\\). The series \\(\\sum K|b_n|\\) converges by Lemma 4.5, so \\(\\sum|a_n|\\) converges. It is enough for the inequality to hold for all large \\(n\\).</details>"
+    },
+    {
+     "pct": 40,
+     "kw": "First bullet: Key step",
+     "html": "Take \\(\\varepsilon=1\\) in the definition of \\(a_n/b_n\\to r\\). Careful, \\(r\\) may be negative.<details><summary>Show answer</summary>There is \\(N\\) with \\(|a_n/b_n-r|&lt;1\\) for \\(n\\ge N\\). The triangle inequality gives \\(|a_n/b_n|&lt;|r|+1\\), so \\(|a_n|&lt;(|r|+1)|b_n|\\). The constant must contain \\(|r|\\). For \\(r=-5\\) the number \\(r+1\\) is negative and bounds nothing.</details>"
+    },
+    {
+     "pct": 55,
+     "kw": "Second bullet: Start",
+     "html": "Which series \\(\\sum b_n\\) does the first bullet rule out?<details><summary>Show answer</summary>All the absolutely convergent ones, since for those \\(\\sum a_n\\) converges too. So \\(\\sum b_n\\) must converge conditionally, for example an alternating series.</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "Second bullet: Key step",
+     "html": "Write \\(a_n=rb_n+c_n\\). What do you need from \\(c_n\\)?<details><summary>Show answer</summary>You need \\(c_n/b_n\\to0\\), so that \\(a_n/b_n\\to r\\). You also need \\(\\sum c_n\\) to diverge. Since \\(\\sum rb_n\\) converges, \\(\\sum a_n\\) then diverges by Lemma 4.5.</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Second bullet: Finish",
+     "html": "Try \\(c_n=1/n\\). How large must \\(|b_n|\\) be?<details><summary>Show answer</summary>Much larger than \\(1/n\\), while still decreasing to \\(0\\). Taking \\(b_n=(-1)^n/\\sqrt n\\) gives \\(c_n/b_n=(-1)^n/\\sqrt n\\to0\\).</details>"
+    }
+   ],
+   "key": "A limit of quotients controls sizes, not cancellation. Bound \\(|a_n|\\) by \\((|r|+1)|b_n|\\), and break a conditionally convergent series with a small divergent one.",
+   "insights": [],
+   "solution": "<b>First bullet.</b> Take \\(\\varepsilon=1\\). There is \\(N\\) such that \\(|a_n/b_n-r|&lt;1\\) for all \\(n\\ge N\\), and so \\(|a_n|&lt;(|r|+1)|b_n|\\) for \\(n\\ge N\\). Since \\(\\sum|b_n|\\) converges, so does \\(\\sum(|r|+1)|b_n|\\) (Lemma 4.5). By the comparison test (Prop 4.12), \\(\\sum|a_n|\\) converges. The finitely many terms with \\(n&lt;N\\) make no difference (Lemma 4.7).<br><b>Second bullet.</b> Let \\(b_n=\\dfrac{(-1)^n}{\\sqrt n}\\) and \\(a_n=rb_n+\\dfrac1n\\). Then \\(b_n\\ne0\\) and \\(\\dfrac{a_n}{b_n}=r+\\dfrac{(-1)^n}{\\sqrt n}\\to r\\).<br>The series \\(\\sum b_n\\) converges by the Leibniz test, because \\(1/\\sqrt n\\) decreases to \\(0\\). If \\(\\sum a_n\\) converged, then \\(\\sum(a_n-rb_n)=\\sum\\frac1n\\) would converge by Lemma 4.5. It does not (Example 4.9), so \\(\\sum a_n\\) diverges. This works for every real \\(r\\).<br><b>Source check.</b> The official solution bounds \\(|a_n|\\) by \\((r+1)|b_n|\\). That is false for negative \\(r\\), for example \\(r=-5\\). The constant should be \\(|r|+1\\).<br><b>Marks</b> · Eventual bound from the limit 2, constant valid for negative limits 1, comparison 2, conditionally convergent choice 2, limit of the quotient 1, divergence proved 2.",
+   "solutionSource": "Independent solution for A06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "A limiting quotient",
+    "Prop 4.12",
+    "Prop 4.16",
+    "Lemma 4.5"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $a_n,b_n$ be sequences of real numbers such that $b_n\\ne0$ and $a_n/b_n\\to r\\in\\mathbb R$.\n• Prove that if $\\sum b_n$ is absolutely convergent, then so is $\\sum a_n$.\n• † Give examples (for any $r$) for which $\\sum b_n$ is convergent but $\\sum a_n$ diverges.",
+    "key": "A limit of quotients controls sizes, not cancellation. Bound $|a_n|$ by $(|r|+1)|b_n|$, and break a conditionally convergent series with a small divergent one.",
+    "solution": "First bullet. Take $\\varepsilon=1$. There is $N$ such that $|a_n/b_n-r|<1$ for all $n\\ge N$, and so $|a_n|<(|r|+1)|b_n|$ for $n\\ge N$. Since $\\sum|b_n|$ converges, so does $\\sum(|r|+1)|b_n|$ (Lemma 4.5). By the comparison test (Prop 4.12), $\\sum|a_n|$ converges. The finitely many terms with $n<N$ make no difference (Lemma 4.7).\nSecond bullet. Let $b_n=\\dfrac{(-1)^n}{\\sqrt n}$ and $a_n=rb_n+\\dfrac1n$. Then $b_n\\ne0$ and $\\dfrac{a_n}{b_n}=r+\\dfrac{(-1)^n}{\\sqrt n}\\to r$.\nThe series $\\sum b_n$ converges by the Leibniz test, because $1/\\sqrt n$ decreases to $0$. If $\\sum a_n$ converged, then $\\sum(a_n-rb_n)=\\sum\\frac1n$ would converge by Lemma 4.5. It does not (Example 4.9), so $\\sum a_n$ diverges. This works for every real $r$.\nSource check. The official solution bounds $|a_n|$ by $(r+1)|b_n|$. That is false for negative $r$, for example $r=-5$. The constant should be $|r|+1$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "For large $n$, how big can $|a_n|$ be compared with $|b_n|$?\nAnswer: At most a fixed multiple. The quotients $a_n/b_n$ converge, so they are bounded. If $|a_n/b_n|\\le K$ then $|a_n|\\le K|b_n|$."
+     },
+     {
+      "pct": 20,
+      "text": "Comparison test (Prop 4.12)\nAnswer: Compare the non-negative terms $|a_n|$ with $K|b_n|$. The series $\\sum K|b_n|$ converges by Lemma 4.5, so $\\sum|a_n|$ converges. It is enough for the inequality to hold for all large $n$."
+     },
+     {
+      "pct": 40,
+      "text": "Take $\\varepsilon=1$ in the definition of $a_n/b_n\\to r$. Careful, $r$ may be negative.\nAnswer: There is $N$ with $|a_n/b_n-r|<1$ for $n\\ge N$. The triangle inequality gives $|a_n/b_n|<|r|+1$, so $|a_n|<(|r|+1)|b_n|$. The constant must contain $|r|$. For $r=-5$ the number $r+1$ is negative and bounds nothing."
+     },
+     {
+      "pct": 55,
+      "text": "Which series $\\sum b_n$ does the first bullet rule out?\nAnswer: All the absolutely convergent ones, since for those $\\sum a_n$ converges too. So $\\sum b_n$ must converge conditionally, for example an alternating series."
+     },
+     {
+      "pct": 75,
+      "text": "Write $a_n=rb_n+c_n$. What do you need from $c_n$?\nAnswer: You need $c_n/b_n\\to0$, so that $a_n/b_n\\to r$. You also need $\\sum c_n$ to diverge. Since $\\sum rb_n$ converges, $\\sum a_n$ then diverges by Lemma 4.5."
+     },
+     {
+      "pct": 90,
+      "text": "Try $c_n=1/n$. How large must $|b_n|$ be?\nAnswer: Much larger than $1/n$, while still decreasing to $0$. Taking $b_n=(-1)^n/\\sqrt n$ gives $c_n/b_n=(-1)^n/\\sqrt n\\to0$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A6TWINS",
+   "n": 2,
+   "sec": "Original",
+   "title": "Nearly equal terms",
+   "source": "Sheet 6, Q2",
+   "link": null,
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "statement": "† Give an example of sequences \\((a_n)_{n=1}^\\infty\\), \\((b_n)_{n=1}^\\infty\\) such that \\(a_n/b_n\\to1\\) as \\(n\\to\\infty\\) but \\(\\sum_na_n\\) is convergent and \\(\\sum_nb_n\\) is divergent.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Could \\(\\sum a_n\\) converge absolutely? Use Question 1.<details><summary>Show answer</summary>No. If \\(a_n/b_n\\to1\\) then \\(b_n/a_n\\to1\\) for large \\(n\\). If \\(\\sum|a_n|\\) converged, Question 1 with the roles swapped would make \\(\\sum b_n\\) converge. So \\(\\sum a_n\\) must converge conditionally.</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "Idea",
+     "html": "Start from a conditionally convergent series. Add something small whose own series diverges.<details><summary>Show answer</summary>Put \\(b_n=a_n+d_n\\) with \\(\\sum d_n\\) divergent. Then \\(\\sum b_n\\) diverges by Lemma 4.5. Since \\(b_n/a_n=1+d_n/a_n\\), you also need \\(d_n/a_n\\to0\\).</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "Key step",
+     "html": "Take \\(d_n=1/n\\). Which alternating \\(a_n\\) is much larger than \\(1/n\\)?<details><summary>Show answer</summary>One with \\(|a_n|=1/\\sqrt n\\). It decreases to \\(0\\), so the alternating series converges by the Leibniz test, and \\(|d_n/a_n|=1/\\sqrt n\\to0\\).</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "Check",
+     "html": "Is \\(b_n\\) ever zero? Look at \\(n=1\\) for both choices of sign.<details><summary>Show answer</summary>With \\(a_n=(-1)^n/\\sqrt n\\) you get \\(b_1=-1+1=0\\), so \\(a_1/b_1\\) is undefined. With \\(a_n=(-1)^{n+1}/\\sqrt n\\) you get \\(b_1=2\\). For \\(n\\ge2\\) we have \\(1/n&lt;1/\\sqrt n\\), so \\(b_n\\ne0\\).</details>"
+    }
+   ],
+   "key": "Two terms can agree to leading order and still differ by a divergent series. Without absolute convergence, “asymptotically equal” proves nothing.",
+   "insights": [],
+   "solution": "Let \\(a_n=\\dfrac{(-1)^{n+1}}{\\sqrt n}\\) and \\(b_n=a_n+\\dfrac1n\\).<br><b>Defined.</b> \\(b_1=2\\). For \\(n\\ge2\\) we have \\(\\frac1n&lt;\\frac1{\\sqrt n}=|a_n|\\), so \\(b_n\\ne0\\).<br><b>Quotient.</b> \\(\\dfrac{b_n}{a_n}=1+\\dfrac{(-1)^{n+1}}{\\sqrt n}\\to1\\), so \\(\\dfrac{a_n}{b_n}\\to1\\) by the algebra of limits.<br><b>Series.</b> \\(\\sum a_n\\) converges by the Leibniz test, since \\(1/\\sqrt n\\) decreases to \\(0\\). If \\(\\sum b_n\\) converged, then \\(\\sum(b_n-a_n)=\\sum\\frac1n\\) would converge by Lemma 4.5, which is false. So \\(\\sum b_n\\) diverges.<br><b>Source check.</b> The official example uses \\(a_n=(-1)^n/\\sqrt n\\) with the same \\(\\frac1n\\). Then \\(b_1=0\\) and \\(a_1/b_1\\) is not defined. Changing the sign, or changing \\(b_1\\), repairs it.<br><b>Another look.</b> The terms of \\(\\sum b_n\\) still alternate in sign and tend to \\(0\\). The Leibniz test does not apply because \\(|b_n|\\) is not decreasing.<br><b>Marks</b> · A valid pair 2, Leibniz test 1, quotient and non-zero terms 1, divergence 1.",
+   "solutionSource": "Independent solution for A06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Nearly equal terms",
+    "Prop 4.16",
+    "Lemma 4.5"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "† Give an example of sequences $(a_n)_{n=1}^\\infty$, $(b_n)_{n=1}^\\infty$ such that $a_n/b_n\\to1$ as $n\\to\\infty$ but $\\sum_na_n$ is convergent and $\\sum_nb_n$ is divergent.",
+    "key": "Two terms can agree to leading order and still differ by a divergent series. Without absolute convergence, “asymptotically equal” proves nothing.",
+    "solution": "Let $a_n=\\dfrac{(-1)^{n+1}}{\\sqrt n}$ and $b_n=a_n+\\dfrac1n$.\nDefined. $b_1=2$. For $n\\ge2$ we have $\\frac1n<\\frac1{\\sqrt n}=|a_n|$, so $b_n\\ne0$.\nQuotient. $\\dfrac{b_n}{a_n}=1+\\dfrac{(-1)^{n+1}}{\\sqrt n}\\to1$, so $\\dfrac{a_n}{b_n}\\to1$ by the algebra of limits.\nSeries. $\\sum a_n$ converges by the Leibniz test, since $1/\\sqrt n$ decreases to $0$. If $\\sum b_n$ converged, then $\\sum(b_n-a_n)=\\sum\\frac1n$ would converge by Lemma 4.5, which is false. So $\\sum b_n$ diverges.\nSource check. The official example uses $a_n=(-1)^n/\\sqrt n$ with the same $\\frac1n$. Then $b_1=0$ and $a_1/b_1$ is not defined. Changing the sign, or changing $b_1$, repairs it.\nAnother look. The terms of $\\sum b_n$ still alternate in sign and tend to $0$. The Leibniz test does not apply because $|b_n|$ is not decreasing.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Could $\\sum a_n$ converge absolutely? Use Question 1.\nAnswer: No. If $a_n/b_n\\to1$ then $b_n/a_n\\to1$ for large $n$. If $\\sum|a_n|$ converged, Question 1 with the roles swapped would make $\\sum b_n$ converge. So $\\sum a_n$ must converge conditionally."
+     },
+     {
+      "pct": 30,
+      "text": "Start from a conditionally convergent series. Add something small whose own series diverges.\nAnswer: Put $b_n=a_n+d_n$ with $\\sum d_n$ divergent. Then $\\sum b_n$ diverges by Lemma 4.5. Since $b_n/a_n=1+d_n/a_n$, you also need $d_n/a_n\\to0$."
+     },
+     {
+      "pct": 60,
+      "text": "Take $d_n=1/n$. Which alternating $a_n$ is much larger than $1/n$?\nAnswer: One with $|a_n|=1/\\sqrt n$. It decreases to $0$, so the alternating series converges by the Leibniz test, and $|d_n/a_n|=1/\\sqrt n\\to0$."
+     },
+     {
+      "pct": 85,
+      "text": "Is $b_n$ ever zero? Look at $n=1$ for both choices of sign.\nAnswer: With $a_n=(-1)^n/\\sqrt n$ you get $b_1=-1+1=0$, so $a_1/b_1$ is undefined. With $a_n=(-1)^{n+1}/\\sqrt n$ you get $b_1=2$. For $n\\ge2$ we have $1/n<1/\\sqrt n$, so $b_n\\ne0$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A6NEXT",
+   "n": 3,
+   "sec": "Original",
+   "title": "Ratios and a radius",
+   "source": "Sheet 6, Q3",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "Suppose that \\(a_n\\in\\mathbb C\\setminus\\{0\\}\\) \\(\\forall n\\) and \\(a_{n+1}/a_n\\to a\\in\\mathbb C\\). What is the radius of convergence of \\(\\sum_{n=1}^\\infty a_nz^n\\) ? Prove it!<br>Compute the radius of convergence of the series \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{(n!)^2z^n}{(2n)!}\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "First part: Start",
+     "html": "Fix \\(z\\). Which sequence are you testing?<details><summary>Show answer</summary>The sequence \\(u_n=a_nz^n\\), for one fixed \\(z\\) at a time. At \\(z=0\\) every term is \\(0\\) and the series converges, so take \\(z\\ne0\\). Then \\(u_n\\ne0\\).</details>"
+    },
+    {
+     "pct": 20,
+     "kw": "First part: Theorem",
+     "html": "Ratio test (Prop 4.19)<details><summary>Show answer</summary>It applies because \\(u_n\\ne0\\). Here \\(|u_{n+1}/u_n|=|a_{n+1}/a_n|\\,|z|\\to|a||z|\\). The series converges absolutely if \\(|a||z|&lt;1\\) and diverges if \\(|a||z|&gt;1\\).</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "First part: Key step",
+     "html": "Turn those inequalities into statements about \\(|z|\\). Which value of \\(a\\) needs its own line?<details><summary>Show answer</summary>If \\(a\\ne0\\), the threshold is \\(|z|=1/|a|\\). If \\(a=0\\) you cannot divide. Then the limit is \\(0&lt;1\\) for every \\(z\\), so the series converges everywhere and \\(R=\\infty\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "First part: Finish",
+     "html": "Compare with the definition of \\(R\\) as a supremum. Does the case \\(|z|=1/|a|\\) matter?<details><summary>Show answer</summary>By Def 4.26, \\(R\\) is the supremum of \\(|z|\\) over the points of convergence. Convergence for all \\(|z|&lt;1/|a|\\) gives \\(R\\ge1/|a|\\). Divergence for all \\(|z|&gt;1/|a|\\) gives \\(R\\le1/|a|\\). The supremum is the same whatever happens on the circle.</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "Series: Key step",
+     "html": "Which factors of \\(((n+1)!)^2/(2n+2)!\\) are new?<details><summary>Show answer</summary>The top gains \\((n+1)^2\\) and the bottom gains \\((2n+1)(2n+2)\\). So \\(\\dfrac{a_{n+1}}{a_n}=\\dfrac{(n+1)^2}{(2n+1)(2n+2)}=\\dfrac{n+1}{2(2n+1)}\\to\\dfrac14\\), and \\(R=4\\).</details>"
+    }
+   ],
+   "key": "Fix \\(z\\), apply the ratio test to \\(a_nz^n\\), and read off where \\(|a||z|\\) crosses \\(1\\). The limit \\(a=0\\) never crosses it.",
+   "insights": [],
+   "solution": "<b>Answer.</b> \\(R=1/|a|\\) if \\(a\\ne0\\), and \\(R=\\infty\\) if \\(a=0\\).<br><b>Proof.</b> The series converges at \\(z=0\\). Fix \\(z\\ne0\\) and let \\(u_n=a_nz^n\\), which is never \\(0\\). Then\\[\\left|\\frac{u_{n+1}}{u_n}\\right|=\\left|\\frac{a_{n+1}}{a_n}\\right||z|\\to|a||z|.\\]By the ratio test (Prop 4.19) the series converges absolutely if \\(|a||z|&lt;1\\) and diverges if \\(|a||z|&gt;1\\).<br>If \\(a=0\\), then \\(|a||z|=0&lt;1\\) for every \\(z\\). The series converges for all \\(z\\in\\mathbb C\\), so \\(R=\\infty\\).<br>If \\(a\\ne0\\), the series converges for \\(|z|&lt;1/|a|\\) and diverges for \\(|z|&gt;1/|a|\\). So \\(1/|a|\\) is the supremum of \\(|z|\\) over the points of convergence, which is \\(R\\) by Def 4.26.<br><b>The series.</b> With \\(a_n=\\dfrac{(n!)^2}{(2n)!}\\ne0\\),\\[\\frac{a_{n+1}}{a_n}=\\frac{(n+1)^2}{(2n+1)(2n+2)}=\\frac{n+1}{2(2n+1)}\\to\\frac14,\\]so \\(R=4\\).<br><b>Source check.</b> The official solution gives only \\(R=1/|a|\\) and does not treat \\(a=0\\), which the question allows.<br><b>Marks</b> · Fixing a point and non-zero terms 1, limit of the ratios 2, both conclusions of the ratio test 2, supremum argument 2, the zero limit 1, the series 2.",
+   "solutionSource": "Independent solution for A06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Ratios and a radius",
+    "Prop 4.19",
+    "Def 4.26",
+    "Prop 4.28"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Suppose that $a_n\\in\\mathbb C\\setminus\\{0\\}$ $\\forall n$ and $a_{n+1}/a_n\\to a\\in\\mathbb C$. What is the radius of convergence of $\\sum_{n=1}^\\infty a_nz^n$ ? Prove it!\nCompute the radius of convergence of the series $\\displaystyle\\sum_{n=1}^\\infty\\frac{(n!)^2z^n}{(2n)!}$.",
+    "key": "Fix $z$, apply the ratio test to $a_nz^n$, and read off where $|a||z|$ crosses $1$. The limit $a=0$ never crosses it.",
+    "solution": "Answer. $R=1/|a|$ if $a\\ne0$, and $R=\\infty$ if $a=0$.\nProof. The series converges at $z=0$. Fix $z\\ne0$ and let $u_n=a_nz^n$, which is never $0$. Then$$\\left|\\frac{u_{n+1}}{u_n}\\right|=\\left|\\frac{a_{n+1}}{a_n}\\right||z|\\to|a||z|.$$By the ratio test (Prop 4.19) the series converges absolutely if $|a||z|<1$ and diverges if $|a||z|>1$.\nIf $a=0$, then $|a||z|=0<1$ for every $z$. The series converges for all $z\\in\\mathbb C$, so $R=\\infty$.\nIf $a\\ne0$, the series converges for $|z|<1/|a|$ and diverges for $|z|>1/|a|$. So $1/|a|$ is the supremum of $|z|$ over the points of convergence, which is $R$ by Def 4.26.\nThe series. With $a_n=\\dfrac{(n!)^2}{(2n)!}\\ne0$,$$\\frac{a_{n+1}}{a_n}=\\frac{(n+1)^2}{(2n+1)(2n+2)}=\\frac{n+1}{2(2n+1)}\\to\\frac14,$$so $R=4$.\nSource check. The official solution gives only $R=1/|a|$ and does not treat $a=0$, which the question allows.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Fix $z$. Which sequence are you testing?\nAnswer: The sequence $u_n=a_nz^n$, for one fixed $z$ at a time. At $z=0$ every term is $0$ and the series converges, so take $z\\ne0$. Then $u_n\\ne0$."
+     },
+     {
+      "pct": 20,
+      "text": "Ratio test (Prop 4.19)\nAnswer: It applies because $u_n\\ne0$. Here $|u_{n+1}/u_n|=|a_{n+1}/a_n|\\,|z|\\to|a||z|$. The series converges absolutely if $|a||z|<1$ and diverges if $|a||z|>1$."
+     },
+     {
+      "pct": 45,
+      "text": "Turn those inequalities into statements about $|z|$. Which value of $a$ needs its own line?\nAnswer: If $a\\ne0$, the threshold is $|z|=1/|a|$. If $a=0$ you cannot divide. Then the limit is $0<1$ for every $z$, so the series converges everywhere and $R=\\infty$."
+     },
+     {
+      "pct": 65,
+      "text": "Compare with the definition of $R$ as a supremum. Does the case $|z|=1/|a|$ matter?\nAnswer: By Def 4.26, $R$ is the supremum of $|z|$ over the points of convergence. Convergence for all $|z|<1/|a|$ gives $R\\ge1/|a|$. Divergence for all $|z|>1/|a|$ gives $R\\le1/|a|$. The supremum is the same whatever happens on the circle."
+     },
+     {
+      "pct": 85,
+      "text": "Which factors of $((n+1)!)^2/(2n+2)!$ are new?\nAnswer: The top gains $(n+1)^2$ and the bottom gains $(2n+1)(2n+2)$. So $\\dfrac{a_{n+1}}{a_n}=\\dfrac{(n+1)^2}{(2n+1)(2n+2)}=\\dfrac{n+1}{2(2n+1)}\\to\\dfrac14$, and $R=4$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A6RADII",
+   "n": 4,
+   "sec": "Original",
+   "title": "Four radii",
+   "source": "Sheet 6, Q4",
+   "link": null,
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "statement": "Determine the radius of convergence of the following power series.<br>(i) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{z^n}{3^n+5^n}\\), \\(\\qquad\\) (ii) \\(\\displaystyle1-\\frac{z^2}2+\\frac{z^4}{4!}-\\frac{z^6}{6!}+...\\),<br>(iii) \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{n!}{1.3.5..(2n+1)}z^n\\), \\(\\qquad\\) (iv) \\(\\displaystyle\\sum_{n=1}^\\infty(n!)^{1/n}z^n\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "All parts: Start",
+     "html": "In which parts is the coefficient of every power of \\(z\\) non-zero?<details><summary>Show answer</summary>In (i), (iii) and (iv). In (ii) the odd powers are missing, so test its non-zero terms directly.</details>"
+    },
+    {
+     "pct": 20,
+     "kw": "(i), (iii) Theorem",
+     "html": "Power series ratio test (Prop 4.28)<details><summary>Show answer</summary>All coefficients are non-zero. If \\(|a_{n+1}/a_n|\\to L\\ne0\\) then \\(R=1/L\\). In (i) the ratio is \\(\\frac{3^n+5^n}{3^{n+1}+5^{n+1}}\\). In (iii) most factors cancel.</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "(i) Key step",
+     "html": "Which of \\(3^n\\) and \\(5^n\\) matters for large \\(n\\)? Divide by it.<details><summary>Show answer</summary>\\(\\dfrac{3^n+5^n}{3^{n+1}+5^{n+1}}=\\dfrac{(3/5)^n+1}{3(3/5)^n+5}\\to\\dfrac15\\), because \\((3/5)^n\\to0\\). So \\(R=5\\).</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "(ii) Theorem",
+     "html": "Ratio test (Prop 4.19), applied to the terms<details><summary>Show answer</summary>For \\(z\\ne0\\) put \\(u_n=(-1)^n\\dfrac{z^{2n}}{(2n)!}\\), which is never \\(0\\). Then \\(\\left|\\dfrac{u_{n+1}}{u_n}\\right|=\\dfrac{|z|^2}{(2n+1)(2n+2)}\\to0\\) for every fixed \\(z\\). So \\(R=\\infty\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(iii) Key step",
+     "html": "What new factor does the denominator gain when \\(n\\) becomes \\(n+1\\)?<details><summary>Show answer</summary>The factor \\(2(n+1)+1=2n+3\\). The numerator gains \\(n+1\\). So the ratio is \\(\\dfrac{n+1}{2n+3}\\to\\dfrac12\\) and \\(R=2\\).</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "(iv) Theorem",
+     "html": "Root test (Prop 4.21)<details><summary>Show answer</summary>Apply it to \\(u_n=(n!)^{1/n}z^n\\). Then \\(|u_n|^{1/n}=(n!)^{1/n^2}|z|\\), so everything depends on the limit of \\((n!)^{1/n^2}\\).</details>"
+    },
+    {
+     "pct": 92,
+     "kw": "(iv) Key step",
+     "html": "Trap \\(n!\\) between \\(1\\) and a power of \\(n\\). Remember Sheet 5, Question 2.<details><summary>Show answer</summary>\\(1\\le n!\\le n^n\\) gives \\(1\\le(n!)^{1/n^2}\\le n^{1/n}\\to1\\). By the sandwich rule \\(|u_n|^{1/n}\\to|z|\\), so \\(R=1\\).</details>"
+    }
+   ],
+   "key": "Use ratios when factorials cancel, roots when the coefficient is itself a root, and test the terms rather than the coefficients when powers are missing.",
+   "insights": [],
+   "solution": "<b>(i)</b> The coefficients are non-zero and\\[\\frac{3^n+5^n}{3^{n+1}+5^{n+1}}=\\frac{(3/5)^n+1}{3(3/5)^n+5}\\to\\frac15.\\]By Prop 4.28, \\(R=5\\).<br><b>(ii)</b> For \\(z\\ne0\\) the terms \\(u_n=(-1)^n\\dfrac{z^{2n}}{(2n)!}\\) satisfy \\(\\left|\\dfrac{u_{n+1}}{u_n}\\right|=\\dfrac{|z|^2}{(2n+1)(2n+2)}\\to0\\). By the ratio test the series converges for every \\(z\\), so \\(R=\\infty\\).<br><b>(iii)</b> Going from \\(n\\) to \\(n+1\\) multiplies \\(n!\\) by \\(n+1\\) and the denominator by \\(2n+3\\). The ratio is \\(\\dfrac{n+1}{2n+3}\\to\\dfrac12\\), so \\(R=2\\).<br><b>(iv)</b> Since \\(1\\le n!\\le n^n\\), we have \\(1\\le(n!)^{1/n^2}\\le n^{1/n}\\to1\\) (Sheet 5, Question 2). So \\(\\bigl|(n!)^{1/n}z^n\\bigr|^{1/n}=(n!)^{1/n^2}|z|\\to|z|\\). By the root test the series converges for \\(|z|&lt;1\\) and diverges for \\(|z|&gt;1\\). Hence \\(R=1\\).<br><b>Source check.</b> The ratio printed in the official answer to (ii) has a minus sign. The ratio test uses absolute values, so the sign should not be there. The answer \\(R=\\infty\\) is right.<br><b>Marks</b> · Part (i) 3, part (ii) 3, part (iii) 3, part (iv) 3.",
+   "solutionSource": "Independent solution for A06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Four radii",
+    "Prop 4.28",
+    "Prop 4.19",
+    "Prop 4.21"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Determine the radius of convergence of the following power series.\n(i) $\\displaystyle\\sum_{n=1}^\\infty\\frac{z^n}{3^n+5^n}$, $\\qquad$ (ii) $\\displaystyle1-\\frac{z^2}2+\\frac{z^4}{4!}-\\frac{z^6}{6!}+...$,\n(iii) $\\displaystyle\\sum_{n=1}^\\infty\\frac{n!}{1.3.5..(2n+1)}z^n$, $\\qquad$ (iv) $\\displaystyle\\sum_{n=1}^\\infty(n!)^{1/n}z^n$.",
+    "key": "Use ratios when factorials cancel, roots when the coefficient is itself a root, and test the terms rather than the coefficients when powers are missing.",
+    "solution": "(i) The coefficients are non-zero and$$\\frac{3^n+5^n}{3^{n+1}+5^{n+1}}=\\frac{(3/5)^n+1}{3(3/5)^n+5}\\to\\frac15.$$By Prop 4.28, $R=5$.\n(ii) For $z\\ne0$ the terms $u_n=(-1)^n\\dfrac{z^{2n}}{(2n)!}$ satisfy $\\left|\\dfrac{u_{n+1}}{u_n}\\right|=\\dfrac{|z|^2}{(2n+1)(2n+2)}\\to0$. By the ratio test the series converges for every $z$, so $R=\\infty$.\n(iii) Going from $n$ to $n+1$ multiplies $n!$ by $n+1$ and the denominator by $2n+3$. The ratio is $\\dfrac{n+1}{2n+3}\\to\\dfrac12$, so $R=2$.\n(iv) Since $1\\le n!\\le n^n$, we have $1\\le(n!)^{1/n^2}\\le n^{1/n}\\to1$ (Sheet 5, Question 2). So $\\bigl|(n!)^{1/n}z^n\\bigr|^{1/n}=(n!)^{1/n^2}|z|\\to|z|$. By the root test the series converges for $|z|<1$ and diverges for $|z|>1$. Hence $R=1$.\nSource check. The ratio printed in the official answer to (ii) has a minus sign. The ratio test uses absolute values, so the sign should not be there. The answer $R=\\infty$ is right.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "In which parts is the coefficient of every power of $z$ non-zero?\nAnswer: In (i), (iii) and (iv). In (ii) the odd powers are missing, so test its non-zero terms directly."
+     },
+     {
+      "pct": 20,
+      "text": "Power series ratio test (Prop 4.28)\nAnswer: All coefficients are non-zero. If $|a_{n+1}/a_n|\\to L\\ne0$ then $R=1/L$. In (i) the ratio is $\\frac{3^n+5^n}{3^{n+1}+5^{n+1}}$. In (iii) most factors cancel."
+     },
+     {
+      "pct": 35,
+      "text": "Which of $3^n$ and $5^n$ matters for large $n$? Divide by it.\nAnswer: $\\dfrac{3^n+5^n}{3^{n+1}+5^{n+1}}=\\dfrac{(3/5)^n+1}{3(3/5)^n+5}\\to\\dfrac15$, because $(3/5)^n\\to0$. So $R=5$."
+     },
+     {
+      "pct": 50,
+      "text": "Ratio test (Prop 4.19), applied to the terms\nAnswer: For $z\\ne0$ put $u_n=(-1)^n\\dfrac{z^{2n}}{(2n)!}$, which is never $0$. Then $\\left|\\dfrac{u_{n+1}}{u_n}\\right|=\\dfrac{|z|^2}{(2n+1)(2n+2)}\\to0$ for every fixed $z$. So $R=\\infty$."
+     },
+     {
+      "pct": 65,
+      "text": "What new factor does the denominator gain when $n$ becomes $n+1$?\nAnswer: The factor $2(n+1)+1=2n+3$. The numerator gains $n+1$. So the ratio is $\\dfrac{n+1}{2n+3}\\to\\dfrac12$ and $R=2$."
+     },
+     {
+      "pct": 80,
+      "text": "Root test (Prop 4.21)\nAnswer: Apply it to $u_n=(n!)^{1/n}z^n$. Then $|u_n|^{1/n}=(n!)^{1/n^2}|z|$, so everything depends on the limit of $(n!)^{1/n^2}$."
+     },
+     {
+      "pct": 92,
+      "text": "Trap $n!$ between $1$ and a power of $n$. Remember Sheet 5, Question 2.\nAnswer: $1\\le n!\\le n^n$ gives $1\\le(n!)^{1/n^2}\\le n^{1/n}\\to1$. By the sandwich rule $|u_n|^{1/n}\\to|z|$, so $R=1$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A6BOUNDS",
+   "n": 5,
+   "sec": "Original",
+   "title": "Bounds for the coefficients",
+   "source": "Sheet 6, Q5",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "What are the possible values of the radius of convergence of a series \\(\\sum_{n=1}^\\infty a_nz^n\\) with \\(en^{-\\pi}&lt;|a_n|&lt;\\pi n^e\\) \\(\\forall n\\) ?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Must \\(a_{n+1}/a_n\\) converge? Try to build a sequence inside the bounds for which it does not.<details><summary>Show answer</summary>No. For \\(n\\ge2\\) the bounds leave plenty of room. Let \\(a_n=3\\) for odd \\(n\\) and \\(a_n=4\\) for even \\(n\\). The ratios alternate between \\(4/3\\) and \\(3/4\\). So Prop 4.28 is not available.</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "Theorem",
+     "html": "Root test (Prop 4.21)<details><summary>Show answer</summary>Apply it to \\(a_nz^n\\) for a fixed \\(z\\). It needs the limit of \\(|a_nz^n|^{1/n}=|a_n|^{1/n}|z|\\). Unlike a ratio, \\(|a_n|^{1/n}\\) can be trapped using bounds on \\(|a_n|\\) alone.</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "Key step",
+     "html": "Take \\(n\\)th roots of all three expressions. What does \\(n^{1/n}\\) do?<details><summary>Show answer</summary>\\(e^{1/n}\\bigl(n^{1/n}\\bigr)^{-\\pi}&lt;|a_n|^{1/n}&lt;\\pi^{1/n}\\bigl(n^{1/n}\\bigr)^e\\). Here \\(c^{1/n}\\to1\\) for each constant \\(c&gt;0\\), and \\(n^{1/n}\\to1\\). Since \\(1\\le\\bigl(n^{1/n}\\bigr)^e\\le\\bigl(n^{1/n}\\bigr)^\\pi\\le\\bigl(n^{1/n}\\bigr)^4\\to1\\), both outer expressions tend to \\(1\\). So \\(|a_n|^{1/n}\\to1\\).</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "Finish",
+     "html": "“Possible values” asks for two things. Nothing else can happen, and this does happen.<details><summary>Show answer</summary>The root test gives convergence for \\(|z|&lt;1\\) and divergence for \\(|z|&gt;1\\), so \\(R=1\\) always. The value occurs because such sequences exist. For example \\(a_n=3\\) works: at \\(n=1\\) we have \\(e&lt;3&lt;\\pi\\), and for \\(n\\ge2\\) the bounds are weaker still.</details>"
+    }
+   ],
+   "key": "Polynomial bounds, above and below, vanish after taking \\(n\\)th roots. The radius cannot see them.",
+   "insights": [],
+   "solution": "<b>The only possible value is \\(R=1\\).</b><br>Fix \\(z\\in\\mathbb C\\). Taking \\(n\\)th roots of the bounds gives\\[e^{1/n}\\bigl(n^{1/n}\\bigr)^{-\\pi}|z|\\le|a_nz^n|^{1/n}\\le\\pi^{1/n}\\bigl(n^{1/n}\\bigr)^e|z|.\\]We know that \\(e^{1/n}\\to1\\), \\(\\pi^{1/n}\\to1\\) and \\(n^{1/n}\\to1\\) (Sheet 5, Question 2). Also \\(1\\le\\bigl(n^{1/n}\\bigr)^e\\le\\bigl(n^{1/n}\\bigr)^\\pi\\le\\bigl(n^{1/n}\\bigr)^4\\to1\\). So both outer expressions tend to \\(|z|\\), and by the sandwich rule \\(|a_nz^n|^{1/n}\\to|z|\\).<br>By the root test (Prop 4.21) the series converges absolutely for \\(|z|&lt;1\\) and diverges for \\(|z|&gt;1\\). Hence \\(R=1\\).<br>The value is attained. The constant sequence \\(a_n=3\\) satisfies the bounds, since \\(e&lt;3&lt;\\pi\\) at \\(n=1\\), while \\(en^{-\\pi}&lt;e\\) and \\(\\pi n^e&gt;\\pi\\) for \\(n\\ge2\\).<br><b>Without the root test.</b> For \\(|z|&lt;1\\) compare with \\(\\sum\\pi n^e|z|^n\\), which converges by the ratio test. For \\(|z|&gt;1\\) the terms satisfy \\(|a_nz^n|&gt;en^{-\\pi}|z|^n\\to\\infty\\), so the series diverges.<br><b>Source check.</b> The official alternative argument prints the bounds as \\(en^{-\\pi/n}|z|\\) and \\(\\pi n^{e/n}|z|\\). The constants need \\(n\\)th roots as well. As printed, the outer limits are \\(e|z|\\) and \\(\\pi|z|\\), and the sandwich fails.<br><b>Marks</b> · Avoiding the ratio of coefficients 1, roots of both bounds 2, limits of both bounds 2, both conclusions 2, an example showing that the value occurs 1.",
+   "solutionSource": "Independent solution for A06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Coefficient bounds",
+    "Prop 4.21",
+    "Def 4.26",
+    "Prop 4.12"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "What are the possible values of the radius of convergence of a series $\\sum_{n=1}^\\infty a_nz^n$ with $en^{-\\pi}<|a_n|<\\pi n^e$ $\\forall n$ ?",
+    "key": "Polynomial bounds, above and below, vanish after taking $n$th roots. The radius cannot see them.",
+    "solution": "The only possible value is $R=1$.\nFix $z\\in\\mathbb C$. Taking $n$th roots of the bounds gives$$e^{1/n}\\bigl(n^{1/n}\\bigr)^{-\\pi}|z|\\le|a_nz^n|^{1/n}\\le\\pi^{1/n}\\bigl(n^{1/n}\\bigr)^e|z|.$$We know that $e^{1/n}\\to1$, $\\pi^{1/n}\\to1$ and $n^{1/n}\\to1$ (Sheet 5, Question 2). Also $1\\le\\bigl(n^{1/n}\\bigr)^e\\le\\bigl(n^{1/n}\\bigr)^\\pi\\le\\bigl(n^{1/n}\\bigr)^4\\to1$. So both outer expressions tend to $|z|$, and by the sandwich rule $|a_nz^n|^{1/n}\\to|z|$.\nBy the root test (Prop 4.21) the series converges absolutely for $|z|<1$ and diverges for $|z|>1$. Hence $R=1$.\nThe value is attained. The constant sequence $a_n=3$ satisfies the bounds, since $e<3<\\pi$ at $n=1$, while $en^{-\\pi}<e$ and $\\pi n^e>\\pi$ for $n\\ge2$.\nWithout the root test. For $|z|<1$ compare with $\\sum\\pi n^e|z|^n$, which converges by the ratio test. For $|z|>1$ the terms satisfy $|a_nz^n|>en^{-\\pi}|z|^n\\to\\infty$, so the series diverges.\nSource check. The official alternative argument prints the bounds as $en^{-\\pi/n}|z|$ and $\\pi n^{e/n}|z|$. The constants need $n$th roots as well. As printed, the outer limits are $e|z|$ and $\\pi|z|$, and the sandwich fails.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Must $a_{n+1}/a_n$ converge? Try to build a sequence inside the bounds for which it does not.\nAnswer: No. For $n\\ge2$ the bounds leave plenty of room. Let $a_n=3$ for odd $n$ and $a_n=4$ for even $n$. The ratios alternate between $4/3$ and $3/4$. So Prop 4.28 is not available."
+     },
+     {
+      "pct": 25,
+      "text": "Root test (Prop 4.21)\nAnswer: Apply it to $a_nz^n$ for a fixed $z$. It needs the limit of $|a_nz^n|^{1/n}=|a_n|^{1/n}|z|$. Unlike a ratio, $|a_n|^{1/n}$ can be trapped using bounds on $|a_n|$ alone."
+     },
+     {
+      "pct": 50,
+      "text": "Take $n$th roots of all three expressions. What does $n^{1/n}$ do?\nAnswer: $e^{1/n}\\bigl(n^{1/n}\\bigr)^{-\\pi}<|a_n|^{1/n}<\\pi^{1/n}\\bigl(n^{1/n}\\bigr)^e$. Here $c^{1/n}\\to1$ for each constant $c>0$, and $n^{1/n}\\to1$. Since $1\\le\\bigl(n^{1/n}\\bigr)^e\\le\\bigl(n^{1/n}\\bigr)^\\pi\\le\\bigl(n^{1/n}\\bigr)^4\\to1$, both outer expressions tend to $1$. So $|a_n|^{1/n}\\to1$."
+     },
+     {
+      "pct": 75,
+      "text": "“Possible values” asks for two things. Nothing else can happen, and this does happen.\nAnswer: The root test gives convergence for $|z|<1$ and divergence for $|z|>1$, so $R=1$ always. The value occurs because such sequences exist. For example $a_n=3$ works: at $n=1$ we have $e<3<\\pi$, and for $n\\ge2$ the bounds are weaker still."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A6LIE",
+   "n": 6,
+   "sec": "Original",
+   "title": "A finite function",
+   "source": "Sheet 6, Q6",
+   "link": null,
+   "D": 2,
+   "points": 2,
+   "required": false,
+   "statement": "The great Professor Martin Lietype is not very good with complex numbers, but an ace with reals. He notices that the infinite series \\(1-x^2+x^4-x^6+\\ldots=\\sum_{n=0}^\\infty(-1)^nx^{2n}\\) converges to the function\\[f:\\mathbb R\\to\\mathbb R,\\qquad f(x)=\\frac1{1+x^2}\\,,\\]which is finite \\(\\forall x\\in\\mathbb R\\). He concludes the series converges \\(\\forall x\\in\\mathbb R\\). Is he right? If not, can you help him? Would it help if he was better with complex numbers?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Is he right: Start",
+     "html": "Try \\(x=1\\) and \\(x=2\\).<details><summary>Show answer</summary>At \\(x=1\\) the partial sums are \\(1,0,1,0,\\ldots\\), which have no limit. At \\(x=2\\) the terms are \\(1,-4,16,\\ldots\\), which do not tend to \\(0\\). The series diverges at both points, so he is wrong.</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "Help him: Key step",
+     "html": "Find a closed form for the partial sums.<details><summary>Show answer</summary>They are geometric with ratio \\(-x^2\\ne1\\). So \\(\\displaystyle\\sum_{n=0}^N(-x^2)^n=\\frac{1-(-x^2)^{N+1}}{1+x^2}\\) for every real \\(x\\).</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "Help him: Finish",
+     "html": "When does the extra term die? What do the terms of the series do otherwise?<details><summary>Show answer</summary>If \\(|x|&lt;1\\) then \\((-x^2)^{N+1}\\to0\\) and the sum is \\(f(x)\\). If \\(|x|\\ge1\\) then the terms have size \\(|x|^{2n}\\ge1\\). They do not tend to \\(0\\), so the series diverges by Prop 4.8. A formula that makes sense at \\(x\\) does not make the series converge at \\(x\\).</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "Complex numbers: Idea",
+     "html": "Where is \\(1+z^2=0\\)? How far are those points from \\(0\\)?<details><summary>Show answer</summary>At \\(z=\\pm i\\), at distance \\(1\\). At \\(z=i\\) every term \\((-1)^ni^{2n}\\) equals \\(1\\), so the series diverges there. By Prop 4.27 the radius is at most \\(1\\), and so the series must also fail for real \\(|x|&gt;1\\).</details>"
+    }
+   ],
+   "key": "The closed form agrees with the series only where the series converges. The obstruction at \\(\\pm i\\) is invisible on the real line.",
+   "insights": [],
+   "solution": "<b>He is wrong.</b> For every real \\(x\\),\\[\\sum_{n=0}^N(-1)^nx^{2n}=\\frac{1-(-x^2)^{N+1}}{1+x^2}.\\]If \\(|x|&lt;1\\) then \\((-x^2)^{N+1}\\to0\\), and the series converges to \\(f(x)\\). If \\(|x|\\ge1\\) then \\(|(-1)^nx^{2n}|\\ge1\\), so the terms do not tend to \\(0\\) and the series diverges (Prop 4.8). The series equals \\(f(x)\\) exactly when \\(|x|&lt;1\\). The formula \\(1/(1+x^2)\\) makes sense elsewhere, but it is then no longer the sum of the series.<br><b>Complex numbers explain it.</b> The power series \\(\\sum(-1)^nz^{2n}\\) has sum \\(1/(1+z^2)\\) for \\(|z|&lt;1\\). This has no value at \\(z=\\pm i\\), where \\(1+z^2=0\\). At \\(z=i\\) every term of the series is \\((-1)^n(i^2)^n=1\\), so it diverges there. By Prop 4.27, \\(R\\le|i|=1\\). Convergence at a real \\(x\\) with \\(|x|&gt;1\\) would force convergence at \\(i\\) (Prop 4.25), so the trouble at \\(\\pm i\\) limits the series on the real line too.<br><b>Marks</b> · A clear counterexample 1, partial sums 1, convergence for small inputs 1, divergence elsewhere 1, the points where the formula fails 1, the link to the radius 1.",
+   "solutionSource": "Independent solution for A06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "A finite function",
+    "Ex 4.6",
+    "Prop 4.8",
+    "Prop 4.27"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "The great Professor Martin Lietype is not very good with complex numbers, but an ace with reals. He notices that the infinite series $1-x^2+x^4-x^6+\\ldots=\\sum_{n=0}^\\infty(-1)^nx^{2n}$ converges to the function$$f:\\mathbb R\\to\\mathbb R,\\qquad f(x)=\\frac1{1+x^2}\\,,$$which is finite $\\forall x\\in\\mathbb R$. He concludes the series converges $\\forall x\\in\\mathbb R$. Is he right? If not, can you help him? Would it help if he was better with complex numbers?",
+    "key": "The closed form agrees with the series only where the series converges. The obstruction at $\\pm i$ is invisible on the real line.",
+    "solution": "He is wrong. For every real $x$,$$\\sum_{n=0}^N(-1)^nx^{2n}=\\frac{1-(-x^2)^{N+1}}{1+x^2}.$$If $|x|<1$ then $(-x^2)^{N+1}\\to0$, and the series converges to $f(x)$. If $|x|\\ge1$ then $|(-1)^nx^{2n}|\\ge1$, so the terms do not tend to $0$ and the series diverges (Prop 4.8). The series equals $f(x)$ exactly when $|x|<1$. The formula $1/(1+x^2)$ makes sense elsewhere, but it is then no longer the sum of the series.\nComplex numbers explain it. The power series $\\sum(-1)^nz^{2n}$ has sum $1/(1+z^2)$ for $|z|<1$. This has no value at $z=\\pm i$, where $1+z^2=0$. At $z=i$ every term of the series is $(-1)^n(i^2)^n=1$, so it diverges there. By Prop 4.27, $R\\le|i|=1$. Convergence at a real $x$ with $|x|>1$ would force convergence at $i$ (Prop 4.25), so the trouble at $\\pm i$ limits the series on the real line too.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Try $x=1$ and $x=2$.\nAnswer: At $x=1$ the partial sums are $1,0,1,0,\\ldots$, which have no limit. At $x=2$ the terms are $1,-4,16,\\ldots$, which do not tend to $0$. The series diverges at both points, so he is wrong."
+     },
+     {
+      "pct": 30,
+      "text": "Find a closed form for the partial sums.\nAnswer: They are geometric with ratio $-x^2\\ne1$. So $\\displaystyle\\sum_{n=0}^N(-x^2)^n=\\frac{1-(-x^2)^{N+1}}{1+x^2}$ for every real $x$."
+     },
+     {
+      "pct": 60,
+      "text": "When does the extra term die? What do the terms of the series do otherwise?\nAnswer: If $|x|<1$ then $(-x^2)^{N+1}\\to0$ and the sum is $f(x)$. If $|x|\\ge1$ then the terms have size $|x|^{2n}\\ge1$. They do not tend to $0$, so the series diverges by Prop 4.8. A formula that makes sense at $x$ does not make the series converge at $x$."
+     },
+     {
+      "pct": 85,
+      "text": "Where is $1+z^2=0$? How far are those points from $0$?\nAnswer: At $z=\\pm i$, at distance $1$. At $z=i$ every term $(-1)^ni^{2n}$ equals $1$, so the series diverges there. By Prop 4.27 the radius is at most $1$, and so the series must also fail for real $|x|>1$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A6SHIFT",
+   "n": 7,
+   "sec": "Original",
+   "title": "A shifting sum",
+   "source": "Sheet 6, Q7",
+   "link": null,
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "statement": "Show the following sequence \\((a_n)\\) is convergent:\\[a_n:=\\frac1{n+1}+\\frac1{n+2}+\\ldots+\\frac1{n+n}.\\]",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Compute \\(a_1\\), \\(a_2\\) and \\(a_3\\). What do you suspect?<details><summary>Show answer</summary>\\(a_1=\\frac12\\), \\(a_2=\\frac13+\\frac14=\\frac7{12}\\) and \\(a_3=\\frac14+\\frac15+\\frac16=\\frac{37}{60}\\). The sequence seems to increase, and to stay below \\(1\\).</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "Theorem",
+     "html": "Increasing and bounded above (Prop 2.26)<details><summary>Show answer</summary>If \\((a_n)\\) is increasing and bounded above, it converges. So there are two things to prove, and you never need to know the limit.</details>"
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "From \\(a_n\\) to \\(a_{n+1}\\), which terms are gained and which is lost?<details><summary>Show answer</summary>Gained: \\(\\frac1{2n+1}\\) and \\(\\frac1{2n+2}\\). Lost: \\(\\frac1{n+1}=\\frac2{2n+2}\\). So \\(a_{n+1}-a_n=\\frac1{2n+1}-\\frac1{2n+2}&gt;0\\).</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "Finish",
+     "html": "How many terms does \\(a_n\\) have? How big is the largest?<details><summary>Show answer</summary>There are \\(n\\) terms and the largest is \\(\\frac1{n+1}\\). So \\(a_n\\le\\frac n{n+1}&lt;1\\) for every \\(n\\).</details>"
+    }
+   ],
+   "key": "The number of terms changes with \\(n\\), so do not take limits term by term. Compare consecutive sums instead.",
+   "insights": [],
+   "solution": "<b>Increasing.</b> Passing from \\(a_n\\) to \\(a_{n+1}\\) removes \\(\\frac1{n+1}\\) and adds \\(\\frac1{2n+1}+\\frac1{2n+2}\\). So\\[a_{n+1}-a_n=\\frac1{2n+1}+\\frac1{2n+2}-\\frac1{n+1}=\\frac1{2n+1}-\\frac1{2n+2}=\\frac1{(2n+1)(2n+2)}&gt;0.\\]<b>Bounded above.</b> Each of the \\(n\\) terms is at most \\(\\frac1{n+1}\\), so \\(a_n\\le\\frac n{n+1}&lt;1\\).<br>An increasing sequence that is bounded above converges (Prop 2.26), so \\((a_n)\\) converges.<br><b>A common wrong argument.</b> Each term tends to \\(0\\), but the number of terms grows, so this does not show that \\(a_n\\to0\\). In fact \\(a_n\\ge a_1=\\frac12\\).<br><b>Marks</b> · Difference of consecutive terms 2, increasing 1, upper bound 2, conclusion with the theorem named 1.",
+   "solutionSource": "Independent solution for A06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "A shifting sum",
+    "Prop 2.26"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Show the following sequence $(a_n)$ is convergent:$$a_n:=\\frac1{n+1}+\\frac1{n+2}+\\ldots+\\frac1{n+n}.$$",
+    "key": "The number of terms changes with $n$, so do not take limits term by term. Compare consecutive sums instead.",
+    "solution": "Increasing. Passing from $a_n$ to $a_{n+1}$ removes $\\frac1{n+1}$ and adds $\\frac1{2n+1}+\\frac1{2n+2}$. So$$a_{n+1}-a_n=\\frac1{2n+1}+\\frac1{2n+2}-\\frac1{n+1}=\\frac1{2n+1}-\\frac1{2n+2}=\\frac1{(2n+1)(2n+2)}>0.$$Bounded above. Each of the $n$ terms is at most $\\frac1{n+1}$, so $a_n\\le\\frac n{n+1}<1$.\nAn increasing sequence that is bounded above converges (Prop 2.26), so $(a_n)$ converges.\nA common wrong argument. Each term tends to $0$, but the number of terms grows, so this does not show that $a_n\\to0$. In fact $a_n\\ge a_1=\\frac12$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Compute $a_1$, $a_2$ and $a_3$. What do you suspect?\nAnswer: $a_1=\\frac12$, $a_2=\\frac13+\\frac14=\\frac7{12}$ and $a_3=\\frac14+\\frac15+\\frac16=\\frac{37}{60}$. The sequence seems to increase, and to stay below $1$."
+     },
+     {
+      "pct": 30,
+      "text": "Increasing and bounded above (Prop 2.26)\nAnswer: If $(a_n)$ is increasing and bounded above, it converges. So there are two things to prove, and you never need to know the limit."
+     },
+     {
+      "pct": 55,
+      "text": "From $a_n$ to $a_{n+1}$, which terms are gained and which is lost?\nAnswer: Gained: $\\frac1{2n+1}$ and $\\frac1{2n+2}$. Lost: $\\frac1{n+1}=\\frac2{2n+2}$. So $a_{n+1}-a_n=\\frac1{2n+1}-\\frac1{2n+2}>0$."
+     },
+     {
+      "pct": 85,
+      "text": "How many terms does $a_n$ have? How big is the largest?\nAnswer: There are $n$ terms and the largest is $\\frac1{n+1}$. So $a_n\\le\\frac n{n+1}<1$ for every $n$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A6DAMP",
+   "n": 8,
+   "sec": "Original",
+   "title": "Damped terms",
+   "source": "Sheet 6, Q8",
+   "link": null,
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "statement": "Suppose \\(a_n\\ge0\\) \\(\\forall n\\). Show that if \\(\\sum a_n\\) is convergent then \\(\\sum\\frac{a_n}{1+a_n}\\) is convergent. Is the converse true?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Both directions: Start",
+     "html": "Put \\(b_n=\\frac{a_n}{1+a_n}\\). Which is bigger, \\(a_n\\) or \\(b_n\\)?<details><summary>Show answer</summary>\\(1+a_n\\ge1\\), so \\(0\\le b_n\\le a_n\\).</details>"
+    },
+    {
+     "pct": 20,
+     "kw": "Both directions: Theorem",
+     "html": "Comparison test (Prop 4.12)<details><summary>Show answer</summary>All terms are non-negative. For the first statement, compare \\(b_n\\) with \\(a_n\\). For the converse you need a bound the other way, \\(a_n\\le Cb_n\\) for large \\(n\\).</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "Converse: Start",
+     "html": "Solve for \\(a_n\\) in terms of \\(b_n\\). What could go wrong?<details><summary>Show answer</summary>\\(a_n=\\dfrac{b_n}{1-b_n}\\), where \\(0\\le b_n&lt;1\\). If \\(b_n\\) is close to \\(1\\) the denominator is tiny and \\(a_n\\) is much larger than \\(b_n\\).</details>"
+    },
+    {
+     "pct": 70,
+     "kw": "Converse: Key step",
+     "html": "What does convergence of \\(\\sum b_n\\) say about \\(b_n\\) for large \\(n\\)?<details><summary>Show answer</summary>\\(b_n\\to0\\) by Prop 4.8. So there is \\(N\\) with \\(b_n\\le\\frac12\\) for \\(n\\ge N\\). Then \\(1-b_n\\ge\\frac12\\) and \\(a_n\\le2b_n\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Converse: Finish",
+     "html": "Now compare. What about the terms before \\(N\\)?<details><summary>Show answer</summary>\\(0\\le a_n\\le2b_n\\) for \\(n\\ge N\\) and \\(\\sum2b_n\\) converges, so \\(\\sum a_n\\) converges. Finitely many early terms do not matter (Lemma 4.7). The converse is true.</details>"
+    }
+   ],
+   "key": "Convergence forces the terms to be small eventually, and small terms are barely damped at all.",
+   "insights": [],
+   "solution": "Let \\(b_n=\\dfrac{a_n}{1+a_n}\\). Then \\(0\\le b_n\\le a_n\\), because \\(1+a_n\\ge1\\).<br><b>First statement.</b> If \\(\\sum a_n\\) converges, then \\(\\sum b_n\\) converges by the comparison test (Prop 4.12).<br><b>The converse is true.</b> Suppose \\(\\sum b_n\\) converges. Then \\(b_n\\to0\\) (Prop 4.8), so there is \\(N\\) with \\(b_n\\le\\frac12\\) for all \\(n\\ge N\\). Solving for \\(a_n\\) gives, for \\(n\\ge N\\),\\[0\\le a_n=\\frac{b_n}{1-b_n}\\le2b_n.\\]Since \\(\\sum2b_n\\) converges, \\(\\sum a_n\\) converges by comparison. The terms with \\(n&lt;N\\) do not affect convergence (Lemma 4.7).<br><b>Where the hypothesis is used.</b> Comparison needs \\(a_n\\ge0\\). Without it even the definition of \\(b_n\\) could fail, at \\(a_n=-1\\).<br><b>Marks</b> · Comparison for the first statement 2, answer to the converse 1, terms tend to zero 2, reverse inequality 2, conclusion 1.",
+   "solutionSource": "Independent solution for A06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "Damped terms",
+    "Prop 4.12",
+    "Prop 4.8"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Suppose $a_n\\ge0$ $\\forall n$. Show that if $\\sum a_n$ is convergent then $\\sum\\frac{a_n}{1+a_n}$ is convergent. Is the converse true?",
+    "key": "Convergence forces the terms to be small eventually, and small terms are barely damped at all.",
+    "solution": "Let $b_n=\\dfrac{a_n}{1+a_n}$. Then $0\\le b_n\\le a_n$, because $1+a_n\\ge1$.\nFirst statement. If $\\sum a_n$ converges, then $\\sum b_n$ converges by the comparison test (Prop 4.12).\nThe converse is true. Suppose $\\sum b_n$ converges. Then $b_n\\to0$ (Prop 4.8), so there is $N$ with $b_n\\le\\frac12$ for all $n\\ge N$. Solving for $a_n$ gives, for $n\\ge N$,$$0\\le a_n=\\frac{b_n}{1-b_n}\\le2b_n.$$Since $\\sum2b_n$ converges, $\\sum a_n$ converges by comparison. The terms with $n<N$ do not affect convergence (Lemma 4.7).\nWhere the hypothesis is used. Comparison needs $a_n\\ge0$. Without it even the definition of $b_n$ could fail, at $a_n=-1$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Put $b_n=\\frac{a_n}{1+a_n}$. Which is bigger, $a_n$ or $b_n$?\nAnswer: $1+a_n\\ge1$, so $0\\le b_n\\le a_n$."
+     },
+     {
+      "pct": 20,
+      "text": "Comparison test (Prop 4.12)\nAnswer: All terms are non-negative. For the first statement, compare $b_n$ with $a_n$. For the converse you need a bound the other way, $a_n\\le Cb_n$ for large $n$."
+     },
+     {
+      "pct": 45,
+      "text": "Solve for $a_n$ in terms of $b_n$. What could go wrong?\nAnswer: $a_n=\\dfrac{b_n}{1-b_n}$, where $0\\le b_n<1$. If $b_n$ is close to $1$ the denominator is tiny and $a_n$ is much larger than $b_n$."
+     },
+     {
+      "pct": 70,
+      "text": "What does convergence of $\\sum b_n$ say about $b_n$ for large $n$?\nAnswer: $b_n\\to0$ by Prop 4.8. So there is $N$ with $b_n\\le\\frac12$ for $n\\ge N$. Then $1-b_n\\ge\\frac12$ and $a_n\\le2b_n$."
+     },
+     {
+      "pct": 90,
+      "text": "Now compare. What about the terms before $N$?\nAnswer: $0\\le a_n\\le2b_n$ for $n\\ge N$ and $\\sum2b_n$ converges, so $\\sum a_n$ converges. Finitely many early terms do not matter (Lemma 4.7). The converse is true."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A6EULER",
+   "n": 9,
+   "sec": "Original",
+   "title": "The number e",
+   "source": "Sheet 6, Q9",
+   "link": null,
+   "D": 4,
+   "points": 9,
+   "required": true,
+   "statement": "Let \\(s_n:=\\sum_{i=0}^n\\frac1{i!}\\). Show that \\(\\frac1{(n+k)!}\\le\\frac1{(n+1)^kn!}\\) for all integers \\(n,k&gt;0\\), and hence\\[s_N-s_n&lt;\\frac1{n\\cdot n!}\\qquad\\forall N&gt;n\\ge1\\qquad(\\ast)\\]Deduce \\((s_n)\\) is bounded above and convergent to some \\(e:=\\sup\\{s_n:n\\in\\mathbb N\\}\\in\\mathbb R\\) satisfying\\[0&lt;e-\\sum_{i=0}^n\\frac1{i!}\\le\\frac1{n\\cdot n!}\\qquad(\\ast\\ast)\\]for all \\(n\\ge1\\). If we could write \\(e=\\frac mn\\) with \\(m,n\\in\\mathbb N\\) multiply \\((\\ast\\ast)\\) by \\(n!\\) to get a contradiction. Conclude that \\(e\\) is irrational.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Inequality: Start",
+     "html": "Write \\((n+k)!/n!\\) as a product. How many factors are there, and how small can each be?<details><summary>Show answer</summary>\\((n+k)!/n!=(n+1)(n+2)\\cdots(n+k)\\). There are \\(k\\) factors, each at least \\(n+1\\). So \\((n+k)!\\ge(n+1)^kn!\\). Now take reciprocals.</details>"
+    },
+    {
+     "pct": 20,
+     "kw": "(∗) Start",
+     "html": "Write \\(s_N-s_n\\) as a sum over \\(k\\) and bound each term.<details><summary>Show answer</summary>\\(\\displaystyle s_N-s_n=\\sum_{k=1}^{N-n}\\frac1{(n+k)!}\\le\\frac1{n!}\\sum_{k=1}^{N-n}\\frac1{(n+1)^k}\\).</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "(∗) Key step",
+     "html": "Compare this finite geometric sum with the infinite one.<details><summary>Show answer</summary>All the terms are positive, so the finite sum is strictly smaller than \\(\\displaystyle\\sum_{k=1}^\\infty\\frac1{(n+1)^k}=\\frac{1/(n+1)}{1-1/(n+1)}=\\frac1n\\). This gives \\((\\ast)\\), with a strict inequality.</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "Convergence: Theorem",
+     "html": "Increasing and bounded above (Prop 2.26)<details><summary>Show answer</summary>\\((s_n)\\) increases because each step adds \\(\\frac1{(n+1)!}&gt;0\\). By \\((\\ast)\\) with \\(n=1\\), \\(s_N&lt;s_1+1=3\\) for all \\(N&gt;1\\). So \\((s_n)\\) converges to its supremum, which is \\(e\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(∗∗) Key step",
+     "html": "Fix \\(n\\) in \\((\\ast)\\) and let \\(N\\) vary. What happens to the strict sign?<details><summary>Show answer</summary>\\(s_n+\\frac1{n\\cdot n!}\\) is an upper bound for every \\(s_N\\), so \\(e\\le s_n+\\frac1{n\\cdot n!}\\). A supremum may equal an upper bound, so \\(&lt;\\) becomes \\(\\le\\). On the left, \\(e\\ge s_{n+1}&gt;s_n\\), which stays strict.</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "Irrationality: Key step",
+     "html": "Suppose \\(e=\\frac mn\\) and multiply by \\(n!\\). Which quantities are integers?<details><summary>Show answer</summary>\\(n!\\,e=(n-1)!\\,m\\) is an integer. So is \\(n!\\,s_n=\\sum_{i=0}^n\\frac{n!}{i!}\\), because \\(i\\le n\\). Hence \\(X=n!(e-s_n)\\) is an integer, and \\((\\ast\\ast)\\) gives \\(0&lt;X\\le\\frac1n\\).</details>"
+    },
+    {
+     "pct": 92,
+     "kw": "Irrationality: Finish",
+     "html": "Is that already impossible when \\(n=1\\)? If not, how can you avoid that case?<details><summary>Show answer</summary>For \\(n=1\\) it says \\(0&lt;X\\le1\\), and \\(X=1\\) is allowed. But \\(\\frac mn=\\frac{2m}{2n}\\), so you may choose a denominator \\(n\\ge2\\). Then \\(0&lt;X\\le\\frac12\\), and no integer satisfies this.</details>"
+    }
+   ],
+   "key": "The partial sums approximate \\(e\\) far better than a fraction with denominator \\(n\\) would allow. Clearing denominators turns the small tail into an integer strictly between \\(0\\) and \\(1\\).",
+   "insights": [],
+   "solution": "<b>The inequality.</b> \\((n+k)!=(n+k)(n+k-1)\\cdots(n+1)\\,n!\\) has \\(k\\) factors in front of \\(n!\\), each at least \\(n+1\\). So \\((n+k)!\\ge(n+1)^kn!\\), and taking reciprocals gives the claim.<br><b>Proof of \\((\\ast)\\).</b> For \\(N&gt;n\\ge1\\),\\[s_N-s_n=\\sum_{k=1}^{N-n}\\frac1{(n+k)!}\\le\\frac1{n!}\\sum_{k=1}^{N-n}\\frac1{(n+1)^k}&lt;\\frac1{n!}\\cdot\\frac{\\frac1{n+1}}{1-\\frac1{n+1}}=\\frac1{n\\cdot n!}.\\]The strict step holds because the full geometric series has further positive terms.<br><b>Convergence.</b> \\((s_n)\\) is increasing, since \\(s_{n+1}-s_n=\\frac1{(n+1)!}&gt;0\\). Taking \\(n=1\\) in \\((\\ast)\\) gives \\(s_N&lt;s_1+1=3\\) for all \\(N&gt;1\\). By Prop 2.26, \\((s_n)\\) converges to \\(e=\\sup\\{s_n:n\\in\\mathbb N\\}\\).<br><b>Proof of \\((\\ast\\ast)\\).</b> Fix \\(n\\ge1\\). By \\((\\ast)\\), and since \\(s_N\\le s_n\\) for \\(N\\le n\\), the number \\(s_n+\\frac1{n\\cdot n!}\\) is an upper bound for all the \\(s_N\\). So \\(e\\le s_n+\\frac1{n\\cdot n!}\\). Also \\(e\\ge s_{n+1}&gt;s_n\\), so \\(0&lt;e-s_n\\).<br><b>Irrationality.</b> Suppose \\(e=\\frac mn\\) with \\(m,n\\in\\mathbb N\\). Replacing \\(\\frac mn\\) by \\(\\frac{2m}{2n}\\) if necessary, assume \\(n\\ge2\\). Let \\(X=n!(e-s_n)\\). Then\\[X=(n-1)!\\,m-\\sum_{i=0}^n\\frac{n!}{i!}\\]is an integer, because \\(i!\\) divides \\(n!\\) for \\(i\\le n\\). But \\((\\ast\\ast)\\) gives \\(0&lt;X\\le\\frac1n\\le\\frac12\\). No integer lies in that range. So \\(e\\) is irrational.<br><b>Source check.</b> The official solution finds an integer in \\((0,\\frac1n]\\) and stops. For \\(n=1\\) this interval contains the integer \\(1\\), so \\(e=3\\) is not yet excluded. Taking \\(n\\ge2\\) closes the gap. The exponent in its finite geometric sum should also be \\(-(N-n)\\), not \\(-N-n\\).<br><b>Marks</b> · Factorial inequality 2, tail as a geometric sum 3, strict bound 1, increasing and bounded 2, both sides of the double inequality 3, integer argument 3, denominator one excluded 2.",
+   "solutionSource": "Independent solution for A06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "The number e",
+    "Prop 2.26",
+    "Ex 4.6",
+    "Ex 4.24"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $s_n:=\\sum_{i=0}^n\\frac1{i!}$. Show that $\\frac1{(n+k)!}\\le\\frac1{(n+1)^kn!}$ for all integers $n,k>0$, and hence$$s_N-s_n<\\frac1{n\\cdot n!}\\qquad\\forall N>n\\ge1\\qquad(\\ast)$$Deduce $(s_n)$ is bounded above and convergent to some $e:=\\sup\\{s_n:n\\in\\mathbb N\\}\\in\\mathbb R$ satisfying$$0<e-\\sum_{i=0}^n\\frac1{i!}\\le\\frac1{n\\cdot n!}\\qquad(\\ast\\ast)$$for all $n\\ge1$. If we could write $e=\\frac mn$ with $m,n\\in\\mathbb N$ multiply $(\\ast\\ast)$ by $n!$ to get a contradiction. Conclude that $e$ is irrational.",
+    "key": "The partial sums approximate $e$ far better than a fraction with denominator $n$ would allow. Clearing denominators turns the small tail into an integer strictly between $0$ and $1$.",
+    "solution": "The inequality. $(n+k)!=(n+k)(n+k-1)\\cdots(n+1)\\,n!$ has $k$ factors in front of $n!$, each at least $n+1$. So $(n+k)!\\ge(n+1)^kn!$, and taking reciprocals gives the claim.\nProof of $(\\ast)$. For $N>n\\ge1$,$$s_N-s_n=\\sum_{k=1}^{N-n}\\frac1{(n+k)!}\\le\\frac1{n!}\\sum_{k=1}^{N-n}\\frac1{(n+1)^k}<\\frac1{n!}\\cdot\\frac{\\frac1{n+1}}{1-\\frac1{n+1}}=\\frac1{n\\cdot n!}.$$The strict step holds because the full geometric series has further positive terms.\nConvergence. $(s_n)$ is increasing, since $s_{n+1}-s_n=\\frac1{(n+1)!}>0$. Taking $n=1$ in $(\\ast)$ gives $s_N<s_1+1=3$ for all $N>1$. By Prop 2.26, $(s_n)$ converges to $e=\\sup\\{s_n:n\\in\\mathbb N\\}$.\nProof of $(\\ast\\ast)$. Fix $n\\ge1$. By $(\\ast)$, and since $s_N\\le s_n$ for $N\\le n$, the number $s_n+\\frac1{n\\cdot n!}$ is an upper bound for all the $s_N$. So $e\\le s_n+\\frac1{n\\cdot n!}$. Also $e\\ge s_{n+1}>s_n$, so $0<e-s_n$.\nIrrationality. Suppose $e=\\frac mn$ with $m,n\\in\\mathbb N$. Replacing $\\frac mn$ by $\\frac{2m}{2n}$ if necessary, assume $n\\ge2$. Let $X=n!(e-s_n)$. Then$$X=(n-1)!\\,m-\\sum_{i=0}^n\\frac{n!}{i!}$$is an integer, because $i!$ divides $n!$ for $i\\le n$. But $(\\ast\\ast)$ gives $0<X\\le\\frac1n\\le\\frac12$. No integer lies in that range. So $e$ is irrational.\nSource check. The official solution finds an integer in $(0,\\frac1n]$ and stops. For $n=1$ this interval contains the integer $1$, so $e=3$ is not yet excluded. Taking $n\\ge2$ closes the gap. The exponent in its finite geometric sum should also be $-(N-n)$, not $-N-n$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Write $(n+k)!/n!$ as a product. How many factors are there, and how small can each be?\nAnswer: $(n+k)!/n!=(n+1)(n+2)\\cdots(n+k)$. There are $k$ factors, each at least $n+1$. So $(n+k)!\\ge(n+1)^kn!$. Now take reciprocals."
+     },
+     {
+      "pct": 20,
+      "text": "Write $s_N-s_n$ as a sum over $k$ and bound each term.\nAnswer: $\\displaystyle s_N-s_n=\\sum_{k=1}^{N-n}\\frac1{(n+k)!}\\le\\frac1{n!}\\sum_{k=1}^{N-n}\\frac1{(n+1)^k}$."
+     },
+     {
+      "pct": 35,
+      "text": "Compare this finite geometric sum with the infinite one.\nAnswer: All the terms are positive, so the finite sum is strictly smaller than $\\displaystyle\\sum_{k=1}^\\infty\\frac1{(n+1)^k}=\\frac{1/(n+1)}{1-1/(n+1)}=\\frac1n$. This gives $(\\ast)$, with a strict inequality."
+     },
+     {
+      "pct": 50,
+      "text": "Increasing and bounded above (Prop 2.26)\nAnswer: $(s_n)$ increases because each step adds $\\frac1{(n+1)!}>0$. By $(\\ast)$ with $n=1$, $s_N<s_1+1=3$ for all $N>1$. So $(s_n)$ converges to its supremum, which is $e$."
+     },
+     {
+      "pct": 65,
+      "text": "Fix $n$ in $(\\ast)$ and let $N$ vary. What happens to the strict sign?\nAnswer: $s_n+\\frac1{n\\cdot n!}$ is an upper bound for every $s_N$, so $e\\le s_n+\\frac1{n\\cdot n!}$. A supremum may equal an upper bound, so $<$ becomes $\\le$. On the left, $e\\ge s_{n+1}>s_n$, which stays strict."
+     },
+     {
+      "pct": 80,
+      "text": "Suppose $e=\\frac mn$ and multiply by $n!$. Which quantities are integers?\nAnswer: $n!\\,e=(n-1)!\\,m$ is an integer. So is $n!\\,s_n=\\sum_{i=0}^n\\frac{n!}{i!}$, because $i\\le n$. Hence $X=n!(e-s_n)$ is an integer, and $(\\ast\\ast)$ gives $0<X\\le\\frac1n$."
+     },
+     {
+      "pct": 92,
+      "text": "Is that already impossible when $n=1$? If not, how can you avoid that case?\nAnswer: For $n=1$ it says $0<X\\le1$, and $X=1$ is allowed. But $\\frac mn=\\frac{2m}{2n}$, so you may choose a denominator $n\\ge2$. Then $0<X\\le\\frac12$, and no integer satisfies this."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A6COIN",
+   "n": 10,
+   "sec": "Original",
+   "title": "A coin game",
+   "source": "Sheet 6, Q10",
+   "link": null,
+   "D": 5,
+   "points": 5,
+   "required": false,
+   "statement": "† Celebrity computer scientist Professor Buzzard has taught Thomas and Liebeck a game. They each flip a fair coin repeatedly until they get a tail. The winner is the one who got the most heads, and receives £\\(4^n\\) from the loser, where \\(n\\) is the loser’s number of heads.\\(^1\\)<br>Liebeck declares confidently “Ah ha Thomas, if you throw \\(h\\) heads, my expected winnings are 50p, whatever \\(h\\) is.” Check he is right. He’s pretty sure he’s going to clean up.<br>Thomas replies “Ah but Liebeck, if <i>you</i> throw \\(h\\) heads, your expected winnings are \\(-50\\)p, whatever \\(h\\) is.” Check he is also right.<br>“Lean says the game is symmetric between the pair of you, so don’t you think your expected winnings should be zero?” says Buzzard. What is going on?<br>(Hint: we’re meant to be studying absolute convergence, not coin tossing.)<br>\\(^1\\) If they flip the same number of heads it is a draw and no money changes hands.<br><i>Handout note.</i> The footnote is cut off at the bottom of the printed sheet. Its wording here is reconstructed from the visible tops of the letters.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "All parts: Start",
+     "html": "What is the probability of exactly \\(k\\) heads before the first tail?<details><summary>Show answer</summary>\\(k\\) heads and then a tail has probability \\(\\bigl(\\frac12\\bigr)^k\\cdot\\frac12=2^{-(k+1)}\\).</details>"
+    },
+    {
+     "pct": 20,
+     "kw": "Liebeck: Start",
+     "html": "Fix Thomas’s \\(h\\). Split Liebeck’s \\(k\\) into \\(k&lt;h\\), \\(k=h\\) and \\(k&gt;h\\). What changes hands?<details><summary>Show answer</summary>If \\(k&lt;h\\) Liebeck loses £\\(4^k\\). If \\(k=h\\) nothing changes hands. If \\(k&gt;h\\) he wins £\\(4^h\\), because the amount depends on the loser’s heads.</details>"
+    },
+    {
+     "pct": 40,
+     "kw": "Liebeck, Thomas: Key step",
+     "html": "Both sums are geometric. Evaluate them separately.<details><summary>Show answer</summary>Losses: \\(\\sum_{k=0}^{h-1}2^{-(k+1)}4^k=\\frac12\\sum_{k=0}^{h-1}2^k=\\frac12(2^h-1)\\). Wins: \\(4^h\\sum_{k&gt;h}2^{-(k+1)}=4^h\\cdot2^{-(h+1)}=\\frac12\\cdot2^h\\). The difference is \\(\\frac12\\), so Liebeck expects 50p. For Thomas’s claim, fix Liebeck’s \\(h\\) instead. Every sign flips, which gives \\(-\\frac12\\).</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "Buzzard: Start",
+     "html": "Write the winnings as one sum over pairs \\((l,t)\\) of head counts. In which order did each player add?<details><summary>Show answer</summary>The term for \\((l,t)\\) is \\(w(l,t)=2^{-(l+t+2)}\\cdot4^t\\) if \\(l&gt;t\\), \\(\\;-2^{-(l+t+2)}\\cdot4^l\\) if \\(l&lt;t\\), and \\(0\\) if \\(l=t\\). Liebeck sums over \\(l\\) first and gets \\(\\sum_t2^{-(t+1)}\\cdot\\frac12=\\frac12\\). Thomas sums over \\(t\\) first and gets \\(-\\frac12\\).</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "Buzzard: Key step",
+     "html": "Add up only the wins. Put \\(l=t+j\\) with \\(j\\ge1\\).<details><summary>Show answer</summary>\\(w(t+j,t)=2^{-(2t+j+2)}4^t=\\frac14\\cdot2^{-j}\\). For each \\(t\\) the wins add to \\(\\frac14\\). There are infinitely many \\(t\\), so the wins alone add to \\(\\infty\\). By symmetry the losses add to \\(-\\infty\\).</details>"
+    },
+    {
+     "pct": 92,
+     "kw": "Buzzard: Finish",
+     "html": "So what is the expected value? What does the symmetry argument assume?<details><summary>Show answer</summary>It does not exist, since \\(\\sum|w(l,t)|=\\infty\\). The symmetry \\(w(l,t)=-w(t,l)\\) would give \\(0\\) if the order of adding did not matter. That needs absolute convergence, which fails, so all three answers come from adding in different orders.</details>"
+    }
+   ],
+   "key": "Both players evaluate the same double series, in different orders. It does not converge absolutely, so the orders may disagree, and the expectation does not exist.",
+   "insights": [],
+   "solution": "Exactly \\(k\\) heads and then a tail has probability \\(2^{-(k+1)}\\). Winnings are in pounds.<br><b>Liebeck’s claim.</b> Suppose Thomas throws \\(h\\) heads. If Liebeck throws \\(k&lt;h\\) he loses \\(4^k\\). If \\(k&gt;h\\) he wins \\(4^h\\). A draw pays nothing. His expected winnings are\\[-\\sum_{k=0}^{h-1}\\frac{4^k}{2^{k+1}}+4^h\\sum_{k=h+1}^\\infty\\frac1{2^{k+1}}=-\\frac12(2^h-1)+\\frac12\\cdot2^h=\\frac12.\\]<b>Thomas’s claim.</b> Suppose Liebeck throws \\(h\\) heads. If Thomas throws \\(k&lt;h\\), Liebeck wins \\(4^k\\). If \\(k&gt;h\\), Liebeck loses \\(4^h\\). All the signs are reversed, so Liebeck’s expected winnings are \\(-\\frac12\\).<br><b>What is going on.</b> Let \\(l,t\\) be the numbers of heads for Liebeck and Thomas. The contribution of the pair \\((l,t)\\) to Liebeck’s expected winnings is\\[w(l,t)=\\begin{cases}2^{-(l+t+2)}4^t=\\frac14\\cdot2^{-(l-t)}&amp;l&gt;t\\\\0&amp;l=t\\\\-2^{-(l+t+2)}4^l=-\\frac14\\cdot2^{-(t-l)}&amp;l&lt;t.\\end{cases}\\]Liebeck adds over \\(l\\) first for each fixed \\(t\\), then over \\(t\\). He gets \\(\\sum_t2^{-(t+1)}\\cdot\\frac12=\\frac12\\). Thomas adds over \\(t\\) first and gets \\(-\\frac12\\). These are two orders of adding the same numbers.<br>The order is irrelevant only for an absolutely convergent sum. Here the positive terms alone give, with \\(l=t+j\\),\\[\\sum_{t=0}^\\infty\\sum_{j=1}^\\infty\\frac14\\cdot2^{-j}=\\sum_{t=0}^\\infty\\frac14=\\infty.\\]By symmetry the negative terms add to \\(-\\infty\\). So \\(\\sum|w(l,t)|\\) diverges and the expected winnings are not defined.<br><b>Buzzard’s zero.</b> Since \\(w(l,t)=-w(t,l)\\), an absolutely convergent sum would have to equal its own negative, so it would be \\(0\\). The conditional answers \\(\\pm\\frac12\\) show again that absolute convergence fails. There is no contradiction, only a quantity that does not exist.<br><b>Marks</b> · Probabilities and payoffs 2, first conditional expectation 3, second conditional expectation 2, one double series added in two orders 2, wins alone diverge 3, conclusion about the expectation 2.",
+   "solutionSource": "Independent solution for A06, compared with the official Sheet 6 solutions.",
+   "themes": [
+    "A coin game",
+    "Def 4.14",
+    "Ex 4.6",
+    "Lemma 4.15"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "† Celebrity computer scientist Professor Buzzard has taught Thomas and Liebeck a game. They each flip a fair coin repeatedly until they get a tail. The winner is the one who got the most heads, and receives £$4^n$ from the loser, where $n$ is the loser’s number of heads.$^1$\nLiebeck declares confidently “Ah ha Thomas, if you throw $h$ heads, my expected winnings are 50p, whatever $h$ is.” Check he is right. He’s pretty sure he’s going to clean up.\nThomas replies “Ah but Liebeck, if you throw $h$ heads, your expected winnings are $-50$p, whatever $h$ is.” Check he is also right.\n“Lean says the game is symmetric between the pair of you, so don’t you think your expected winnings should be zero?” says Buzzard. What is going on?\n(Hint: we’re meant to be studying absolute convergence, not coin tossing.)\n$^1$ If they flip the same number of heads it is a draw and no money changes hands.\nHandout note. The footnote is cut off at the bottom of the printed sheet. Its wording here is reconstructed from the visible tops of the letters.",
+    "key": "Both players evaluate the same double series, in different orders. It does not converge absolutely, so the orders may disagree, and the expectation does not exist.",
+    "solution": "Exactly $k$ heads and then a tail has probability $2^{-(k+1)}$. Winnings are in pounds.\nLiebeck’s claim. Suppose Thomas throws $h$ heads. If Liebeck throws $k<h$ he loses $4^k$. If $k>h$ he wins $4^h$. A draw pays nothing. His expected winnings are$$-\\sum_{k=0}^{h-1}\\frac{4^k}{2^{k+1}}+4^h\\sum_{k=h+1}^\\infty\\frac1{2^{k+1}}=-\\frac12(2^h-1)+\\frac12\\cdot2^h=\\frac12.$$Thomas’s claim. Suppose Liebeck throws $h$ heads. If Thomas throws $k<h$, Liebeck wins $4^k$. If $k>h$, Liebeck loses $4^h$. All the signs are reversed, so Liebeck’s expected winnings are $-\\frac12$.\nWhat is going on. Let $l,t$ be the numbers of heads for Liebeck and Thomas. The contribution of the pair $(l,t)$ to Liebeck’s expected winnings is$$w(l,t)=\\begin{cases}2^{-(l+t+2)}4^t=\\frac14\\cdot2^{-(l-t)}&l>t\\\\0&l=t\\\\-2^{-(l+t+2)}4^l=-\\frac14\\cdot2^{-(t-l)}&l<t.\\end{cases}$$Liebeck adds over $l$ first for each fixed $t$, then over $t$. He gets $\\sum_t2^{-(t+1)}\\cdot\\frac12=\\frac12$. Thomas adds over $t$ first and gets $-\\frac12$. These are two orders of adding the same numbers.\nThe order is irrelevant only for an absolutely convergent sum. Here the positive terms alone give, with $l=t+j$,$$\\sum_{t=0}^\\infty\\sum_{j=1}^\\infty\\frac14\\cdot2^{-j}=\\sum_{t=0}^\\infty\\frac14=\\infty.$$By symmetry the negative terms add to $-\\infty$. So $\\sum|w(l,t)|$ diverges and the expected winnings are not defined.\nBuzzard’s zero. Since $w(l,t)=-w(t,l)$, an absolutely convergent sum would have to equal its own negative, so it would be $0$. The conditional answers $\\pm\\frac12$ show again that absolute convergence fails. There is no contradiction, only a quantity that does not exist.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What is the probability of exactly $k$ heads before the first tail?\nAnswer: $k$ heads and then a tail has probability $\\bigl(\\frac12\\bigr)^k\\cdot\\frac12=2^{-(k+1)}$."
+     },
+     {
+      "pct": 20,
+      "text": "Fix Thomas’s $h$. Split Liebeck’s $k$ into $k<h$, $k=h$ and $k>h$. What changes hands?\nAnswer: If $k<h$ Liebeck loses £$4^k$. If $k=h$ nothing changes hands. If $k>h$ he wins £$4^h$, because the amount depends on the loser’s heads."
+     },
+     {
+      "pct": 40,
+      "text": "Both sums are geometric. Evaluate them separately.\nAnswer: Losses: $\\sum_{k=0}^{h-1}2^{-(k+1)}4^k=\\frac12\\sum_{k=0}^{h-1}2^k=\\frac12(2^h-1)$. Wins: $4^h\\sum_{k>h}2^{-(k+1)}=4^h\\cdot2^{-(h+1)}=\\frac12\\cdot2^h$. The difference is $\\frac12$, so Liebeck expects 50p. For Thomas’s claim, fix Liebeck’s $h$ instead. Every sign flips, which gives $-\\frac12$."
+     },
+     {
+      "pct": 60,
+      "text": "Write the winnings as one sum over pairs $(l,t)$ of head counts. In which order did each player add?\nAnswer: The term for $(l,t)$ is $w(l,t)=2^{-(l+t+2)}\\cdot4^t$ if $l>t$, $\\;-2^{-(l+t+2)}\\cdot4^l$ if $l<t$, and $0$ if $l=t$. Liebeck sums over $l$ first and gets $\\sum_t2^{-(t+1)}\\cdot\\frac12=\\frac12$. Thomas sums over $t$ first and gets $-\\frac12$."
+     },
+     {
+      "pct": 80,
+      "text": "Add up only the wins. Put $l=t+j$ with $j\\ge1$.\nAnswer: $w(t+j,t)=2^{-(2t+j+2)}4^t=\\frac14\\cdot2^{-j}$. For each $t$ the wins add to $\\frac14$. There are infinitely many $t$, so the wins alone add to $\\infty$. By symmetry the losses add to $-\\infty$."
+     },
+     {
+      "pct": 92,
+      "text": "So what is the expected value? What does the symmetry argument assume?\nAnswer: It does not exist, since $\\sum|w(l,t)|=\\infty$. The symmetry $w(l,t)=-w(t,l)$ would give $0$ if the order of adding did not matter. That needs absolute convergence, which fails, so all three answers come from adding in different orders."
+     }
+    ]
+   }
+  },
+  {
+   "code": "RIMS",
+   "n": "S1",
+   "sec": "Supplementary practice",
+   "title": "On the circle",
+   "source": "Rudin, Theorem 3.44, and an original application",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "(a) Let \\(c_0\\ge c_1\\ge c_2\\ge\\cdots\\) be real numbers with \\(c_n\\to0\\). Prove that \\(\\sum_{n=0}^\\infty c_nw^n\\) converges for every \\(w\\in\\mathbb C\\) with \\(|w|=1\\) and \\(w\\ne1\\).<br>(b) Find every \\(z\\in\\mathbb C\\) at which \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{z^{3n}}{\\sqrt n}\\) converges.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "The powers \\(w^n\\) never get small. What about their partial sums?<details><summary>Show answer</summary>\\(|w^n|=1\\) for every \\(n\\), so size alone will not give convergence. But \\(w^n\\) keeps turning around the circle, and the sums \\(1+w+\\cdots+w^N\\) stay bounded because of cancellation.</details>"
+    },
+    {
+     "pct": 20,
+     "kw": "(a) Theorem",
+     "html": "Dirichlet test (Prop 4.30)<details><summary>Show answer</summary>Use \\(w^n\\) as the sequence with bounded partial sums and \\(c_n\\) as the real sequence that decreases to \\(0\\). The second hypothesis is given. The first is what you have to prove.</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "(a) Key step",
+     "html": "Sum the geometric series. Where do you need \\(w\\ne1\\)?<details><summary>Show answer</summary>\\(\\displaystyle\\Bigl|\\sum_{n=0}^Nw^n\\Bigr|=\\left|\\frac{1-w^{N+1}}{1-w}\\right|\\le\\frac2{|1-w|}\\). You need \\(w\\ne1\\) to divide. The bound does not depend on \\(N\\), so the Dirichlet test applies.</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "(b) Start",
+     "html": "Put \\(w=z^3\\). For which \\(|z|\\) does size alone decide?<details><summary>Show answer</summary>The ratio of consecutive terms has size \\(|z|^3\\sqrt{\\frac n{n+1}}\\to|z|^3\\). The series converges absolutely for \\(|z|&lt;1\\) and diverges for \\(|z|&gt;1\\). Only \\(|z|=1\\) is left.</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "(b) Key step",
+     "html": "On \\(|z|=1\\), which points does (a) not cover? What is the series there?<details><summary>Show answer</summary>Part (a) with \\(c_n=1/\\sqrt n\\) gives convergence whenever \\(z^3\\ne1\\). If \\(z^3=1\\) the series is \\(\\sum1/\\sqrt n\\), which diverges because \\(1/\\sqrt n\\ge1/n\\).</details>"
+    },
+    {
+     "pct": 92,
+     "kw": "(b) Finish",
+     "html": "How many points of the circle are lost?<details><summary>Show answer</summary>Three, the cube roots of \\(1\\), which are \\(1\\) and \\(\\frac{-1\\pm i\\sqrt3}2\\). The series converges exactly for \\(|z|\\le1\\) with \\(z^3\\ne1\\).</details>"
+    }
+   ],
+   "key": "On the circle, convergence comes from rotation, not from size. The only bad points are those where \\(z^{3n}\\) stops turning.",
+   "insights": [],
+   "solution": "<b>(a)</b> Fix \\(w\\) with \\(|w|=1\\) and \\(w\\ne1\\). For every \\(N\\),\\[\\Bigl|\\sum_{n=0}^Nw^n\\Bigr|=\\left|\\frac{1-w^{N+1}}{1-w}\\right|\\le\\frac2{|1-w|}.\\]This bound does not depend on \\(N\\). The real sequence \\((c_n)\\) is weakly decreasing with limit \\(0\\). By the Dirichlet test (Prop 4.30), \\(\\sum c_nw^n\\) converges.<br><b>(b)</b> For \\(z\\ne0\\) the ratio of consecutive terms has size \\(|z|^3\\sqrt{\\dfrac n{n+1}}\\to|z|^3\\). By the ratio test the series converges absolutely if \\(|z|&lt;1\\) and diverges if \\(|z|&gt;1\\). (It converges at \\(z=0\\).)<br>Let \\(|z|=1\\) and \\(w=z^3\\), so \\(|w|=1\\). If \\(w\\ne1\\), part (a) with \\(c_n=1/\\sqrt n\\) gives convergence. Starting at \\(n=1\\) instead of \\(n=0\\) makes no difference. If \\(w=1\\), the series is \\(\\sum1/\\sqrt n\\), which diverges by comparison with \\(\\sum1/n\\) (Example 4.13).<br>So the series converges exactly when \\(|z|\\le1\\) and \\(z^3\\ne1\\), that is, on the closed unit disc without the three points \\(1\\) and \\(\\dfrac{-1\\pm i\\sqrt3}2\\).<br><b>Marks</b> · Bounded partial sums 3, hypotheses of the Dirichlet test 2, inside and outside the circle 2, the circle away from cube roots 1, divergence at the cube roots 1, exact answer 1.",
+   "solutionSource": "(a) Rudin, Principles of Mathematical Analysis, 3rd ed., Theorem 3.44. (b) Original. Independent solutions.",
+   "themes": [
+    "On the circle",
+    "Prop 4.30",
+    "Ex 4.31",
+    "Ex 4.32"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "(a) Let $c_0\\ge c_1\\ge c_2\\ge\\cdots$ be real numbers with $c_n\\to0$. Prove that $\\sum_{n=0}^\\infty c_nw^n$ converges for every $w\\in\\mathbb C$ with $|w|=1$ and $w\\ne1$.\n(b) Find every $z\\in\\mathbb C$ at which $\\displaystyle\\sum_{n=1}^\\infty\\frac{z^{3n}}{\\sqrt n}$ converges.",
+    "key": "On the circle, convergence comes from rotation, not from size. The only bad points are those where $z^{3n}$ stops turning.",
+    "solution": "(a) Fix $w$ with $|w|=1$ and $w\\ne1$. For every $N$,$$\\Bigl|\\sum_{n=0}^Nw^n\\Bigr|=\\left|\\frac{1-w^{N+1}}{1-w}\\right|\\le\\frac2{|1-w|}.$$This bound does not depend on $N$. The real sequence $(c_n)$ is weakly decreasing with limit $0$. By the Dirichlet test (Prop 4.30), $\\sum c_nw^n$ converges.\n(b) For $z\\ne0$ the ratio of consecutive terms has size $|z|^3\\sqrt{\\dfrac n{n+1}}\\to|z|^3$. By the ratio test the series converges absolutely if $|z|<1$ and diverges if $|z|>1$. (It converges at $z=0$.)\nLet $|z|=1$ and $w=z^3$, so $|w|=1$. If $w\\ne1$, part (a) with $c_n=1/\\sqrt n$ gives convergence. Starting at $n=1$ instead of $n=0$ makes no difference. If $w=1$, the series is $\\sum1/\\sqrt n$, which diverges by comparison with $\\sum1/n$ (Example 4.13).\nSo the series converges exactly when $|z|\\le1$ and $z^3\\ne1$, that is, on the closed unit disc without the three points $1$ and $\\dfrac{-1\\pm i\\sqrt3}2$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "The powers $w^n$ never get small. What about their partial sums?\nAnswer: $|w^n|=1$ for every $n$, so size alone will not give convergence. But $w^n$ keeps turning around the circle, and the sums $1+w+\\cdots+w^N$ stay bounded because of cancellation."
+     },
+     {
+      "pct": 20,
+      "text": "Dirichlet test (Prop 4.30)\nAnswer: Use $w^n$ as the sequence with bounded partial sums and $c_n$ as the real sequence that decreases to $0$. The second hypothesis is given. The first is what you have to prove."
+     },
+     {
+      "pct": 45,
+      "text": "Sum the geometric series. Where do you need $w\\ne1$?\nAnswer: $\\displaystyle\\Bigl|\\sum_{n=0}^Nw^n\\Bigr|=\\left|\\frac{1-w^{N+1}}{1-w}\\right|\\le\\frac2{|1-w|}$. You need $w\\ne1$ to divide. The bound does not depend on $N$, so the Dirichlet test applies."
+     },
+     {
+      "pct": 60,
+      "text": "Put $w=z^3$. For which $|z|$ does size alone decide?\nAnswer: The ratio of consecutive terms has size $|z|^3\\sqrt{\\frac n{n+1}}\\to|z|^3$. The series converges absolutely for $|z|<1$ and diverges for $|z|>1$. Only $|z|=1$ is left."
+     },
+     {
+      "pct": 80,
+      "text": "On $|z|=1$, which points does (a) not cover? What is the series there?\nAnswer: Part (a) with $c_n=1/\\sqrt n$ gives convergence whenever $z^3\\ne1$. If $z^3=1$ the series is $\\sum1/\\sqrt n$, which diverges because $1/\\sqrt n\\ge1/n$."
+     },
+     {
+      "pct": 92,
+      "text": "How many points of the circle are lost?\nAnswer: Three, the cube roots of $1$, which are $1$ and $\\frac{-1\\pm i\\sqrt3}2$. The series converges exactly for $|z|\\le1$ with $z^3\\ne1$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "REPORTS",
+   "n": "S2",
+   "sec": "Supplementary practice",
+   "title": "Two reports",
+   "source": "Original",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": false,
+   "statement": "A power series \\(\\sum_{n=0}^\\infty a_nz^n\\) with complex coefficients converges at \\(z=2i\\) and diverges at \\(z=-3\\). Nothing else is known. Let \\(R\\) be its radius of convergence.<br>(a) Prove that \\(2\\le R\\le3\\).<br>(b) For each of \\(z=1+i\\), \\(z=3+i\\) and \\(z=-2\\), decide whether the series converges, diverges, or whether there is not enough information. Prove your answers.<br>(c) Must \\(\\sum_{n=0}^\\infty na_nz^n\\) converge at \\(z=1+i\\)?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a), (b) Start",
+     "html": "How far is each point from \\(0\\)?<details><summary>Show answer</summary>\\(|2i|=2\\), \\(|-3|=3\\), \\(|1+i|=\\sqrt2\\), \\(|3+i|=\\sqrt{10}\\) and \\(|-2|=2\\). Except on the circle \\(|z|=R\\), only the distance matters.</details>"
+    },
+    {
+     "pct": 20,
+     "kw": "(a), (b) Theorem",
+     "html": "What the radius guarantees (Prop 4.27)<details><summary>Show answer</summary>The series diverges when \\(|z|&gt;R\\), so convergence at \\(2i\\) gives \\(2\\le R\\). It converges when \\(|z|&lt;R\\), so divergence at \\(-3\\) gives \\(3\\ge R\\). Then \\(\\sqrt2&lt;2\\le R\\) settles \\(1+i\\) (convergence), and \\(\\sqrt{10}&gt;3\\ge R\\) settles \\(3+i\\) (divergence).</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "(b) Key step",
+     "html": "At \\(z=-2\\), look for two series that both fit the reports. Make the first one easy.<details><summary>Show answer</summary>Take \\(\\sum(2z/5)^n\\), with radius \\(\\frac52\\). It converges at \\(2i\\) and at \\(-2\\), and diverges at \\(-3\\). So convergence at \\(-2\\) is possible.</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "(b) Finish",
+     "html": "For the second, place the bad point of \\(\\sum\\frac{w^n}n\\) at \\(z=-2\\).<details><summary>Show answer</summary>Put \\(w=-z/2\\) and take \\(\\sum_{n\\ge1}\\frac{(-z/2)^n}n\\). At \\(z=-2\\) we get \\(w=1\\) and the harmonic series, which diverges. At \\(z=2i\\) we get \\(w=-i\\), which converges by Example 4.31. At \\(z=-3\\) we get \\(w=\\frac32\\), which diverges. So there is not enough information.</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "(c) Theorem",
+     "html": "Prop 4.25, or rather its proof<details><summary>Show answer</summary>Convergence at \\(2i\\) gives \\(a_n(2i)^n\\to0\\), so \\(|a_n|2^n\\le C\\) for some \\(C\\) and all \\(n\\). The factor \\(n\\) is not in the statement of Prop 4.25, so reuse the method.</details>"
+    },
+    {
+     "pct": 92,
+     "kw": "(c) Key step",
+     "html": "After using the bound, what is left to sum?<details><summary>Show answer</summary>\\(|na_n(1+i)^n|\\le Cnq^n\\) with \\(q=\\frac{\\sqrt2}2&lt;1\\). The ratio of consecutive terms of \\(nq^n\\) tends to \\(q&lt;1\\), so \\(\\sum nq^n\\) converges. By comparison the answer is yes, and the convergence is absolute.</details>"
+    }
+   ],
+   "key": "One point of convergence controls a whole open disc, because it bounds all the terms at once. It says nothing certain about the rest of its own circle.",
+   "insights": [],
+   "solution": "<b>(a)</b> If \\(R&lt;2\\), then \\(|2i|=2&gt;R\\) and the series would diverge at \\(2i\\) (Prop 4.27). So \\(R\\ge2\\). If \\(R&gt;3\\), then \\(|-3|=3&lt;R\\) and the series would converge at \\(-3\\). So \\(R\\le3\\).<br><b>(b)</b> \\(|1+i|=\\sqrt2&lt;2\\le R\\), so the series converges absolutely at \\(1+i\\). \\(|3+i|=\\sqrt{10}&gt;3\\ge R\\), so it diverges at \\(3+i\\).<br>At \\(z=-2\\) there is not enough information. Both of these series fit the reports.<br>• \\(\\displaystyle\\sum_{n\\ge0}\\Bigl(\\frac{2z}5\\Bigr)^n\\) is geometric and converges exactly for \\(|z|&lt;\\frac52\\). It converges at \\(2i\\) and at \\(-2\\), and diverges at \\(-3\\).<br>• \\(\\displaystyle\\sum_{n\\ge1}\\frac1n\\Bigl(-\\frac z2\\Bigr)^n\\). At \\(z=2i\\) it is \\(\\sum\\frac{(-i)^n}n\\), which converges by Example 4.31 since \\(-i\\ne1\\). At \\(z=-3\\) it is \\(\\sum\\frac{(3/2)^n}n\\), whose terms do not tend to \\(0\\). At \\(z=-2\\) it is \\(\\sum\\frac1n\\), which diverges.<br><b>(c)</b> Yes. Since \\(\\sum a_n(2i)^n\\) converges, its terms tend to \\(0\\) and are bounded, say \\(|a_n|2^n\\le C\\) for all \\(n\\). With \\(q=\\frac{\\sqrt2}2&lt;1\\),\\[|na_n(1+i)^n|=n|a_n|2^n\\Bigl(\\frac{\\sqrt2}2\\Bigr)^n\\le Cnq^n.\\]The ratio of consecutive terms of \\(nq^n\\) is \\(\\frac{n+1}nq\\to q&lt;1\\), so \\(\\sum Cnq^n\\) converges. By comparison \\(\\sum na_n(1+i)^n\\) converges absolutely.<br><b>Marks</b> · Both bounds for the radius 2, two decided points 2, two examples at the undecided point 3, bounded terms 1, comparison and conclusion 2.",
+   "solutionSource": "Original. Independent solution.",
+   "themes": [
+    "Two reports",
+    "Prop 4.27",
+    "Prop 4.25",
+    "Ex 4.31"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "A power series $\\sum_{n=0}^\\infty a_nz^n$ with complex coefficients converges at $z=2i$ and diverges at $z=-3$. Nothing else is known. Let $R$ be its radius of convergence.\n(a) Prove that $2\\le R\\le3$.\n(b) For each of $z=1+i$, $z=3+i$ and $z=-2$, decide whether the series converges, diverges, or whether there is not enough information. Prove your answers.\n(c) Must $\\sum_{n=0}^\\infty na_nz^n$ converge at $z=1+i$?",
+    "key": "One point of convergence controls a whole open disc, because it bounds all the terms at once. It says nothing certain about the rest of its own circle.",
+    "solution": "(a) If $R<2$, then $|2i|=2>R$ and the series would diverge at $2i$ (Prop 4.27). So $R\\ge2$. If $R>3$, then $|-3|=3<R$ and the series would converge at $-3$. So $R\\le3$.\n(b) $|1+i|=\\sqrt2<2\\le R$, so the series converges absolutely at $1+i$. $|3+i|=\\sqrt{10}>3\\ge R$, so it diverges at $3+i$.\nAt $z=-2$ there is not enough information. Both of these series fit the reports.\n• $\\displaystyle\\sum_{n\\ge0}\\Bigl(\\frac{2z}5\\Bigr)^n$ is geometric and converges exactly for $|z|<\\frac52$. It converges at $2i$ and at $-2$, and diverges at $-3$.\n• $\\displaystyle\\sum_{n\\ge1}\\frac1n\\Bigl(-\\frac z2\\Bigr)^n$. At $z=2i$ it is $\\sum\\frac{(-i)^n}n$, which converges by Example 4.31 since $-i\\ne1$. At $z=-3$ it is $\\sum\\frac{(3/2)^n}n$, whose terms do not tend to $0$. At $z=-2$ it is $\\sum\\frac1n$, which diverges.\n(c) Yes. Since $\\sum a_n(2i)^n$ converges, its terms tend to $0$ and are bounded, say $|a_n|2^n\\le C$ for all $n$. With $q=\\frac{\\sqrt2}2<1$,$$|na_n(1+i)^n|=n|a_n|2^n\\Bigl(\\frac{\\sqrt2}2\\Bigr)^n\\le Cnq^n.$$The ratio of consecutive terms of $nq^n$ is $\\frac{n+1}nq\\to q<1$, so $\\sum Cnq^n$ converges. By comparison $\\sum na_n(1+i)^n$ converges absolutely.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "How far is each point from $0$?\nAnswer: $|2i|=2$, $|-3|=3$, $|1+i|=\\sqrt2$, $|3+i|=\\sqrt{10}$ and $|-2|=2$. Except on the circle $|z|=R$, only the distance matters."
+     },
+     {
+      "pct": 20,
+      "text": "What the radius guarantees (Prop 4.27)\nAnswer: The series diverges when $|z|>R$, so convergence at $2i$ gives $2\\le R$. It converges when $|z|<R$, so divergence at $-3$ gives $3\\ge R$. Then $\\sqrt2<2\\le R$ settles $1+i$ (convergence), and $\\sqrt{10}>3\\ge R$ settles $3+i$ (divergence)."
+     },
+     {
+      "pct": 45,
+      "text": "At $z=-2$, look for two series that both fit the reports. Make the first one easy.\nAnswer: Take $\\sum(2z/5)^n$, with radius $\\frac52$. It converges at $2i$ and at $-2$, and diverges at $-3$. So convergence at $-2$ is possible."
+     },
+     {
+      "pct": 65,
+      "text": "For the second, place the bad point of $\\sum\\frac{w^n}n$ at $z=-2$.\nAnswer: Put $w=-z/2$ and take $\\sum_{n\\ge1}\\frac{(-z/2)^n}n$. At $z=-2$ we get $w=1$ and the harmonic series, which diverges. At $z=2i$ we get $w=-i$, which converges by Example 4.31. At $z=-3$ we get $w=\\frac32$, which diverges. So there is not enough information."
+     },
+     {
+      "pct": 80,
+      "text": "Prop 4.25, or rather its proof\nAnswer: Convergence at $2i$ gives $a_n(2i)^n\\to0$, so $|a_n|2^n\\le C$ for some $C$ and all $n$. The factor $n$ is not in the statement of Prop 4.25, so reuse the method."
+     },
+     {
+      "pct": 92,
+      "text": "After using the bound, what is left to sum?\nAnswer: $|na_n(1+i)^n|\\le Cnq^n$ with $q=\\frac{\\sqrt2}2<1$. The ratio of consecutive terms of $nq^n$ tends to $q<1$, so $\\sum nq^n$ converges. By comparison the answer is yes, and the convergence is absolute."
+     }
+    ]
+   }
+  },
+  {
+   "code": "SLOWSUM",
+   "n": "S3",
+   "sec": "Supplementary practice",
+   "title": "Partial sums that grow",
+   "source": "Classical, arranged for A06",
+   "link": null,
+   "D": 5,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\((a_n)\\) be a complex sequence with partial sums \\(A_N=a_1+\\cdots+a_N\\). Suppose that \\(|A_N|\\le C\\sqrt N\\) for all \\(N\\ge1\\), where \\(C\\) is a constant.<br>(a) Give an example which shows that the Dirichlet test cannot be applied directly to \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}n\\).<br>(b) Show that \\(\\displaystyle\\frac1{n\\sqrt n}\\le2\\Bigl(\\frac1{\\sqrt{n-1}}-\\frac1{\\sqrt n}\\Bigr)\\) for \\(n\\ge2\\). Deduce that \\(\\displaystyle\\sum_{n=1}^\\infty\\frac1{n\\sqrt n}\\) converges.<br>(c) Prove that \\(\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}n\\) converges.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a) Start",
+     "html": "Which hypothesis of the Dirichlet test is missing? Choose the \\(A_N\\) first, then find the \\(a_n\\).<details><summary>Show answer</summary>The test needs \\((A_N)\\) bounded. Here \\(A_N\\) may grow like \\(\\sqrt N\\). Take \\(A_N=\\sqrt N\\), which means \\(a_n=\\sqrt n-\\sqrt{n-1}\\). Then \\(|A_N|\\le\\sqrt N\\), but \\((A_N)\\) is unbounded.</details>"
+    },
+    {
+     "pct": 20,
+     "kw": "(b) Start",
+     "html": "Use a common denominator, then rationalise the numerator.<details><summary>Show answer</summary>\\(\\dfrac1{\\sqrt{n-1}}-\\dfrac1{\\sqrt n}=\\dfrac{\\sqrt n-\\sqrt{n-1}}{\\sqrt n\\sqrt{n-1}}=\\dfrac1{\\sqrt n\\sqrt{n-1}\\,(\\sqrt n+\\sqrt{n-1})}\\). Replacing each \\(\\sqrt{n-1}\\) by the larger \\(\\sqrt n\\) gives at least \\(\\dfrac1{2n\\sqrt n}\\).</details>"
+    },
+    {
+     "pct": 40,
+     "kw": "(b) Finish",
+     "html": "Add the inequality from \\(n=2\\) to \\(N\\). What collapses?<details><summary>Show answer</summary>The right side telescopes to \\(2\\bigl(1-\\frac1{\\sqrt N}\\bigr)&lt;2\\). So the partial sums of \\(\\sum\\frac1{n\\sqrt n}\\) are below \\(3\\). The terms are positive, so the series converges (Prop 4.10).</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "(c) Theorem",
+     "html": "Summation by parts, identity (4.1) in the proof of Prop 4.30<details><summary>Show answer</summary>With \\(\\frac1n\\) in place of \\(b_n\\) it reads \\(\\displaystyle\\sum_{n=1}^N\\frac{a_n}n=\\frac{A_N}N+\\sum_{n=1}^{N-1}A_n\\Bigl(\\frac1n-\\frac1{n+1}\\Bigr)\\). The identity is pure algebra. It does not need \\((A_N)\\) to be bounded.</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "(c) Key step",
+     "html": "Use \\(|A_n|\\le C\\sqrt n\\) in both pieces.<details><summary>Show answer</summary>\\(\\left|\\dfrac{A_N}N\\right|\\le\\dfrac C{\\sqrt N}\\to0\\). Also \\(\\left|A_n\\Bigl(\\dfrac1n-\\dfrac1{n+1}\\Bigr)\\right|\\le\\dfrac{C\\sqrt n}{n(n+1)}\\le\\dfrac C{n\\sqrt n}\\).</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "(c) Finish",
+     "html": "Why does the second piece converge, although the \\(A_n\\) are complex?<details><summary>Show answer</summary>By (b) and comparison it converges absolutely. Real and imaginary parts are no larger than the modulus, so both parts converge absolutely, hence converge (Lemma 4.15). So the whole series converges (Theorem 3.3).</details>"
+    }
+   ],
+   "key": "The proof of the Dirichlet test is stronger than its statement. Summation by parts only needs the growth of \\(A_n\\) to be beaten by the differences \\(\\frac1n-\\frac1{n+1}\\).",
+   "insights": [],
+   "solution": "<b>(a)</b> Let \\(a_n=\\sqrt n-\\sqrt{n-1}\\). Then \\(A_N=\\sqrt N\\), so the assumption holds with \\(C=1\\). But \\((A_N)\\) is unbounded, and the Dirichlet test (Prop 4.30) requires bounded partial sums.<br><b>(b)</b> For \\(n\\ge2\\),\\[\\frac1{\\sqrt{n-1}}-\\frac1{\\sqrt n}=\\frac{\\sqrt n-\\sqrt{n-1}}{\\sqrt n\\sqrt{n-1}}=\\frac1{\\sqrt n\\sqrt{n-1}\\,(\\sqrt n+\\sqrt{n-1})}\\ge\\frac1{2n\\sqrt n}.\\]The last step replaces each \\(\\sqrt{n-1}\\) by the larger \\(\\sqrt n\\). Adding from \\(n=2\\) to \\(N\\), the right-hand side of the claimed inequality telescopes:\\[\\sum_{n=1}^N\\frac1{n\\sqrt n}\\le1+2\\Bigl(1-\\frac1{\\sqrt N}\\Bigr)&lt;3.\\]The terms are positive and the partial sums are bounded, so the series converges (Prop 4.10).<br><b>(c)</b> Put \\(A_0=0\\), so \\(a_n=A_n-A_{n-1}\\). Summation by parts, identity (4.1), gives\\[\\sum_{n=1}^N\\frac{a_n}n=\\frac{A_N}N+\\sum_{n=1}^{N-1}A_n\\Bigl(\\frac1n-\\frac1{n+1}\\Bigr).\\]The first term has size at most \\(\\frac{C\\sqrt N}N=\\frac C{\\sqrt N}\\to0\\). In the sum,\\[\\left|A_n\\Bigl(\\frac1n-\\frac1{n+1}\\Bigr)\\right|\\le\\frac{C\\sqrt n}{n(n+1)}\\le\\frac C{n\\sqrt n}.\\]By (b) and comparison, \\(\\sum A_n\\bigl(\\frac1n-\\frac1{n+1}\\bigr)\\) converges absolutely. Its real and imaginary parts then converge absolutely as well, so they converge (Lemma 4.15), and the complex series converges (Theorem 3.3). So the right-hand side has a limit as \\(N\\to\\infty\\), and \\(\\sum\\frac{a_n}n\\) converges.<br><b>Marks</b> · Example with unbounded sums 2, inequality 2, telescoping and convergence 2, summation by parts 2, boundary term 1, comparison for the remaining sum 2, complex series 1.",
+   "solutionSource": "Classical fact about Dirichlet series, arranged for A06. Independent solution.",
+   "themes": [
+    "Partial sums that grow",
+    "Prop 4.30",
+    "Prop 4.10",
+    "Lemma 4.15"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $(a_n)$ be a complex sequence with partial sums $A_N=a_1+\\cdots+a_N$. Suppose that $|A_N|\\le C\\sqrt N$ for all $N\\ge1$, where $C$ is a constant.\n(a) Give an example which shows that the Dirichlet test cannot be applied directly to $\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}n$.\n(b) Show that $\\displaystyle\\frac1{n\\sqrt n}\\le2\\Bigl(\\frac1{\\sqrt{n-1}}-\\frac1{\\sqrt n}\\Bigr)$ for $n\\ge2$. Deduce that $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n\\sqrt n}$ converges.\n(c) Prove that $\\displaystyle\\sum_{n=1}^\\infty\\frac{a_n}n$ converges.",
+    "key": "The proof of the Dirichlet test is stronger than its statement. Summation by parts only needs the growth of $A_n$ to be beaten by the differences $\\frac1n-\\frac1{n+1}$.",
+    "solution": "(a) Let $a_n=\\sqrt n-\\sqrt{n-1}$. Then $A_N=\\sqrt N$, so the assumption holds with $C=1$. But $(A_N)$ is unbounded, and the Dirichlet test (Prop 4.30) requires bounded partial sums.\n(b) For $n\\ge2$,$$\\frac1{\\sqrt{n-1}}-\\frac1{\\sqrt n}=\\frac{\\sqrt n-\\sqrt{n-1}}{\\sqrt n\\sqrt{n-1}}=\\frac1{\\sqrt n\\sqrt{n-1}\\,(\\sqrt n+\\sqrt{n-1})}\\ge\\frac1{2n\\sqrt n}.$$The last step replaces each $\\sqrt{n-1}$ by the larger $\\sqrt n$. Adding from $n=2$ to $N$, the right-hand side of the claimed inequality telescopes:$$\\sum_{n=1}^N\\frac1{n\\sqrt n}\\le1+2\\Bigl(1-\\frac1{\\sqrt N}\\Bigr)<3.$$The terms are positive and the partial sums are bounded, so the series converges (Prop 4.10).\n(c) Put $A_0=0$, so $a_n=A_n-A_{n-1}$. Summation by parts, identity (4.1), gives$$\\sum_{n=1}^N\\frac{a_n}n=\\frac{A_N}N+\\sum_{n=1}^{N-1}A_n\\Bigl(\\frac1n-\\frac1{n+1}\\Bigr).$$The first term has size at most $\\frac{C\\sqrt N}N=\\frac C{\\sqrt N}\\to0$. In the sum,$$\\left|A_n\\Bigl(\\frac1n-\\frac1{n+1}\\Bigr)\\right|\\le\\frac{C\\sqrt n}{n(n+1)}\\le\\frac C{n\\sqrt n}.$$By (b) and comparison, $\\sum A_n\\bigl(\\frac1n-\\frac1{n+1}\\bigr)$ converges absolutely. Its real and imaginary parts then converge absolutely as well, so they converge (Lemma 4.15), and the complex series converges (Theorem 3.3). So the right-hand side has a limit as $N\\to\\infty$, and $\\sum\\frac{a_n}n$ converges.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which hypothesis of the Dirichlet test is missing? Choose the $A_N$ first, then find the $a_n$.\nAnswer: The test needs $(A_N)$ bounded. Here $A_N$ may grow like $\\sqrt N$. Take $A_N=\\sqrt N$, which means $a_n=\\sqrt n-\\sqrt{n-1}$. Then $|A_N|\\le\\sqrt N$, but $(A_N)$ is unbounded."
+     },
+     {
+      "pct": 20,
+      "text": "Use a common denominator, then rationalise the numerator.\nAnswer: $\\dfrac1{\\sqrt{n-1}}-\\dfrac1{\\sqrt n}=\\dfrac{\\sqrt n-\\sqrt{n-1}}{\\sqrt n\\sqrt{n-1}}=\\dfrac1{\\sqrt n\\sqrt{n-1}\\,(\\sqrt n+\\sqrt{n-1})}$. Replacing each $\\sqrt{n-1}$ by the larger $\\sqrt n$ gives at least $\\dfrac1{2n\\sqrt n}$."
+     },
+     {
+      "pct": 40,
+      "text": "Add the inequality from $n=2$ to $N$. What collapses?\nAnswer: The right side telescopes to $2\\bigl(1-\\frac1{\\sqrt N}\\bigr)<2$. So the partial sums of $\\sum\\frac1{n\\sqrt n}$ are below $3$. The terms are positive, so the series converges (Prop 4.10)."
+     },
+     {
+      "pct": 60,
+      "text": "Summation by parts, identity (4.1) in the proof of Prop 4.30\nAnswer: With $\\frac1n$ in place of $b_n$ it reads $\\displaystyle\\sum_{n=1}^N\\frac{a_n}n=\\frac{A_N}N+\\sum_{n=1}^{N-1}A_n\\Bigl(\\frac1n-\\frac1{n+1}\\Bigr)$. The identity is pure algebra. It does not need $(A_N)$ to be bounded."
+     },
+     {
+      "pct": 75,
+      "text": "Use $|A_n|\\le C\\sqrt n$ in both pieces.\nAnswer: $\\left|\\dfrac{A_N}N\\right|\\le\\dfrac C{\\sqrt N}\\to0$. Also $\\left|A_n\\Bigl(\\dfrac1n-\\dfrac1{n+1}\\Bigr)\\right|\\le\\dfrac{C\\sqrt n}{n(n+1)}\\le\\dfrac C{n\\sqrt n}$."
+     },
+     {
+      "pct": 90,
+      "text": "Why does the second piece converge, although the $A_n$ are complex?\nAnswer: By (b) and comparison it converges absolutely. Real and imaginary parts are no larger than the modulus, so both parts converge absolutely, hence converge (Lemma 4.15). So the whole series converges (Theorem 3.3)."
+     }
+    ]
+   }
+  }
+ ]
+}

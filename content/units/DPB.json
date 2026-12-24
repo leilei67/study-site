@@ -1,0 +1,1066 @@
+{
+ "code": "DPB",
+ "title": "DP II: richer states",
+ "course": "Competitive programming",
+ "updated": "2026-12-21",
+ "book": "CSES Problem Set",
+ "chapter": 3,
+ "chapterTitle": "Dynamic Programming",
+ "target": [
+  26,
+  39
+ ],
+ "total": 65,
+ "hasPdf": true,
+ "reading": "Do unit DPA first. Then Laaksonen, <i>Competitive Programmer's Handbook</i> (<a href=\"https://cses.fi/book/book.pdf\" target=\"_blank\" rel=\"noreferrer\">free PDF</a>): sections 7.2 (longest increasing subsequence) and 7.6 (counting tilings), section 10.5 (dynamic programming over subsets, including \"from permutations to subsets\"), and sections 9.2–9.3 (binary indexed trees, segment trees) for the problems that need a data structure. Submit at <a href=\"https://cses.fi/problemset/\" target=\"_blank\" rel=\"noreferrer\">cses.fi/problemset</a>.",
+ "recipe": "<b>When the obvious state is too big.</b>\n<ol><li>Write the brute force and list exactly what each recursive call must know.</li>\n<li>Throw away what the future does not depend on (the order of past choices, the exact past values).</li>\n<li>If the rest is a segment, use <code>dp[l][r]</code>; a subset of at most 20 things, a mask; a frontier, a profile mask; a number bounded by \\(X\\), digits with a tight flag.</li>\n<li>Count states × transitions. If a transition is a max or sum over a range, use a data structure.</li>\n<li>Test against the brute force on small random inputs before submitting.</li></ol>",
+ "warning": "<b>Memory and recursion depth.</b> A \\(5000 \\times 5000\\) table of <code>long long</code> is 200 MB; use one row per length or per item when you can. A memoised recursion that goes \\(10^{6}\\) calls deep can crash the stack: write loops for long chains, and keep recursion for shallow ones (digit DP has depth 19).",
+ "topics": [
+  {
+   "head": "Intervals: dp[l][r].",
+   "text": "When moves remove things from the ends of a row, what is left is always a contiguous segment. Use <code>dp[l][r]</code> and compute segments in increasing order of length. In a two-player game, store the <b>difference</b> (my score minus yours) for the player to move: then <code>dp[l][r] = max(x[l] - dp[l+1][r], x[r] - dp[l][r-1])</code>."
+  },
+  {
+   "head": "Subsets: dp[mask].",
+   "text": "With \\(n \\le 20\\) objects, a set of them fits in the bits of an <code>int</code>, and \\(2^{n}\\,n\\) steps is fast. The state \"which objects are used\" replaces the order in which they were used. Iterating masks in increasing order is a valid order, because removing an element makes the mask smaller."
+  },
+  {
+   "head": "Profiles: the frontier is the state.",
+   "text": "To tile a grid, fill it cell by cell. The only thing that matters about the past is which of the next \\(n\\) cells are already covered: an \\(n\\)-bit mask. That is \\(n\\,m\\,2^{n}\\) steps for an \\(n \\times m\\) grid."
+  },
+  {
+   "head": "Digits: count up to X.",
+   "text": "To count the numbers in \\([a, b]\\) with a digit property, compute \\(f(b) - f(a - 1)\\), where \\(f(X)\\) counts in \\([0, X]\\). Build the number digit by digit from the left with state (position, last digit, still equal to X so far?, started?)."
+  },
+  {
+   "head": "When a transition is a range query.",
+   "text": "If <code>dp[i]</code> is a max or a sum of earlier values over a range of indices or values, keep those values in a binary indexed tree or segment tree: \\(O(n \\log n)\\) instead of \\(O(n^{2})\\). Sorting first (by end time, by height) often makes the range appear."
+  },
+  {
+   "head": "Lexicographic minimum: layer by layer.",
+   "text": "All paths of the same length end on the same anti-diagonal of a grid. Keep the set of cells reachable by the best string so far; extend them all by one step and keep only those with the smallest next letter."
+  }
+ ],
+ "examples": [
+  {
+   "code": "EDPCO",
+   "n": 1,
+   "title": "Matching",
+   "source": "AtCoder Educational DP Contest O",
+   "statement": "There are \\(N\\) men and \\(N\\) women (\\(1 \\le N \\le 21\\)); \\(a_{i\\,j} = 1\\) if man \\(i\\) and woman \\(j\\) are compatible. Count the ways to pair everyone into \\(N\\) compatible couples, modulo \\(10^{9} + 7\\). (<a href=\"https://atcoder.jp/contests/dp/tasks/dp_o\" target=\"_blank\" rel=\"noreferrer\">AtCoder</a>)<br><b>Example.</b> Input\n<pre class=\"code io\"><code>3\n0 1 1\n1 0 1\n1 1 1</code></pre>\nOutput <code>3</code>.",
+   "fig": null,
+   "intro": "Bitmask DP: the set of women already taken is the state, and it also tells you which man is next.",
+   "solutionFig": null,
+   "steps": [
+    "A brute force tries all \\(N!\\) ways to give the men partners, man \\(0\\) first. When it is man \\(k\\)'s turn, what does it need to know about the earlier choices?",
+    "Only the <b>set</b> of women already taken matters, not who took whom. Let <code>dp[mask]</code> = number of ways to pair men \\(0, \\dots , k - 1\\) with exactly the women in <code>mask</code>. What is \\(k\\)?",
+    "Write the transition from <code>dp[mask]</code> to larger masks. In what order can the masks be processed?",
+    "What is the running time, and why is it fast enough for \\(N = 21\\)?"
+   ],
+   "after": "",
+   "solution": "(a) Which women are still free; the order in which the earlier men chose does not matter.<br>(b) \\(k\\) is the number of women in <code>mask</code>, <code>__builtin_popcount(mask)</code>: the men are paired in order, so the next man is always man \\(k\\).<br>(c) For each woman \\(j\\) not in <code>mask</code> who is compatible with man \\(k\\), add <code>dp[mask]</code> to <code>dp[mask | 1 &lt;&lt; j]</code>. Adding a bit makes a mask larger, so increasing order of masks works. Start with <code>dp[0] = 1</code>; the answer is <code>dp[2^N - 1]</code>.<br>(d) \\(O(2^{N}\\,N) \\approx 4.4 \\cdot 10^{7}\\) steps.",
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<vector<int>> a(n, vector<int>(n));\n    for (auto &row : a) for (int &x : row) cin >> x;\n    vector<int> dp(1 << n, 0);\n    dp[0] = 1;\n    for (int mask = 0; mask < (1 << n); mask++) {\n        if (!dp[mask]) continue;\n        int k = __builtin_popcount(mask);\n        if (k == n) continue;\n        for (int j = 0; j < n; j++)\n            if (!(mask >> j & 1) && a[k][j])\n                dp[mask | 1 << j] = (dp[mask | 1 << j] + dp[mask]) % MOD;\n    }\n    cout << dp[(1 << n) - 1] << \"\\n\";\n}"
+  }
+ ],
+ "problems": [
+  {
+   "code": "CSES1745",
+   "n": 1,
+   "sec": "Warm-up",
+   "title": "Money Sums",
+   "source": "CSES 1745",
+   "link": "https://cses.fi/problemset/task/1745",
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "statement": "You have \\(n\\) coins with values \\(x_{1}, \\dots , x_{n}\\) (\\(1 \\le n \\le 100\\), \\(1 \\le x_{i} \\le 1000\\)). List every sum that a nonempty subset of the coins can make: print how many there are, then the sums in increasing order.<br><b>Example.</b> Coins \\(4, 2, 5, 2\\): 9 sums, <code>2 4 5 6 7 8 9 11 13</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "knapsack",
+     "html": "Which problem of unit DPA is this, with \"possible or not\" instead of \"most pages\"?"
+    },
+    {
+     "pct": 50,
+     "kw": "boolean",
+     "html": "<code>ok[s]</code> = some subset of the coins seen so far sums to \\(s\\). Each coin is used at most once, so which direction does the loop over \\(s\\) run?"
+    },
+    {
+     "pct": 85,
+     "kw": "code",
+     "html": "<code>ok[0] = true</code>; for each coin \\(v\\), for \\(s\\) from the total down to \\(v\\): <code>ok[s] |= ok[s - v]</code>. Print the \\(s \\ge 1\\) with <code>ok[s]</code>. Time \\(O(n\\,S)\\) with \\(S \\le 10^{5}\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "bitset",
+     "html": "<code>bitset&lt;100001&gt; ok; ok |= ok &lt;&lt; v;</code> does the whole inner loop at once, 64 times faster."
+    }
+   ],
+   "key": "Book Shop with booleans: <code>ok[s] |= ok[s - v]</code> for each coin, \\(s\\) running downwards.",
+   "insights": [],
+   "solution": "Let <code>ok[s]</code> say whether some subset of the coins processed so far has sum \\(s\\); initially only <code>ok[0]</code>. Adding coin \\(v\\), a sum is possible if it was possible without the coin, or if \\(s - v\\) was possible without it. Updating \\(s\\) from the total sum \\(S\\) down to \\(v\\) reads only values from before this coin, so each coin is used at most once. At the end, print the sums \\(s = 1, \\dots , S\\) with <code>ok[s]</code> true. Time \\(O(n\\,S) = 10^{7}\\).<br><b>Think back.</b> The same downward loop as Book Shop: one recipe, three problems (pages, counts, booleans).",
+   "solutionSource": "own write-up",
+   "themes": [
+    "knapsack",
+    "subset sum"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> x(n);\n    int S = 0;\n    for (int &v : x) { cin >> v; S += v; }\n    vector<char> ok(S + 1, 0);\n    ok[0] = 1;\n    for (int v : x)\n        for (int s = S; s >= v; s--)\n            if (ok[s - v]) ok[s] = 1;\n    vector<int> res;\n    for (int s = 1; s <= S; s++) if (ok[s]) res.push_back(s);\n    cout << res.size() << \"\\n\";\n    for (int i = 0; i < (int)res.size(); i++) cout << res[i] << \" \\n\"[i + 1 == (int)res.size()];\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "You have $n$ coins with values $x_1, ..., x_n$ ($1 Example. Coins $4, 2, 5, 2$: 9 sums, `2 4 5 6 7 8 9 11 13`.",
+    "key": "Book Shop with booleans: `ok[s] |= ok[s - v]` for each coin, $s$ running downwards.",
+    "solution": "Let `ok[s]` say whether some subset of the coins processed so far has sum $s$; initially only `ok[0]`. Adding coin $v$, a sum is possible if it was possible without the coin, or if $s - v$ was possible without it. Updating $s$ from the total sum $S$ down to $v$ reads only values from before this coin, so each coin is used at most once. At the end, print the sums $s = 1, ..., S$ with `ok[s]` true. Time $O(n S) = 10^7$.\nThink back. The same downward loop as Book Shop: one recipe, three problems (pages, counts, booleans).",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> x(n);\n    int S = 0;\n    for (int &v : x) { cin >> v; S += v; }\n    vector<char> ok(S + 1, 0);\n    ok[0] = 1;\n    for (int v : x)\n        for (int s = S; s >= v; s--)\n            if (ok[s - v]) ok[s] = 1;\n    vector<int> res;\n    for (int s = 1; s <= S; s++) if (ok[s]) res.push_back(s);\n    cout << res.size() << \"\\n\";\n    for (int i = 0; i < (int)res.size(); i++) cout << res[i] << \" \\n\"[i + 1 == (int)res.size()];\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which problem of unit DPA is this, with \"possible or not\" instead of \"most pages\"?"
+     },
+     {
+      "pct": 50,
+      "text": "`ok[s]` = some subset of the coins seen so far sums to $s$. Each coin is used at most once, so which direction does the loop over $s$ run?"
+     },
+     {
+      "pct": 85,
+      "text": "`ok[0] = true`; for each coin $v$, for $s$ from the total down to $v$: `ok[s] |= ok[s - v]`. Print the $s >= 1$ with `ok[s]`. Time $O(n S)$ with $S <= 10^5$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1093",
+   "n": 2,
+   "sec": "Warm-up",
+   "title": "Two Sets II",
+   "source": "CSES 1093",
+   "link": "https://cses.fi/problemset/task/1093",
+   "D": 3,
+   "points": 5,
+   "required": false,
+   "statement": "Count the ways to split \\(\\{1, 2, \\dots , n\\}\\) into two sets with equal sums, where swapping the two sets does not give a new way. Print the count modulo \\(10^{9} + 7\\). (\\(1 \\le n \\le 500\\).)<br><b>Example.</b> \\(n = 7\\): 4 ways.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "target",
+     "html": "What must each set sum to? When is the answer 0 immediately?"
+    },
+    {
+     "pct": 30,
+     "kw": "count subsets",
+     "html": "With total \\(T = n(n + 1)/2\\) even, a split is decided by the set \\(A\\) with sum \\(T/2\\). Counting such subsets counts each split how many times?"
+    },
+    {
+     "pct": 55,
+     "kw": "once each",
+     "html": "Twice: once as \\(A\\) and once as its complement. Instead of dividing by 2 modulo \\(10^{9} + 7\\), put \\(n\\) in the second set: count subsets of \\(\\{1, \\dots , n - 1\\}\\) with sum \\(T/2\\)."
+    },
+    {
+     "pct": 85,
+     "kw": "code",
+     "html": "Counting knapsack: <code>dp[s] += dp[s - v]</code> for \\(v = 1, \\dots , n - 1\\), \\(s\\) downwards from \\(T/2\\). About \\(500 \\times 62625 \\approx 3.1 \\cdot 10^{7}\\) steps."
+    }
+   ],
+   "key": "Count subsets of \\(\\{1, \\dots , n - 1\\}\\) with sum \\(n(n + 1)/4\\): fixing \\(n\\) in the other set counts each unordered split exactly once.",
+   "insights": [],
+   "solution": "The total is \\(T = n(n + 1)/2\\); if it is odd the answer is 0. Otherwise each split is an unordered pair \\(\\{A, B\\}\\) with both sums \\(T/2\\); name \\(B\\) the set containing \\(n\\). Then splits correspond bijectively to subsets \\(A \\subseteq \\{1, \\dots , n - 1\\}\\) with sum \\(T/2\\). Count those with a 0/1 counting knapsack: <code>dp[0] = 1</code>, and for each \\(v = 1, \\dots , n - 1\\), for \\(s\\) from \\(T/2\\) down to \\(v\\), <code>dp[s] += dp[s - v]</code> modulo \\(10^{9} + 7\\). Time \\(O(n\\,T)\\), about \\(3.1 \\cdot 10^{7}\\).<br><b>Think back.</b> \"Divide by 2\" is awkward under a modulus (you would need the inverse of 2). Breaking the symmetry by fixing one element is cleaner.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "knapsack",
+    "counting",
+    "symmetry"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n;\n    cin >> n;\n    long long T = 1LL * n * (n + 1) / 2;\n    if (T % 2) { cout << 0 << \"\\n\"; return 0; }\n    int half = T / 2;\n    vector<int> dp(half + 1, 0);\n    dp[0] = 1;\n    for (int v = 1; v < n; v++)\n        for (int s = half; s >= v; s--)\n            dp[s] = (dp[s] + dp[s - v]) % MOD;\n    cout << dp[half] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Count the ways to split $\\{1, 2, ..., n\\}$ into two sets with equal sums, where swapping the two sets does not give a new way. Print the count modulo $10^9 + 7$. ($1 Example. $n = 7$: 4 ways.",
+    "key": "Count subsets of $\\{1, ..., n - 1\\}$ with sum $n(n + 1)\\/4$: fixing $n$ in the other set counts each unordered split exactly once.",
+    "solution": "The total is $T = n(n + 1)\\/2$; if it is odd the answer is 0. Otherwise each split is an unordered pair $\\{A, B\\}$ with both sums $T\\/2$; name $B$ the set containing $n$. Then splits correspond bijectively to subsets $A subset.eq \\{1, ..., n - 1\\}$ with sum $T\\/2$. Count those with a 0/1 counting knapsack: `dp[0] = 1`, and for each $v = 1, ..., n - 1$, for $s$ from $T\\/2$ down to $v$, `dp[s] += dp[s - v]` modulo $10^9 + 7$. Time $O(n T)$, about $3.1 dot 10^7$.\nThink back. \"Divide by 2\" is awkward under a modulus (you would need the inverse of 2). Breaking the symmetry by fixing one element is cleaner.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n;\n    cin >> n;\n    long long T = 1LL * n * (n + 1) / 2;\n    if (T % 2) { cout << 0 << \"\\n\"; return 0; }\n    int half = T / 2;\n    vector<int> dp(half + 1, 0);\n    dp[0] = 1;\n    for (int v = 1; v < n; v++)\n        for (int s = half; s >= v; s--)\n            dp[s] = (dp[s] + dp[s - v]) % MOD;\n    cout << dp[half] << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What must each set sum to? When is the answer 0 immediately?"
+     },
+     {
+      "pct": 30,
+      "text": "With total $T = n(n + 1)\\/2$ even, a split is decided by the set $A$ with sum $T\\/2$. Counting such subsets counts each split how many times?"
+     },
+     {
+      "pct": 55,
+      "text": "Twice: once as $A$ and once as its complement. Instead of dividing by 2 modulo $10^9 + 7$, put $n$ in the second set: count subsets of $\\{1, ..., n - 1\\}$ with sum $T\\/2$."
+     },
+     {
+      "pct": 85,
+      "text": "Counting knapsack: `dp[s] += dp[s - v]` for $v = 1, ..., n - 1$, $s$ downwards from $T\\/2$. About $500 times 62625 approx 3.1 dot 10^7$ steps."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1097",
+   "n": 3,
+   "sec": "Intervals",
+   "title": "Removal Game",
+   "source": "CSES 1097",
+   "link": "https://cses.fi/problemset/task/1097",
+   "D": 3,
+   "points": 9,
+   "required": true,
+   "statement": "A row of \\(n\\) numbers \\(x_{1}, \\dots , x_{n}\\) (\\(1 \\le n \\le 5000\\), \\(-10^{9} \\le x_{i} \\le 10^{9}\\)). Two players alternately remove the first or the last number of the row and add it to their score. Both play to maximise their own score. What score does the first player get?<br><b>Example.</b> <code>4 5 1 3</code>: 8.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "what is left",
+     "html": "After some moves, what does the remaining row look like?"
+    },
+    {
+     "pct": 20,
+     "kw": "state",
+     "html": "It is always a contiguous segment \\(x_{l}, \\dots , x_{r}\\). What should <code>dp[l][r]</code> store? Whose turn it is depends only on the length, but a cleaner choice avoids tracking turns at all."
+    },
+    {
+     "pct": 40,
+     "kw": "difference",
+     "html": "Store <code>dp[l][r]</code> = (score of the player to move) minus (score of the other player), playing optimally on \\(x_{l}, \\dots , x_{r}\\). If the player to move takes \\(x_{l}\\), what is their difference?"
+    },
+    {
+     "pct": 41,
+     "kw": "Answer to 40%",
+     "html": "Taking \\(x_{l}\\) gives <code>x[l] - dp[l+1][r]</code>: the opponent becomes the player to move on the rest. So <code>dp[l][r] = max(x[l] - dp[l+1][r], x[r] - dp[l][r-1])</code>."
+    },
+    {
+     "pct": 65,
+     "kw": "answer",
+     "html": "You know the difference \\(D\\) = <code>dp[1][n]</code> = first − second, and the sum of both scores. Solve for the first player's score."
+    },
+    {
+     "pct": 66,
+     "kw": "Answer to 65%",
+     "html": "First = (sum + \\(D\\))/2."
+    },
+    {
+     "pct": 85,
+     "kw": "memory",
+     "html": "\\(5000^{2}\\) <code>long long</code>s is 200 MB: allowed, but one array indexed by \\(l\\) works if you loop over lengths and update \\(l\\) in increasing order. Why does increasing \\(l\\) read only old values?"
+    },
+    {
+     "pct": 150,
+     "kw": "even n",
+     "html": "With an even number of numbers and all values positive, the first player can always get at least half: colour the positions alternately and take all of one colour. Why can the first player do that?"
+    }
+   ],
+   "key": "The remaining numbers always form a segment; store the score <b>difference</b> for the player to move, <code>dp[l][r] = max(x[l] - dp[l+1][r], x[r] - dp[l][r-1])</code>, and recover the score as (sum + difference)/2.",
+   "insights": [
+    "State: the remaining segment \\([l, r]\\).",
+    "Value: my score minus yours, for whoever moves; this makes the game symmetric (negamax).",
+    "First player's score = (total + difference)/2. Compute by increasing length."
+   ],
+   "solution": "Every position of the game is a segment \\(x_{l}, \\dots , x_{r}\\) with some player to move. Let <code>dp[l][r]</code> be the largest value of (mover's future score) − (other's future score) that the mover can guarantee; both players maximising their own score is the same as each maximising this difference, since the total is fixed. If the mover takes \\(x_{l}\\), the opponent then moves on \\([l + 1, r]\\) and secures difference <code>dp[l+1][r]</code> from their point of view, so the mover's difference is <code>x[l] - dp[l+1][r]</code>; similarly for \\(x_{r}\\). Hence\n<pre class=\"code lang-cpp\"><code>dp[l][r] = max(x[l] - dp[l+1][r], x[r] - dp[l][r-1]),   dp[l][l] = x[l].</code></pre>\nWith \\(S\\) the sum of all numbers and \\(D\\) = <code>dp[1][n]</code>, the first player's score is \\((S + D)/2\\). Compute by increasing length: for a fixed length only the previous length is needed, so one array <code>dp[l]</code> suffices if \\(l\\) increases (<code>dp[l]</code> and <code>dp[l+1]</code> still hold the previous length when <code>dp[l]</code> is overwritten). Time \\(O(n^{2}) = 2.5 \\cdot 10^{7}\\), memory \\(O(n)\\); values need <code>long long</code>.<br><b>Think back.</b> Storing the difference removed the \"whose turn\" bookkeeping. This negamax trick works for any two-player zero-sum game.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "interval DP",
+    "games",
+    "negamax"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> x(n);\n    long long total = 0;\n    for (auto &v : x) { cin >> v; total += v; }\n    vector<long long> dp(x);  // length 1\n    for (int len = 2; len <= n; len++)\n        for (int l = 0; l + len - 1 < n; l++) {\n            int r = l + len - 1;\n            dp[l] = max(x[l] - dp[l + 1], x[r] - dp[l]);\n        }\n    cout << (total + dp[0]) / 2 << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "A row of $n$ numbers $x_1, ..., x_n$ ($1 Example. `4 5 1 3`: 8.",
+    "key": "The remaining numbers always form a segment; store the score difference for the player to move, `dp[l][r] = max(x[l] - dp[l+1][r], x[r] - dp[l][r-1])`, and recover the score as (sum + difference)/2.",
+    "solution": "Every position of the game is a segment $x_l, ..., x_r$ with some player to move. Let `dp[l][r]` be the largest value of (mover's future score) − (other's future score) that the mover can guarantee; both players maximising their own score is the same as each maximising this difference, since the total is fixed. If the mover takes $x_l$, the opponent then moves on $[l + 1, r]$ and secures difference `dp[l+1][r]` from their point of view, so the mover's difference is `x[l] - dp[l+1][r]`; similarly for $x_r$. Hence\n\n```\ndp[l][r] = max(x[l] - dp[l+1][r], x[r] - dp[l][r-1]),   dp[l][l] = x[l].\n```\n\nWith $S$ the sum of all numbers and $D$ = `dp[1][n]`, the first player's score is $(S + D)\\/2$. Compute by increasing length: for a fixed length only the previous length is needed, so one array `dp[l]` suffices if $l$ increases (`dp[l]` and `dp[l+1]` still hold the previous length when `dp[l]` is overwritten). Time $O(n^2) = 2.5 dot 10^7$, memory $O(n)$; values need `long long`.\nThink back. Storing the difference removed the \"whose turn\" bookkeeping. This negamax trick works for any two-player zero-sum game.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> x(n);\n    long long total = 0;\n    for (auto &v : x) { cin >> v; total += v; }\n    vector<long long> dp(x);  // length 1\n    for (int len = 2; len <= n; len++)\n        for (int l = 0; l + len - 1 < n; l++) {\n            int r = l + len - 1;\n            dp[l] = max(x[l] - dp[l + 1], x[r] - dp[l]);\n        }\n    cout << (total + dp[0]) / 2 << \"\\n\";\n}",
+    "insights": [
+     "State: the remaining segment $[l, r]$.",
+     "Value: my score minus yours, for whoever moves; this makes the game symmetric (negamax).",
+     "First player's score = (total + difference)/2. Compute by increasing length."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "After some moves, what does the remaining row look like?"
+     },
+     {
+      "pct": 20,
+      "text": "It is always a contiguous segment $x_l, ..., x_r$. What should `dp[l][r]` store? Whose turn it is depends only on the length, but a cleaner choice avoids tracking turns at all."
+     },
+     {
+      "pct": 40,
+      "text": "Store `dp[l][r]` = (score of the player to move) minus (score of the other player), playing optimally on $x_l, ..., x_r$. If the player to move takes $x_l$, what is their difference?"
+     },
+     {
+      "pct": 41,
+      "text": "Taking $x_l$ gives `x[l] - dp[l+1][r]`: the opponent becomes the player to move on the rest. So `dp[l][r] = max(x[l] - dp[l+1][r], x[r] - dp[l][r-1])`."
+     },
+     {
+      "pct": 65,
+      "text": "You know the difference $D$ = `dp[1][n]` = first − second, and the sum of both scores. Solve for the first player's score."
+     },
+     {
+      "pct": 66,
+      "text": "First = (sum + $D$)/2."
+     },
+     {
+      "pct": 85,
+      "text": "$5000^2$ `long long`s is 200 MB: allowed, but one array indexed by $l$ works if you loop over lengths and update $l$ in increasing order. Why does increasing $l$ read only old values?"
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1145",
+   "n": 4,
+   "sec": "Ranges and data structures",
+   "title": "Increasing Subsequence",
+   "source": "CSES 1145",
+   "link": "https://cses.fi/problemset/task/1145",
+   "D": 3,
+   "points": 9,
+   "required": true,
+   "statement": "Find the length of the longest strictly increasing subsequence of an array of \\(n\\) integers (\\(1 \\le n \\le 2 \\cdot 10^{5}\\), \\(1 \\le x_{i} \\le 10^{9}\\)).<br><b>Example.</b> <code>7 3 5 3 6 2 9 8</code>: 4 (for example \\(3, 5, 6, 9\\)).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "slow DP",
+     "html": "Let <code>dp[i]</code> = length of the longest increasing subsequence ending at position \\(i\\). Write its recurrence. What is the running time?"
+    },
+    {
+     "pct": 25,
+     "kw": "too slow",
+     "html": "<code>dp[i] = 1 + max(dp[j])</code> over \\(j &lt; i\\) with \\(x_{j} &lt; x_{i}\\): \\(O(n^{2}) = 4 \\cdot 10^{10}\\). Change the question: for each length \\(L\\), which ending value would you like to keep?"
+    },
+    {
+     "pct": 45,
+     "kw": "tails",
+     "html": "Let <code>t[L]</code> = the smallest possible last element of an increasing subsequence of length \\(L\\) (among the elements seen so far). Why is <code>t</code> strictly increasing?"
+    },
+    {
+     "pct": 46,
+     "kw": "Answer to 45%",
+     "html": "Remove the last element of a length-\\((L + 1)\\) subsequence ending in <code>t[L+1]</code>: you get a length-\\(L\\) one ending below <code>t[L+1]</code>, so <code>t[L] &lt; t[L+1]</code>."
+    },
+    {
+     "pct": 70,
+     "kw": "update",
+     "html": "A new element \\(v\\) extends the longest subsequence whose tail is less than \\(v\\). Which entry of <code>t</code> changes, and how do you find it fast?"
+    },
+    {
+     "pct": 90,
+     "kw": "lower_bound",
+     "html": "Find the first <code>t[L] &gt;= v</code> with <code>lower_bound</code> and set it to \\(v\\) (or append \\(v\\) if there is none). The answer is the final size of <code>t</code>. Time \\(O(n \\log n)\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "non-strict",
+     "html": "What changes for the longest <b>non-decreasing</b> subsequence? (Use <code>upper_bound</code>.)"
+    }
+   ],
+   "key": "Keep <code>t[L]</code>, the smallest tail of an increasing subsequence of length \\(L\\); it is increasing, so each new element replaces the first tail ≥ it (binary search).",
+   "insights": [
+    "Swap the roles of value and length: for each length, the best (smallest) tail.",
+    "The tails are strictly increasing, so binary search applies.",
+    "A new element replaces the first tail that is ≥ it."
+   ],
+   "solution": "Process the array from left to right and keep, for each \\(L\\), <code>t[L]</code>: the smallest last element of a strictly increasing subsequence of length \\(L\\) among the elements seen so far. The array <code>t</code> is strictly increasing (drop the last element of an optimal length-\\((L + 1)\\) subsequence). When a new element \\(v\\) arrives, let \\(L\\) be the number of tails smaller than \\(v\\). Then \\(v\\) extends a subsequence of length \\(L\\) to length \\(L + 1\\), so <code>t[L+1]</code> becomes <code>min(t[L+1], v)</code>, which is \\(v\\) (by the choice of \\(L\\), <code>t[L+1]</code> is at least \\(v\\)); no other tail changes: for lengths up to \\(L\\) the tails are already smaller than \\(v\\), and \\(v\\) cannot end a subsequence longer than \\(L + 1\\). In code, <code>lower_bound(t, v)</code> finds the first tail \\(\\ge v\\), which is replaced by \\(v\\), or \\(v\\) is appended. The length of the longest subsequence is the size of <code>t</code> at the end. Time \\(O(n \\log n)\\).<br><b>Think back.</b> The slow DP indexed by position; the fast one indexes by length and stores the best value. Exchanging what is the index and what is the value is a common way to speed up a DP.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "LIS",
+    "binary search",
+    "exchange index and value"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> t;\n    for (int i = 0; i < n; i++) {\n        int v;\n        cin >> v;\n        auto it = lower_bound(t.begin(), t.end(), v);\n        if (it == t.end()) t.push_back(v);\n        else *it = v;\n    }\n    cout << t.size() << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Find the length of the longest strictly increasing subsequence of an array of $n$ integers ($1 Example. `7 3 5 3 6 2 9 8`: 4 (for example $3, 5, 6, 9$).",
+    "key": "Keep `t[L]`, the smallest tail of an increasing subsequence of length $L$; it is increasing, so each new element replaces the first tail ≥ it (binary search).",
+    "solution": "Process the array from left to right and keep, for each $L$, `t[L]`: the smallest last element of a strictly increasing subsequence of length $L$ among the elements seen so far. The array `t` is strictly increasing (drop the last element of an optimal length-$(L + 1)$ subsequence). When a new element $v$ arrives, let $L$ be the number of tails smaller than $v$. Then $v$ extends a subsequence of length $L$ to length $L + 1$, so `t[L+1]` becomes `min(t[L+1], v)`, which is $v$ (by the choice of $L$, `t[L+1]` is at least $v$); no other tail changes: for lengths up to $L$ the tails are already smaller than $v$, and $v$ cannot end a subsequence longer than $L + 1$. In code, `lower_bound(t, v)` finds the first tail $>= v$, which is replaced by $v$, or $v$ is appended. The length of the longest subsequence is the size of `t` at the end. Time $O(n log n)$.\nThink back. The slow DP indexed by position; the fast one indexes by length and stores the best value. Exchanging what is the index and what is the value is a common way to speed up a DP.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> t;\n    for (int i = 0; i < n; i++) {\n        int v;\n        cin >> v;\n        auto it = lower_bound(t.begin(), t.end(), v);\n        if (it == t.end()) t.push_back(v);\n        else *it = v;\n    }\n    cout << t.size() << \"\\n\";\n}",
+    "insights": [
+     "Swap the roles of value and length: for each length, the best (smallest) tail.",
+     "The tails are strictly increasing, so binary search applies.",
+     "A new element replaces the first tail that is ≥ it."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Let `dp[i]` = length of the longest increasing subsequence ending at position $i$. Write its recurrence. What is the running time?"
+     },
+     {
+      "pct": 25,
+      "text": "`dp[i] = 1 + max(dp[j])` over $j < i$ with $x_j < x_i$: $O(n^2) = 4 dot 10^10$. Change the question: for each length $L$, which ending value would you like to keep?"
+     },
+     {
+      "pct": 45,
+      "text": "Let `t[L]` = the smallest possible last element of an increasing subsequence of length $L$ (among the elements seen so far). Why is `t` strictly increasing?"
+     },
+     {
+      "pct": 46,
+      "text": "Remove the last element of a length-$(L + 1)$ subsequence ending in `t[L+1]`: you get a length-$L$ one ending below `t[L+1]`, so `t[L] < t[L+1]`."
+     },
+     {
+      "pct": 70,
+      "text": "A new element $v$ extends the longest subsequence whose tail is less than $v$. Which entry of `t` changes, and how do you find it fast?"
+     },
+     {
+      "pct": 90,
+      "text": "Find the first `t[L] >= v` with `lower_bound` and set it to $v$ (or append $v$ if there is none). The answer is the final size of `t`. Time $O(n log n)$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1748",
+   "n": 5,
+   "sec": "Ranges and data structures",
+   "title": "Increasing Subsequence II",
+   "source": "CSES 1748",
+   "link": "https://cses.fi/problemset/task/1748",
+   "D": 3,
+   "points": 5,
+   "required": false,
+   "statement": "Count the strictly increasing subsequences of an array of \\(n\\) integers (\\(1 \\le n \\le 2 \\cdot 10^{5}\\), \\(1 \\le x_{i} \\le 10^{9}\\)); subsequences at different positions count separately even if their values agree. Print the count modulo \\(10^{9} + 7\\).<br><b>Example.</b> <code>2 1 3</code>: 5, namely \\([2]\\), \\([1]\\), \\([3]\\), \\([2, 3]\\), \\([1, 3]\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "ending here",
+     "html": "Let <code>c[i]</code> = number of increasing subsequences ending at position \\(i\\). Write the recurrence."
+    },
+    {
+     "pct": 30,
+     "kw": "sum over smaller",
+     "html": "<code>c[i] = 1 + sum of c[j]</code> over \\(j &lt; i\\) with \\(x_{j} &lt; x_{i}\\). The answer is the sum of all <code>c[i]</code>. How do you compute the sum fast?"
+    },
+    {
+     "pct": 55,
+     "kw": "by value",
+     "html": "Store <code>c</code> by <b>value</b> instead of position: when you reach \\(i\\), you need the sum over all values below \\(x_{i}\\) of everything stored so far. Which data structure answers prefix sums with updates?"
+    },
+    {
+     "pct": 75,
+     "kw": "Fenwick",
+     "html": "A binary indexed tree over the values. The values are up to \\(10^{9}\\): compress them to ranks \\(1, \\dots , k\\) first (sort and deduplicate)."
+    },
+    {
+     "pct": 90,
+     "kw": "code",
+     "html": "For each \\(x\\) from left to right: \\(r\\) = rank of \\(x\\), <code>c = 1 + query(r - 1)</code>, <code>add(r, c)</code>, answer += \\(c\\). All modulo \\(10^{9} + 7\\). Time \\(O(n \\log n)\\)."
+    }
+   ],
+   "key": "<code>c[i] = 1 + sum of c[j]</code> over earlier smaller values; keep the sums in a Fenwick tree indexed by compressed value.",
+   "insights": [
+    "Count by the last element: <code>c[i] = 1 + sum c[j]</code> over \\(j &lt; i\\), \\(x_{j} &lt; x_{i}\\).",
+    "The condition \\(j &lt; i\\) is handled by the order of processing; \\(x_{j} &lt; x_{i}\\) is a prefix of values.",
+    "Fenwick tree over compressed values: prefix sum, then point update."
+   ],
+   "solution": "An increasing subsequence ending at position \\(i\\) is either \\([x_{i}]\\) alone or an increasing subsequence ending at some \\(j &lt; i\\) with \\(x_{j} &lt; x_{i}\\), extended by \\(x_{i}\\). So <code>c[i] = 1 + sum c[j]</code> over those \\(j\\), and the answer is the sum of all <code>c[i]</code>. Process positions from left to right, so that \"\\(j &lt; i\\)\" means \"already processed\", and keep a binary indexed tree indexed by the value's rank, where position \\(r\\) holds the sum of <code>c[j]</code> over processed \\(j\\) with rank \\(r\\). Then the sum over \\(x_{j} &lt; x_{i}\\) is a prefix sum up to rank\\((x_{i}) - 1\\) (strictness: equal values are not included). Compress values by sorting and deduplicating. Time \\(O(n \\log n)\\).<br><b>Think back.</b> The order of processing took care of one condition and the data structure of the other. Look for this split in every \"sum over earlier and smaller\" recurrence.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "counting",
+    "Fenwick tree",
+    "coordinate compression"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> x(n);\n    for (int &v : x) cin >> v;\n    vector<int> vals(x);\n    sort(vals.begin(), vals.end());\n    vals.erase(unique(vals.begin(), vals.end()), vals.end());\n    int k = vals.size();\n    vector<long long> bit(k + 1, 0);\n    auto add = [&](int i, long long v) { for (; i <= k; i += i & -i) bit[i] = (bit[i] + v) % MOD; };\n    auto query = [&](int i) { long long s = 0; for (; i > 0; i -= i & -i) s += bit[i]; return s % MOD; };\n    long long ans = 0;\n    for (int v : x) {\n        int r = lower_bound(vals.begin(), vals.end(), v) - vals.begin() + 1;\n        long long c = (1 + query(r - 1)) % MOD;\n        add(r, c);\n        ans = (ans + c) % MOD;\n    }\n    cout << ans << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Count the strictly increasing subsequences of an array of $n$ integers ($1 Example. `2 1 3`: 5, namely $[2]$, $[1]$, $[3]$, $[2, 3]$, $[1, 3]$.",
+    "key": "`c[i] = 1 + sum of c[j]` over earlier smaller values; keep the sums in a Fenwick tree indexed by compressed value.",
+    "solution": "An increasing subsequence ending at position $i$ is either $[x_i]$ alone or an increasing subsequence ending at some $j < i$ with $x_j < x_i$, extended by $x_i$. So `c[i] = 1 + sum c[j]` over those $j$, and the answer is the sum of all `c[i]`. Process positions from left to right, so that \"$j < i$\" means \"already processed\", and keep a binary indexed tree indexed by the value's rank, where position $r$ holds the sum of `c[j]` over processed $j$ with rank $r$. Then the sum over $x_j Think back. The order of processing took care of one condition and the data structure of the other. Look for this split in every \"sum over earlier and smaller\" recurrence.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> x(n);\n    for (int &v : x) cin >> v;\n    vector<int> vals(x);\n    sort(vals.begin(), vals.end());\n    vals.erase(unique(vals.begin(), vals.end()), vals.end());\n    int k = vals.size();\n    vector<long long> bit(k + 1, 0);\n    auto add = [&](int i, long long v) { for (; i <= k; i += i & -i) bit[i] = (bit[i] + v) % MOD; };\n    auto query = [&](int i) { long long s = 0; for (; i > 0; i -= i & -i) s += bit[i]; return s % MOD; };\n    long long ans = 0;\n    for (int v : x) {\n        int r = lower_bound(vals.begin(), vals.end(), v) - vals.begin() + 1;\n        long long c = (1 + query(r - 1)) % MOD;\n        add(r, c);\n        ans = (ans + c) % MOD;\n    }\n    cout << ans << \"\\n\";\n}",
+    "insights": [
+     "Count by the last element: `c[i] = 1 + sum c[j]` over $j < i$, $x_j < x_i$.",
+     "The condition $j < i$ is handled by the order of processing; $x_j < x_i$ is a prefix of values.",
+     "Fenwick tree over compressed values: prefix sum, then point update."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Let `c[i]` = number of increasing subsequences ending at position $i$. Write the recurrence."
+     },
+     {
+      "pct": 30,
+      "text": "`c[i] = 1 + sum of c[j]` over $j < i$ with $x_j < x_i$. The answer is the sum of all `c[i]`. How do you compute the sum fast?"
+     },
+     {
+      "pct": 55,
+      "text": "Store `c` by value instead of position: when you reach $i$, you need the sum over all values below $x_i$ of everything stored so far. Which data structure answers prefix sums with updates?"
+     },
+     {
+      "pct": 75,
+      "text": "A binary indexed tree over the values. The values are up to $10^9$: compress them to ranks $1, ..., k$ first (sort and deduplicate)."
+     },
+     {
+      "pct": 90,
+      "text": "For each $x$ from left to right: $r$ = rank of $x$, `c = 1 + query(r - 1)`, `add(r, c)`, answer += $c$. All modulo $10^9 + 7$. Time $O(n log n)$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1140",
+   "n": 6,
+   "sec": "Ranges and data structures",
+   "title": "Projects",
+   "source": "CSES 1140",
+   "link": "https://cses.fi/problemset/task/1140",
+   "D": 3,
+   "points": 5,
+   "required": false,
+   "statement": "There are \\(n\\) projects; project \\(i\\) runs from day \\(a_{i}\\) to day \\(b_{i}\\) (inclusive) and pays \\(p_{i}\\). You can work on at most one project on any day, and a project must be done completely. What is the largest total pay? (\\(1 \\le n \\le 2 \\cdot 10^{5}\\), \\(1 \\le a_{i} \\le b_{i} \\le 10^{9}\\), \\(1 \\le p_{i} \\le 10^{9}\\).)<br><b>Example.</b> Input\n<pre class=\"code io\"><code>4\n2 4 4\n3 6 6\n6 8 2\n5 7 3</code></pre>\nOutput <code>7</code> (projects 1 and 4).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "order",
+     "html": "Sort the projects by their end day. For the project that ends last, what are the two options?"
+    },
+    {
+     "pct": 35,
+     "kw": "recurrence",
+     "html": "<code>dp[i]</code> = best pay using the first \\(i\\) projects (by end day). Either project \\(i\\) is skipped, or it is taken together with the best choice among projects that end <b>before</b> day \\(a_{i}\\)."
+    },
+    {
+     "pct": 65,
+     "kw": "which ones",
+     "html": "The projects ending before \\(a_{i}\\) are a prefix of the sorted order. How do you find its length quickly?"
+    },
+    {
+     "pct": 90,
+     "kw": "binary search",
+     "html": "With the end days in a sorted array, <code>j = lower_bound(ends, a_i)</code> is the number of projects ending before \\(a_{i}\\); <code>dp[i] = max(dp[i-1], dp[j] + p_i)</code>. Use <code>long long</code>."
+    }
+   ],
+   "key": "Sort by end day; <code>dp[i] = max(dp[i-1], p_i + dp[j])</code> where \\(j\\), the number of projects ending before \\(a_{i}\\), comes from a binary search.",
+   "insights": [],
+   "solution": "Sort the projects by end day and let <code>dp[i]</code> be the best total from the first \\(i\\) of them. An optimal choice either skips project \\(i\\) (value <code>dp[i-1]</code>) or takes it; then every other chosen project ends before day \\(a_{i}\\) (it ends no later than \\(b_{i}\\), and cannot overlap \\([a_{i}, b_{i}]\\)), and those projects form a prefix of length \\(j\\) = number of end days \\(&lt; a_{i}\\), found by <code>lower_bound</code> on the sorted end days. Since \\(b_{i} \\ge a_{i}\\), \\(j \\le i - 1\\). So <code>dp[i] = max(dp[i-1], dp[j] + p_i)</code>. Time \\(O(n \\log n)\\); totals reach \\(2 \\cdot 10^{14}\\), so <code>long long</code>.<br><b>Think back.</b> Days go up to \\(10^{9}\\), so a DP over days is impossible; sorting by end day made the projects themselves the timeline.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "weighted interval scheduling",
+    "binary search",
+    "sorting"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<array<long long, 3>> p(n);  // end, start, pay\n    for (auto &q : p) cin >> q[1] >> q[0] >> q[2];\n    sort(p.begin(), p.end());\n    vector<long long> ends(n), dp(n + 1, 0);\n    for (int i = 0; i < n; i++) ends[i] = p[i][0];\n    for (int i = 1; i <= n; i++) {\n        long long a = p[i - 1][1], pay = p[i - 1][2];\n        int j = lower_bound(ends.begin(), ends.end(), a) - ends.begin();\n        dp[i] = max(dp[i - 1], dp[j] + pay);\n    }\n    cout << dp[n] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "There are $n$ projects; project $i$ runs from day $a_i$ to day $b_i$ (inclusive) and pays $p_i$. You can work on at most one project on any day, and a project must be done completely. What is the largest total pay? ($1 Example. Input\n\n```\n4\n2 4 4\n3 6 6\n6 8 2\n5 7 3\n```\n\nOutput `7` (projects 1 and 4).",
+    "key": "Sort by end day; `dp[i] = max(dp[i-1], p_i + dp[j])` where $j$, the number of projects ending before $a_i$, comes from a binary search.",
+    "solution": "Sort the projects by end day and let `dp[i]` be the best total from the first $i$ of them. An optimal choice either skips project $i$ (value `dp[i-1]`) or takes it; then every other chosen project ends before day $a_i$ (it ends no later than $b_i$, and cannot overlap $[a_i, b_i]$), and those projects form a prefix of length $j$ = number of end days $< a_i$, found by `lower_bound` on the sorted end days. Since $b_i >= a_i$, $j <= i - 1$. So `dp[i] = max(dp[i-1], dp[j] + p_i)`. Time $O(n log n)$; totals reach $2 dot 10^14$, so `long long`.\nThink back. Days go up to $10^9$, so a DP over days is impossible; sorting by end day made the projects themselves the timeline.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<array<long long, 3>> p(n);  // end, start, pay\n    for (auto &q : p) cin >> q[1] >> q[0] >> q[2];\n    sort(p.begin(), p.end());\n    vector<long long> ends(n), dp(n + 1, 0);\n    for (int i = 0; i < n; i++) ends[i] = p[i][0];\n    for (int i = 1; i <= n; i++) {\n        long long a = p[i - 1][1], pay = p[i - 1][2];\n        int j = lower_bound(ends.begin(), ends.end(), a) - ends.begin();\n        dp[i] = max(dp[i - 1], dp[j] + pay);\n    }\n    cout << dp[n] << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Sort the projects by their end day. For the project that ends last, what are the two options?"
+     },
+     {
+      "pct": 35,
+      "text": "`dp[i]` = best pay using the first $i$ projects (by end day). Either project $i$ is skipped, or it is taken together with the best choice among projects that end before day $a_i$."
+     },
+     {
+      "pct": 65,
+      "text": "The projects ending before $a_i$ are a prefix of the sorted order. How do you find its length quickly?"
+     },
+     {
+      "pct": 90,
+      "text": "With the end days in a sorted array, `j = lower_bound(ends, a_i)` is the number of projects ending before $a_i$; `dp[i] = max(dp[i-1], dp[j] + p_i)`. Use `long long`."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES3314",
+   "n": 7,
+   "sec": "Ranges and data structures",
+   "title": "Mountain Range",
+   "source": "CSES 3314",
+   "link": "https://cses.fi/problemset/task/3314",
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "There are \\(n\\) mountains in a row with heights \\(h_{1}, \\dots , h_{n}\\) (\\(1 \\le n \\le 2 \\cdot 10^{5}\\), \\(1 \\le h_{i} \\le 10^{9}\\)). You can glide from mountain \\(a\\) to mountain \\(b\\) if \\(a\\) is higher than \\(b\\) and higher than every mountain between them. Starting anywhere and gliding as often as you like, what is the largest number of mountains you can visit?<br><b>Example.</b> Heights <code>20 15 17 35 25 40 12 19 13 12</code>: 5.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "reachable set",
+     "html": "From mountain \\(i\\), which mountains can you glide to directly? Describe them as a range of indices."
+    },
+    {
+     "pct": 25,
+     "kw": "range",
+     "html": "Let \\(L_{i}\\) be the nearest mountain to the left with height \\(\\ge h_{i}\\) and \\(R_{i}\\) the nearest to the right. You can reach exactly the mountains strictly between \\(L_{i}\\) and \\(R_{i}\\) (other than \\(i\\)). Why?"
+    },
+    {
+     "pct": 45,
+     "kw": "recurrence and order",
+     "html": "<code>dp[i] = 1 + max dp[j]</code> over \\(L_{i} &lt; j &lt; R_{i}\\). All those \\(j\\) are lower than \\(i\\). In which order should you compute <code>dp</code>?"
+    },
+    {
+     "pct": 46,
+     "kw": "Answer to 45%",
+     "html": "In increasing order of height. Then all \\(j\\) in the range already have their final value."
+    },
+    {
+     "pct": 70,
+     "kw": "tools",
+     "html": "Find \\(L_{i}\\), \\(R_{i}\\) with a monotonic stack in \\(O(n)\\). For the range maximum, a segment tree where <code>dp[j]</code> is inserted when computed (uncomputed entries are 0)."
+    },
+    {
+     "pct": 90,
+     "kw": "equal heights",
+     "html": "Equal heights can never glide to each other, and \\(L_{i}\\), \\(R_{i}\\) use \\(\\ge\\), so a mountain of the same height is never inside the range: ties can be processed in any order."
+    },
+    {
+     "pct": 150,
+     "kw": "linear",
+     "html": "The intervals \\((L_{i}, R_{i})\\) are nested like a Cartesian tree. Can you get \\(O(n)\\) with a single stack pass?"
+    }
+   ],
+   "key": "From \\(i\\) you reach exactly the interval between the nearest mountains at least as high; process mountains by increasing height and take a range maximum of <code>dp</code> over that interval.",
+   "insights": [
+    "Reachable set from \\(i\\) = open interval \\((L_{i}, R_{i})\\) between the nearest mountains of height \\(\\ge h_{i}\\).",
+    "Everything in it is lower, so compute <code>dp</code> in increasing order of height.",
+    "Monotonic stack for \\(L_{i}\\), \\(R_{i}\\); segment tree for range max."
+   ],
+   "solution": "Let \\(L_{i}\\) (\\(R_{i}\\)) be the nearest index to the left (right) with height \\(\\ge h_{i}\\), or the border. A mountain \\(j\\) with \\(L_{i} &lt; j &lt; R_{i}\\), \\(j \\ne i\\), is lower than \\(h_{i}\\) and so is everything between \\(i\\) and \\(j\\), so the glide \\(i \\to j\\) is allowed. Conversely, gliding past \\(L_{i}\\) or \\(R_{i}\\) (or to it) is impossible, since that mountain is at least as high as \\(h_{i}\\). Let <code>dp[i]</code> be the most mountains on a route starting at \\(i\\); then <code>dp[i] = 1 + max dp[j]</code> over the interval (0 if empty). All mountains in the interval are strictly lower, so processing in increasing order of height computes every <code>dp[j]</code> before it is needed. Mountains of equal height are never in each other's interval, so ties do not matter. Find \\(L_{i}\\), \\(R_{i}\\) with a monotonic stack and keep the computed <code>dp</code> values in a segment tree for range maximum (positions not yet computed hold 0). Time \\(O(n \\log n)\\).<br><b>Think back.</b> The order of evaluation of a DP need not be left to right: here it is by height, because gliding always goes down.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "monotonic stack",
+    "segment tree",
+    "evaluation order"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> h(n);\n    for (int &v : h) cin >> v;\n    vector<int> L(n), R(n);\n    vector<int> st;\n    for (int i = 0; i < n; i++) {\n        while (!st.empty() && h[st.back()] < h[i]) st.pop_back();\n        L[i] = st.empty() ? -1 : st.back();\n        st.push_back(i);\n    }\n    st.clear();\n    for (int i = n - 1; i >= 0; i--) {\n        while (!st.empty() && h[st.back()] < h[i]) st.pop_back();\n        R[i] = st.empty() ? n : st.back();\n        st.push_back(i);\n    }\n    int sz = 1;\n    while (sz < n) sz <<= 1;\n    vector<int> t(2 * sz, 0);\n    auto update = [&](int p, int v) {\n        for (t[p += sz] = v; p > 1; p >>= 1) t[p >> 1] = max(t[p], t[p ^ 1]);\n    };\n    auto query = [&](int l, int r) {  // max on [l, r]\n        int res = 0;\n        for (l += sz, r += sz + 1; l < r; l >>= 1, r >>= 1) {\n            if (l & 1) res = max(res, t[l++]);\n            if (r & 1) res = max(res, t[--r]);\n        }\n        return res;\n    };\n    vector<int> order(n);\n    iota(order.begin(), order.end(), 0);\n    sort(order.begin(), order.end(), [&](int a, int b) { return h[a] < h[b]; });\n    int ans = 0;\n    for (int i : order) {\n        int d = 1 + query(L[i] + 1, R[i] - 1);\n        update(i, d);\n        ans = max(ans, d);\n    }\n    cout << ans << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "There are $n$ mountains in a row with heights $h_1, ..., h_n$ ($1 Example. Heights `20 15 17 35 25 40 12 19 13 12`: 5.",
+    "key": "From $i$ you reach exactly the interval between the nearest mountains at least as high; process mountains by increasing height and take a range maximum of `dp` over that interval.",
+    "solution": "Let $L_i$ ($R_i$) be the nearest index to the left (right) with height $>= h_i$, or the border. A mountain $j$ with $L_i  j$ is allowed. Conversely, gliding past $L_i$ or $R_i$ (or to it) is impossible, since that mountain is at least as high as $h_i$. Let `dp[i]` be the most mountains on a route starting at $i$; then `dp[i] = 1 + max dp[j]` over the interval (0 if empty). All mountains in the interval are strictly lower, so processing in increasing order of height computes every `dp[j]` before it is needed. Mountains of equal height are never in each other's interval, so ties do not matter. Find $L_i$, $R_i$ with a monotonic stack and keep the computed `dp` values in a segment tree for range maximum (positions not yet computed hold 0). Time $O(n log n)$.\nThink back. The order of evaluation of a DP need not be left to right: here it is by height, because gliding always goes down.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> h(n);\n    for (int &v : h) cin >> v;\n    vector<int> L(n), R(n);\n    vector<int> st;\n    for (int i = 0; i < n; i++) {\n        while (!st.empty() && h[st.back()] < h[i]) st.pop_back();\n        L[i] = st.empty() ? -1 : st.back();\n        st.push_back(i);\n    }\n    st.clear();\n    for (int i = n - 1; i >= 0; i--) {\n        while (!st.empty() && h[st.back()] < h[i]) st.pop_back();\n        R[i] = st.empty() ? n : st.back();\n        st.push_back(i);\n    }\n    int sz = 1;\n    while (sz < n) sz <<= 1;\n    vector<int> t(2 * sz, 0);\n    auto update = [&](int p, int v) {\n        for (t[p += sz] = v; p > 1; p >>= 1) t[p >> 1] = max(t[p], t[p ^ 1]);\n    };\n    auto query = [&](int l, int r) {  // max on [l, r]\n        int res = 0;\n        for (l += sz, r += sz + 1; l < r; l >>= 1, r >>= 1) {\n            if (l & 1) res = max(res, t[l++]);\n            if (r & 1) res = max(res, t[--r]);\n        }\n        return res;\n    };\n    vector<int> order(n);\n    iota(order.begin(), order.end(), 0);\n    sort(order.begin(), order.end(), [&](int a, int b) { return h[a] < h[b]; });\n    int ans = 0;\n    for (int i : order) {\n        int d = 1 + query(L[i] + 1, R[i] - 1);\n        update(i, d);\n        ans = max(ans, d);\n    }\n    cout << ans << \"\\n\";\n}",
+    "insights": [
+     "Reachable set from $i$ = open interval $(L_i, R_i)$ between the nearest mountains of height $>= h_i$.",
+     "Everything in it is lower, so compute `dp` in increasing order of height.",
+     "Monotonic stack for $L_i$, $R_i$; segment tree for range max."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "From mountain $i$, which mountains can you glide to directly? Describe them as a range of indices."
+     },
+     {
+      "pct": 25,
+      "text": "Let $L_i$ be the nearest mountain to the left with height $>= h_i$ and $R_i$ the nearest to the right. You can reach exactly the mountains strictly between $L_i$ and $R_i$ (other than $i$). Why?"
+     },
+     {
+      "pct": 45,
+      "text": "`dp[i] = 1 + max dp[j]` over $L_i < j < R_i$. All those $j$ are lower than $i$. In which order should you compute `dp`?"
+     },
+     {
+      "pct": 46,
+      "text": "In increasing order of height. Then all $j$ in the range already have their final value."
+     },
+     {
+      "pct": 70,
+      "text": "Find $L_i$, $R_i$ with a monotonic stack in $O(n)$. For the range maximum, a segment tree where `dp[j]` is inserted when computed (uncomputed entries are 0)."
+     },
+     {
+      "pct": 90,
+      "text": "Equal heights can never glide to each other, and $L_i$, $R_i$ use $>=$, so a mountain of the same height is never inside the range: ties can be processed in any order."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES3359",
+   "n": 8,
+   "sec": "Ranges and data structures",
+   "title": "Minimal Grid Path",
+   "source": "CSES 3359",
+   "link": "https://cses.fi/problemset/task/3359",
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "An \\(n \\times n\\) grid of capital letters (\\(1 \\le n \\le 3000\\)). Walk from the top-left to the bottom-right cell moving only right or down, and read the letters on the way. Print the lexicographically smallest string you can get.<br><b>Example.</b> Input\n<pre class=\"code io\"><code>4\nAACA\nBABC\nABDA\nAACA</code></pre>\nOutput <code>AAABACA</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "length",
+     "html": "How long is every path's string? What can you say about the cells that are \\(k\\) steps from the start?"
+    },
+    {
+     "pct": 25,
+     "kw": "greedy",
+     "html": "All strings have length \\(2n - 1\\), and after \\(k\\) steps you are on the anti-diagonal \\(i + j = k\\). To be lexicographically smallest, the first letters must be as small as possible, one at a time. Why does storing a whole string per cell fail?"
+    },
+    {
+     "pct": 45,
+     "kw": "Answer to 25%",
+     "html": "\\(n^{2}\\) strings of length up to \\(2n\\): \\(2.7 \\cdot 10^{10}\\) characters. Instead, keep only the <b>set</b> of cells on the current diagonal reachable by the best prefix."
+    },
+    {
+     "pct": 70,
+     "kw": "step",
+     "html": "From the current set, look at all right and down neighbours. Which of them stay in the next set?"
+    },
+    {
+     "pct": 90,
+     "kw": "code",
+     "html": "The next letter is the smallest letter among all neighbours; the next set is the neighbours with that letter. Use a boolean array per diagonal. Time \\(O(n^{2})\\)."
+    }
+   ],
+   "key": "All paths have the same length; go diagonal by diagonal, keeping only the cells reachable by the lexicographically smallest prefix, and append the smallest neighbouring letter each time.",
+   "insights": [
+    "Cells \\(k\\) steps from the start form the anti-diagonal \\(i + j = k\\).",
+    "The best string is decided one letter at a time: keep the set of cells reached by the best prefix.",
+    "Next set = neighbours with the smallest letter."
+   ],
+   "solution": "Every path has \\(2n - 2\\) moves, so all strings have length \\(2n - 1\\) and the \\(k\\)-th letter is read on the anti-diagonal \\(i + j = k\\). Let \\(P_{k}\\) be the smallest prefix of length \\(k + 1\\) and \\(S_{k}\\) the set of cells on diagonal \\(k\\) reached by some path with prefix \\(P_{k}\\). Any path whose prefix differs from \\(P_{k}\\) is already larger and can be ignored; among paths with prefix \\(P_{k}\\), the next letter can be any letter of a right or down neighbour of a cell in \\(S_{k}\\), so the smallest such letter \\(c\\) gives \\(P_{k+1} = P_{k}\\,c\\), and \\(S_{k+1}\\) is the set of those neighbours carrying \\(c\\). Starting from \\(S_{0} = \\{(0, 0)\\}\\) this builds the answer letter by letter, touching each cell a bounded number of times: \\(O(n^{2})\\) time, \\(O(n)\\) extra memory.<br><b>Think back.</b> A DP storing the best string per cell is correct but too big. Lexicographic order let us decide one letter at a time and keep only a set.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "grid",
+    "lexicographic",
+    "BFS by layers"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin >> n;\n    vector<string> g(n);\n    for (auto &row : g) cin >> row;\n    string ans(1, g[0][0]);\n    vector<char> cur(n, 0), nxt(n, 0);  // indexed by row; cell (r, d - r)\n    cur[0] = 1;\n    for (int d = 0; d < 2 * n - 2; d++) {\n        int lo = max(0, d - n + 1), hi = min(d, n - 1);\n        char best = 'Z' + 1;\n        for (int r = lo; r <= hi; r++) {\n            if (!cur[r]) continue;\n            int c = d - r;\n            if (c + 1 < n) best = min(best, g[r][c + 1]);\n            if (r + 1 < n) best = min(best, g[r + 1][c]);\n        }\n        fill(nxt.begin(), nxt.end(), 0);\n        for (int r = lo; r <= hi; r++) {\n            if (!cur[r]) continue;\n            int c = d - r;\n            if (c + 1 < n && g[r][c + 1] == best) nxt[r] = 1;\n            if (r + 1 < n && g[r + 1][c] == best) nxt[r + 1] = 1;\n        }\n        ans += best;\n        swap(cur, nxt);\n    }\n    cout << ans << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "An $n times n$ grid of capital letters ($1 Example. Input\n\n```\n4\nAACA\nBABC\nABDA\nAACA\n```\n\nOutput `AAABACA`.",
+    "key": "All paths have the same length; go diagonal by diagonal, keeping only the cells reachable by the lexicographically smallest prefix, and append the smallest neighbouring letter each time.",
+    "solution": "Every path has $2n - 2$ moves, so all strings have length $2n - 1$ and the $k$-th letter is read on the anti-diagonal $i + j = k$. Let $P_k$ be the smallest prefix of length $k + 1$ and $S_k$ the set of cells on diagonal $k$ reached by some path with prefix $P_k$. Any path whose prefix differs from $P_k$ is already larger and can be ignored; among paths with prefix $P_k$, the next letter can be any letter of a right or down neighbour of a cell in $S_k$, so the smallest such letter $c$ gives $P_(k+1) = P_k c$, and $S_(k+1)$ is the set of those neighbours carrying $c$. Starting from $S_0 = \\{(0, 0)\\}$ this builds the answer letter by letter, touching each cell a bounded number of times: $O(n^2)$ time, $O(n)$ extra memory.\nThink back. A DP storing the best string per cell is correct but too big. Lexicographic order let us decide one letter at a time and keep only a set.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    int n;\n    cin >> n;\n    vector<string> g(n);\n    for (auto &row : g) cin >> row;\n    string ans(1, g[0][0]);\n    vector<char> cur(n, 0), nxt(n, 0);  // indexed by row; cell (r, d - r)\n    cur[0] = 1;\n    for (int d = 0; d < 2 * n - 2; d++) {\n        int lo = max(0, d - n + 1), hi = min(d, n - 1);\n        char best = 'Z' + 1;\n        for (int r = lo; r <= hi; r++) {\n            if (!cur[r]) continue;\n            int c = d - r;\n            if (c + 1 < n) best = min(best, g[r][c + 1]);\n            if (r + 1 < n) best = min(best, g[r + 1][c]);\n        }\n        fill(nxt.begin(), nxt.end(), 0);\n        for (int r = lo; r <= hi; r++) {\n            if (!cur[r]) continue;\n            int c = d - r;\n            if (c + 1 < n && g[r][c + 1] == best) nxt[r] = 1;\n            if (r + 1 < n && g[r + 1][c] == best) nxt[r + 1] = 1;\n        }\n        ans += best;\n        swap(cur, nxt);\n    }\n    cout << ans << \"\\n\";\n}",
+    "insights": [
+     "Cells $k$ steps from the start form the anti-diagonal $i + j = k$.",
+     "The best string is decided one letter at a time: keep the set of cells reached by the best prefix.",
+     "Next set = neighbours with the smallest letter."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "How long is every path's string? What can you say about the cells that are $k$ steps from the start?"
+     },
+     {
+      "pct": 25,
+      "text": "All strings have length $2n - 1$, and after $k$ steps you are on the anti-diagonal $i + j = k$. To be lexicographically smallest, the first letters must be as small as possible, one at a time. Why does storing a whole string per cell fail?"
+     },
+     {
+      "pct": 45,
+      "text": "$n^2$ strings of length up to $2n$: $2.7 dot 10^10$ characters. Instead, keep only the set of cells on the current diagonal reachable by the best prefix."
+     },
+     {
+      "pct": 70,
+      "text": "From the current set, look at all right and down neighbours. Which of them stay in the next set?"
+     },
+     {
+      "pct": 90,
+      "text": "The next letter is the smallest letter among all neighbours; the next set is the neighbours with that letter. Use a boolean array per diagonal. Time $O(n^2)$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1653",
+   "n": 9,
+   "sec": "Subsets and profiles",
+   "title": "Elevator Rides",
+   "source": "CSES 1653",
+   "link": "https://cses.fi/problemset/task/1653",
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "\\(n\\) people with weights \\(w_{1}, \\dots , w_{n}\\) want to go up in an elevator that carries at most total weight \\(x\\). What is the least number of rides? (\\(1 \\le n \\le 20\\), \\(1 \\le x \\le 10^{9}\\), \\(1 \\le w_{i} \\le x\\).)<br><b>Example.</b> \\(x = 10\\), weights <code>4 8 6 1</code>: 2 rides.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "order",
+     "html": "Suppose you fix the order in which people enter, and fill each ride greedily in that order (a new ride starts when the next person does not fit). Is there always an order for which this is optimal?"
+    },
+    {
+     "pct": 20,
+     "kw": "Answer to 0%",
+     "html": "Yes: list the people of an optimal solution ride by ride. So the problem is to choose the best order, which is \\(n!\\) orders: too many. What about a set instead of an order?"
+    },
+    {
+     "pct": 40,
+     "kw": "state",
+     "html": "For a set <code>mask</code> of people already taken up (in the best order for them), what two numbers describe the situation?"
+    },
+    {
+     "pct": 41,
+     "kw": "Answer to 40%",
+     "html": "The number of rides used, and the weight in the last (current) ride. Store the best pair <code>dp[mask] = (rides, last)</code>, comparing pairs lexicographically."
+    },
+    {
+     "pct": 60,
+     "kw": "transition",
+     "html": "Choose the person \\(p\\) in <code>mask</code> who entered last. From <code>dp[mask without p] = (r, w)</code>: if \\(w + w_{p} \\le x\\) you get \\((r, w + w_{p})\\), else \\((r + 1, w_{p})\\). Take the minimum over \\(p\\)."
+    },
+    {
+     "pct": 80,
+     "kw": "why lexicographic",
+     "html": "Why is the smallest pair always the right one to keep? Compare \\((r, w)\\) and \\((r', w')\\) with \\(r &lt; r'\\): can the second ever be better later?"
+    },
+    {
+     "pct": 90,
+     "kw": "code",
+     "html": "<code>dp[0] = (1, 0)</code>; masks in increasing order; answer <code>dp[full].first</code>. Time \\(O(2^{n}\\,n) = 2 \\cdot 10^{7}\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "bin packing",
+     "html": "This is bin packing, which is NP-hard. Why does a \\(2^{n}\\,n\\) algorithm not contradict that? What would you do for \\(n = 100\\)?"
+    }
+   ],
+   "key": "For each set of people, keep the best (rides, weight of current ride) pair; adding the person who entered last gives <code>dp[mask] = min over p of add(dp[mask \\ p], w_p)</code>.",
+   "insights": [
+    "Any solution is a greedy filling of some order of the people.",
+    "Replace the order by the set of people so far, with state (rides, current load).",
+    "The lexicographically smallest pair dominates: fewer rides is worth at least a fresh ride."
+   ],
+   "solution": "Every solution can be produced by putting the people in some order and filling rides greedily (start a new ride when the next person does not fit): list an optimal solution ride by ride. For a set \\(M\\) of people, let <code>dp[M]</code> be the lexicographically smallest pair (rides, load of the last ride) over all orders of \\(M\\) filled greedily, with <code>dp[∅] = (1, 0)</code>. The last person \\(p\\) of such an order turns <code>dp[M \\ p]</code> \\(= (r, w)\\) into \\((r, w + w_{p})\\) if it fits and \\((r + 1, w_{p})\\) otherwise, so <code>dp[M]</code> is the minimum of this over \\(p \\in M\\).<br>Why is keeping only the smallest pair enough? Adding a person to state \\((r, w)\\) gives a result no worse than adding them to any \\((r', w')\\) with \\((r, w) \\le (r', w')\\): if \\(r = r'\\) then \\(w \\le w'\\) and the person fits at least as well; if \\(r &lt; r'\\), even opening a new ride gives \\((r + 1, w_{p})\\), and every result from \\((r', w')\\) has more rides, or \\(r' = r + 1\\) rides and load at least \\(w_{p}\\). By induction the minimum pair is reachable and dominates, and the answer is the first entry of <code>dp[full set]</code>. Time \\(O(2^{n}\\,n)\\).<br><b>Think back.</b> The order of the people seemed essential, but the DP over sets only needed \"who is the last person\". This is the standard way to turn \\(n!\\) into \\(2^{n}\\,n\\).",
+   "solutionSource": "own write-up",
+   "themes": [
+    "bitmask DP",
+    "orders to sets",
+    "dominance"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    long long x;\n    cin >> n >> x;\n    vector<long long> w(n);\n    for (auto &v : w) cin >> v;\n    vector<pair<int, long long>> dp(1 << n, {INT_MAX, 0});\n    dp[0] = {1, 0};\n    for (int mask = 1; mask < (1 << n); mask++)\n        for (int p = 0; p < n; p++) {\n            if (!(mask >> p & 1)) continue;\n            auto [r, load] = dp[mask ^ (1 << p)];\n            pair<int, long long> cand = load + w[p] <= x ? make_pair(r, load + w[p]) : make_pair(r + 1, w[p]);\n            dp[mask] = min(dp[mask], cand);\n        }\n    cout << dp[(1 << n) - 1].first << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "$n$ people with weights $w_1, ..., w_n$ want to go up in an elevator that carries at most total weight $x$. What is the least number of rides? ($1 Example. $x = 10$, weights `4 8 6 1`: 2 rides.",
+    "key": "For each set of people, keep the best (rides, weight of current ride) pair; adding the person who entered last gives `dp[mask] = min over p of add(dp[mask \\ p], w_p)`.",
+    "solution": "Every solution can be produced by putting the people in some order and filling rides greedily (start a new ride when the next person does not fit): list an optimal solution ride by ride. For a set $M$ of people, let `dp[M]` be the lexicographically smallest pair (rides, load of the last ride) over all orders of $M$ filled greedily, with `dp[∅] = (1, 0)`. The last person $p$ of such an order turns `dp[M \\ p]` $= (r, w)$ into $(r, w + w_p)$ if it fits and $(r + 1, w_p)$ otherwise, so `dp[M]` is the minimum of this over $p in M$.\nWhy is keeping only the smallest pair enough? Adding a person to state $(r, w)$ gives a result no worse than adding them to any $(r', w')$ with $(r, w) <= (r', w')$: if $r = r'$ then $w <= w'$ and the person fits at least as well; if $r < r'$, even opening a new ride gives $(r + 1, w_p)$, and every result from $(r', w')$ has more rides, or $r' = r + 1$ rides and load at least $w_p$. By induction the minimum pair is reachable and dominates, and the answer is the first entry of `dp[full set]`. Time $O(2^n n)$.\nThink back. The order of the people seemed essential, but the DP over sets only needed \"who is the last person\". This is the standard way to turn $n!$ into $2^n n$.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    long long x;\n    cin >> n >> x;\n    vector<long long> w(n);\n    for (auto &v : w) cin >> v;\n    vector<pair<int, long long>> dp(1 << n, {INT_MAX, 0});\n    dp[0] = {1, 0};\n    for (int mask = 1; mask < (1 << n); mask++)\n        for (int p = 0; p < n; p++) {\n            if (!(mask >> p & 1)) continue;\n            auto [r, load] = dp[mask ^ (1 << p)];\n            pair<int, long long> cand = load + w[p] <= x ? make_pair(r, load + w[p]) : make_pair(r + 1, w[p]);\n            dp[mask] = min(dp[mask], cand);\n        }\n    cout << dp[(1 << n) - 1].first << \"\\n\";\n}",
+    "insights": [
+     "Any solution is a greedy filling of some order of the people.",
+     "Replace the order by the set of people so far, with state (rides, current load).",
+     "The lexicographically smallest pair dominates: fewer rides is worth at least a fresh ride."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Suppose you fix the order in which people enter, and fill each ride greedily in that order (a new ride starts when the next person does not fit). Is there always an order for which this is optimal?"
+     },
+     {
+      "pct": 20,
+      "text": "Yes: list the people of an optimal solution ride by ride. So the problem is to choose the best order, which is $n!$ orders: too many. What about a set instead of an order?"
+     },
+     {
+      "pct": 40,
+      "text": "For a set `mask` of people already taken up (in the best order for them), what two numbers describe the situation?"
+     },
+     {
+      "pct": 41,
+      "text": "The number of rides used, and the weight in the last (current) ride. Store the best pair `dp[mask] = (rides, last)`, comparing pairs lexicographically."
+     },
+     {
+      "pct": 60,
+      "text": "Choose the person $p$ in `mask` who entered last. From `dp[mask without p] = (r, w)`: if $w + w_p <= x$ you get $(r, w + w_p)$, else $(r + 1, w_p)$. Take the minimum over $p$."
+     },
+     {
+      "pct": 80,
+      "text": "Why is the smallest pair always the right one to keep? Compare $(r, w)$ and $(r', w')$ with $r < r'$: can the second ever be better later?"
+     },
+     {
+      "pct": 90,
+      "text": "`dp[0] = (1, 0)`; masks in increasing order; answer `dp[full].first`. Time $O(2^n n) = 2 dot 10^7$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES2181",
+   "n": 10,
+   "sec": "Subsets and profiles",
+   "title": "Counting Tilings",
+   "source": "CSES 2181",
+   "link": "https://cses.fi/problemset/task/2181",
+   "D": 5,
+   "points": 9,
+   "required": false,
+   "statement": "Count the ways to tile an \\(n \\times m\\) grid with \\(1 \\times 2\\) and \\(2 \\times 1\\) dominoes, modulo \\(10^{9} + 7\\). (\\(1 \\le n \\le 10\\), \\(1 \\le m \\le 1000\\).)<br><b>Example.</b> \\(n = 4\\), \\(m = 7\\): 781.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "fill in order",
+     "html": "Fill the grid column by column, and each column from top to bottom: always cover the first uncovered cell. What choices do you have for that cell?"
+    },
+    {
+     "pct": 20,
+     "kw": "what to remember",
+     "html": "When you reach a cell, which cells can already be covered by dominoes placed earlier? How many bits describe that?"
+    },
+    {
+     "pct": 40,
+     "kw": "profile",
+     "html": "Keep an \\(n\\)-bit mask: for rows above the current cell, bit \\(r\\) says whether cell \\((r, j + 1)\\) (next column) is covered; for the current row and below, whether \\((r, j)\\) is covered. That is the \"frontier\" between done and not done."
+    },
+    {
+     "pct": 60,
+     "kw": "transitions",
+     "html": "At cell \\((i, j)\\) with bit \\(i\\) set: it is covered, clear the bit and move on. With bit \\(i\\) clear: a horizontal domino sets bit \\(i\\) (covers \\((i, j + 1)\\)); a vertical one needs row \\(i + 1\\) free and sets bit \\(i + 1\\)."
+    },
+    {
+     "pct": 80,
+     "kw": "boundaries",
+     "html": "Disallow horizontal dominoes in the last column and vertical ones in the last row. The answer is the count for the empty mask after the last cell."
+    },
+    {
+     "pct": 92,
+     "kw": "cost",
+     "html": "\\(n\\,m\\,2^{n} = 10^{7}\\) updates. Keep two arrays of size \\(2^{n}\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "column at a time",
+     "html": "A column-at-a-time version precomputes which masks can follow which. Why is it slower here (\\(4^{n}\\,m\\))?"
+    }
+   ],
+   "key": "Broken-profile DP: fill cell by cell with an \\(n\\)-bit mask of the frontier, placing a horizontal or vertical domino at each uncovered cell.",
+   "insights": [
+    "Fill cells in a fixed order; always cover the first uncovered cell.",
+    "The past matters only through which of the next \\(n\\) cells are covered: an \\(n\\)-bit profile.",
+    "Three moves per cell: already covered, horizontal, vertical."
+   ],
+   "solution": "Order the cells column by column, top to bottom within a column, and build the tiling by always covering the first uncovered cell, with either a horizontal domino (to the cell on its right) or a vertical one (to the cell below); each tiling is built in exactly one way. When the current cell is \\((i, j)\\), all earlier cells are covered, and dominoes placed so far can cover only the \\(n\\) cells \\((0, j + 1), \\dots , (i - 1, j + 1), (i, j), \\dots , (n - 1, j)\\) (a domino placed at an earlier cell reaches at most one step right or down from it). So the state is an \\(n\\)-bit mask: bit \\(r\\) describes \\((r, j + 1)\\) for \\(r &lt; i\\) and \\((r, j)\\) for \\(r \\ge i\\). Processing \\((i, j)\\) replaces bit \\(i\\)'s meaning by \\((i, j + 1)\\):<ul><li>bit \\(i\\) set: the cell is covered; the new bit \\(i\\) is 0;</li><li>bit \\(i\\) clear, horizontal domino (if \\(j + 1 &lt; m\\)): new bit \\(i\\) is 1;</li><li>bit \\(i\\) clear, vertical domino (if \\(i + 1 &lt; n\\) and bit \\(i + 1\\) is clear): set bit \\(i + 1\\), new bit \\(i\\) is 0.</li></ul>\nStart with the empty mask before \\((0, 0)\\); the answer is the count of the empty mask after the last cell. Time \\(O(n\\,m\\,2^{n})\\).<br><b>Think back.</b> The state is not \"what has been done\" but \"how the future is constrained by what has been done\": the profile.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "profile DP",
+    "bitmask DP",
+    "tilings"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n, m;\n    cin >> n >> m;\n    int full = 1 << n;\n    vector<int> dp(full, 0), nd(full);\n    dp[0] = 1;\n    for (int j = 0; j < m; j++)\n        for (int i = 0; i < n; i++) {\n            fill(nd.begin(), nd.end(), 0);\n            for (int mask = 0; mask < full; mask++) {\n                int v = dp[mask];\n                if (!v) continue;\n                if (mask >> i & 1) {\n                    int t = mask ^ (1 << i);\n                    nd[t] = (nd[t] + v) % MOD;\n                } else {\n                    if (j + 1 < m) {\n                        int t = mask | (1 << i);\n                        nd[t] = (nd[t] + v) % MOD;\n                    }\n                    if (i + 1 < n && !(mask >> (i + 1) & 1)) {\n                        int t = mask | (1 << (i + 1));\n                        nd[t] = (nd[t] + v) % MOD;\n                    }\n                }\n            }\n            swap(dp, nd);\n        }\n    cout << dp[0] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Count the ways to tile an $n times m$ grid with $1 times 2$ and $2 times 1$ dominoes, modulo $10^9 + 7$. ($1 Example. $n = 4$, $m = 7$: 781.",
+    "key": "Broken-profile DP: fill cell by cell with an $n$-bit mask of the frontier, placing a horizontal or vertical domino at each uncovered cell.",
+    "solution": "Order the cells column by column, top to bottom within a column, and build the tiling by always covering the first uncovered cell, with either a horizontal domino (to the cell on its right) or a vertical one (to the cell below); each tiling is built in exactly one way. When the current cell is $(i, j)$, all earlier cells are covered, and dominoes placed so far can cover only the $n$ cells $(0, j + 1), ..., (i - 1, j + 1), (i, j), ..., (n - 1, j)$ (a domino placed at an earlier cell reaches at most one step right or down from it). So the state is an $n$-bit mask: bit $r$ describes $(r, j + 1)$ for $r = i$. Processing $(i, j)$ replaces bit $i$'s meaning by $(i, j + 1)$:\n- bit $i$ set: the cell is covered; the new bit $i$ is 0;\n- bit $i$ clear, horizontal domino (if $j + 1 \n- bit $i$ clear, vertical domino (if $i + 1 \nStart with the empty mask before $(0, 0)$; the answer is the count of the empty mask after the last cell. Time $O(n m 2^n)$.\nThink back. The state is not \"what has been done\" but \"how the future is constrained by what has been done\": the profile.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n, m;\n    cin >> n >> m;\n    int full = 1 << n;\n    vector<int> dp(full, 0), nd(full);\n    dp[0] = 1;\n    for (int j = 0; j < m; j++)\n        for (int i = 0; i < n; i++) {\n            fill(nd.begin(), nd.end(), 0);\n            for (int mask = 0; mask < full; mask++) {\n                int v = dp[mask];\n                if (!v) continue;\n                if (mask >> i & 1) {\n                    int t = mask ^ (1 << i);\n                    nd[t] = (nd[t] + v) % MOD;\n                } else {\n                    if (j + 1 < m) {\n                        int t = mask | (1 << i);\n                        nd[t] = (nd[t] + v) % MOD;\n                    }\n                    if (i + 1 < n && !(mask >> (i + 1) & 1)) {\n                        int t = mask | (1 << (i + 1));\n                        nd[t] = (nd[t] + v) % MOD;\n                    }\n                }\n            }\n            swap(dp, nd);\n        }\n    cout << dp[0] << \"\\n\";\n}",
+    "insights": [
+     "Fill cells in a fixed order; always cover the first uncovered cell.",
+     "The past matters only through which of the next $n$ cells are covered: an $n$-bit profile.",
+     "Three moves per cell: already covered, horizontal, vertical."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Fill the grid column by column, and each column from top to bottom: always cover the first uncovered cell. What choices do you have for that cell?"
+     },
+     {
+      "pct": 20,
+      "text": "When you reach a cell, which cells can already be covered by dominoes placed earlier? How many bits describe that?"
+     },
+     {
+      "pct": 40,
+      "text": "Keep an $n$-bit mask: for rows above the current cell, bit $r$ says whether cell $(r, j + 1)$ (next column) is covered; for the current row and below, whether $(r, j)$ is covered. That is the \"frontier\" between done and not done."
+     },
+     {
+      "pct": 60,
+      "text": "At cell $(i, j)$ with bit $i$ set: it is covered, clear the bit and move on. With bit $i$ clear: a horizontal domino sets bit $i$ (covers $(i, j + 1)$); a vertical one needs row $i + 1$ free and sets bit $i + 1$."
+     },
+     {
+      "pct": 80,
+      "text": "Disallow horizontal dominoes in the last column and vertical ones in the last row. The answer is the count for the empty mask after the last cell."
+     },
+     {
+      "pct": 92,
+      "text": "$n m 2^n = 10^7$ updates. Keep two arrays of size $2^n$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES2220",
+   "n": 11,
+   "sec": "Digits",
+   "title": "Counting Numbers",
+   "source": "CSES 2220",
+   "link": "https://cses.fi/problemset/task/2220",
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "Count the integers between \\(a\\) and \\(b\\) (inclusive) in which no two adjacent digits are equal. (\\(0 \\le a \\le b \\le 10^{18}\\).)<br><b>Example.</b> \\(a = 123\\), \\(b = 321\\): 171.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "prefix counts",
+     "html": "Let \\(f(X)\\) be the count in \\([0, X]\\). How do you get the answer from \\(f\\)?"
+    },
+    {
+     "pct": 25,
+     "kw": "digit by digit",
+     "html": "Build a number \\(\\le X\\) from the most significant digit. While your digits equal \\(X\\)'s so far, the next digit is limited by \\(X\\)'s digit; once smaller, any digit is allowed. What must you remember?"
+    },
+    {
+     "pct": 50,
+     "kw": "state",
+     "html": "(position, previous digit, still equal to \\(X\\)'s prefix (\"tight\"), started yet?). Why do you need \"started\"?"
+    },
+    {
+     "pct": 51,
+     "kw": "Answer to 50%",
+     "html": "Leading zeros are not digits of the number: <code>007</code> is 7, and its zeros must not count as adjacent equal digits."
+    },
+    {
+     "pct": 80,
+     "kw": "code",
+     "html": "Memoised recursion on (pos, prev, tight, started): try digits \\(d\\) up to the limit, skip \\(d\\) equal to prev once started. A number that never started is 0, counted once. Answer \\(f(b) - f(a - 1)\\), with \\(f(-1) = 0\\)."
+    }
+   ],
+   "key": "Digit DP: \\(f(b) - f(a - 1)\\), where \\(f(X)\\) builds numbers up to \\(X\\) digit by digit with state (position, previous digit, tight, started).",
+   "insights": [
+    "Reduce a range to two prefix counts.",
+    "Build digits from the left; \"tight\" records whether the prefix equals \\(X\\)'s.",
+    "A \"started\" flag keeps leading zeros out of the adjacency rule."
+   ],
+   "solution": "Let \\(f(X)\\) be the number of valid integers in \\([0, X]\\); the answer is \\(f(b) - f(a - 1)\\) with \\(f(-1) = 0\\). To compute \\(f(X)\\), write \\(X\\) with \\(L\\) digits and consider numbers as \\(L\\)-digit strings with leading zeros. Choose digits from the left. The state after some digits is: the position; the previous digit of the number (if it has started); whether the digits so far equal \\(X\\)'s prefix (tight: then the next digit is at most \\(X\\)'s digit, otherwise any digit); and whether a nonzero digit has appeared (leading zeros are not part of the number, so they do not trigger the rule). At each step try every allowed digit \\(d\\), skipping \\(d\\) equal to the previous digit once started. Reaching the end counts one number (the all-zero string is the number 0). With memoisation there are \\(19 \\cdot 11 \\cdot 2 \\cdot 2\\) states and 10 transitions each.<br><b>Think back.</b> The answer is up to \\(10^{18}\\), so no modulus here: <code>long long</code> holds it.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "digit DP",
+    "prefix counts"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nstring s;\nlong long memo[20][11][2][2];\nbool seen[20][11][2][2];\n\nlong long go(int pos, int prev, bool tight, bool started) {\n    if (pos == (int)s.size()) return 1;\n    if (seen[pos][prev][tight][started]) return memo[pos][prev][tight][started];\n    int lim = tight ? s[pos] - '0' : 9;\n    long long res = 0;\n    for (int d = 0; d <= lim; d++) {\n        if (started && d == prev) continue;\n        bool ns = started || d != 0;\n        res += go(pos + 1, ns ? d : 10, tight && d == lim, ns);\n    }\n    seen[pos][prev][tight][started] = true;\n    return memo[pos][prev][tight][started] = res;\n}\n\nlong long f(long long X) {  // valid numbers in [0, X]\n    if (X < 0) return 0;\n    s = to_string(X);\n    memset(seen, 0, sizeof seen);\n    return go(0, 10, true, false);\n}\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n    cout << f(b) - f(a - 1) << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Count the integers between $a$ and $b$ (inclusive) in which no two adjacent digits are equal. ($0 Example. $a = 123$, $b = 321$: 171.",
+    "key": "Digit DP: $f(b) - f(a - 1)$, where $f(X)$ builds numbers up to $X$ digit by digit with state (position, previous digit, tight, started).",
+    "solution": "Let $f(X)$ be the number of valid integers in $[0, X]$; the answer is $f(b) - f(a - 1)$ with $f(-1) = 0$. To compute $f(X)$, write $X$ with $L$ digits and consider numbers as $L$-digit strings with leading zeros. Choose digits from the left. The state after some digits is: the position; the previous digit of the number (if it has started); whether the digits so far equal $X$'s prefix (tight: then the next digit is at most $X$'s digit, otherwise any digit); and whether a nonzero digit has appeared (leading zeros are not part of the number, so they do not trigger the rule). At each step try every allowed digit $d$, skipping $d$ equal to the previous digit once started. Reaching the end counts one number (the all-zero string is the number 0). With memoisation there are $19 dot 11 dot 2 dot 2$ states and 10 transitions each.\nThink back. The answer is up to $10^18$, so no modulus here: `long long` holds it.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nstring s;\nlong long memo[20][11][2][2];\nbool seen[20][11][2][2];\n\nlong long go(int pos, int prev, bool tight, bool started) {\n    if (pos == (int)s.size()) return 1;\n    if (seen[pos][prev][tight][started]) return memo[pos][prev][tight][started];\n    int lim = tight ? s[pos] - '0' : 9;\n    long long res = 0;\n    for (int d = 0; d <= lim; d++) {\n        if (started && d == prev) continue;\n        bool ns = started || d != 0;\n        res += go(pos + 1, ns ? d : 10, tight && d == lim, ns);\n    }\n    seen[pos][prev][tight][started] = true;\n    return memo[pos][prev][tight][started] = res;\n}\n\nlong long f(long long X) {  // valid numbers in [0, X]\n    if (X < 0) return 0;\n    s = to_string(X);\n    memset(seen, 0, sizeof seen);\n    return go(0, 10, true, false);\n}\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n    cout << f(b) - f(a - 1) << \"\\n\";\n}",
+    "insights": [
+     "Reduce a range to two prefix counts.",
+     "Build digits from the left; \"tight\" records whether the prefix equals $X$'s.",
+     "A \"started\" flag keeps leading zeros out of the adjacency rule."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Let $f(X)$ be the count in $[0, X]$. How do you get the answer from $f$?"
+     },
+     {
+      "pct": 25,
+      "text": "Build a number $<= X$ from the most significant digit. While your digits equal $X$'s so far, the next digit is limited by $X$'s digit; once smaller, any digit is allowed. What must you remember?"
+     },
+     {
+      "pct": 50,
+      "text": "(position, previous digit, still equal to $X$'s prefix (\"tight\"), started yet?). Why do you need \"started\"?"
+     },
+     {
+      "pct": 51,
+      "text": "Leading zeros are not digits of the number: `007` is 7, and its zeros must not count as adjacent equal digits."
+     },
+     {
+      "pct": 80,
+      "text": "Memoised recursion on (pos, prev, tight, started): try digits $d$ up to the limit, skip $d$ equal to prev once started. A number that never started is 0, counted once. Answer $f(b) - f(a - 1)$, with $f(-1) = 0$."
+     }
+    ]
+   }
+  }
+ ]
+}

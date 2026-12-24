@@ -1,0 +1,1017 @@
+{
+ "code": "DPA",
+ "title": "DP I: states and transitions",
+ "course": "Competitive programming",
+ "updated": "2026-12-21",
+ "book": "CSES Problem Set",
+ "chapter": 3,
+ "chapterTitle": "Dynamic Programming",
+ "target": [
+  19,
+  28
+ ],
+ "total": 47,
+ "hasPdf": true,
+ "reading": "Laaksonen, <i>Competitive Programmer's Handbook</i>, Chapter 7 \"Dynamic programming\" (<a href=\"https://cses.fi/book/book.pdf\" target=\"_blank\" rel=\"noreferrer\">free PDF</a>), sections 7.1–7.5: the coin problem, paths in a grid, knapsack, edit distance. The USACO Guide module <a href=\"https://usaco.guide/gold/intro-dp\" target=\"_blank\" rel=\"noreferrer\">Introduction to DP</a> covers the same ground with more examples. Every problem here is judged at <a href=\"https://cses.fi/problemset/\" target=\"_blank\" rel=\"noreferrer\">cses.fi/problemset</a>; the limits there are 1 second and 512 MB.",
+ "recipe": "<b>Design a DP.</b>\n<ol><li>Write down, in one sentence of words, what <code>dp[...]</code> means. (\"<code>dp[s]</code> = number of ordered ways to make sum \\(s\\).\")</li>\n<li>Transition: split the objects counted by <code>dp[...]</code> by their last (or first) choice.</li>\n<li>Base cases: the empty object. Check them on the smallest input by hand.</li>\n<li>Order: every state must be computed after the states it uses.</li>\n<li>Where is the answer? Is it one state, or a sum or max over several?</li>\n<li>Cost: states × transitions. About \\(10^{8}\\) simple operations run in one second; \\(10^{8}\\) <code>int</code>s take 400 MB.</li></ol>",
+ "warning": "<b>Modulo overflow.</b> Two numbers below \\(10^{9} + 7\\) add to less than \\(2^{31}\\), but three do not, and a product of two never fits in an <code>int</code>. Reduce after <b>every</b> addition, and use <code>long long</code> for anything multiplied.",
+ "topics": [
+  {
+   "head": "A DP is a recursion that remembers.",
+   "text": "Write the brute force as a recursive function of a few small arguments. If it is called with the same arguments many times, store each answer in a table the first time. The arguments are the <b>state</b>; the recursive calls are the <b>transitions</b>. Running time = number of states × work per state."
+  },
+  {
+   "head": "Split on the last step.",
+   "text": "To count the ways to reach a sum \\(n\\), sort them by their last move: <code>dp[n] = dp[n-1] + ... + dp[n-6]</code> for dice. To minimise, take the best over the last move instead of the sum. Every first problem here is this idea with a different set of moves."
+  },
+  {
+   "head": "Ordered or unordered?",
+   "text": "Splitting on the last coin counts \\(2 + 5\\) and \\(5 + 2\\) separately: sequences. To count each multiset once, force an order on the choices: decide how many of the first coin type, then the second, and so on. In code, the loop over coin types goes <b>outside</b> the loop over sums."
+  },
+  {
+   "head": "Knapsack: one item at a time.",
+   "text": "For \"each item at most once\", let <code>dp[i][c]</code> be the best using the first \\(i\\) items with budget \\(c\\); item \\(i\\) is taken or not. One array suffices if the budget loop runs <b>downwards</b>, so that each item is used at most once."
+  },
+  {
+   "head": "Two sequences: prefixes.",
+   "text": "For two strings or arrays (or the two coordinates of a grid), let <code>dp[i][j]</code> describe the first \\(i\\) elements of one and the first \\(j\\) of the other, and look at what happens to the last elements. Edit distance and longest common subsequence are the models."
+  },
+  {
+   "head": "Find the hidden state.",
+   "text": "Sometimes the obvious state is not enough to continue. In Array Description you must remember the last value; in Counting Towers, whether the top row is one block or two. Ask: \"to extend a partial solution, what do I need to know about it?\""
+  }
+ ],
+ "examples": [
+  {
+   "code": "EDPCA",
+   "n": 1,
+   "title": "Frog 1",
+   "source": "AtCoder Educational DP Contest A",
+   "statement": "There are \\(N\\) stones in a row with heights \\(h_{1}, \\dots , h_{N}\\) (\\(2 \\le N \\le 10^{5}\\), \\(1 \\le h_{i} \\le 10^{4}\\)). A frog on stone \\(i\\) can jump to stone \\(i + 1\\) or \\(i + 2\\), paying \\(\\left| h_{i} - h_{j} \\right|\\) to land on stone \\(j\\). Find the least total cost for the frog to get from stone 1 to stone \\(N\\). (<a href=\"https://atcoder.jp/contests/dp/tasks/dp_a\" target=\"_blank\" rel=\"noreferrer\">AtCoder</a>)<br><b>Example.</b> Input\n<pre class=\"code io\"><code>4\n10 30 40 20</code></pre>\nOutput <code>30</code>: jump \\(1 \\to 2 \\to 4\\).",
+   "fig": null,
+   "intro": "The recipe on a problem with one obvious state.",
+   "solutionFig": null,
+   "steps": [
+    "Write a recursive brute force <code>best(i)</code> = least cost to reach stone \\(i\\). How many calls does <code>best(N)</code> make, without memory?",
+    "What was the frog's last jump before landing on stone \\(i\\)? Write <code>best(i)</code> in terms of smaller values.",
+    "What are the base cases? In what order can you fill a table <code>dp[1..N]</code> without recursion?",
+    "What is the running time? Would it still work if the frog could jump up to \\(K\\) stones?"
+   ],
+   "after": "",
+   "solution": "(a) <code>best(i)</code> calls <code>best(i-1)</code> and <code>best(i-2)</code>, so without memory the number of calls grows like the Fibonacci numbers, exponentially.<br>(b) The last jump came from stone \\(i - 1\\) or \\(i - 2\\):\n<pre class=\"code lang-cpp\"><code>dp[i] = min(dp[i-1] + |h[i] - h[i-1]|, dp[i-2] + |h[i] - h[i-2]|)</code></pre>\n(c) <code>dp[1] = 0</code>, and <code>dp[2]</code> uses only the first option. Fill \\(i = 2, 3, \\dots , N\\) in increasing order: each value uses only smaller indices.<br>(d) \\(O(N)\\). With jumps up to \\(K\\), take the minimum over the last \\(K\\) stones: \\(O(N K)\\).",
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> h(n);\n    for (int &x : h) cin >> x;\n    vector<int> dp(n);\n    dp[0] = 0;\n    for (int i = 1; i < n; i++) {\n        dp[i] = dp[i - 1] + abs(h[i] - h[i - 1]);\n        if (i > 1) dp[i] = min(dp[i], dp[i - 2] + abs(h[i] - h[i - 2]));\n    }\n    cout << dp[n - 1] << \"\\n\";\n}"
+  }
+ ],
+ "problems": [
+  {
+   "code": "CSES1633",
+   "n": 1,
+   "sec": "Split on the last step",
+   "title": "Dice Combinations",
+   "source": "CSES 1633",
+   "link": "https://cses.fi/problemset/task/1633",
+   "D": 1,
+   "points": 2,
+   "required": false,
+   "statement": "Count the ways to get the sum \\(n\\) by throwing a die one or more times, where each throw gives 1 to 6 and the order of the throws matters. Print the count modulo \\(10^{9} + 7\\). (\\(1 \\le n \\le 10^{6}\\).)<br><b>Example.</b> For \\(n = 3\\) the answer is 4: \\(1 + 1 + 1\\), \\(1 + 2\\), \\(2 + 1\\), \\(3\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "last throw",
+     "html": "Sort the ways to make \\(n\\) by their last throw. If the last throw is \\(k\\), what is left to count?"
+    },
+    {
+     "pct": 40,
+     "kw": "recurrence",
+     "html": "Let <code>dp[s]</code> = number of ways to make sum \\(s\\). Then <code>dp[s] = dp[s-1] + dp[s-2] + ... + dp[s-6]</code> (only terms with index at least 0). What is <code>dp[0]</code>?"
+    },
+    {
+     "pct": 41,
+     "kw": "Answer to 40%",
+     "html": "<code>dp[0] = 1</code>: the empty sequence of throws. It is what makes <code>dp[k] </code> count the single throw \\(k\\)."
+    },
+    {
+     "pct": 80,
+     "kw": "code",
+     "html": "Loop \\(s = 1, \\dots , n\\), add the six terms, reduce modulo \\(10^{9} + 7\\) after each addition."
+    }
+   ],
+   "key": "<code>dp[s] = dp[s-1] + ... + dp[s-6]</code>, splitting the throw sequences by their last throw, with <code>dp[0] = 1</code>.",
+   "insights": [],
+   "solution": "Let <code>dp[s]</code> be the number of throw sequences with sum \\(s\\). A sequence with sum \\(s \\ge 1\\) has a last throw \\(k \\in \\{1, \\dots , 6\\}\\), and removing it leaves a sequence with sum \\(s - k\\); this is a bijection between sequences ending in \\(k\\) and sequences with sum \\(s - k\\). So <code>dp[s]</code> is the sum of <code>dp[s-k]</code> over \\(1 \\le k \\le \\min (6, s)\\), with <code>dp[0] = 1</code> for the empty sequence. Time \\(O(6\\,n)\\).<br><b>Think back.</b> The bijection \"remove the last throw\" is the whole proof. Every counting DP needs one.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "counting",
+    "last step"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> dp(n + 1, 0);\n    dp[0] = 1;\n    for (int s = 1; s <= n; s++)\n        for (int k = 1; k <= 6 && k <= s; k++)\n            dp[s] = (dp[s] + dp[s - k]) % MOD;\n    cout << dp[n] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Count the ways to get the sum $n$ by throwing a die one or more times, where each throw gives 1 to 6 and the order of the throws matters. Print the count modulo $10^9 + 7$. ($1 Example. For $n = 3$ the answer is 4: $1 + 1 + 1$, $1 + 2$, $2 + 1$, $3$.",
+    "key": "`dp[s] = dp[s-1] + ... + dp[s-6]`, splitting the throw sequences by their last throw, with `dp[0] = 1`.",
+    "solution": "Let `dp[s]` be the number of throw sequences with sum $s$. A sequence with sum $s >= 1$ has a last throw $k in \\{1, ..., 6\\}$, and removing it leaves a sequence with sum $s - k$; this is a bijection between sequences ending in $k$ and sequences with sum $s - k$. So `dp[s]` is the sum of `dp[s-k]` over $1 <= k <= min(6, s)$, with `dp[0] = 1` for the empty sequence. Time $O(6 n)$.\nThink back. The bijection \"remove the last throw\" is the whole proof. Every counting DP needs one.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> dp(n + 1, 0);\n    dp[0] = 1;\n    for (int s = 1; s <= n; s++)\n        for (int k = 1; k <= 6 && k <= s; k++)\n            dp[s] = (dp[s] + dp[s - k]) % MOD;\n    cout << dp[n] << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Sort the ways to make $n$ by their last throw. If the last throw is $k$, what is left to count?"
+     },
+     {
+      "pct": 40,
+      "text": "Let `dp[s]` = number of ways to make sum $s$. Then `dp[s] = dp[s-1] + dp[s-2] + ... + dp[s-6]` (only terms with index at least 0). What is `dp[0]`?"
+     },
+     {
+      "pct": 41,
+      "text": "`dp[0] = 1`: the empty sequence of throws. It is what makes `dp[k] ` count the single throw $k$."
+     },
+     {
+      "pct": 80,
+      "text": "Loop $s = 1, ..., n$, add the six terms, reduce modulo $10^9 + 7$ after each addition."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1634",
+   "n": 2,
+   "sec": "Split on the last step",
+   "title": "Minimizing Coins",
+   "source": "CSES 1634",
+   "link": "https://cses.fi/problemset/task/1634",
+   "D": 1,
+   "points": 3,
+   "required": false,
+   "statement": "There are \\(n\\) distinct coin values \\(c_{1}, \\dots , c_{n}\\), each available as often as you like. Find the fewest coins with total exactly \\(x\\), or print \\(-1\\) if \\(x\\) cannot be made. (\\(1 \\le n \\le 100\\), \\(1 \\le x \\le 10^{6}\\), \\(1 \\le c_{i} \\le 10^{6}\\).)<br><b>Example.</b> Coins \\(1, 5, 7\\) and \\(x = 11\\): the answer is 3 (\\(5 + 5 + 1\\)).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "greedy?",
+     "html": "Does \"take the largest coin that fits\" work? Try coins \\(1, 3, 4\\) and \\(x = 6\\)."
+    },
+    {
+     "pct": 30,
+     "kw": "last coin",
+     "html": "Greedy fails (\\(4 + 1 + 1\\) versus \\(3 + 3\\)). Instead, if the last coin used is \\(c\\), what is the best way to pay the rest?"
+    },
+    {
+     "pct": 60,
+     "kw": "recurrence",
+     "html": "<code>dp[s] = 1 + min(dp[s - c])</code> over coins \\(c \\le s\\), with <code>dp[0] = 0</code>. How do you mark sums that cannot be made?"
+    },
+    {
+     "pct": 85,
+     "kw": "infinity",
+     "html": "Use a large value such as \\(10^{9}\\) for \"impossible\"; it stays large after adding 1. Print \\(-1\\) if <code>dp[x]</code> is still large."
+    },
+    {
+     "pct": 150,
+     "kw": "greedy",
+     "html": "For which coin systems does greedy always work? (The euro coins \\(1, 2, 5, 10, \\dots\\) are one. Search \"canonical coin systems\".)"
+    }
+   ],
+   "key": "Greedy fails; take the minimum over the last coin: <code>dp[s] = 1 + min over c of dp[s - c]</code>.",
+   "insights": [],
+   "solution": "Let <code>dp[s]</code> be the fewest coins with sum \\(s\\) (infinite if impossible). An optimal way to pay \\(s \\ge 1\\) uses some last coin \\(c \\le s\\), and the other coins must be an optimal way to pay \\(s - c\\). So <code>dp[s] = 1 + min(dp[s - c])</code> over coins \\(c \\le s\\), and <code>dp[0] = 0</code>. Time \\(O(n\\,x) = 10^{8}\\) simple steps, fast enough in C++.<br><b>Think back.</b> The counterexample to greedy (\\(1, 3, 4\\) and 6) is worth remembering: it is why we need DP at all.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "optimisation",
+    "last step",
+    "greedy fails"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, x;\n    cin >> n >> x;\n    vector<int> c(n);\n    for (int &v : c) cin >> v;\n    const int INF = 1e9;\n    vector<int> dp(x + 1, INF);\n    dp[0] = 0;\n    for (int s = 1; s <= x; s++)\n        for (int v : c)\n            if (v <= s && dp[s - v] + 1 < dp[s]) dp[s] = dp[s - v] + 1;\n    cout << (dp[x] == INF ? -1 : dp[x]) << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "There are $n$ distinct coin values $c_1, ..., c_n$, each available as often as you like. Find the fewest coins with total exactly $x$, or print $-1$ if $x$ cannot be made. ($1 Example. Coins $1, 5, 7$ and $x = 11$: the answer is 3 ($5 + 5 + 1$).",
+    "key": "Greedy fails; take the minimum over the last coin: `dp[s] = 1 + min over c of dp[s - c]`.",
+    "solution": "Let `dp[s]` be the fewest coins with sum $s$ (infinite if impossible). An optimal way to pay $s >= 1$ uses some last coin $c <= s$, and the other coins must be an optimal way to pay $s - c$. So `dp[s] = 1 + min(dp[s - c])` over coins $c <= s$, and `dp[0] = 0`. Time $O(n x) = 10^8$ simple steps, fast enough in C++.\nThink back. The counterexample to greedy ($1, 3, 4$ and 6) is worth remembering: it is why we need DP at all.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, x;\n    cin >> n >> x;\n    vector<int> c(n);\n    for (int &v : c) cin >> v;\n    const int INF = 1e9;\n    vector<int> dp(x + 1, INF);\n    dp[0] = 0;\n    for (int s = 1; s <= x; s++)\n        for (int v : c)\n            if (v <= s && dp[s - v] + 1 < dp[s]) dp[s] = dp[s - v] + 1;\n    cout << (dp[x] == INF ? -1 : dp[x]) << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Does \"take the largest coin that fits\" work? Try coins $1, 3, 4$ and $x = 6$."
+     },
+     {
+      "pct": 30,
+      "text": "Greedy fails ($4 + 1 + 1$ versus $3 + 3$). Instead, if the last coin used is $c$, what is the best way to pay the rest?"
+     },
+     {
+      "pct": 60,
+      "text": "`dp[s] = 1 + min(dp[s - c])` over coins $c <= s$, with `dp[0] = 0`. How do you mark sums that cannot be made?"
+     },
+     {
+      "pct": 85,
+      "text": "Use a large value such as $10^9$ for \"impossible\"; it stays large after adding 1. Print $-1$ if `dp[x]` is still large."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1635",
+   "n": 3,
+   "sec": "Split on the last step",
+   "title": "Coin Combinations I",
+   "source": "CSES 1635",
+   "link": "https://cses.fi/problemset/task/1635",
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "statement": "With \\(n\\) distinct coin values (unlimited supply), count the <b>ordered</b> ways to make the sum \\(x\\): \\(2 + 2 + 5\\), \\(2 + 5 + 2\\) and \\(5 + 2 + 2\\) are three different ways. Print the count modulo \\(10^{9} + 7\\). (\\(1 \\le n \\le 100\\), \\(1 \\le x \\le 10^{6}\\), \\(1 \\le c_{i} \\le 10^{6}\\).)<br><b>Example.</b> Coins \\(2, 3, 5\\) and \\(x = 9\\): the answer is 8.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "dice",
+     "html": "How is this different from Dice Combinations?"
+    },
+    {
+     "pct": 50,
+     "kw": "recurrence",
+     "html": "Only the moves changed: <code>dp[s] = sum of dp[s - c]</code> over coins \\(c \\le s\\), with <code>dp[0] = 1</code>."
+    },
+    {
+     "pct": 85,
+     "kw": "loops",
+     "html": "The outer loop is over the sum \\(s\\), the inner over the coins. Reduce modulo after each addition. Time \\(O(n\\,x)\\)."
+    }
+   ],
+   "key": "Dice Combinations with the coins as moves: <code>dp[s] = sum over c of dp[s - c]</code>, sums in the outer loop.",
+   "insights": [],
+   "solution": "Exactly as in Dice Combinations, removing the last coin is a bijection between ordered ways to make \\(s\\) ending in coin \\(c\\) and ordered ways to make \\(s - c\\). So <code>dp[s]</code> is the sum of <code>dp[s - c]</code> over coins \\(c \\le s\\), with <code>dp[0] = 1</code>, computed for \\(s = 1, \\dots , x\\) in order. Time \\(O(n\\,x)\\).<br><b>Think back.</b> Before solving Coin Combinations II, make sure you can say why this counts \\(2 + 5\\) and \\(5 + 2\\) separately.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "counting",
+    "last step"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n, x;\n    cin >> n >> x;\n    vector<int> c(n);\n    for (int &v : c) cin >> v;\n    vector<int> dp(x + 1, 0);\n    dp[0] = 1;\n    for (int s = 1; s <= x; s++)\n        for (int v : c)\n            if (v <= s) dp[s] = (dp[s] + dp[s - v]) % MOD;\n    cout << dp[x] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "With $n$ distinct coin values (unlimited supply), count the ordered ways to make the sum $x$: $2 + 2 + 5$, $2 + 5 + 2$ and $5 + 2 + 2$ are three different ways. Print the count modulo $10^9 + 7$. ($1 Example. Coins $2, 3, 5$ and $x = 9$: the answer is 8.",
+    "key": "Dice Combinations with the coins as moves: `dp[s] = sum over c of dp[s - c]`, sums in the outer loop.",
+    "solution": "Exactly as in Dice Combinations, removing the last coin is a bijection between ordered ways to make $s$ ending in coin $c$ and ordered ways to make $s - c$. So `dp[s]` is the sum of `dp[s - c]` over coins $c <= s$, with `dp[0] = 1`, computed for $s = 1, ..., x$ in order. Time $O(n x)$.\nThink back. Before solving Coin Combinations II, make sure you can say why this counts $2 + 5$ and $5 + 2$ separately.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n, x;\n    cin >> n >> x;\n    vector<int> c(n);\n    for (int &v : c) cin >> v;\n    vector<int> dp(x + 1, 0);\n    dp[0] = 1;\n    for (int s = 1; s <= x; s++)\n        for (int v : c)\n            if (v <= s) dp[s] = (dp[s] + dp[s - v]) % MOD;\n    cout << dp[x] << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "How is this different from Dice Combinations?"
+     },
+     {
+      "pct": 50,
+      "text": "Only the moves changed: `dp[s] = sum of dp[s - c]` over coins $c <= s$, with `dp[0] = 1`."
+     },
+     {
+      "pct": 85,
+      "text": "The outer loop is over the sum $s$, the inner over the coins. Reduce modulo after each addition. Time $O(n x)$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1637",
+   "n": 4,
+   "sec": "Split on the last step",
+   "title": "Removing Digits",
+   "source": "CSES 1637",
+   "link": "https://cses.fi/problemset/task/1637",
+   "D": 1,
+   "points": 2,
+   "required": false,
+   "statement": "Start from an integer \\(n\\). In one step you subtract one of the (nonzero) digits of the current number. What is the least number of steps to reach 0? (\\(1 \\le n \\le 10^{6}\\).)<br><b>Example.</b> \\(n = 27\\): 5 steps, \\(27 \\to 20 \\to 18 \\to 10 \\to 9 \\to 0\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "state",
+     "html": "After the first step you are at a smaller number and face the same question. What is the state?"
+    },
+    {
+     "pct": 50,
+     "kw": "recurrence",
+     "html": "<code>dp[m] = 1 + min(dp[m - d])</code> over the nonzero digits \\(d\\) of \\(m\\), with <code>dp[0] = 0</code>."
+    },
+    {
+     "pct": 85,
+     "kw": "digits",
+     "html": "Get the digits of \\(m\\) with <code>% 10</code> and <code>/ 10</code> in a loop. Time \\(O(n \\log n)\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "greedy",
+     "html": "Compare your DP with \"always subtract the largest digit\" for every \\(n \\le 10^{6}\\). What do you find? Can you prove it?"
+    }
+   ],
+   "key": "The state is the current number: <code>dp[m] = 1 + min over digits d of dp[m - d]</code>.",
+   "insights": [],
+   "solution": "Let <code>dp[m]</code> be the least number of steps from \\(m\\) to 0. From \\(m \\ge 1\\) the first step goes to \\(m - d\\) for a nonzero digit \\(d\\) of \\(m\\), and the rest must be optimal from there, so <code>dp[m] = 1 + min(dp[m - d])</code>. Every \\(m \\ge 1\\) has a nonzero digit, so the minimum is over a nonempty set. Compute \\(m = 1, \\dots , n\\) in order. Time \\(O(n \\log_{10} n)\\).<br><b>Think back.</b> Here the \"last step\" is the first step: either works, as long as what is left is a smaller instance of the same problem.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "optimisation"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> dp(n + 1, INT_MAX);\n    dp[0] = 0;\n    for (int m = 1; m <= n; m++)\n        for (int t = m; t > 0; t /= 10) {\n            int d = t % 10;\n            if (d > 0) dp[m] = min(dp[m], dp[m - d] + 1);\n        }\n    cout << dp[n] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Start from an integer $n$. In one step you subtract one of the (nonzero) digits of the current number. What is the least number of steps to reach 0? ($1 Example. $n = 27$: 5 steps, $27 -> 20 -> 18 -> 10 -> 9 -> 0$.",
+    "key": "The state is the current number: `dp[m] = 1 + min over digits d of dp[m - d]`.",
+    "solution": "Let `dp[m]` be the least number of steps from $m$ to 0. From $m >= 1$ the first step goes to $m - d$ for a nonzero digit $d$ of $m$, and the rest must be optimal from there, so `dp[m] = 1 + min(dp[m - d])`. Every $m >= 1$ has a nonzero digit, so the minimum is over a nonempty set. Compute $m = 1, ..., n$ in order. Time $O(n log_10 n)$.\nThink back. Here the \"last step\" is the first step: either works, as long as what is left is a smaller instance of the same problem.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> dp(n + 1, INT_MAX);\n    dp[0] = 0;\n    for (int m = 1; m <= n; m++)\n        for (int t = m; t > 0; t /= 10) {\n            int d = t % 10;\n            if (d > 0) dp[m] = min(dp[m], dp[m - d] + 1);\n        }\n    cout << dp[n] << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "After the first step you are at a smaller number and face the same question. What is the state?"
+     },
+     {
+      "pct": 50,
+      "text": "`dp[m] = 1 + min(dp[m - d])` over the nonzero digits $d$ of $m$, with `dp[0] = 0`."
+     },
+     {
+      "pct": 85,
+      "text": "Get the digits of $m$ with `% 10` and `/ 10` in a loop. Time $O(n log n)$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1636",
+   "n": 5,
+   "sec": "Ordered and unordered",
+   "title": "Coin Combinations II",
+   "source": "CSES 1636",
+   "link": "https://cses.fi/problemset/task/1636",
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "With \\(n\\) distinct coin values (unlimited supply), count the <b>unordered</b> ways to make the sum \\(x\\): \\(2 + 2 + 5\\) and \\(5 + 2 + 2\\) are the same way. Print the count modulo \\(10^{9} + 7\\). (\\(1 \\le n \\le 100\\), \\(1 \\le x \\le 10^{6}\\), \\(1 \\le c_{i} \\le 10^{6}\\).)<br><b>Example.</b> Coins \\(2, 3, 5\\) and \\(x = 9\\): the answer is 3 (\\(2 + 2 + 5\\), \\(3 + 3 + 3\\), \\(2 + 2 + 2 + 3\\)).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "why twice",
+     "html": "Why does the recurrence of Coin Combinations I count \\(2 + 5\\) and \\(5 + 2\\) separately? Which representative of each multiset would you like to count instead?"
+    },
+    {
+     "pct": 25,
+     "kw": "sorted",
+     "html": "Count only the ways whose coins are in a fixed order, say in the order of the input. Then a way is decided by how many coins of each type it uses. What state does that suggest?"
+    },
+    {
+     "pct": 50,
+     "kw": "2D state",
+     "html": "<code>dp[i][s]</code> = number of ways to make \\(s\\) using only the first \\(i\\) coin types. Either no coin of type \\(i\\) is used, or at least one is (remove one)."
+    },
+    {
+     "pct": 51,
+     "kw": "Answer to 50%",
+     "html": "<code>dp[i][s] = dp[i-1][s] + dp[i][s - c_i]</code>."
+    },
+    {
+     "pct": 75,
+     "kw": "memory",
+     "html": "A table of \\(100 \\times 10^{6}\\) <code>int</code>s is 400 MB. In the recurrence, row \\(i\\) uses only row \\(i - 1\\) and itself. Can you update a single array in place, and in which direction should \\(s\\) run?"
+    },
+    {
+     "pct": 90,
+     "kw": "loops",
+     "html": "Outer loop over the coins, inner loop over \\(s = c, \\dots , x\\) <b>upwards</b>: <code>dp[s] += dp[s - c]</code>. Compare with Coin Combinations I, where the loops are the other way round."
+    },
+    {
+     "pct": 150,
+     "kw": "partitions",
+     "html": "With coins \\(1, 2, \\dots , n\\) and \\(x = n\\) this counts the partitions of \\(n\\). Compare with the generating function \\(\\prod_{k} 1/(1 - q^{k})\\): the inner loop is multiplication by \\(1/(1 - q^{c})\\)."
+    }
+   ],
+   "key": "Count each multiset once by deciding the coin types in a fixed order: <code>dp[i][s] = dp[i-1][s] + dp[i][s - c_i]</code>, which in one array is \"for each coin, for each sum upwards\".",
+   "insights": [
+    "Ordered sequences are overcounted; count only sorted ones, i.e. decide coin types one at a time.",
+    "<code>dp[i][s]</code> splits on whether coin type \\(i\\) is used at least once.",
+    "In one array: coin loop outside, sum loop inside and upwards."
+   ],
+   "solution": "Order the coin types \\(c_{1}, \\dots , c_{n}\\). A multiset of coins with sum \\(s\\) corresponds to exactly one sorted sequence, so it is enough to decide, type by type, how many of each coin to use. Let <code>dp[i][s]</code> be the number of multisets with sum \\(s\\) using only types \\(1, \\dots , i\\). Such a multiset either has no coin of type \\(i\\) (counted by <code>dp[i-1][s]</code>) or has at least one, and removing one coin of type \\(i\\) is a bijection onto multisets with sum \\(s - c_{i}\\) using types \\(1, \\dots , i\\) (counted by <code>dp[i][s - c_i]</code>). Hence\n<pre class=\"code lang-cpp\"><code>dp[i][s] = dp[i-1][s] + dp[i][s - c[i]]</code></pre>\nwith <code>dp[0][0] = 1</code>. The table has \\(10^{8}\\) entries (400 MB, close to the 512 MB limit), but row \\(i\\) needs only row \\(i - 1\\) and the earlier part of row \\(i\\). So keep one array: for each coin \\(c\\), run \\(s\\) from \\(c\\) upwards and do <code>dp[s] += dp[s - c]</code>. When \\(s\\) is processed, <code>dp[s]</code> still holds row \\(i - 1\\) and <code>dp[s - c]</code> already holds row \\(i\\), exactly as the recurrence needs. Time \\(O(n\\,x)\\), memory \\(O(x)\\).<br><b>Think back.</b> Swapping two loops changed \"sequences\" into \"multisets\". Could you explain to someone why, using the 2D table?",
+   "solutionSource": "own write-up",
+   "themes": [
+    "counting",
+    "multisets",
+    "loop order"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n, x;\n    cin >> n >> x;\n    vector<int> c(n);\n    for (int &v : c) cin >> v;\n    vector<int> dp(x + 1, 0);\n    dp[0] = 1;\n    for (int v : c)\n        for (int s = v; s <= x; s++)\n            dp[s] = (dp[s] + dp[s - v]) % MOD;\n    cout << dp[x] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "With $n$ distinct coin values (unlimited supply), count the unordered ways to make the sum $x$: $2 + 2 + 5$ and $5 + 2 + 2$ are the same way. Print the count modulo $10^9 + 7$. ($1 Example. Coins $2, 3, 5$ and $x = 9$: the answer is 3 ($2 + 2 + 5$, $3 + 3 + 3$, $2 + 2 + 2 + 3$).",
+    "key": "Count each multiset once by deciding the coin types in a fixed order: `dp[i][s] = dp[i-1][s] + dp[i][s - c_i]`, which in one array is \"for each coin, for each sum upwards\".",
+    "solution": "Order the coin types $c_1, ..., c_n$. A multiset of coins with sum $s$ corresponds to exactly one sorted sequence, so it is enough to decide, type by type, how many of each coin to use. Let `dp[i][s]` be the number of multisets with sum $s$ using only types $1, ..., i$. Such a multiset either has no coin of type $i$ (counted by `dp[i-1][s]`) or has at least one, and removing one coin of type $i$ is a bijection onto multisets with sum $s - c_i$ using types $1, ..., i$ (counted by `dp[i][s - c_i]`). Hence\n\n```\ndp[i][s] = dp[i-1][s] + dp[i][s - c[i]]\n```\n\nwith `dp[0][0] = 1`. The table has $10^8$ entries (400 MB, close to the 512 MB limit), but row $i$ needs only row $i - 1$ and the earlier part of row $i$. So keep one array: for each coin $c$, run $s$ from $c$ upwards and do `dp[s] += dp[s - c]`. When $s$ is processed, `dp[s]` still holds row $i - 1$ and `dp[s - c]` already holds row $i$, exactly as the recurrence needs. Time $O(n x)$, memory $O(x)$.\nThink back. Swapping two loops changed \"sequences\" into \"multisets\". Could you explain to someone why, using the 2D table?",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n, x;\n    cin >> n >> x;\n    vector<int> c(n);\n    for (int &v : c) cin >> v;\n    vector<int> dp(x + 1, 0);\n    dp[0] = 1;\n    for (int v : c)\n        for (int s = v; s <= x; s++)\n            dp[s] = (dp[s] + dp[s - v]) % MOD;\n    cout << dp[x] << \"\\n\";\n}",
+    "insights": [
+     "Ordered sequences are overcounted; count only sorted ones, i.e. decide coin types one at a time.",
+     "`dp[i][s]` splits on whether coin type $i$ is used at least once.",
+     "In one array: coin loop outside, sum loop inside and upwards."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Why does the recurrence of Coin Combinations I count $2 + 5$ and $5 + 2$ separately? Which representative of each multiset would you like to count instead?"
+     },
+     {
+      "pct": 25,
+      "text": "Count only the ways whose coins are in a fixed order, say in the order of the input. Then a way is decided by how many coins of each type it uses. What state does that suggest?"
+     },
+     {
+      "pct": 50,
+      "text": "`dp[i][s]` = number of ways to make $s$ using only the first $i$ coin types. Either no coin of type $i$ is used, or at least one is (remove one)."
+     },
+     {
+      "pct": 51,
+      "text": "`dp[i][s] = dp[i-1][s] + dp[i][s - c_i]`."
+     },
+     {
+      "pct": 75,
+      "text": "A table of $100 times 10^6$ `int`s is 400 MB. In the recurrence, row $i$ uses only row $i - 1$ and itself. Can you update a single array in place, and in which direction should $s$ run?"
+     },
+     {
+      "pct": 90,
+      "text": "Outer loop over the coins, inner loop over $s = c, ..., x$ upwards: `dp[s] += dp[s - c]`. Compare with Coin Combinations I, where the loops are the other way round."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1158",
+   "n": 6,
+   "sec": "Knapsack",
+   "title": "Book Shop",
+   "source": "CSES 1158",
+   "link": "https://cses.fi/problemset/task/1158",
+   "D": 2,
+   "points": 9,
+   "required": true,
+   "statement": "A shop has \\(n\\) books; book \\(i\\) costs \\(h_{i}\\) and has \\(s_{i}\\) pages. You can buy each book at most once and spend at most \\(x\\). What is the largest total number of pages you can buy? (\\(1 \\le n \\le 1000\\), \\(1 \\le x \\le 10^{5}\\), \\(1 \\le h_{i}, s_{i} \\le 1000\\).) The input gives \\(n, x\\), then all prices, then all page counts.<br><b>Example.</b> Input\n<pre class=\"code io\"><code>4 10\n4 8 5 3\n5 12 8 1</code></pre>\nOutput <code>13</code> (books 1 and 3).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "brute force",
+     "html": "The brute force tries all \\(2^{n}\\) sets of books. Write it recursively: decide book 1, then book 2, ... What does the recursive call need to know about the books already decided?"
+    },
+    {
+     "pct": 25,
+     "kw": "state",
+     "html": "Only the money left matters, not which books were bought. So the state is (how many books decided, budget left)."
+    },
+    {
+     "pct": 45,
+     "kw": "recurrence",
+     "html": "<code>dp[i][c]</code> = most pages from the first \\(i\\) books with budget \\(c\\). Book \\(i\\) is either skipped or bought. Write the recurrence."
+    },
+    {
+     "pct": 46,
+     "kw": "Answer to 45%",
+     "html": "<code>dp[i][c] = max(dp[i-1][c], dp[i-1][c - h[i]] + s[i])</code>, the second option only if \\(h_{i} \\le c\\)."
+    },
+    {
+     "pct": 70,
+     "kw": "memory",
+     "html": "\\(1001 \\times 100001\\) <code>int</code>s is 400 MB, and the limit is 512 MB, so it may pass, but one array is enough. Row \\(i\\) uses only row \\(i - 1\\). In which direction must \\(c\\) run so that <code>dp[c - h]</code> still holds the old row?"
+    },
+    {
+     "pct": 90,
+     "kw": "downwards",
+     "html": "For each book, for \\(c = x\\) down to \\(h_{i}\\): <code>dp[c] = max(dp[c], dp[c - h] + s)</code>. Going down, <code>dp[c - h]</code> has not been updated for this book yet, so the book is used at most once."
+    },
+    {
+     "pct": 150,
+     "kw": "which books",
+     "html": "How would you print which books to buy? (Keep the 2D table of choices, or of values, and walk back from <code>dp[n][x]</code>.)"
+    },
+    {
+     "pct": 160,
+     "kw": "other bound",
+     "html": "If prices were up to \\(10^{9}\\) but pages at most 1000 each, swap the roles: <code>dp[p]</code> = least money to get exactly \\(p\\) pages."
+    }
+   ],
+   "key": "0/1 knapsack: <code>dp[c]</code> = most pages with budget \\(c\\), processing books one at a time with the budget loop running <b>downwards</b> so that each book is bought at most once.",
+   "insights": [
+    "After deciding some books, only the remaining budget matters: state (books decided, budget).",
+    "Each book is skipped or bought: <code>max(dp[i-1][c], dp[i-1][c-h] + s)</code>.",
+    "Keep one array and loop the budget downwards, which reads only the previous row."
+   ],
+   "solution": "Let <code>dp[i][c]</code> be the most pages obtainable from books \\(1, \\dots , i\\) with total price at most \\(c\\). An optimal choice either skips book \\(i\\) (value <code>dp[i-1][c]</code>) or buys it, in which case the other books are an optimal choice from books \\(1, \\dots , i - 1\\) with budget \\(c - h_{i}\\) (value <code>dp[i-1][c - h_i] + s_i</code>, allowed if \\(h_{i} \\le c\\)). With <code>dp[0][c] = 0</code> this gives the answer <code>dp[n][x]</code> in \\(O(n\\,x) = 10^{8}\\) steps.<br>To save memory keep one array <code>dp[c]</code> and, for each book, update \\(c\\) from \\(x\\) <b>down</b> to \\(h_{i}\\). When <code>dp[c]</code> is updated, <code>dp[c - h_i]</code> (a smaller index) has not been touched for this book yet, so it still holds row \\(i - 1\\); the update is exactly the recurrence. Looping upwards would read an already updated value and could buy the same book twice: that is the unbounded knapsack of Coin Combinations II.<br><b>Think back.</b> Compare the loop directions here and in Coin Combinations II, and say in one sentence what each direction means.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "knapsack",
+    "loop order",
+    "memory"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, x;\n    cin >> n >> x;\n    vector<int> h(n), s(n);\n    for (int &v : h) cin >> v;\n    for (int &v : s) cin >> v;\n    vector<int> dp(x + 1, 0);\n    for (int i = 0; i < n; i++)\n        for (int c = x; c >= h[i]; c--)\n            dp[c] = max(dp[c], dp[c - h[i]] + s[i]);\n    cout << dp[x] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "A shop has $n$ books; book $i$ costs $h_i$ and has $s_i$ pages. You can buy each book at most once and spend at most $x$. What is the largest total number of pages you can buy? ($1 Example. Input\n\n```\n4 10\n4 8 5 3\n5 12 8 1\n```\n\nOutput `13` (books 1 and 3).",
+    "key": "0/1 knapsack: `dp[c]` = most pages with budget $c$, processing books one at a time with the budget loop running downwards so that each book is bought at most once.",
+    "solution": "Let `dp[i][c]` be the most pages obtainable from books $1, ..., i$ with total price at most $c$. An optimal choice either skips book $i$ (value `dp[i-1][c]`) or buys it, in which case the other books are an optimal choice from books $1, ..., i - 1$ with budget $c - h_i$ (value `dp[i-1][c - h_i] + s_i`, allowed if $h_i <= c$). With `dp[0][c] = 0` this gives the answer `dp[n][x]` in $O(n x) = 10^8$ steps.\nTo save memory keep one array `dp[c]` and, for each book, update $c$ from $x$ down to $h_i$. When `dp[c]` is updated, `dp[c - h_i]` (a smaller index) has not been touched for this book yet, so it still holds row $i - 1$; the update is exactly the recurrence. Looping upwards would read an already updated value and could buy the same book twice: that is the unbounded knapsack of Coin Combinations II.\nThink back. Compare the loop directions here and in Coin Combinations II, and say in one sentence what each direction means.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, x;\n    cin >> n >> x;\n    vector<int> h(n), s(n);\n    for (int &v : h) cin >> v;\n    for (int &v : s) cin >> v;\n    vector<int> dp(x + 1, 0);\n    for (int i = 0; i < n; i++)\n        for (int c = x; c >= h[i]; c--)\n            dp[c] = max(dp[c], dp[c - h[i]] + s[i]);\n    cout << dp[x] << \"\\n\";\n}",
+    "insights": [
+     "After deciding some books, only the remaining budget matters: state (books decided, budget).",
+     "Each book is skipped or bought: `max(dp[i-1][c], dp[i-1][c-h] + s)`.",
+     "Keep one array and loop the budget downwards, which reads only the previous row."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "The brute force tries all $2^n$ sets of books. Write it recursively: decide book 1, then book 2, ... What does the recursive call need to know about the books already decided?"
+     },
+     {
+      "pct": 25,
+      "text": "Only the money left matters, not which books were bought. So the state is (how many books decided, budget left)."
+     },
+     {
+      "pct": 45,
+      "text": "`dp[i][c]` = most pages from the first $i$ books with budget $c$. Book $i$ is either skipped or bought. Write the recurrence."
+     },
+     {
+      "pct": 46,
+      "text": "`dp[i][c] = max(dp[i-1][c], dp[i-1][c - h[i]] + s[i])`, the second option only if $h_i <= c$."
+     },
+     {
+      "pct": 70,
+      "text": "$1001 times 100001$ `int`s is 400 MB, and the limit is 512 MB, so it may pass, but one array is enough. Row $i$ uses only row $i - 1$. In which direction must $c$ run so that `dp[c - h]` still holds the old row?"
+     },
+     {
+      "pct": 90,
+      "text": "For each book, for $c = x$ down to $h_i$: `dp[c] = max(dp[c], dp[c - h] + s)`. Going down, `dp[c - h]` has not been updated for this book yet, so the book is used at most once."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1746",
+   "n": 7,
+   "sec": "Hidden state",
+   "title": "Array Description",
+   "source": "CSES 1746",
+   "link": "https://cses.fi/problemset/task/1746",
+   "D": 2,
+   "points": 5,
+   "required": false,
+   "statement": "An array of \\(n\\) integers, each between 1 and \\(m\\), has adjacent elements differing by at most 1. Some values are known and some are unknown (written as 0). Count the arrays that match the description, modulo \\(10^{9} + 7\\). (\\(1 \\le n \\le 10^{5}\\), \\(1 \\le m \\le 100\\), each given value \\(x_{i}\\) satisfies \\(0 \\le x_{i} \\le m\\).)<br><b>Example.</b> \\(m = 5\\) and <code>2 0 2</code>: three arrays, \\([2, 1, 2]\\), \\([2, 2, 2]\\), \\([2, 3, 2]\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "what to remember",
+     "html": "Fill the array from left to right. To decide the next value, what do you need to know about what you have filled so far?"
+    },
+    {
+     "pct": 40,
+     "kw": "state",
+     "html": "Only the last value matters. Let <code>dp[i][v]</code> = number of valid fillings of the first \\(i\\) positions with position \\(i\\) equal to \\(v\\)."
+    },
+    {
+     "pct": 70,
+     "kw": "recurrence",
+     "html": "<code>dp[i][v] = dp[i-1][v-1] + dp[i-1][v] + dp[i-1][v+1]</code> if position \\(i\\) may be \\(v\\) (it is 0 or equal to \\(v\\)), else 0. Values outside \\(1..m\\) count as 0."
+    },
+    {
+     "pct": 90,
+     "kw": "answer",
+     "html": "Sum <code>dp[n][v]</code> over \\(v\\). Time \\(O(n\\,m)\\); keep two rows."
+    }
+   ],
+   "key": "Remember the last value: <code>dp[i][v] = dp[i-1][v-1] + dp[i-1][v] + dp[i-1][v+1]</code> where position \\(i\\) allows \\(v\\).",
+   "insights": [],
+   "solution": "Let <code>dp[i][v]</code> count the fillings of positions \\(1, \\dots , i\\) that respect the description and the adjacency rule, with position \\(i\\) equal to \\(v\\). Such a filling restricted to positions \\(1, \\dots , i - 1\\) is a valid filling ending in \\(v - 1\\), \\(v\\) or \\(v + 1\\), and any of those extends by \\(v\\). So <code>dp[i][v]</code> is the sum of the three previous entries (those with values in \\(1..m\\)) if position \\(i\\) is 0 or equal to \\(v\\), and 0 otherwise. Start with <code>dp[1][v] = 1</code> for the allowed \\(v\\); the answer is the sum of <code>dp[n][v]</code>. Time \\(O(n\\,m)\\).<br><b>Think back.</b> The array itself is not a good state (\\(m^{n}\\) of them); only its last value influences the future. Finding the smallest thing the future depends on is the art of choosing states.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "counting",
+    "state design"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n, m;\n    cin >> n >> m;\n    vector<int> a(n);\n    for (int &v : a) cin >> v;\n    vector<long long> dp(m + 2, 0), nd(m + 2, 0);\n    for (int v = 1; v <= m; v++) dp[v] = (a[0] == 0 || a[0] == v);\n    for (int i = 1; i < n; i++) {\n        for (int v = 1; v <= m; v++)\n            nd[v] = (a[i] != 0 && a[i] != v) ? 0 : (dp[v - 1] + dp[v] + dp[v + 1]) % MOD;\n        swap(dp, nd);\n    }\n    long long ans = 0;\n    for (int v = 1; v <= m; v++) ans += dp[v];\n    cout << ans % MOD << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "An array of $n$ integers, each between 1 and $m$, has adjacent elements differing by at most 1. Some values are known and some are unknown (written as 0). Count the arrays that match the description, modulo $10^9 + 7$. ($1 Example. $m = 5$ and `2 0 2`: three arrays, $[2, 1, 2]$, $[2, 2, 2]$, $[2, 3, 2]$.",
+    "key": "Remember the last value: `dp[i][v] = dp[i-1][v-1] + dp[i-1][v] + dp[i-1][v+1]` where position $i$ allows $v$.",
+    "solution": "Let `dp[i][v]` count the fillings of positions $1, ..., i$ that respect the description and the adjacency rule, with position $i$ equal to $v$. Such a filling restricted to positions $1, ..., i - 1$ is a valid filling ending in $v - 1$, $v$ or $v + 1$, and any of those extends by $v$. So `dp[i][v]` is the sum of the three previous entries (those with values in $1..m$) if position $i$ is 0 or equal to $v$, and 0 otherwise. Start with `dp[1][v] = 1` for the allowed $v$; the answer is the sum of `dp[n][v]`. Time $O(n m)$.\nThink back. The array itself is not a good state ($m^n$ of them); only its last value influences the future. Finding the smallest thing the future depends on is the art of choosing states.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n, m;\n    cin >> n >> m;\n    vector<int> a(n);\n    for (int &v : a) cin >> v;\n    vector<long long> dp(m + 2, 0), nd(m + 2, 0);\n    for (int v = 1; v <= m; v++) dp[v] = (a[0] == 0 || a[0] == v);\n    for (int i = 1; i < n; i++) {\n        for (int v = 1; v <= m; v++)\n            nd[v] = (a[i] != 0 && a[i] != v) ? 0 : (dp[v - 1] + dp[v] + dp[v + 1]) % MOD;\n        swap(dp, nd);\n    }\n    long long ans = 0;\n    for (int v = 1; v <= m; v++) ans += dp[v];\n    cout << ans % MOD << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Fill the array from left to right. To decide the next value, what do you need to know about what you have filled so far?"
+     },
+     {
+      "pct": 40,
+      "text": "Only the last value matters. Let `dp[i][v]` = number of valid fillings of the first $i$ positions with position $i$ equal to $v$."
+     },
+     {
+      "pct": 70,
+      "text": "`dp[i][v] = dp[i-1][v-1] + dp[i-1][v] + dp[i-1][v+1]` if position $i$ may be $v$ (it is 0 or equal to $v$), else 0. Values outside $1..m$ count as 0."
+     },
+     {
+      "pct": 90,
+      "text": "Sum `dp[n][v]` over $v$. Time $O(n m)$; keep two rows."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES2413",
+   "n": 8,
+   "sec": "Hidden state",
+   "title": "Counting Towers",
+   "source": "CSES 2413",
+   "link": "https://cses.fi/problemset/task/2413",
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "A tower of width 2 and height \\(n\\) is built from rectangular blocks with integer sides that fill it exactly. Two towers are different if the blocks are placed differently (mirror images count as different). For each of \\(t\\) test cases, print the number of towers of height \\(n\\) modulo \\(10^{9} + 7\\). (\\(1 \\le t \\le 100\\), \\(1 \\le n \\le 10^{6}\\).)<br><b>Example.</b> Heights \\(2\\), \\(6\\), \\(1337\\) give \\(8\\), \\(2864\\), \\(640403945\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "small cases",
+     "html": "Draw all towers of height 1 (there are 2) and height 2 (there are 8). Build them from the bottom up: what decides how the next row can look?"
+    },
+    {
+     "pct": 20,
+     "kw": "top row",
+     "html": "Grow the tower one row at a time. A block in the top row may continue upwards into the new row. Look at the top row of a tower: in how many essentially different ways can it look?"
+    },
+    {
+     "pct": 35,
+     "kw": "Answer to 20%",
+     "html": "Either one block covers the whole top row (width 2), or the top row is split into two width-1 blocks. Call the counts <code>a[i]</code> and <code>b[i]</code>."
+    },
+    {
+     "pct": 55,
+     "kw": "from a",
+     "html": "Suppose the top row of a height-\\(i\\) tower is one wide block. In how many ways can row \\(i + 1\\) look like one wide block? Like two narrow ones?"
+    },
+    {
+     "pct": 56,
+     "kw": "Answer to 55%",
+     "html": "Wide: extend the block, or start a new wide block (2 ways). Narrow: start two new narrow blocks (1 way)."
+    },
+    {
+     "pct": 75,
+     "kw": "from b",
+     "html": "Now the top row is two narrow blocks. Each of them may be extended or ended. Count the ways to get a wide or a narrow row \\(i + 1\\)."
+    },
+    {
+     "pct": 76,
+     "kw": "Answer to 75%",
+     "html": "Wide: both blocks end and a new wide block starts (1 way). Narrow: each column independently extends or starts a new block (\\(2 \\times 2 = 4\\) ways)."
+    },
+    {
+     "pct": 90,
+     "kw": "recurrence",
+     "html": "<code>a[i+1] = 2a[i] + b[i]</code>, <code>b[i+1] = a[i] + 4b[i]</code>, <code>a[1] = b[1] = 1</code>, answer <code>a[n] + b[n]</code>. Precompute up to \\(10^{6}\\) once."
+    },
+    {
+     "pct": 150,
+     "kw": "closed form",
+     "html": "The pair \\((a, b)\\) is multiplied by a fixed \\(2 \\times 2\\) matrix (rows \\((2, 1)\\) and \\((1, 4)\\)) each row. How would you compute the answer for \\(n = 10^{18}\\)?"
+    }
+   ],
+   "key": "Build the tower row by row; the only thing the next row needs to know is whether the top row is one wide block or two narrow ones: <code>a[i+1] = 2a[i] + b[i]</code>, <code>b[i+1] = a[i] + 4b[i]</code>.",
+   "insights": [
+    "A tower is built row by row; a block of the top row may extend upwards.",
+    "State: is the top row one wide block (<code>a</code>) or two narrow ones (<code>b</code>)?",
+    "Count the ways to add a row in each case: 2 and 1 from <code>a</code>, 1 and 4 from <code>b</code>."
+   ],
+   "solution": "Cut a tower of height \\(i + 1\\) below its top row. Its top row is either one block of width 2 or two blocks of width 1, and so is the top row of the remaining tower of height \\(i\\) (a block crossing the cut becomes shorter, but keeps its width). Conversely, a tower of height \\(i + 1\\) is a tower of height \\(i\\) plus a decision, for each block of the old top row, to extend it upwards or not, together with new blocks filling the rest of the new row. Let <code>a[i]</code> and <code>b[i]</code> count the towers of height \\(i\\) whose top row is wide, resp. split.<ul><li>From a wide top: extend it (wide), or end it and start a new wide block (wide), or end it and start two narrow ones (split). This gives 2 wide, 1 split.</li><li>From a split top: a new wide block needs both narrow blocks to end (1 way). A split new row lets each column extend or start a new block: 4 ways.</li></ul>\nEach tower of height \\(i + 1\\) arises exactly once, so <code>a[i+1] = 2a[i] + b[i]</code> and <code>b[i+1] = a[i] + 4b[i]</code>, with <code>a[1] = b[1] = 1</code>. Precompute both arrays up to \\(10^{6}\\) in \\(O(N)\\) and answer each query in \\(O(1)\\). Check: <code>a[2] + b[2] = 3 + 5 = 8</code>.<br><b>Think back.</b> The hints asked you to draw height 2. The state came from asking which part of a tower can still change when you add a row.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "counting",
+    "state design",
+    "profile"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\nconst int N = 1000000;\n\nint main() {\n    vector<long long> a(N + 1), b(N + 1);\n    a[1] = b[1] = 1;\n    for (int i = 1; i < N; i++) {\n        a[i + 1] = (2 * a[i] + b[i]) % MOD;\n        b[i + 1] = (a[i] + 4 * b[i]) % MOD;\n    }\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        cout << (a[n] + b[n]) % MOD << \"\\n\";\n    }\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "A tower of width 2 and height $n$ is built from rectangular blocks with integer sides that fill it exactly. Two towers are different if the blocks are placed differently (mirror images count as different). For each of $t$ test cases, print the number of towers of height $n$ modulo $10^9 + 7$. ($1 Example. Heights $2$, $6$, $1337$ give $8$, $2864$, $640403945$.",
+    "key": "Build the tower row by row; the only thing the next row needs to know is whether the top row is one wide block or two narrow ones: `a[i+1] = 2a[i] + b[i]`, `b[i+1] = a[i] + 4b[i]`.",
+    "solution": "Cut a tower of height $i + 1$ below its top row. Its top row is either one block of width 2 or two blocks of width 1, and so is the top row of the remaining tower of height $i$ (a block crossing the cut becomes shorter, but keeps its width). Conversely, a tower of height $i + 1$ is a tower of height $i$ plus a decision, for each block of the old top row, to extend it upwards or not, together with new blocks filling the rest of the new row. Let `a[i]` and `b[i]` count the towers of height $i$ whose top row is wide, resp. split.\n- From a wide top: extend it (wide), or end it and start a new wide block (wide), or end it and start two narrow ones (split). This gives 2 wide, 1 split.\n- From a split top: a new wide block needs both narrow blocks to end (1 way). A split new row lets each column extend or start a new block: 4 ways.\nEach tower of height $i + 1$ arises exactly once, so `a[i+1] = 2a[i] + b[i]` and `b[i+1] = a[i] + 4b[i]`, with `a[1] = b[1] = 1`. Precompute both arrays up to $10^6$ in $O(N)$ and answer each query in $O(1)$. Check: `a[2] + b[2] = 3 + 5 = 8`.\nThink back. The hints asked you to draw height 2. The state came from asking which part of a tower can still change when you add a row.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\nconst int N = 1000000;\n\nint main() {\n    vector<long long> a(N + 1), b(N + 1);\n    a[1] = b[1] = 1;\n    for (int i = 1; i < N; i++) {\n        a[i + 1] = (2 * a[i] + b[i]) % MOD;\n        b[i + 1] = (a[i] + 4 * b[i]) % MOD;\n    }\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        cout << (a[n] + b[n]) % MOD << \"\\n\";\n    }\n}",
+    "insights": [
+     "A tower is built row by row; a block of the top row may extend upwards.",
+     "State: is the top row one wide block (`a`) or two narrow ones (`b`)?",
+     "Count the ways to add a row in each case: 2 and 1 from `a`, 1 and 4 from `b`."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Draw all towers of height 1 (there are 2) and height 2 (there are 8). Build them from the bottom up: what decides how the next row can look?"
+     },
+     {
+      "pct": 20,
+      "text": "Grow the tower one row at a time. A block in the top row may continue upwards into the new row. Look at the top row of a tower: in how many essentially different ways can it look?"
+     },
+     {
+      "pct": 35,
+      "text": "Either one block covers the whole top row (width 2), or the top row is split into two width-1 blocks. Call the counts `a[i]` and `b[i]`."
+     },
+     {
+      "pct": 55,
+      "text": "Suppose the top row of a height-$i$ tower is one wide block. In how many ways can row $i + 1$ look like one wide block? Like two narrow ones?"
+     },
+     {
+      "pct": 56,
+      "text": "Wide: extend the block, or start a new wide block (2 ways). Narrow: start two new narrow blocks (1 way)."
+     },
+     {
+      "pct": 75,
+      "text": "Now the top row is two narrow blocks. Each of them may be extended or ended. Count the ways to get a wide or a narrow row $i + 1$."
+     },
+     {
+      "pct": 76,
+      "text": "Wide: both blocks end and a new wide block starts (1 way). Narrow: each column independently extends or starts a new block ($2 times 2 = 4$ ways)."
+     },
+     {
+      "pct": 90,
+      "text": "`a[i+1] = 2a[i] + b[i]`, `b[i+1] = a[i] + 4b[i]`, `a[1] = b[1] = 1`, answer `a[n] + b[n]`. Precompute up to $10^6$ once."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1638",
+   "n": 9,
+   "sec": "Two indices",
+   "title": "Grid Paths I",
+   "source": "CSES 1638",
+   "link": "https://cses.fi/problemset/task/1638",
+   "D": 1,
+   "points": 2,
+   "required": false,
+   "statement": "An \\(n \\times n\\) grid has empty cells <code>.</code> and traps <code>*</code>. Count the paths from the top-left to the bottom-right cell that move only right or down and never enter a trap (a trap on the start or the end cell means no path). Print the count modulo \\(10^{9} + 7\\). (\\(1 \\le n \\le 1000\\).)<br><b>Example.</b> Input\n<pre class=\"code io\"><code>4\n....\n.*..\n...*\n*...</code></pre>\nOutput <code>3</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "last move",
+     "html": "A path into cell \\((i, j)\\) arrives from above or from the left. What does that give?"
+    },
+    {
+     "pct": 50,
+     "kw": "recurrence",
+     "html": "<code>dp[i][j] = dp[i-1][j] + dp[i][j-1]</code> for an empty cell, <code>0</code> for a trap, and <code>dp[0][0] = 1</code> if the start is empty."
+    },
+    {
+     "pct": 85,
+     "kw": "order",
+     "html": "Fill row by row, left to right. Treat cells outside the grid as 0."
+    }
+   ],
+   "key": "Split the paths into a cell by the direction of the last move: <code>dp[i][j] = dp[i-1][j] + dp[i][j-1]</code>, zero on traps.",
+   "insights": [],
+   "solution": "Let <code>dp[i][j]</code> be the number of valid paths from the start to cell \\((i, j)\\). A path to an empty cell other than the start ends with a move from \\((i - 1, j)\\) or from \\((i, j - 1)\\), and these two sets of paths are disjoint; a trap has no paths. So <code>dp[i][j] = dp[i-1][j] + dp[i][j-1]</code> on empty cells (with 0 outside the grid), 0 on traps, and <code>dp[0][0] = 1</code> if the start is empty. Row-major order computes each cell after its two predecessors. Time \\(O(n^{2})\\).<br><b>Think back.</b> Without traps the answer is \\(\\binom{2n - 2}{n - 1}\\). The DP is Pascal's triangle with some entries forced to 0.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "counting",
+    "grid"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> g(n);\n    for (auto &row : g) cin >> row;\n    vector<vector<int>> dp(n, vector<int>(n, 0));\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) {\n            if (g[i][j] == '*') continue;\n            if (i == 0 && j == 0) { dp[i][j] = 1; continue; }\n            long long v = 0;\n            if (i > 0) v += dp[i - 1][j];\n            if (j > 0) v += dp[i][j - 1];\n            dp[i][j] = v % MOD;\n        }\n    cout << dp[n - 1][n - 1] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "An $n times n$ grid has empty cells `.` and traps `*`. Count the paths from the top-left to the bottom-right cell that move only right or down and never enter a trap (a trap on the start or the end cell means no path). Print the count modulo $10^9 + 7$. ($1 Example. Input\n\n```\n4\n....\n.*..\n...*\n*...\n```\n\nOutput `3`.",
+    "key": "Split the paths into a cell by the direction of the last move: `dp[i][j] = dp[i-1][j] + dp[i][j-1]`, zero on traps.",
+    "solution": "Let `dp[i][j]` be the number of valid paths from the start to cell $(i, j)$. A path to an empty cell other than the start ends with a move from $(i - 1, j)$ or from $(i, j - 1)$, and these two sets of paths are disjoint; a trap has no paths. So `dp[i][j] = dp[i-1][j] + dp[i][j-1]` on empty cells (with 0 outside the grid), 0 on traps, and `dp[0][0] = 1` if the start is empty. Row-major order computes each cell after its two predecessors. Time $O(n^2)$.\nThink back. Without traps the answer is $binom(2n - 2, n - 1)$. The DP is Pascal's triangle with some entries forced to 0.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\nconst int MOD = 1e9 + 7;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<string> g(n);\n    for (auto &row : g) cin >> row;\n    vector<vector<int>> dp(n, vector<int>(n, 0));\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) {\n            if (g[i][j] == '*') continue;\n            if (i == 0 && j == 0) { dp[i][j] = 1; continue; }\n            long long v = 0;\n            if (i > 0) v += dp[i - 1][j];\n            if (j > 0) v += dp[i][j - 1];\n            dp[i][j] = v % MOD;\n        }\n    cout << dp[n - 1][n - 1] << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "A path into cell $(i, j)$ arrives from above or from the left. What does that give?"
+     },
+     {
+      "pct": 50,
+      "text": "`dp[i][j] = dp[i-1][j] + dp[i][j-1]` for an empty cell, `0` for a trap, and `dp[0][0] = 1` if the start is empty."
+     },
+     {
+      "pct": 85,
+      "text": "Fill row by row, left to right. Treat cells outside the grid as 0."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1639",
+   "n": 10,
+   "sec": "Two indices",
+   "title": "Edit Distance",
+   "source": "CSES 1639",
+   "link": "https://cses.fi/problemset/task/1639",
+   "D": 3,
+   "points": 5,
+   "required": false,
+   "statement": "The edit distance of two strings is the least number of single-character insertions, deletions and replacements turning one into the other. Compute it for two strings of capital letters of lengths \\(n\\) and \\(m\\) (\\(1 \\le n, m \\le 5000\\)).<br><b>Example.</b> <code>LOVE</code> and <code>MOVIE</code>: distance 2 (replace L by M, insert I).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "last characters",
+     "html": "Look at the last character of each string. What can happen to the last character of the first string in an optimal sequence of edits?"
+    },
+    {
+     "pct": 30,
+     "kw": "three cases",
+     "html": "It is deleted, or it becomes (by a replacement, or unchanged) the last character of the second string, or the last character of the second string is an inserted one. Define <code>dp[i][j]</code> for prefixes."
+    },
+    {
+     "pct": 60,
+     "kw": "recurrence",
+     "html": "<code>dp[i][j] = min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + (a[i] != b[j]))</code>, with <code>dp[i][0] = i</code>, <code>dp[0][j] = j</code>."
+    },
+    {
+     "pct": 85,
+     "kw": "memory",
+     "html": "\\(5001^{2}\\) <code>int</code>s is 100 MB, which is allowed, but two rows suffice. Time \\(O(n\\,m) = 2.5 \\cdot 10^{7}\\)."
+    }
+   ],
+   "key": "<code>dp[i][j]</code> = edit distance of the prefixes; the last characters are deleted, inserted, or matched (free if equal, 1 for a replacement).",
+   "insights": [
+    "Prefixes of both strings as the state.",
+    "Three cases for the last characters: delete, insert, match or replace.",
+    "Base cases: distance to the empty string is its length."
+   ],
+   "solution": "Let <code>dp[i][j]</code> be the edit distance between the first \\(i\\) characters of \\(a\\) and the first \\(j\\) of \\(b\\). Line up an optimal edit as an alignment: each character of \\(a\\) is deleted or matched to a character of \\(b\\) (cost 0 if equal, 1 otherwise), each unmatched character of \\(b\\) is inserted, and matches do not cross. Look at the end of the alignment: either \\(a_{i}\\) is deleted (cost <code>dp[i-1][j] + 1</code>), or \\(b_{j}\\) is inserted (<code>dp[i][j-1] + 1</code>), or \\(a_{i}\\) is matched with \\(b_{j}\\) (<code>dp[i-1][j-1] + [a_i != b_j]</code>). Take the minimum. Base cases: <code>dp[i][0] = i</code>, <code>dp[0][j] = j</code>. Time \\(O(n\\,m)\\), memory \\(O(m)\\) with two rows.<br><b>Think back.</b> The step from \"sequence of edits\" to \"alignment\" is what makes the last characters independent of the rest. Where else does an alignment picture help?",
+   "solutionSource": "own write-up",
+   "themes": [
+    "strings",
+    "two sequences"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string a, b;\n    cin >> a >> b;\n    int n = a.size(), m = b.size();\n    vector<int> prev(m + 1), cur(m + 1);\n    for (int j = 0; j <= m; j++) prev[j] = j;\n    for (int i = 1; i <= n; i++) {\n        cur[0] = i;\n        for (int j = 1; j <= m; j++)\n            cur[j] = min({prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] != b[j - 1])});\n        swap(prev, cur);\n    }\n    cout << prev[m] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "The edit distance of two strings is the least number of single-character insertions, deletions and replacements turning one into the other. Compute it for two strings of capital letters of lengths $n$ and $m$ ($1 Example. `LOVE` and `MOVIE`: distance 2 (replace L by M, insert I).",
+    "key": "`dp[i][j]` = edit distance of the prefixes; the last characters are deleted, inserted, or matched (free if equal, 1 for a replacement).",
+    "solution": "Let `dp[i][j]` be the edit distance between the first $i$ characters of $a$ and the first $j$ of $b$. Line up an optimal edit as an alignment: each character of $a$ is deleted or matched to a character of $b$ (cost 0 if equal, 1 otherwise), each unmatched character of $b$ is inserted, and matches do not cross. Look at the end of the alignment: either $a_i$ is deleted (cost `dp[i-1][j] + 1`), or $b_j$ is inserted (`dp[i][j-1] + 1`), or $a_i$ is matched with $b_j$ (`dp[i-1][j-1] + [a_i != b_j]`). Take the minimum. Base cases: `dp[i][0] = i`, `dp[0][j] = j`. Time $O(n m)$, memory $O(m)$ with two rows.\nThink back. The step from \"sequence of edits\" to \"alignment\" is what makes the last characters independent of the rest. Where else does an alignment picture help?",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    string a, b;\n    cin >> a >> b;\n    int n = a.size(), m = b.size();\n    vector<int> prev(m + 1), cur(m + 1);\n    for (int j = 0; j <= m; j++) prev[j] = j;\n    for (int i = 1; i <= n; i++) {\n        cur[0] = i;\n        for (int j = 1; j <= m; j++)\n            cur[j] = min({prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] != b[j - 1])});\n        swap(prev, cur);\n    }\n    cout << prev[m] << \"\\n\";\n}",
+    "insights": [
+     "Prefixes of both strings as the state.",
+     "Three cases for the last characters: delete, insert, match or replace.",
+     "Base cases: distance to the empty string is its length."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Look at the last character of each string. What can happen to the last character of the first string in an optimal sequence of edits?"
+     },
+     {
+      "pct": 30,
+      "text": "It is deleted, or it becomes (by a replacement, or unchanged) the last character of the second string, or the last character of the second string is an inserted one. Define `dp[i][j]` for prefixes."
+     },
+     {
+      "pct": 60,
+      "text": "`dp[i][j] = min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + (a[i] != b[j]))`, with `dp[i][0] = i`, `dp[0][j] = j`."
+     },
+     {
+      "pct": 85,
+      "text": "$5001^2$ `int`s is 100 MB, which is allowed, but two rows suffice. Time $O(n m) = 2.5 dot 10^7$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES3403",
+   "n": 11,
+   "sec": "Two indices",
+   "title": "Longest Common Subsequence",
+   "source": "CSES 3403",
+   "link": "https://cses.fi/problemset/task/3403",
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "statement": "Given arrays \\(a\\) of length \\(n\\) and \\(b\\) of length \\(m\\) (\\(1 \\le n, m \\le 1000\\), values up to \\(10^{9}\\)), find a longest sequence that is a subsequence of both. Print its length, and on the next line one such sequence (any one is accepted).<br><b>Example.</b> Input\n<pre class=\"code io\"><code>8 6\n3 1 3 2 7 4 8 2\n6 5 1 2 3 4</code></pre>\nOutput: length 3, for example <code>1 2 4</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "last elements",
+     "html": "Compare the last elements \\(a_{n}\\) and \\(b_{m}\\). If they are equal, should they be in the common subsequence? If not, which one can you throw away?"
+    },
+    {
+     "pct": 40,
+     "kw": "recurrence",
+     "html": "<code>dp[i][j] = dp[i-1][j-1] + 1</code> if \\(a_{i} = b_{j}\\), else <code>max(dp[i-1][j], dp[i][j-1])</code>."
+    },
+    {
+     "pct": 41,
+     "kw": "Answer to 40%",
+     "html": "If \\(a_{i} = b_{j}\\), some longest common subsequence ends by matching them (swap its last match for this one). If not, one of \\(a_{i}\\), \\(b_{j}\\) is unused."
+    },
+    {
+     "pct": 70,
+     "kw": "printing it",
+     "html": "Keep the whole table and walk back from \\((n, m)\\): which move did the maximum come from?"
+    },
+    {
+     "pct": 90,
+     "kw": "walk back",
+     "html": "At \\((i, j)\\): if \\(a_{i} = b_{j}\\), output it and go to \\((i - 1, j - 1)\\); else go to whichever of \\((i - 1, j)\\), \\((i, j - 1)\\) has the larger value. Reverse the output."
+    }
+   ],
+   "key": "Prefix DP as in Edit Distance, then reconstruct by walking back through the table along the choices that achieved each maximum.",
+   "insights": [],
+   "solution": "Let <code>dp[i][j]</code> be the LCS length of the prefixes \\(a_{1}, \\dots , a_{i}\\) and \\(b_{1}, \\dots , b_{j}\\). If \\(a_{i} \\ne b_{j}\\), they cannot be matched with each other, and matching both to earlier elements would make the matches cross; so at least one of them is unused, and <code>dp[i][j] = max(dp[i-1][j], dp[i][j-1])</code>. If \\(a_{i} = b_{j}\\), take any longest common subsequence; if it does not end by matching \\(a_{i}\\) with \\(b_{j}\\), replace its last match by this one (or append it, if one of them is unused), which keeps it common and no shorter. So <code>dp[i][j] = dp[i-1][j-1] + 1</code>. Time and memory \\(O(n\\,m) = 10^{6}\\).<br>To print a sequence, start at \\((n, m)\\). If \\(a_{i} = b_{j}\\), output it and move to \\((i - 1, j - 1)\\); otherwise move to the neighbour with the larger value. Each move keeps <code>dp</code> equal to the length still to be printed, so the output (reversed) is a longest common subsequence.<br><b>Think back.</b> Reconstruction is always the same idea: the table records values, and you recover the choice that achieved each one.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "two sequences",
+    "reconstruction"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, m;\n    cin >> n >> m;\n    vector<int> a(n), b(m);\n    for (int &v : a) cin >> v;\n    for (int &v : b) cin >> v;\n    vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++)\n            dp[i][j] = a[i - 1] == b[j - 1] ? dp[i - 1][j - 1] + 1 : max(dp[i - 1][j], dp[i][j - 1]);\n    vector<int> res;\n    int i = n, j = m;\n    while (i > 0 && j > 0) {\n        if (a[i - 1] == b[j - 1]) { res.push_back(a[i - 1]); i--; j--; }\n        else if (dp[i - 1][j] >= dp[i][j - 1]) i--;\n        else j--;\n    }\n    reverse(res.begin(), res.end());\n    cout << dp[n][m] << \"\\n\";\n    for (int k = 0; k < (int)res.size(); k++) cout << res[k] << \" \\n\"[k + 1 == (int)res.size()];\n    if (res.empty()) cout << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Given arrays $a$ of length $n$ and $b$ of length $m$ ($1 Example. Input\n\n```\n8 6\n3 1 3 2 7 4 8 2\n6 5 1 2 3 4\n```\n\nOutput: length 3, for example `1 2 4`.",
+    "key": "Prefix DP as in Edit Distance, then reconstruct by walking back through the table along the choices that achieved each maximum.",
+    "solution": "Let `dp[i][j]` be the LCS length of the prefixes $a_1, ..., a_i$ and $b_1, ..., b_j$. If $a_i != b_j$, they cannot be matched with each other, and matching both to earlier elements would make the matches cross; so at least one of them is unused, and `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`. If $a_i = b_j$, take any longest common subsequence; if it does not end by matching $a_i$ with $b_j$, replace its last match by this one (or append it, if one of them is unused), which keeps it common and no shorter. So `dp[i][j] = dp[i-1][j-1] + 1`. Time and memory $O(n m) = 10^6$.\nTo print a sequence, start at $(n, m)$. If $a_i = b_j$, output it and move to $(i - 1, j - 1)$; otherwise move to the neighbour with the larger value. Each move keeps `dp` equal to the length still to be printed, so the output (reversed) is a longest common subsequence.\nThink back. Reconstruction is always the same idea: the table records values, and you recover the choice that achieved each one.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n, m;\n    cin >> n >> m;\n    vector<int> a(n), b(m);\n    for (int &v : a) cin >> v;\n    for (int &v : b) cin >> v;\n    vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));\n    for (int i = 1; i <= n; i++)\n        for (int j = 1; j <= m; j++)\n            dp[i][j] = a[i - 1] == b[j - 1] ? dp[i - 1][j - 1] + 1 : max(dp[i - 1][j], dp[i][j - 1]);\n    vector<int> res;\n    int i = n, j = m;\n    while (i > 0 && j > 0) {\n        if (a[i - 1] == b[j - 1]) { res.push_back(a[i - 1]); i--; j--; }\n        else if (dp[i - 1][j] >= dp[i][j - 1]) i--;\n        else j--;\n    }\n    reverse(res.begin(), res.end());\n    cout << dp[n][m] << \"\\n\";\n    for (int k = 0; k < (int)res.size(); k++) cout << res[k] << \" \\n\"[k + 1 == (int)res.size()];\n    if (res.empty()) cout << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Compare the last elements $a_n$ and $b_m$. If they are equal, should they be in the common subsequence? If not, which one can you throw away?"
+     },
+     {
+      "pct": 40,
+      "text": "`dp[i][j] = dp[i-1][j-1] + 1` if $a_i = b_j$, else `max(dp[i-1][j], dp[i][j-1])`."
+     },
+     {
+      "pct": 41,
+      "text": "If $a_i = b_j$, some longest common subsequence ends by matching them (swap its last match for this one). If not, one of $a_i$, $b_j$ is unused."
+     },
+     {
+      "pct": 70,
+      "text": "Keep the whole table and walk back from $(n, m)$: which move did the maximum come from?"
+     },
+     {
+      "pct": 90,
+      "text": "At $(i, j)$: if $a_i = b_j$, output it and go to $(i - 1, j - 1)$; else go to whichever of $(i - 1, j)$, $(i, j - 1)$ has the larger value. Reverse the output."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CSES1744",
+   "n": 12,
+   "sec": "Two indices",
+   "title": "Rectangle Cutting",
+   "source": "CSES 1744",
+   "link": "https://cses.fi/problemset/task/1744",
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "statement": "An \\(a \\times b\\) rectangle is to be cut into squares. One move cuts one rectangle into two rectangles with integer sides, along a straight line parallel to a side. What is the least number of moves? (\\(1 \\le a, b \\le 500\\).)<br><b>Example.</b> \\(3 \\times 5\\): 3 moves.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "first cut",
+     "html": "Decide the first cut. What problems are left after it?"
+    },
+    {
+     "pct": 40,
+     "kw": "recurrence",
+     "html": "<code>dp[a][b] = 0</code> if \\(a = b\\); otherwise the minimum over all first cuts of <code>dp[piece1] + dp[piece2] + 1</code>."
+    },
+    {
+     "pct": 80,
+     "kw": "cost",
+     "html": "\\(500 \\times 500\\) states with up to 1000 cuts each: \\(2.5 \\cdot 10^{8}\\). By symmetry only cuts up to the middle are needed, about \\(1.25 \\cdot 10^{8}\\): fine with tight loops."
+    }
+   ],
+   "key": "Try every first cut: <code>dp[a][b] = min(dp[k][b] + dp[a-k][b], dp[a][k] + dp[a][b-k]) + 1</code>, with <code>dp[a][a] = 0</code>.",
+   "insights": [],
+   "solution": "Let <code>dp[a][b]</code> be the least number of moves for an \\(a \\times b\\) rectangle. A square needs none. Otherwise the first move cuts it into \\(k \\times b\\) and \\((a - k) \\times b\\), or into \\(a \\times k\\) and \\(a \\times (b - k)\\), and the two pieces are then cut independently and optimally. So <code>dp[a][b]</code> is 1 plus the minimum over these cuts of the sum of the two pieces' values. Compute in increasing order of \\(a\\) and \\(b\\); by symmetry let \\(k\\) run only to \\(a/2\\) (resp. \\(b/2\\)). Time \\(O(a\\,b\\,(a + b))\\).<br><b>Think back.</b> The \"first cut\" splits the problem into two independent smaller ones. That is the pattern of interval DP in the next unit.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "optimisation",
+    "split"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int A, B;\n    cin >> A >> B;\n    vector<vector<int>> dp(A + 1, vector<int>(B + 1, 0));\n    for (int a = 1; a <= A; a++)\n        for (int b = 1; b <= B; b++) {\n            if (a == b) continue;\n            int best = INT_MAX;\n            for (int k = 1; k <= a / 2; k++) best = min(best, dp[k][b] + dp[a - k][b] + 1);\n            for (int k = 1; k <= b / 2; k++) best = min(best, dp[a][k] + dp[a][b - k] + 1);\n            dp[a][b] = best;\n        }\n    cout << dp[A][B] << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "An $a times b$ rectangle is to be cut into squares. One move cuts one rectangle into two rectangles with integer sides, along a straight line parallel to a side. What is the least number of moves? ($1 Example. $3 times 5$: 3 moves.",
+    "key": "Try every first cut: `dp[a][b] = min(dp[k][b] + dp[a-k][b], dp[a][k] + dp[a][b-k]) + 1`, with `dp[a][a] = 0`.",
+    "solution": "Let `dp[a][b]` be the least number of moves for an $a times b$ rectangle. A square needs none. Otherwise the first move cuts it into $k times b$ and $(a - k) times b$, or into $a times k$ and $a times (b - k)$, and the two pieces are then cut independently and optimally. So `dp[a][b]` is 1 plus the minimum over these cuts of the sum of the two pieces' values. Compute in increasing order of $a$ and $b$; by symmetry let $k$ run only to $a\\/2$ (resp. $b\\/2$). Time $O(a b (a + b))$.\nThink back. The \"first cut\" splits the problem into two independent smaller ones. That is the pattern of interval DP in the next unit.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int A, B;\n    cin >> A >> B;\n    vector<vector<int>> dp(A + 1, vector<int>(B + 1, 0));\n    for (int a = 1; a <= A; a++)\n        for (int b = 1; b <= B; b++) {\n            if (a == b) continue;\n            int best = INT_MAX;\n            for (int k = 1; k <= a / 2; k++) best = min(best, dp[k][b] + dp[a - k][b] + 1);\n            for (int k = 1; k <= b / 2; k++) best = min(best, dp[a][k] + dp[a][b - k] + 1);\n            dp[a][b] = best;\n        }\n    cout << dp[A][B] << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Decide the first cut. What problems are left after it?"
+     },
+     {
+      "pct": 40,
+      "text": "`dp[a][b] = 0` if $a = b$; otherwise the minimum over all first cuts of `dp[piece1] + dp[piece2] + 1`."
+     },
+     {
+      "pct": 80,
+      "text": "$500 times 500$ states with up to 1000 cuts each: $2.5 dot 10^8$. By symmetry only cuts up to the middle are needed, about $1.25 dot 10^8$: fine with tight loops."
+     }
+    ]
+   }
+  }
+ ]
+}

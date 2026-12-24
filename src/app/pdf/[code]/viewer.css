@@ -1,0 +1,6 @@
+/* The handout covers the site's frame. PDF.js needs its scrolling container to be absolutely positioned. */
+.handout { position: fixed; inset: 0; z-index: 100; background: var(--bg); }
+.handout-bar { display: flex; align-items: center; gap: .5rem; height: 48px; padding: 0 1rem; background: var(--card); border-bottom: 1px solid var(--line); }
+.handout-bar b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.handout-pages { position: absolute; inset: 48px 0 0; overflow: auto; }
+.handout-error { padding: 1rem; }

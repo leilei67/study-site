@@ -1,0 +1,41 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { saveScript } from "@/lib/paper-script";
+import { writeReflection } from "@/lib/paper-reflection";
+import { markingText, paperHref, paperId, papers, paperTotals, saveMarkingText, scriptPath, STUDY_DIR } from "@/lib/library";
+import { withMark } from "@/lib/paper-marking";
+import { parseMark } from "@/lib/paper-marks";
+import { requireUser } from "@/lib/session";
+
+/** Saves what I got on a past paper, or removes it when the text is empty. The feedback stays. Returns what is wrong with the text, if anything. */
+export async function saveMark(id: string, text: string): Promise<string | null> {
+  await requireUser();
+  const paper = papers(["PPQs"]).find((p) => paperId(p) === id);
+  if (!paper) return "This paper is no longer in the folder";
+  const mark = parseMark(text, paperTotals()[id] ?? null);
+  if (mark && "error" in mark) return mark.error;
+  saveMarkingText(paper, withMark(markingText(paper), mark));
+  revalidatePath("/", "layout"); // a mark is worth ♠, which the dashboard and the profile show
+  return null;
+}
+
+export async function uploadScript(id: string, form: FormData) {
+  await requireUser();
+  const paper = papers(["PPQs"]).find(p => paperId(p) === id);
+  if (!paper) return "This paper is no longer in the folder.";
+  if (paper.files.some(f => f.role === "My answers")) return "A script is already saved. Refresh to see it.";
+  const files = form.getAll("pages").filter((f): f is File => f instanceof File);
+  const error = await saveScript(files, scriptPath(paper), Number(form.get("rotation")));
+  if (!error) revalidatePath(paperHref(paper));
+  return error;
+}
+
+export async function saveReflection(id: string, original: string, text: string) {
+  await requireUser();
+  const paper = papers(["PPQs"]).find(p => paperId(p) === id);
+  if (!paper) return "This paper is no longer in the folder.";
+  if (typeof original !== "string" || typeof text !== "string") return "Invalid reflection.";
+  const error = writeReflection(STUDY_DIR, paper, original, text);
+  if (!error) revalidatePath(paperHref(paper));
+  return error;
+}

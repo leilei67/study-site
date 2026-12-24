@@ -1,0 +1,1379 @@
+{
+ "code": "A07",
+ "mode": "uni",
+ "book": "Analysis",
+ "course": "Analysis",
+ "title": "Uniform continuity and compactness",
+ "chapter": 5,
+ "chapterTitle": "Sheet 7 · Uniform continuity and compactness",
+ "target": [
+  24,
+  40
+ ],
+ "total": 67,
+ "updated": "2026-12-22",
+ "hasPdf": true,
+ "reading": "Analysis 1, Sheet 7. Review Chapter 5, sections 5.4–5.5. State the extreme value theorem (5.50), sequential compactness (5.48), Heine’s theorem (5.56) and the definitions 5.54 and 5.58. Recall the intermediate value theorem (5.36) and completeness of the real numbers.",
+ "topics": [
+  {
+   "head": "Who chooses the scale?",
+   "text": "For continuity at \\(a\\) you can first inspect \\(a\\). For uniform continuity, choose \\(\\delta\\) after seeing \\(\\varepsilon\\) but before seeing either input. A Lipschitz estimate with constant \\(L&gt;0\\) gives the explicit choice \\(\\delta=\\varepsilon/L\\)."
+  },
+  {
+   "head": "What does failure cost?",
+   "text": "To refute uniform continuity you need a fixed output gap for arbitrarily close inputs. To refute a Lipschitz bound you only need ratios that grow without bound. The output gaps themselves may shrink to zero."
+  },
+  {
+   "head": "What does compactness buy?",
+   "text": "A sequence in a compact set has a subsequence converging in that set. If you need to track a second sequence, keep the same indices. A further subsequence preserves convergence already obtained."
+  }
+ ],
+ "recipe": "Before choosing a theorem, sketch two moving inputs. Can they escape to infinity, or approach an omitted endpoint? If they cannot escape, try extracting a common limit. If they can, decide whether their function values must still come together.",
+ "warning": "The domain matters. The interval \\((0,1)\\) is bounded but misses both endpoints. The real line is closed but unbounded. Neither domain by itself lets you invoke Heine’s theorem.",
+ "problems": [
+  {
+   "code": "A7SETS",
+   "n": 1,
+   "sec": "Original Sheet 7",
+   "title": "Closed sets",
+   "source": "Sheet 7, Q1",
+   "link": null,
+   "D": 2,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(A\\subset\\mathbb C\\). In the following use our latest definition: \\(A\\) is closed if for every convergent sequence \\((a_n)\\) in \\(A\\) we have \\(\\lim_{n\\to\\infty}a_n\\in A\\). Justify your answers.<br>(a) Show that \\(A\\) is closed if and only if its complement \\(\\mathbb C\\setminus A\\) is open.<br>Reminder: A subset \\(U\\subset\\mathbb C\\) is called open if for every \\(z\\in U\\) there exists \\(\\varepsilon&gt;0\\) such that \\(\\{w\\in\\mathbb C:|w-z|&lt;\\varepsilon\\}\\subset U\\).<br>(b) Let \\(A_1,\\ldots,A_k\\subset\\mathbb C\\) be closed. Prove that \\(\\bigcup_{j=1}^k A_j\\) is closed.<br>(c) Let \\((A_i)_{i\\in I}\\) be any family of closed subsets of \\(\\mathbb C\\) (the index set \\(I\\) may be infinite). Prove that \\(\\bigcap_{i\\in I}A_i\\) is closed.<br>(d) Show that the union of infinitely many closed sets need not be closed by proving that \\(\\bigcup_{n=1}^{\\infty}[1/n,1]=(0,1]\\) is not closed in \\(\\mathbb R\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What precisely fails if the complement contains no disc about \\(z\\)?"
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "Try radii \\(1/n\\). For the converse, where must the tail of any sequence converging to \\(z\\) lie?"
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "For (b), can every one of finitely many sets contain only finitely many terms? For (c), fix one arbitrary index."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Use a subsequence in one set for (b). For (d), show both inclusions before testing the left endpoints."
+    }
+   ],
+   "key": "Turn a failed neighbourhood condition into a sequence. Finiteness matters in the union proof.",
+   "insights": [],
+   "solution": "(a) Let \\(A\\) be closed and \\(z\\notin A\\). If no disc about \\(z\\) lies in the complement, choose \\(a_n\\in A\\) with \\(|a_n-z|&lt;1/n\\). Then \\(a_n\\to z\\), a contradiction. Conversely, if the complement is open and \\(a_n\\in A\\) tends to \\(z\\notin A\\), a disc about \\(z\\) misses \\(A\\) but contains all sufficiently late \\(a_n\\). This is impossible.<br>(b) For any convergent sequence in the union, some \\(A_j\\) contains infinitely many terms. Their subsequence has the original limit. Closedness of \\(A_j\\) puts that limit in the union.<br>(c) A convergent sequence in the intersection lies in every \\(A_i\\). Its limit lies in every \\(A_i\\) by closedness, hence in their intersection. An empty family has intersection \\(\\mathbb C\\), also closed.<br>(d) Every interval is contained in \\((0,1]\\). Given \\(0&lt;x\\le1\\), choose \\(n\\ge1/x\\) to include \\(x\\). The sequence \\(1/n\\) belongs to the union but converges to the missing point zero.<br><b>Marks</b> · (a) Both directions 4, (b) subsequence 2, (c) arbitrary index 2, (d) equality and missing limit 2.",
+   "solutionSource": "Independent proof for A07. Sheet 7, Q1",
+   "themes": [
+    "Closed sets",
+    "Def 5.41"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $A\\subset\\mathbb C$. In the following use our latest definition: $A$ is closed if for every convergent sequence $(a_n)$ in $A$ we have $\\lim_{n\\to\\infty}a_n\\in A$. Justify your answers.\n(a) Show that $A$ is closed if and only if its complement $\\mathbb C\\setminus A$ is open.\nReminder: A subset $U\\subset\\mathbb C$ is called open if for every $z\\in U$ there exists $\\varepsilon>0$ such that $\\{w\\in\\mathbb C:|w-z|<\\varepsilon\\}\\subset U$.\n(b) Let $A_1,\\ldots,A_k\\subset\\mathbb C$ be closed. Prove that $\\bigcup_{j=1}^k A_j$ is closed.\n(c) Let $(A_i)_{i\\in I}$ be any family of closed subsets of $\\mathbb C$ (the index set $I$ may be infinite). Prove that $\\bigcap_{i\\in I}A_i$ is closed.\n(d) Show that the union of infinitely many closed sets need not be closed by proving that $\\bigcup_{n=1}^{\\infty}[1/n,1]=(0,1]$ is not closed in $\\mathbb R$.",
+    "key": "Turn a failed neighbourhood condition into a sequence. Finiteness matters in the union proof.",
+    "solution": "(a) Let $A$ be closed and $z\\notin A$. If no disc about $z$ lies in the complement, choose $a_n\\in A$ with $|a_n-z|<1/n$. Then $a_n\\to z$, a contradiction. Conversely, if the complement is open and $a_n\\in A$ tends to $z\\notin A$, a disc about $z$ misses $A$ but contains all sufficiently late $a_n$. This is impossible.\n(b) For any convergent sequence in the union, some $A_j$ contains infinitely many terms. Their subsequence has the original limit. Closedness of $A_j$ puts that limit in the union.\n(c) A convergent sequence in the intersection lies in every $A_i$. Its limit lies in every $A_i$ by closedness, hence in their intersection. An empty family has intersection $\\mathbb C$, also closed.\n(d) Every interval is contained in $(0,1]$. Given $0<x\\le1$, choose $n\\ge1/x$ to include $x$. The sequence $1/n$ belongs to the union but converges to the missing point zero.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What precisely fails if the complement contains no disc about $z$?"
+     },
+     {
+      "pct": 25,
+      "text": "Try radii $1/n$. For the converse, where must the tail of any sequence converging to $z$ lie?"
+     },
+     {
+      "pct": 55,
+      "text": "For (b), can every one of finitely many sets contain only finitely many terms? For (c), fix one arbitrary index."
+     },
+     {
+      "pct": 90,
+      "text": "Use a subsequence in one set for (b). For (d), show both inclusions before testing the left endpoints."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A7FOUR",
+   "n": 2,
+   "sec": "Original Sheet 7",
+   "title": "Four functions",
+   "source": "Sheet 7, Q2",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "For each of the following functions, defined on the indicated domain, decide whether it is: (i) continuous on its domain, (ii) uniformly continuous on its domain, (iii) Lipschitz continuous on its domain. In each case, justify your answers.<br>(a) \\(f_1:\\mathbb R\\to\\mathbb R,\\quad f_1(x)=\\dfrac{x^2}{1+x^2}\\).<br>(b) \\(f_2:\\mathbb R\\to\\mathbb R,\\quad f_2(x)=x^3-3x\\).<br>(c) \\(f_3:[-1,1]\\to\\mathbb R,\\quad f_3(x)=x^{1/3}\\).<br>(d) \\(f_4:[-1,1]\\to\\mathbb R,\\quad f_4(x)=\\begin{cases}x\\sin(1/x),&amp;x\\ne0,\\\\0,&amp;x=0.\\end{cases}\\)",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Which positive answer settles all three? Which negative answer rules out two?"
+    },
+    {
+     "pct": 20,
+     "kw": "First move",
+     "html": "In (a), factor the difference. In (b), try two large inputs a vanishing distance apart."
+    },
+    {
+     "pct": 45,
+     "kw": "Key step",
+     "html": "In (c) and (d) separate compactness from a bound on every chord slope. In (c) fix one input at zero."
+    },
+    {
+     "pct": 65,
+     "kw": "Next step",
+     "html": "For (d) a chord from zero will not work. Take reciprocal inputs whose phases give opposite signs."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Use \\(a_n=2\\pi n+\\pi/2\\), \\(b_n=a_n+\\pi\\). At \\(1/a_n\\) and \\(1/b_n\\), divide the sum of the reciprocals by their difference."
+    }
+   ],
+   "key": "Distinguish an output gap from a ratio of gaps. Compactness guarantees only the uniform conclusion.",
+   "insights": [],
+   "solution": "(a) Yes, yes, yes. Since \\(2|x|\\le1+x^2\\) and similarly for \\(y\\), we have \\(|x+y|\\le1+(x^2+y^2)/2\\le(1+x^2)(1+y^2)\\). Hence<br>\\[|f_1(x)-f_1(y)|=|x-y|\\frac{|x+y|}{(1+x^2)(1+y^2)}\\le |x-y|.\\]<br>Lipschitz continuity implies uniform continuity, which implies continuity.<br>(b) Yes, no, no. The polynomial is continuous, but at \\(n\\) and \\(n+1/n\\) the input gap tends to zero while the output difference is \\(3n+1/n^3\\). Uniform continuity fails and so does any Lipschitz bound.<br>(c) Yes, yes, no. The real cube root is continuous. For example \\(4(u^2+uv+v^2)\\ge(u-v)^2\\) gives \\(|u-v|^3\\le4|u^3-v^3|\\). Apply this to the cube roots of the two inputs. Heine's theorem also gives uniform continuity on the compact domain. The slope from zero to \\(x&gt;0\\) is \\(x^{-2/3}\\), unbounded near zero.<br>(d) Yes, yes, no. Continuity away from zero is immediate and \\(|f_4(x)|\\le|x|\\) proves continuity at zero. Apply Heine's theorem. Take \\(a_n=2\\pi n+\\pi/2\\), \\(b_n=a_n+\\pi\\) for \\(n\\ge1\\). The sines are \\(1\\) and \\(-1\\). Thus<br>\\[\\frac{|f_4(1/a_n)-f_4(1/b_n)|}{|1/a_n-1/b_n|}=\\frac{a_n+b_n}{b_n-a_n}=4n+2.\\]<br>No single Lipschitz constant suffices.<br><b>Marks</b> · Each part carries 3, one for each correctly justified classification. An implication with its hypotheses checked earns full credit.",
+   "solutionSource": "Independent proof for A07. Sheet 7, Q2",
+   "themes": [
+    "Continuity classes",
+    "Def 5.54",
+    "Thm 5.56",
+    "Def 5.58",
+    "Prop 5.59"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "For each of the following functions, defined on the indicated domain, decide whether it is: (i) continuous on its domain, (ii) uniformly continuous on its domain, (iii) Lipschitz continuous on its domain. In each case, justify your answers.\n(a) $f_1:\\mathbb R\\to\\mathbb R,\\quad f_1(x)=\\dfrac{x^2}{1+x^2}$.\n(b) $f_2:\\mathbb R\\to\\mathbb R,\\quad f_2(x)=x^3-3x$.\n(c) $f_3:[-1,1]\\to\\mathbb R,\\quad f_3(x)=x^{1/3}$.\n(d) $f_4:[-1,1]\\to\\mathbb R,\\quad f_4(x)=\\begin{cases}x\\sin(1/x),&x\\ne0,\\\\0,&x=0.\\end{cases}$",
+    "key": "Distinguish an output gap from a ratio of gaps. Compactness guarantees only the uniform conclusion.",
+    "solution": "(a) Yes, yes, yes. Since $2|x|\\le1+x^2$ and similarly for $y$, we have $|x+y|\\le1+(x^2+y^2)/2\\le(1+x^2)(1+y^2)$. Hence\n$$|f_1(x)-f_1(y)|=|x-y|\\frac{|x+y|}{(1+x^2)(1+y^2)}\\le |x-y|.$$\nLipschitz continuity implies uniform continuity, which implies continuity.\n(b) Yes, no, no. The polynomial is continuous, but at $n$ and $n+1/n$ the input gap tends to zero while the output difference is $3n+1/n^3$. Uniform continuity fails and so does any Lipschitz bound.\n(c) Yes, yes, no. The real cube root is continuous. For example $4(u^2+uv+v^2)\\ge(u-v)^2$ gives $|u-v|^3\\le4|u^3-v^3|$. Apply this to the cube roots of the two inputs. Heine's theorem also gives uniform continuity on the compact domain. The slope from zero to $x>0$ is $x^{-2/3}$, unbounded near zero.\n(d) Yes, yes, no. Continuity away from zero is immediate and $|f_4(x)|\\le|x|$ proves continuity at zero. Apply Heine's theorem. Take $a_n=2\\pi n+\\pi/2$, $b_n=a_n+\\pi$ for $n\\ge1$. The sines are $1$ and $-1$. Thus\n$$\\frac{|f_4(1/a_n)-f_4(1/b_n)|}{|1/a_n-1/b_n|}=\\frac{a_n+b_n}{b_n-a_n}=4n+2.$$\nNo single Lipschitz constant suffices.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which positive answer settles all three? Which negative answer rules out two?"
+     },
+     {
+      "pct": 20,
+      "text": "In (a), factor the difference. In (b), try two large inputs a vanishing distance apart."
+     },
+     {
+      "pct": 45,
+      "text": "In (c) and (d) separate compactness from a bound on every chord slope. In (c) fix one input at zero."
+     },
+     {
+      "pct": 65,
+      "text": "For (d) a chord from zero will not work. Take reciprocal inputs whose phases give opposite signs."
+     },
+     {
+      "pct": 90,
+      "text": "Use $a_n=2\\pi n+\\pi/2$, $b_n=a_n+\\pi$. At $1/a_n$ and $1/b_n$, divide the sum of the reciprocals by their difference."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A7REPEAT",
+   "n": 3,
+   "sec": "Original Sheet 7",
+   "title": "Periodic extrema",
+   "source": "Sheet 7, Q3",
+   "link": null,
+   "D": 1,
+   "points": 3,
+   "required": false,
+   "statement": "Let \\(f:\\mathbb R\\to\\mathbb R\\) be continuous and \\(1\\)-periodic, i.e. \\(f(x+1)=f(x)\\) for all \\(x\\in\\mathbb R\\).<br>(a) Show that \\(f\\) is bounded and that it attains both a maximum and a minimum value.<br>(b) Show that each of these extremal values is attained infinitely many times.<br>(c) Give an example of a continuous function \\(g:\\mathbb R\\to\\mathbb R\\) which does not attain a maximum or a minimum value on \\(\\mathbb R\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "How much of the domain do you need to see all the outputs?"
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "Subtract an integer from \\(x\\). Which closed interval contains the result?"
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "Apply the extreme value theorem and translate a maximiser by integers."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "For (c), a strictly increasing function on the whole line works."
+    }
+   ],
+   "key": "Reduce the entire range to the image of one closed period.",
+   "insights": [],
+   "solution": "(a) Iterating periodicity in either direction gives \\(f(x)=f(x-\\lfloor x\\rfloor)\\). The fractional part lies in \\([0,1)\\), so \\(f(\\mathbb R)=f([0,1])\\). On this compact interval the continuous function is bounded and attains its extrema.<br>(b) If \\(t\\) gives an extremal value then every \\(t+k\\) with \\(k\\in\\mathbb Z\\) gives the same value.<br>(c) Take \\(g(x)=x\\). At each \\(x\\), the values at \\(x-1\\) and \\(x+1\\) are smaller and larger respectively.<br><b>Marks</b> · Range reduction 1, extrema 2, repeated attainment 1, example 1.",
+   "solutionSource": "Independent proof for A07. Sheet 7, Q3",
+   "themes": [
+    "Periodicity",
+    "Thm 5.35",
+    "Thm 5.50"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $f:\\mathbb R\\to\\mathbb R$ be continuous and $1$-periodic, i.e. $f(x+1)=f(x)$ for all $x\\in\\mathbb R$.\n(a) Show that $f$ is bounded and that it attains both a maximum and a minimum value.\n(b) Show that each of these extremal values is attained infinitely many times.\n(c) Give an example of a continuous function $g:\\mathbb R\\to\\mathbb R$ which does not attain a maximum or a minimum value on $\\mathbb R$.",
+    "key": "Reduce the entire range to the image of one closed period.",
+    "solution": "(a) Iterating periodicity in either direction gives $f(x)=f(x-\\lfloor x\\rfloor)$. The fractional part lies in $[0,1)$, so $f(\\mathbb R)=f([0,1])$. On this compact interval the continuous function is bounded and attains its extrema.\n(b) If $t$ gives an extremal value then every $t+k$ with $k\\in\\mathbb Z$ gives the same value.\n(c) Take $g(x)=x$. At each $x$, the values at $x-1$ and $x+1$ are smaller and larger respectively.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "How much of the domain do you need to see all the outputs?"
+     },
+     {
+      "pct": 25,
+      "text": "Subtract an integer from $x$. Which closed interval contains the result?"
+     },
+     {
+      "pct": 55,
+      "text": "Apply the extreme value theorem and translate a maximiser by integers."
+     },
+     {
+      "pct": 90,
+      "text": "For (c), a strictly increasing function on the whole line works."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A7TAIL",
+   "n": 4,
+   "sec": "Original Sheet 7",
+   "title": "A finite limit at infinity",
+   "source": "Sheet 7, Q4",
+   "link": null,
+   "D": 3,
+   "points": 9,
+   "required": true,
+   "statement": "Let \\(f:\\mathbb R\\to\\mathbb R\\) be continuous and assume that \\(\\lim_{|x|\\to\\infty}f(x)\\) exists and is finite.<br>(a) Prove that \\(f\\) is uniformly continuous on \\(\\mathbb R\\).<br>(b) Give an example of such a function which is not Lipschitz continuous.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Which pairs of inputs can you control directly from the limit?"
+    },
+    {
+     "pct": 20,
+     "kw": "First move",
+     "html": "Choose \\(M\\) for error \\(\\varepsilon/3\\). What about a pair straddling \\(M\\)?"
+    },
+    {
+     "pct": 45,
+     "kw": "Key step",
+     "html": "Leave an overlap between the compact interval and the tails. Make your final scale at most one."
+    },
+    {
+     "pct": 65,
+     "kw": "Next step",
+     "html": "Use \\([-M-1,M+1]\\). If one point lies outside, both have modulus greater than \\(M\\). For (b) put a cusp inside a bounded interval."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Try \\(h(x)=\\sqrt{|x|}/(1+|x|)\\). Compare its values at \\(x\\) and zero."
+    }
+   ],
+   "key": "Let the compact region overlap the tails so no close pair can slip between the estimates.",
+   "insights": [],
+   "solution": "(a) Write \\(L\\) for the limit. Given \\(\\varepsilon&gt;0\\), choose \\(M&gt;1\\) such that \\(|f(t)-L|&lt;\\varepsilon/3\\) for \\(|t|&gt;M\\). On \\(K=[-M-1,M+1]\\) Heine's theorem gives a scale \\(\\eta&gt;0\\) for tolerance \\(\\varepsilon\\). Set \\(\\delta=\\min\\{\\eta,1\\}\\).<br>For \\(|x-y|&lt;\\delta\\), if both points lie in \\(K\\) the compact estimate works. Otherwise relabel so that \\(|x|&gt;M+1\\). Then \\(|y|\\ge |x|-|x-y|&gt;M\\), hence<br>\\[|f(x)-f(y)|\\le |f(x)-L|+|f(y)-L|&lt;2\\varepsilon/3&lt;\\varepsilon.\\]<br>(b) The function \\(h(x)=\\sqrt{|x|}/(1+|x|)\\) is continuous and tends to zero since \\(0\\le h(x)\\le1/\\sqrt{|x|}\\) for \\(x\\ne0\\). But \\(|h(x)-h(0)|/|x|=1/(\\sqrt{|x|}(1+|x|))\\) is unbounded near zero.<br>Check on the provided key. Using only \\([-M,M]\\) leaves crossing pairs unaccounted for. The proposed function \\(x/(1+x^2)\\) is actually 1-Lipschitz, as Q8(b) shows.<br><b>Marks</b> · Tail choice 1, compact estimate 2, common scale 1, crossing case and bound 2, verified example 3.",
+   "solutionSource": "Independent proof for A07. Sheet 7, Q4",
+   "themes": [
+    "Global estimates",
+    "Def 5.54",
+    "Thm 5.56",
+    "Def 5.58"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $f:\\mathbb R\\to\\mathbb R$ be continuous and assume that $\\lim_{|x|\\to\\infty}f(x)$ exists and is finite.\n(a) Prove that $f$ is uniformly continuous on $\\mathbb R$.\n(b) Give an example of such a function which is not Lipschitz continuous.",
+    "key": "Let the compact region overlap the tails so no close pair can slip between the estimates.",
+    "solution": "(a) Write $L$ for the limit. Given $\\varepsilon>0$, choose $M>1$ such that $|f(t)-L|<\\varepsilon/3$ for $|t|>M$. On $K=[-M-1,M+1]$ Heine's theorem gives a scale $\\eta>0$ for tolerance $\\varepsilon$. Set $\\delta=\\min\\{\\eta,1\\}$.\nFor $|x-y|<\\delta$, if both points lie in $K$ the compact estimate works. Otherwise relabel so that $|x|>M+1$. Then $|y|\\ge |x|-|x-y|>M$, hence\n$$|f(x)-f(y)|\\le |f(x)-L|+|f(y)-L|<2\\varepsilon/3<\\varepsilon.$$\n(b) The function $h(x)=\\sqrt{|x|}/(1+|x|)$ is continuous and tends to zero since $0\\le h(x)\\le1/\\sqrt{|x|}$ for $x\\ne0$. But $|h(x)-h(0)|/|x|=1/(\\sqrt{|x|}(1+|x|))$ is unbounded near zero.\nCheck on the provided key. Using only $[-M,M]$ leaves crossing pairs unaccounted for. The proposed function $x/(1+x^2)$ is actually 1-Lipschitz, as Q8(b) shows.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which pairs of inputs can you control directly from the limit?"
+     },
+     {
+      "pct": 20,
+      "text": "Choose $M$ for error $\\varepsilon/3$. What about a pair straddling $M$?"
+     },
+     {
+      "pct": 45,
+      "text": "Leave an overlap between the compact interval and the tails. Make your final scale at most one."
+     },
+     {
+      "pct": 65,
+      "text": "Use $[-M-1,M+1]$. If one point lies outside, both have modulus greater than $M$. For (b) put a cusp inside a bounded interval."
+     },
+     {
+      "pct": 90,
+      "text": "Try $h(x)=\\sqrt{|x|}/(1+|x|)$. Compare its values at $x$ and zero."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A7CHAIN",
+   "n": 5,
+   "sec": "Original Sheet 7",
+   "title": "Composition",
+   "source": "Sheet 7, Q5",
+   "link": null,
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "statement": "Let \\(f:D\\to\\mathbb R\\) and \\(g:E\\to\\mathbb R\\) be functions such that \\(f(D)\\subset E\\).<br>(a) Prove that if both \\(f\\) and \\(g\\) are uniformly continuous, then \\(g\\circ f\\) is uniformly continuous.<br>(b) Show by example that this statement fails if \\(g\\) is merely continuous (but not uniformly continuous).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Which map sees the final output tolerance?"
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "Choose a scale for \\(g\\) first. Its input scale becomes the output tolerance for \\(f\\)."
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "Check that both intermediate values lie in \\(E\\). For (b) choose \\(f\\) to leave the input unchanged."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Use \\(g(t)=t^2\\) and compare \\(n\\) with \\(n+1/n\\)."
+    }
+   ],
+   "key": "Choose tolerances backwards through the composition and apply them forwards.",
+   "insights": [],
+   "solution": "(a) For \\(\\varepsilon&gt;0\\) choose \\(\\eta&gt;0\\) so that \\(u,v\\in E\\) and \\(|u-v|&lt;\\eta\\) imply \\(|g(u)-g(v)|&lt;\\varepsilon\\). Now choose \\(\\delta&gt;0\\) so that \\(x,y\\in D\\) and \\(|x-y|&lt;\\delta\\) imply \\(|f(x)-f(y)|&lt;\\eta\\). Both values belong to \\(E\\), so \\(|g(f(x))-g(f(y))|&lt;\\varepsilon\\). The choices do not depend on \\(x,y\\).<br>(b) Take \\(D=E=\\mathbb R\\), \\(f(x)=x\\) and \\(g(t)=t^2\\). The identity is 1-Lipschitz and \\(g\\) is continuous, but \\(g\\circ f=g\\) has output gap \\(2+1/n^2\\) at \\(n,n+1/n\\) while their input gap tends to zero.<br><b>Marks</b> · Outer scale 1, inner scale 1, domain and conclusion 1, example and verified failure 3.",
+   "solutionSource": "Independent proof for A07. Sheet 7, Q5",
+   "themes": [
+    "Composition",
+    "Def 5.54"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $f:D\\to\\mathbb R$ and $g:E\\to\\mathbb R$ be functions such that $f(D)\\subset E$.\n(a) Prove that if both $f$ and $g$ are uniformly continuous, then $g\\circ f$ is uniformly continuous.\n(b) Show by example that this statement fails if $g$ is merely continuous (but not uniformly continuous).",
+    "key": "Choose tolerances backwards through the composition and apply them forwards.",
+    "solution": "(a) For $\\varepsilon>0$ choose $\\eta>0$ so that $u,v\\in E$ and $|u-v|<\\eta$ imply $|g(u)-g(v)|<\\varepsilon$. Now choose $\\delta>0$ so that $x,y\\in D$ and $|x-y|<\\delta$ imply $|f(x)-f(y)|<\\eta$. Both values belong to $E$, so $|g(f(x))-g(f(y))|<\\varepsilon$. The choices do not depend on $x,y$.\n(b) Take $D=E=\\mathbb R$, $f(x)=x$ and $g(t)=t^2$. The identity is 1-Lipschitz and $g$ is continuous, but $g\\circ f=g$ has output gap $2+1/n^2$ at $n,n+1/n$ while their input gap tends to zero.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which map sees the final output tolerance?"
+     },
+     {
+      "pct": 25,
+      "text": "Choose a scale for $g$ first. Its input scale becomes the output tolerance for $f$."
+     },
+     {
+      "pct": 55,
+      "text": "Check that both intermediate values lie in $E$. For (b) choose $f$ to leave the input unchanged."
+     },
+     {
+      "pct": 90,
+      "text": "Use $g(t)=t^2$ and compare $n$ with $n+1/n$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A7ENDS",
+   "n": 6,
+   "sec": "Original Sheet 7",
+   "title": "Two endpoints",
+   "source": "Sheet 7, Q6",
+   "link": null,
+   "D": 2,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(f:(0,1)\\to\\mathbb R\\) be continuous. Suppose that the one-sided limits \\(\\lim_{x\\to0^+}f(x)\\) and \\(\\lim_{x\\to1^-}f(x)\\) both exist and are finite.<br>(a) Define a function \\(g:[0,1]\\to\\mathbb R\\) by<br>\\[g(x)=\\begin{cases}\\lim_{t\\to0^+}f(t),&amp;x=0,\\\\f(x),&amp;x\\in(0,1),\\\\\\lim_{t\\to1^-}f(t),&amp;x=1.\\end{cases}\\]<br>Show that \\(g\\) is continuous on \\([0,1]\\).<br>(b) Deduce that \\(f\\) is uniformly continuous on \\((0,1)\\).<br>(c) Give an example of a continuous function \\(h:(0,1)\\to\\mathbb R\\) which is not uniformly continuous, and explain which hypothesis from (a)–(b) fails for this example.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Which new points need a continuity check?"
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "At the left endpoint, from which side can an input in the domain approach?"
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "Choose a common scale for \\(g\\). Does restricting the allowed inputs affect the implication?"
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "For \\(h(x)=1/x\\), try \\(1/n\\) and \\(1/(2n)\\) with \\(n\\ge2\\)."
+    }
+   ],
+   "key": "Extend to a compact interval, check continuity at both endpoints, then restrict.",
+   "insights": [],
+   "solution": "(a) Inside \\((0,1)\\) the functions agree. At zero the right limit of \\(g\\) equals the right limit of \\(f\\), which equals \\(g(0)\\) by definition. At one the left limit of \\(g\\) equals \\(g(1)\\) for the same reason. These one-sided checks suffice on \\([0,1]\\).<br>(b) The continuous extension is uniformly continuous by Heine's theorem on \\([0,1]\\). Its scale for each \\(\\varepsilon\\) remains valid for pairs in \\((0,1)\\).<br>(c) Take \\(h(x)=1/x\\). At \\(1/n,1/(2n)\\) for \\(n\\ge2\\) the input gap is \\(1/(2n)\\) but the output gap is \\(n\\). The function is continuous on the open interval and lacks a finite right limit at zero.<br><b>Marks</b> · Interior and endpoints 3, compactness and restriction 2, example with failure and missing hypothesis 2.",
+   "solutionSource": "Independent proof for A07. Sheet 7, Q6",
+   "themes": [
+    "Extension",
+    "Thm 5.56",
+    "Def 5.54"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $f:(0,1)\\to\\mathbb R$ be continuous. Suppose that the one-sided limits $\\lim_{x\\to0^+}f(x)$ and $\\lim_{x\\to1^-}f(x)$ both exist and are finite.\n(a) Define a function $g:[0,1]\\to\\mathbb R$ by\n$$g(x)=\\begin{cases}\\lim_{t\\to0^+}f(t),&x=0,\\\\f(x),&x\\in(0,1),\\\\\\lim_{t\\to1^-}f(t),&x=1.\\end{cases}$$\nShow that $g$ is continuous on $[0,1]$.\n(b) Deduce that $f$ is uniformly continuous on $(0,1)$.\n(c) Give an example of a continuous function $h:(0,1)\\to\\mathbb R$ which is not uniformly continuous, and explain which hypothesis from (a)–(b) fails for this example.",
+    "key": "Extend to a compact interval, check continuity at both endpoints, then restrict.",
+    "solution": "(a) Inside $(0,1)$ the functions agree. At zero the right limit of $g$ equals the right limit of $f$, which equals $g(0)$ by definition. At one the left limit of $g$ equals $g(1)$ for the same reason. These one-sided checks suffice on $[0,1]$.\n(b) The continuous extension is uniformly continuous by Heine's theorem on $[0,1]$. Its scale for each $\\varepsilon$ remains valid for pairs in $(0,1)$.\n(c) Take $h(x)=1/x$. At $1/n,1/(2n)$ for $n\\ge2$ the input gap is $1/(2n)$ but the output gap is $n$. The function is continuous on the open interval and lacks a finite right limit at zero.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which new points need a continuity check?"
+     },
+     {
+      "pct": 25,
+      "text": "At the left endpoint, from which side can an input in the domain approach?"
+     },
+     {
+      "pct": 55,
+      "text": "Choose a common scale for $g$. Does restricting the allowed inputs affect the implication?"
+     },
+     {
+      "pct": 90,
+      "text": "For $h(x)=1/x$, try $1/n$ and $1/(2n)$ with $n\\ge2$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A7INV",
+   "n": 7,
+   "sec": "Original Sheet 7",
+   "title": "An inverse function",
+   "source": "Sheet 7, Q7",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "Let \\(f:[0,1]\\to\\mathbb R\\) be continuous and strictly increasing.<br>(a) Show that \\(f\\) is injective, and that \\(f([0,1])\\) is a closed, bounded interval \\([m,M]\\).<br>(b) Show that the inverse function \\(f^{-1}:[m,M]\\to[0,1]\\) is continuous.<br>(c) Deduce that \\(f^{-1}\\) is uniformly continuous on \\([m,M]\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Do closedness and boundedness imply that a set has no gaps?"
+    },
+    {
+     "pct": 20,
+     "kw": "First move",
+     "html": "Which theorem supplies all intermediate values? Now take \\(y_n\\to y\\) and examine their preimages."
+    },
+    {
+     "pct": 45,
+     "kw": "Key step",
+     "html": "If the preimages fail to converge to \\(f^{-1}(y)\\), isolate a subsequence that stays away."
+    },
+    {
+     "pct": 65,
+     "kw": "Next step",
+     "html": "Use compactness again on that bad subsequence. What does continuity imply about the image of its limit?"
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Injectivity rules out a second preimage. For (c) apply Heine on the domain of the inverse."
+    }
+   ],
+   "key": "Use intermediate values to fill the image. Rule out a bad subsequence to prove convergence of the entire inverse sequence.",
+   "insights": [],
+   "solution": "(a) Strict increase gives injectivity and \\(f(0)\\le f(x)\\le f(1)\\). The intermediate value theorem supplies every value between \\(m=f(0)\\) and \\(M=f(1)\\). Thus the image is \\([m,M]\\).<br>(b) Let \\(y_n\\to y\\) in \\([m,M]\\) and put \\(x_n=f^{-1}(y_n)\\) and \\(x=f^{-1}(y)\\). If \\(x_n\\) does not tend to \\(x\\), some subsequence stays at least \\(\\varepsilon_0&gt;0\\) away from \\(x\\). Compactness of \\([0,1]\\) gives a further subsequence converging to \\(z\\in[0,1]\\) with \\(|z-x|\\ge\\varepsilon_0\\). Continuity gives \\(f(z)=y=f(x)\\), contradicting injectivity. The sequential criterion proves continuity.<br>(c) Heine's theorem now applies to the inverse on the compact interval \\([m,M]\\).<br>Check on the provided key. Compactness alone does not imply the image is an interval. The set \\(\\{0,1\\}\\) is compact but omits \\(1/2\\).<br><b>Marks</b> · Injectivity, bounds and intermediate values 3, bad subsequence 2, extraction and contradiction 3, final theorem 1.",
+   "solutionSource": "Independent proof for A07. Sheet 7, Q7",
+   "themes": [
+    "Compactness",
+    "Thm 5.36",
+    "Thm 5.48",
+    "Thm 5.56"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $f:[0,1]\\to\\mathbb R$ be continuous and strictly increasing.\n(a) Show that $f$ is injective, and that $f([0,1])$ is a closed, bounded interval $[m,M]$.\n(b) Show that the inverse function $f^{-1}:[m,M]\\to[0,1]$ is continuous.\n(c) Deduce that $f^{-1}$ is uniformly continuous on $[m,M]$.",
+    "key": "Use intermediate values to fill the image. Rule out a bad subsequence to prove convergence of the entire inverse sequence.",
+    "solution": "(a) Strict increase gives injectivity and $f(0)\\le f(x)\\le f(1)$. The intermediate value theorem supplies every value between $m=f(0)$ and $M=f(1)$. Thus the image is $[m,M]$.\n(b) Let $y_n\\to y$ in $[m,M]$ and put $x_n=f^{-1}(y_n)$ and $x=f^{-1}(y)$. If $x_n$ does not tend to $x$, some subsequence stays at least $\\varepsilon_0>0$ away from $x$. Compactness of $[0,1]$ gives a further subsequence converging to $z\\in[0,1]$ with $|z-x|\\ge\\varepsilon_0$. Continuity gives $f(z)=y=f(x)$, contradicting injectivity. The sequential criterion proves continuity.\n(c) Heine's theorem now applies to the inverse on the compact interval $[m,M]$.\nCheck on the provided key. Compactness alone does not imply the image is an interval. The set $\\{0,1\\}$ is compact but omits $1/2$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Do closedness and boundedness imply that a set has no gaps?"
+     },
+     {
+      "pct": 20,
+      "text": "Which theorem supplies all intermediate values? Now take $y_n\\to y$ and examine their preimages."
+     },
+     {
+      "pct": 45,
+      "text": "If the preimages fail to converge to $f^{-1}(y)$, isolate a subsequence that stays away."
+     },
+     {
+      "pct": 65,
+      "text": "Use compactness again on that bad subsequence. What does continuity imply about the image of its limit?"
+     },
+     {
+      "pct": 90,
+      "text": "Injectivity rules out a second preimage. For (c) apply Heine on the domain of the inverse."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A7PLANE",
+   "n": 8,
+   "sec": "Original Sheet 7",
+   "title": "Restriction to a line",
+   "source": "Sheet 7, Q8",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "Consider the function \\(f:\\mathbb C\\to\\mathbb R\\) defined by<br>\\[f(x+iy)=y^2+\\frac{x}{1+x^2},\\qquad x,y\\in\\mathbb R.\\]<br>(a) Is \\(f\\) continuous on \\(\\mathbb C\\)? Is it uniformly continuous?<br>(b) Is the restriction \\(f|_{\\mathbb R}:\\mathbb R\\to\\mathbb R\\) uniformly continuous?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Compare the two coordinate axes separately."
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "On the imaginary axis which familiar function survives?"
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "Try \\(in\\) and \\(i(n+1/n)\\). On the real axis put the difference over a common denominator."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Factor out \\(x-u\\) and use \\(2|xu|\\le x^2+u^2\\) to bound the remaining factor."
+    }
+   ],
+   "key": "One bad line refutes uniform continuity on the plane. The real axis still needs its own positive estimate.",
+   "insights": [],
+   "solution": "(a) The real and imaginary coordinate projections are continuous, and the denominator is always positive. The sum is therefore continuous on \\(\\mathbb C\\). However \\(z_n=in\\) and \\(w_n=i(n+1/n)\\) satisfy \\(|z_n-w_n|=1/n\\) while \\(|f(z_n)-f(w_n)|=2+1/n^2\\). Hence uniform continuity fails.<br>(b) On the real axis \\(r(x)=x/(1+x^2)\\). Subtracting and factoring gives<br>\\[|r(x)-r(u)|=|x-u|\\frac{|1-xu|}{(1+x^2)(1+u^2)}\\le |x-u|,\\]<br>since \\(|1-xu|\\le1+(x^2+u^2)/2\\le(1+x^2)(1+u^2)\\). Thus the restriction is 1-Lipschitz and uniformly continuous.<br><b>Marks</b> · Continuity 1, close pair and output gap 3, factorisation 2, estimate and implication 2.",
+   "solutionSource": "Independent proof for A07. Sheet 7, Q8",
+   "themes": [
+    "Continuity classes",
+    "Def 5.54",
+    "Def 5.58",
+    "Prop 5.59"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Consider the function $f:\\mathbb C\\to\\mathbb R$ defined by\n$$f(x+iy)=y^2+\\frac{x}{1+x^2},\\qquad x,y\\in\\mathbb R.$$\n(a) Is $f$ continuous on $\\mathbb C$? Is it uniformly continuous?\n(b) Is the restriction $f|_{\\mathbb R}:\\mathbb R\\to\\mathbb R$ uniformly continuous?",
+    "key": "One bad line refutes uniform continuity on the plane. The real axis still needs its own positive estimate.",
+    "solution": "(a) The real and imaginary coordinate projections are continuous, and the denominator is always positive. The sum is therefore continuous on $\\mathbb C$. However $z_n=in$ and $w_n=i(n+1/n)$ satisfy $|z_n-w_n|=1/n$ while $|f(z_n)-f(w_n)|=2+1/n^2$. Hence uniform continuity fails.\n(b) On the real axis $r(x)=x/(1+x^2)$. Subtracting and factoring gives\n$$|r(x)-r(u)|=|x-u|\\frac{|1-xu|}{(1+x^2)(1+u^2)}\\le |x-u|,$$\nsince $|1-xu|\\le1+(x^2+u^2)/2\\le(1+x^2)(1+u^2)$. Thus the restriction is 1-Lipschitz and uniformly continuous.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Compare the two coordinate axes separately."
+     },
+     {
+      "pct": 25,
+      "text": "On the imaginary axis which familiar function survives?"
+     },
+     {
+      "pct": 55,
+      "text": "Try $in$ and $i(n+1/n)$. On the real axis put the difference over a common denominator."
+     },
+     {
+      "pct": 90,
+      "text": "Factor out $x-u$ and use $2|xu|\\le x^2+u^2$ to bound the remaining factor."
+     }
+    ]
+   }
+  },
+  {
+   "code": "TILE",
+   "n": "S1",
+   "sec": "Supplementary practice",
+   "title": "A seam between periods",
+   "source": "Classical, extended",
+   "link": null,
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "statement": "Let \\(p:\\mathbb R\\to\\mathbb R\\) be continuous and \\(1\\)-periodic. Prove that \\(p\\) is uniformly continuous. If it is \\(L\\)-Lipschitz on \\([0,1]\\), prove that the same constant works globally. Explain why replacing both inputs by fractional parts can fail as a proof.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What happens to \\(1-t\\) and \\(1+t\\) after separate reductions?"
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "For short pairs translate both by one common integer. Which compact interval always catches them?"
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "For a Lipschitz estimate, cut the segment at every intervening integer."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Sum the estimates on the pieces. Their lengths add to the original length."
+    }
+   ],
+   "key": "Shift the pair together for continuity. Split at seams to preserve a sharp Lipschitz constant.",
+   "insights": [],
+   "solution": "Choose \\(\\eta\\) for tolerance \\(\\varepsilon\\) on \\([-1,2]\\) by Heine's theorem. When \\(|x-y|&lt;\\min(1,\\eta)\\) subtract \\(\\lfloor x\\rfloor\\) from both inputs. They land in \\([-1,2]\\) without changing their distance or values. This proves uniform continuity.<br>For \\(x&lt;y\\), subdivide \\([x,y]\\) at all interior integers. On each piece translation by an integer places the entire piece in \\([0,1]\\). Add the Lipschitz bounds using the triangle inequality to obtain \\(|p(x)-p(y)|\\le L(y-x)\\).<br>Separate fractional parts send \\(1-t,1+t\\) to \\(1-t,t\\) for small positive \\(t\\). Their new distance tends to one while the original tends to zero.<br><b>Marks</b> · Common translation and tolerance 2, subdivision 1, summation 2, crossing example 1.",
+   "solutionSource": "Independent proof for A07. Classical, extended",
+   "themes": [
+    "Periodicity",
+    "Thm 5.56",
+    "Def 5.58"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $p:\\mathbb R\\to\\mathbb R$ be continuous and $1$-periodic. Prove that $p$ is uniformly continuous. If it is $L$-Lipschitz on $[0,1]$, prove that the same constant works globally. Explain why replacing both inputs by fractional parts can fail as a proof.",
+    "key": "Shift the pair together for continuity. Split at seams to preserve a sharp Lipschitz constant.",
+    "solution": "Choose $\\eta$ for tolerance $\\varepsilon$ on $[-1,2]$ by Heine's theorem. When $|x-y|<\\min(1,\\eta)$ subtract $\\lfloor x\\rfloor$ from both inputs. They land in $[-1,2]$ without changing their distance or values. This proves uniform continuity.\nFor $x<y$, subdivide $[x,y]$ at all interior integers. On each piece translation by an integer places the entire piece in $[0,1]$. Add the Lipschitz bounds using the triangle inequality to obtain $|p(x)-p(y)|\\le L(y-x)$.\nSeparate fractional parts send $1-t,1+t$ to $1-t,t$ for small positive $t$. Their new distance tends to one while the original tends to zero.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What happens to $1-t$ and $1+t$ after separate reductions?"
+     },
+     {
+      "pct": 25,
+      "text": "For short pairs translate both by one common integer. Which compact interval always catches them?"
+     },
+     {
+      "pct": 55,
+      "text": "For a Lipschitz estimate, cut the segment at every intervening integer."
+     },
+     {
+      "pct": 90,
+      "text": "Sum the estimates on the pieces. Their lengths add to the original length."
+     }
+    ]
+   }
+  },
+  {
+   "code": "NEAREST",
+   "n": "S2",
+   "sec": "Supplementary practice",
+   "title": "Distance without a nearest point",
+   "source": "Rudin 4.20, adapted",
+   "link": null,
+   "D": 2,
+   "points": 5,
+   "required": false,
+   "statement": "For a nonempty set \\(E\\subseteq\\mathbb R\\), put \\(d_E(x)=\\inf_{t\\in E}|x-t|\\).<br>(a) Prove \\(|d_E(x)-d_E(y)|\\le |x-y|\\). You may not assume the infimum is attained.<br>(b) Prove that \\(E\\) is closed if and only if \\(d_E(x)=0\\) holds exactly at the points of \\(E\\). Give an example in which the infimum is zero but is not attained.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What if you tried the same candidate \\(t\\) for both points?"
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "Keep \\(x,y\\) fixed. Compare \\(d_E(x)\\) with \\(|x-t|\\) and use the triangle inequality."
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "Which side can you now take the infimum over? Interchange \\(x\\) and \\(y\\)."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "At a zero of \\(d_E\\), choose a point of \\(E\\) within \\(1/n\\) for every \\(n\\). For the converse, pass to the limit in \\(d_E\\)."
+    }
+   ],
+   "key": "Compare both distances to the same trial point, then take the infimum.",
+   "insights": [],
+   "solution": "For every \\(t\\in E\\) we have \\(d_E(x)\\le |x-t|\\le |x-y|+|y-t|\\). Since the left side is independent of \\(t\\), taking the infimum on the right gives \\(d_E(x)\\le |x-y|+d_E(y)\\). Interchanging the inputs gives the required absolute bound.<br>Every point in \\(E\\) has distance zero. Conversely, if \\(E\\) is closed and \\(d_E(x)=0\\), there exist \\(t_n\\in E\\) with \\(|t_n-x|&lt;1/n\\). Hence \\(t_n\\to x\\) and \\(x\\in E\\). If the zero set equals \\(E\\), then any convergent sequence \\(t_n\\in E\\) with limit \\(t\\) satisfies \\(d_E(t)=\\lim d_E(t_n)=0\\) by part (a). Thus \\(t\\in E\\).<br>For \\(E=(0,1)\\) and \\(x=0\\) the infimum is zero, although every candidate has positive distance.<br><b>Marks</b> · Common trial point and infimum 2, symmetry 1, closedness in both directions 2, example 1.",
+   "solutionSource": "Independent proof for A07. Rudin 4.20, adapted",
+   "themes": [
+    "Closed sets",
+    "Def 5.41",
+    "Def 5.58"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "For a nonempty set $E\\subseteq\\mathbb R$, put $d_E(x)=\\inf_{t\\in E}|x-t|$.\n(a) Prove $|d_E(x)-d_E(y)|\\le |x-y|$. You may not assume the infimum is attained.\n(b) Prove that $E$ is closed if and only if $d_E(x)=0$ holds exactly at the points of $E$. Give an example in which the infimum is zero but is not attained.",
+    "key": "Compare both distances to the same trial point, then take the infimum.",
+    "solution": "For every $t\\in E$ we have $d_E(x)\\le |x-t|\\le |x-y|+|y-t|$. Since the left side is independent of $t$, taking the infimum on the right gives $d_E(x)\\le |x-y|+d_E(y)$. Interchanging the inputs gives the required absolute bound.\nEvery point in $E$ has distance zero. Conversely, if $E$ is closed and $d_E(x)=0$, there exist $t_n\\in E$ with $|t_n-x|<1/n$. Hence $t_n\\to x$ and $x\\in E$. If the zero set equals $E$, then any convergent sequence $t_n\\in E$ with limit $t$ satisfies $d_E(t)=\\lim d_E(t_n)=0$ by part (a). Thus $t\\in E$.\nFor $E=(0,1)$ and $x=0$ the infimum is zero, although every candidate has positive distance.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What if you tried the same candidate $t$ for both points?"
+     },
+     {
+      "pct": 25,
+      "text": "Keep $x,y$ fixed. Compare $d_E(x)$ with $|x-t|$ and use the triangle inequality."
+     },
+     {
+      "pct": 55,
+      "text": "Which side can you now take the infimum over? Interchange $x$ and $y$."
+     },
+     {
+      "pct": 90,
+      "text": "At a zero of $d_E$, choose a point of $E$ within $1/n$ for every $n$. For the converse, pass to the limit in $d_E$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "DIVIDE",
+   "n": "S3",
+   "sec": "Supplementary practice",
+   "title": "Two colours on the line",
+   "source": "Rudin 4.20–22, extended",
+   "link": null,
+   "D": 4,
+   "points": 9,
+   "required": false,
+   "statement": "Let \\(A,B\\subseteq\\mathbb R\\) be nonempty, closed and disjoint. Write \\(s=\\inf\\{|a-b|:a\\in A,\\ b\\in B\\}\\). A separator is a map \\(u:\\mathbb R\\to[0,1]\\) equal to zero on \\(A\\) and one on \\(B\\).<br>(a) Construct a continuous separator, even if \\(s=0\\). Give a pair of such sets with \\(s=0\\).<br>(b) Prove that a uniformly continuous separator exists exactly when \\(s&gt;0\\). In that case find the smallest possible Lipschitz constant and exhibit a separator attaining it.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What does a separator have to do between a red point and a blue point that almost touch?"
+    },
+    {
+     "pct": 20,
+     "kw": "First move",
+     "html": "For (a), S2 gives two functions whose zero sets you know. Normalise their sum to one."
+    },
+    {
+     "pct": 45,
+     "kw": "Key step",
+     "html": "For the example, let the pairs escape to infinity. For necessity, ask for output tolerance \\(1/2\\)."
+    },
+    {
+     "pct": 65,
+     "kw": "Next step",
+     "html": "If the separator is \\(L\\)-Lipschitz, compare any \\(a\\in A\\) with any \\(b\\in B\\) before taking an infimum."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Try \\(d_A(x)/s\\). How can you keep values in \\([0,1]\\) without increasing any distance?"
+    }
+   ],
+   "key": "Positive separation yields an optimal ramp. Pointwise separation alone permits a continuous ratio.",
+   "insights": [],
+   "solution": "By S2, \\(d_A\\) and \\(d_B\\) are continuous and never both zero. Then \\(u(x)=d_A(x)/(d_A(x)+d_B(x))\\) is a continuous separator, regardless of how small the denominator gets.<br>For instance take \\(A=\\{n:n\\ge2,\\ n\\in\\mathbb N\\}\\) and \\(B=\\{n+1/n:n\\ge2,\\ n\\in\\mathbb N\\}\\). Each bounded interval meets each set in finitely many points, so every convergent sequence in either set has its limit there. No point of \\(B\\) is an integer, yet the paired distances tend to zero.<br>For a uniformly continuous separator choose \\(\\delta&gt;0\\) for tolerance \\(1/2\\). Every cross-pair must be at least \\(\\delta\\) apart, so \\(s\\ge\\delta\\). Conversely, if \\(s&gt;0\\), set<br>\\[v(x)=\\min\\{1,d_A(x)/s\\}.\\]<br>This is zero on \\(A\\) and one on \\(B\\). Clipping at one cannot increase differences, so \\(v\\) is \\(1/s\\)-Lipschitz by S2 and hence uniformly continuous. Any \\(L\\)-Lipschitz separator satisfies \\(1\\le L|a-b|\\) for every cross-pair. Taking the infimum gives \\(1\\le Ls\\). Thus \\(1/s\\) is optimal, even when the infimum is not attained.<br><b>Marks</b> · Ratio and denominator 2, verified example 2, necessity 1, clipped construction and estimate 3, optimality 1.",
+   "solutionSource": "Independent proof for A07. Rudin 4.20–22, extended",
+   "themes": [
+    "Separation",
+    "Def 5.41",
+    "Def 5.54",
+    "Def 5.58"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $A,B\\subseteq\\mathbb R$ be nonempty, closed and disjoint. Write $s=\\inf\\{|a-b|:a\\in A,\\ b\\in B\\}$. A separator is a map $u:\\mathbb R\\to[0,1]$ equal to zero on $A$ and one on $B$.\n(a) Construct a continuous separator, even if $s=0$. Give a pair of such sets with $s=0$.\n(b) Prove that a uniformly continuous separator exists exactly when $s>0$. In that case find the smallest possible Lipschitz constant and exhibit a separator attaining it.",
+    "key": "Positive separation yields an optimal ramp. Pointwise separation alone permits a continuous ratio.",
+    "solution": "By S2, $d_A$ and $d_B$ are continuous and never both zero. Then $u(x)=d_A(x)/(d_A(x)+d_B(x))$ is a continuous separator, regardless of how small the denominator gets.\nFor instance take $A=\\{n:n\\ge2,\\ n\\in\\mathbb N\\}$ and $B=\\{n+1/n:n\\ge2,\\ n\\in\\mathbb N\\}$. Each bounded interval meets each set in finitely many points, so every convergent sequence in either set has its limit there. No point of $B$ is an integer, yet the paired distances tend to zero.\nFor a uniformly continuous separator choose $\\delta>0$ for tolerance $1/2$. Every cross-pair must be at least $\\delta$ apart, so $s\\ge\\delta$. Conversely, if $s>0$, set\n$$v(x)=\\min\\{1,d_A(x)/s\\}.$$\nThis is zero on $A$ and one on $B$. Clipping at one cannot increase differences, so $v$ is $1/s$-Lipschitz by S2 and hence uniformly continuous. Any $L$-Lipschitz separator satisfies $1\\le L|a-b|$ for every cross-pair. Taking the infimum gives $1\\le Ls$. Thus $1/s$ is optimal, even when the infimum is not attained.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What does a separator have to do between a red point and a blue point that almost touch?"
+     },
+     {
+      "pct": 20,
+      "text": "For (a), S2 gives two functions whose zero sets you know. Normalise their sum to one."
+     },
+     {
+      "pct": 45,
+      "text": "For the example, let the pairs escape to infinity. For necessity, ask for output tolerance $1/2$."
+     },
+     {
+      "pct": 65,
+      "text": "If the separator is $L$-Lipschitz, compare any $a\\in A$ with any $b\\in B$ before taking an infimum."
+     },
+     {
+      "pct": 90,
+      "text": "Try $d_A(x)/s$. How can you keep values in $[0,1]$ without increasing any distance?"
+     }
+    ]
+   }
+  },
+  {
+   "code": "ORBIT",
+   "n": "S4",
+   "sec": "Supplementary practice",
+   "title": "Every step shortens distances",
+   "source": "Edelstein, real compact case",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(K\\subseteq\\mathbb R\\) be nonempty and compact. Suppose \\(T:K\\to K\\) satisfies \\(|T(x)-T(y)|&lt;|x-y|\\) whenever \\(x\\ne y\\).<br>(a) Prove that \\(T\\) has exactly one fixed point \\(p\\).<br>(b) From any \\(x_0\\in K\\) define \\(x_{n+1}=T(x_n)\\). Prove that \\(x_n\\to p\\). Do not assume there is a common contraction factor smaller than one.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What nonnegative quantity would vanish at precisely a fixed point?"
+    },
+    {
+     "pct": 20,
+     "kw": "First move",
+     "html": "First show \\(T\\) is continuous. Minimise \\(|T(x)-x|\\) over \\(K\\)."
+    },
+    {
+     "pct": 45,
+     "kw": "Key step",
+     "html": "If \\(a\\) minimises this quantity, try \\(T(a)\\) instead. For (b), follow \\(|x_n-p|\\)."
+    },
+    {
+     "pct": 65,
+     "kw": "Next step",
+     "html": "Let the limiting distance be \\(r\\) and extract \\(x_{n_k}\\to z\\). What is the limit of the shifted subsequence?"
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Both \\(z\\) and \\(T(z)\\) are at distance \\(r\\) from \\(p\\). Strict shrinking forces \\(r=0\\)."
+    }
+   ],
+   "key": "Minimise displacement for existence, then apply strict shrinking at a subsequential limit.",
+   "insights": [],
+   "solution": "The inequality makes \\(T\\) 1-Lipschitz, hence continuous. The continuous function \\(g(x)=|T(x)-x|\\) attains a minimum at some \\(a\\in K\\). If \\(T(a)\\ne a\\), then \\(g(T(a))&lt;g(a)\\) by strict shrinking. This contradicts minimality, so \\(p=a\\) is fixed. Two distinct fixed points would have their distance strictly decreased and unchanged simultaneously.<br>Now \\(r_n=|x_n-p|\\) is nonincreasing and bounded below by zero, so \\(r_n\\to r\\ge0\\). Choose \\(x_{n_k}\\to z\\in K\\) by compactness. Then \\(x_{n_k+1}\\to T(z)\\) by continuity. Taking limits along both index sequences gives<br>\\[|z-p|=r=|T(z)-T(p)|.\\]<br>Strict shrinking implies \\(z=p\\), hence \\(r=0\\). This is convergence of the entire sequence because the distances \\(r_n\\) already had a limit.<br><b>Marks</b> · Continuity 1, minimum and contradiction 2, uniqueness 1, monotone distances 1, paired limits 2, full convergence 1.",
+   "solutionSource": "Independent proof for A07. Edelstein, real compact case",
+   "themes": [
+    "Compactness",
+    "Thm 5.48",
+    "Thm 5.50",
+    "Def 5.58"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $K\\subseteq\\mathbb R$ be nonempty and compact. Suppose $T:K\\to K$ satisfies $|T(x)-T(y)|<|x-y|$ whenever $x\\ne y$.\n(a) Prove that $T$ has exactly one fixed point $p$.\n(b) From any $x_0\\in K$ define $x_{n+1}=T(x_n)$. Prove that $x_n\\to p$. Do not assume there is a common contraction factor smaller than one.",
+    "key": "Minimise displacement for existence, then apply strict shrinking at a subsequential limit.",
+    "solution": "The inequality makes $T$ 1-Lipschitz, hence continuous. The continuous function $g(x)=|T(x)-x|$ attains a minimum at some $a\\in K$. If $T(a)\\ne a$, then $g(T(a))<g(a)$ by strict shrinking. This contradicts minimality, so $p=a$ is fixed. Two distinct fixed points would have their distance strictly decreased and unchanged simultaneously.\nNow $r_n=|x_n-p|$ is nonincreasing and bounded below by zero, so $r_n\\to r\\ge0$. Choose $x_{n_k}\\to z\\in K$ by compactness. Then $x_{n_k+1}\\to T(z)$ by continuity. Taking limits along both index sequences gives\n$$|z-p|=r=|T(z)-T(p)|.$$\nStrict shrinking implies $z=p$, hence $r=0$. This is convergence of the entire sequence because the distances $r_n$ already had a limit.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What nonnegative quantity would vanish at precisely a fixed point?"
+     },
+     {
+      "pct": 20,
+      "text": "First show $T$ is continuous. Minimise $|T(x)-x|$ over $K$."
+     },
+     {
+      "pct": 45,
+      "text": "If $a$ minimises this quantity, try $T(a)$ instead. For (b), follow $|x_n-p|$."
+     },
+     {
+      "pct": 65,
+      "text": "Let the limiting distance be $r$ and extract $x_{n_k}\\to z$. What is the limit of the shifted subsequence?"
+     },
+     {
+      "pct": 90,
+      "text": "Both $z$ and $T(z)$ are at distance $r$ from $p$. Strict shrinking forces $r=0$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "A7REPARAM",
+   "n": "S5",
+   "sec": "Supplementary practice",
+   "title": "Changing variables",
+   "source": "Original synthesis",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(\\phi:[0,1]\\to[0,1]\\) be a continuous strictly increasing surjection and \\(g:(0,1)\\to\\mathbb R\\) continuous. Write \\(h(x)=g(\\phi(x))\\) on \\((0,1)\\).<br>(a) Prove that the following are equivalent: \\(h\\) is uniformly continuous, \\(g\\) is uniformly continuous, and \\(g\\) has finite limits at both endpoints. Do not assume the existence of these limits.<br>(b) Does the equivalence between \\(h\\) and \\(g\\) survive if “uniformly continuous” is replaced throughout by “Lipschitz”? Give a proof or a counterexample with \\(\\phi\\) itself Lipschitz.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Which maps can you compose to recover \\(g\\) from \\(h\\)?"
+    },
+    {
+     "pct": 20,
+     "kw": "First move",
+     "html": "Use Q7 on the closed interval, then restrict. Apply Q5 in both directions. Which endpoint implication does Q6 already supply?"
+    },
+    {
+     "pct": 45,
+     "kw": "Key step",
+     "html": "For necessity, test the images of a sequence approaching zero. Why are they Cauchy? Why must every such sequence give the same answer?"
+    },
+    {
+     "pct": 65,
+     "kw": "Next step",
+     "html": "Compare \\(g(x)\\) with \\(g(1/n)\\) for \\(x\\) near zero and large \\(n\\). For (b), think of a map with a horizontal tangent."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Try \\(\\phi(x)=x^2\\) and \\(g(t)=\\sqrt t\\). To disprove a Lipschitz bound, use two strictly positive inputs."
+    }
+   ],
+   "key": "Uniform continuity survives this change of variable in both directions. The inverse can still have arbitrarily steep chords.",
+   "insights": [],
+   "solution": "(a) The increasing bijection sends endpoints to endpoints and maps \\((0,1)\\) onto itself. Both \\(\\phi\\) and its inverse are uniformly continuous on the closed interval by Heine and Q7. Restrict them to the interior. Since \\(h=g\\circ\\phi\\) and \\(g=h\\circ\\phi^{-1}\\), Q5 proves the first equivalence. By Q6, finite endpoint limits imply uniform continuity of \\(g\\).<br>Conversely assume \\(g\\) is uniformly continuous. The sequence \\(g(1/n)\\) for \\(n\\ge2\\) is Cauchy since \\(1/n\\) is Cauchy and a single input tolerance works for every pair. Let its real limit be \\(L\\). Choose \\(\\delta\\) for output tolerance \\(\\varepsilon/2\\). Fix \\(n\\) with \\(1/n&lt;\\delta/2\\) and \\(|g(1/n)-L|&lt;\\varepsilon/2\\). If \\(0&lt;x&lt;\\delta/2\\) in the domain, then \\(|g(x)-L|&lt;\\varepsilon\\) by the triangle inequality. Apply the same argument to \\(t\\mapsto g(1-t)\\) at zero for the other endpoint.<br>(b) Take \\(\\phi(x)=x^2\\), which is 2-Lipschitz on \\([0,1]\\), and \\(g(t)=\\sqrt t\\). Then \\(h(x)=x\\) is Lipschitz. For \\(0&lt;s&lt;1/2\\), the slope of \\(g\\) between \\(s^2\\) and \\(4s^2\\) is \\(1/(3s)\\), unbounded as \\(s\\downarrow0\\). Both test inputs belong to the open interval.<br><b>Marks</b> · Two compositions with valid domains 3, extension direction 1, Cauchy limit and full endpoint argument 3, verified counterexample 3.",
+   "solutionSource": "Independent proof for A07. Original synthesis",
+   "themes": [
+    "Composition",
+    "Thm 5.36",
+    "Thm 5.56",
+    "Def 5.54"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $\\phi:[0,1]\\to[0,1]$ be a continuous strictly increasing surjection and $g:(0,1)\\to\\mathbb R$ continuous. Write $h(x)=g(\\phi(x))$ on $(0,1)$.\n(a) Prove that the following are equivalent: $h$ is uniformly continuous, $g$ is uniformly continuous, and $g$ has finite limits at both endpoints. Do not assume the existence of these limits.\n(b) Does the equivalence between $h$ and $g$ survive if “uniformly continuous” is replaced throughout by “Lipschitz”? Give a proof or a counterexample with $\\phi$ itself Lipschitz.",
+    "key": "Uniform continuity survives this change of variable in both directions. The inverse can still have arbitrarily steep chords.",
+    "solution": "(a) The increasing bijection sends endpoints to endpoints and maps $(0,1)$ onto itself. Both $\\phi$ and its inverse are uniformly continuous on the closed interval by Heine and Q7. Restrict them to the interior. Since $h=g\\circ\\phi$ and $g=h\\circ\\phi^{-1}$, Q5 proves the first equivalence. By Q6, finite endpoint limits imply uniform continuity of $g$.\nConversely assume $g$ is uniformly continuous. The sequence $g(1/n)$ for $n\\ge2$ is Cauchy since $1/n$ is Cauchy and a single input tolerance works for every pair. Let its real limit be $L$. Choose $\\delta$ for output tolerance $\\varepsilon/2$. Fix $n$ with $1/n<\\delta/2$ and $|g(1/n)-L|<\\varepsilon/2$. If $0<x<\\delta/2$ in the domain, then $|g(x)-L|<\\varepsilon$ by the triangle inequality. Apply the same argument to $t\\mapsto g(1-t)$ at zero for the other endpoint.\n(b) Take $\\phi(x)=x^2$, which is 2-Lipschitz on $[0,1]$, and $g(t)=\\sqrt t$. Then $h(x)=x$ is Lipschitz. For $0<s<1/2$, the slope of $g$ between $s^2$ and $4s^2$ is $1/(3s)$, unbounded as $s\\downarrow0$. Both test inputs belong to the open interval.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which maps can you compose to recover $g$ from $h$?"
+     },
+     {
+      "pct": 20,
+      "text": "Use Q7 on the closed interval, then restrict. Apply Q5 in both directions. Which endpoint implication does Q6 already supply?"
+     },
+     {
+      "pct": 45,
+      "text": "For necessity, test the images of a sequence approaching zero. Why are they Cauchy? Why must every such sequence give the same answer?"
+     },
+     {
+      "pct": 65,
+      "text": "Compare $g(x)$ with $g(1/n)$ for $x$ near zero and large $n$. For (b), think of a map with a horizontal tangent."
+     },
+     {
+      "pct": 90,
+      "text": "Try $\\phi(x)=x^2$ and $g(t)=\\sqrt t$. To disprove a Lipschitz bound, use two strictly positive inputs."
+     }
+    ]
+   }
+  }
+ ],
+ "examples": [
+  {
+   "code": "A7PAIR",
+   "title": "Can two inputs drift apart in value?",
+   "source": "Classical exercise, adapted for Sheet 7",
+   "statement": "Let \\(D\\subseteq\\mathbb R\\). Prove that \\(f:D\\to\\mathbb R\\) is uniformly continuous if and only if \\(|f(x_n)-f(y_n)|\\to0\\) whenever \\(x_n,y_n\\in D\\) and \\(|x_n-y_n|\\to0\\). Use this to test \\(f(x)=\\sin(x^2)\\) on \\(\\mathbb R\\).",
+   "intro": "The sequences themselves need not converge. Only their separation tends to zero.",
+   "steps": [
+    "Given an output tolerance, how do you obtain a single input tolerance for all sufficiently late pairs?",
+    "Negate uniform continuity. Which quantity must remain fixed while \\(n\\) grows?",
+    "Try input tolerance \\(1/n\\) in the negation. Write down both inequalities for the witnesses.",
+    "Choose phases where the sine is zero and one. Why do their square roots get close?"
+   ],
+   "solution": "Given \\(\\varepsilon&gt;0\\), uniform continuity supplies a single \\(\\delta&gt;0\\). Eventually \\(|x_n-y_n|&lt;\\delta\\), so eventually the output gap is below \\(\\varepsilon\\).<br>Conversely, failure of uniform continuity supplies \\(\\varepsilon_0&gt;0\\) such that for each \\(n\\) we can find \\(x_n,y_n\\in D\\) with \\(|x_n-y_n|&lt;1/n\\) and \\(|f(x_n)-f(y_n)|\\ge\\varepsilon_0\\). These sequences violate the stated property, proving the converse.<br>For the sine example set \\(x_n=\\sqrt{2\\pi n}\\) and \\(y_n=\\sqrt{2\\pi n+\\pi/2}\\). Then \\(y_n-x_n=(\\pi/2)/(x_n+y_n)\\to0\\), whereas the output gap is one. Thus the function is continuous and bounded, yet fails uniform continuity.",
+   "fig": null,
+   "solutionFig": null,
+   "after": "",
+   "n": 1
+  },
+  {
+   "code": "FILLIN",
+   "title": "Filling in a missing set",
+   "source": "Classical exercise, adapted for Sheet 7",
+   "statement": "Let \\(D\\) be a dense subset of \\([0,1]\\) and \\(f:D\\to\\mathbb R\\). Prove that \\(f\\) is uniformly continuous if and only if it has a continuous extension to \\([0,1]\\). Show that such an extension is unique.",
+   "intro": "Sheet 7, Problem 6 gives the endpoint values as limits. Can we manufacture the missing values ourselves?",
+   "steps": [
+    "For \\(x\\in[0,1]\\), choose \\(x_n\\in D\\) with \\(|x_n-x|&lt;1/n\\). Why is \\((f(x_n))\\) Cauchy, even if \\(x\\notin D\\)?",
+    "If \\(y_n\\in D\\) also tends to \\(x\\), compare \\(f(x_n)\\) and \\(f(y_n)\\). Which property of \\(\\mathbb R\\) lets you define \\(F(x)\\)?",
+    "What happens when \\(x\\in D\\)? How would any other continuous extension behave on \\((x_n)\\)?",
+    "Choose a tolerance for \\(\\varepsilon/2\\) on \\(D\\). Approximate two points of \\([0,1]\\) simultaneously. What happens to a strict inequality when you pass to a limit?",
+    "Which theorem gives the reverse implication?"
+   ],
+   "solution": "Suppose \\(f\\) is uniformly continuous. Density supplies \\(x_n\\in D\\) with \\(|x_n-x|&lt;1/n\\). For any \\(\\varepsilon&gt;0\\) choose \\(\\delta\\) for \\(f\\) on \\(D\\). For large \\(m,n\\) we have \\(|x_m-x_n|\\le1/m+1/n&lt;\\delta\\), so \\(|f(x_m)-f(x_n)|&lt;\\varepsilon\\). Completeness of \\(\\mathbb R\\) gives a limit \\(F(x)\\).<br>If \\(y_n\\in D\\) tends to \\(x\\) then \\(|x_n-y_n|\\to0\\), so the two output sequences have the same limit. The constant sequence at any \\(x\\in D\\) now gives \\(F(x)=f(x)\\). Continuity would force any extension to take the value \\(\\lim f(x_n)\\), proving uniqueness.<br>Choose \\(\\delta\\) for output tolerance \\(\\varepsilon/2\\) on \\(D\\). If \\(|x-y|&lt;\\delta\\), take approximants \\(x_n\\to x\\), \\(y_n\\to y\\) in \\(D\\). Eventually \\(|x_n-y_n|&lt;\\delta\\), giving<br>\\[|F(x)-F(y)|=\\lim_{n\\to\\infty}|f(x_n)-f(y_n)|\\le\\varepsilon/2&lt;\\varepsilon.\\]<br>Conversely a continuous extension on the compact interval is uniformly continuous by Heine's theorem. Restrict to \\(D\\).",
+   "fig": null,
+   "solutionFig": null,
+   "after": "",
+   "n": 2
+  }
+ ],
+ "archivedProblems": [
+  {
+   "code": "RIPPLE",
+   "n": 2,
+   "sec": "Core proofs",
+   "title": "Shifting by one",
+   "source": "Original",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": true,
+   "statement": "On \\([0,\\infty)\\) define \\(f(x)=\\sin(\\sqrt{x}\\sin(2\\pi x))\\). You may use \\(|\\sin u-\\sin v|\\le |u-v|\\) and \\(\\sin t/t\\to1\\) as \\(t\\to0\\).<br>(a) Prove \\(f(x+1)-f(x)\\to0\\) as \\(x\\to\\infty\\).<br>(b) Is \\(f\\) uniformly continuous? Prove your answer. Explain how it can be consistent with (a).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Which part of the formula notices an integer shift?"
+    },
+    {
+     "pct": 20,
+     "kw": "First move",
+     "html": "For (a) compare the two outer arguments and rationalise the difference of square roots."
+    },
+    {
+     "pct": 45,
+     "kw": "Key step",
+     "html": "For (b) start at an integer \\(n\\). How small a step makes the inner sine of size \\(1/\\sqrt n\\)?"
+    },
+    {
+     "pct": 65,
+     "kw": "Next step",
+     "html": "Try \\(y_n=n+c/\\sqrt n\\). What does the outer argument approach?"
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "With \\(c=1/4\\) the argument tends to \\(\\pi/2\\). Compare the outputs with \\(f(n)\\)."
+    }
+   ],
+   "key": "Nearly repeating after one unit allows increasingly narrow changes within each period.",
+   "insights": [],
+   "solution": "Since the inner sine has period one, the absolute difference is at most<br>\\[|\\sqrt{x+1}-\\sqrt x|\\,|\\sin(2\\pi x)|\\le\\frac1{\\sqrt{x+1}+\\sqrt x}\\longrightarrow0.\\]<br>At the integer \\(n\\) the output is zero. Put \\(y_n=n+1/(4\\sqrt n)\\) for \\(n\\ge1\\) and \\(t_n=\\pi/(2\\sqrt n)\\). Then<br>\\[\\sqrt{y_n}\\sin(2\\pi y_n)=\\frac{\\pi}{2}\\sqrt{\\frac{y_n}{n}}\\frac{\\sin t_n}{t_n}\\longrightarrow\\frac{\\pi}{2}.\\]<br>Thus \\(f(y_n)\\to1\\), despite \\(|y_n-n|\\to0\\). Uniform continuity fails. The shift in (a) compares matching positions in consecutive intervals. It gives no common bound on the variation within a single interval.<br><b>Marks</b> · Shift estimate 2, choice of close inputs 2, limit 2, interpretation 1.",
+   "solutionSource": "Independent proof for A07. Original",
+   "themes": [
+    "Periodicity",
+    "Def 5.54",
+    "Prop 5.59"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "On $[0,\\infty)$ define $f(x)=\\sin(\\sqrt{x}\\sin(2\\pi x))$. You may use $|\\sin u-\\sin v|\\le |u-v|$ and $\\sin t/t\\to1$ as $t\\to0$.\n(a) Prove $f(x+1)-f(x)\\to0$ as $x\\to\\infty$.\n(b) Is $f$ uniformly continuous? Prove your answer. Explain how it can be consistent with (a).",
+    "key": "Nearly repeating after one unit allows increasingly narrow changes within each period.",
+    "solution": "Since the inner sine has period one, the absolute difference is at most\n$$|\\sqrt{x+1}-\\sqrt x|\\,|\\sin(2\\pi x)|\\le\\frac1{\\sqrt{x+1}+\\sqrt x}\\longrightarrow0.$$\nAt the integer $n$ the output is zero. Put $y_n=n+1/(4\\sqrt n)$ for $n\\ge1$ and $t_n=\\pi/(2\\sqrt n)$. Then\n$$\\sqrt{y_n}\\sin(2\\pi y_n)=\\frac{\\pi}{2}\\sqrt{\\frac{y_n}{n}}\\frac{\\sin t_n}{t_n}\\longrightarrow\\frac{\\pi}{2}.$$\nThus $f(y_n)\\to1$, despite $|y_n-n|\\to0$. Uniform continuity fails. The shift in (a) compares matching positions in consecutive intervals. It gives no common bound on the variation within a single interval.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which part of the formula notices an integer shift?"
+     },
+     {
+      "pct": 20,
+      "text": "For (a) compare the two outer arguments and rationalise the difference of square roots."
+     },
+     {
+      "pct": 45,
+      "text": "For (b) start at an integer $n$. How small a step makes the inner sine of size $1/\\sqrt n$?"
+     },
+     {
+      "pct": 65,
+      "text": "Try $y_n=n+c/\\sqrt n$. What does the outer argument approach?"
+     },
+     {
+      "pct": 90,
+      "text": "With $c=1/4$ the argument tends to $\\pi/2$. Compare the outputs with $f(n)$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "ENVELOPE",
+   "n": 5,
+   "sec": "Delayed checks",
+   "title": "How high can an extension go?",
+   "source": "McShane–Whitney",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(E\\subseteq\\mathbb R\\) be nonempty and \\(f:E\\to\\mathbb R\\) be \\(L\\)-Lipschitz for \\(L&gt;0\\). For real \\(x\\) put \\(F(x)=\\inf_{t\\in E}(f(t)+L|x-t|)\\).<br>Prove that \\(F\\) is finite, agrees with \\(f\\) on \\(E\\), is \\(L\\)-Lipschitz, and is pointwise largest among all such extensions. Neither \\(E\\) nor \\(f\\) need be bounded.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Which of the four conclusions would follow immediately if you could fix a single point of \\(E\\)?"
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "For a lower bound, anchor at \\(a\\in E\\) and estimate \\(f(t)\\) from below using \\(f(a)\\)."
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "Use \\(|t-a|\\le |t-x|+|x-a|\\). For \\(x\\in E\\) take \\(a=x\\)."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Compare two infima using a common trial point as in Problem 1. Then ask how large any extension can be at \\(x\\) given its value at \\(t\\)."
+    }
+   ],
+   "key": "One fixed anchor prevents the infimum from being minus infinity. Each trial cone bounds every extension.",
+   "insights": [],
+   "solution": "Fix \\(a\\in E\\). For any \\(t\\in E\\),<br>\\[f(t)+L|x-t|\\ge f(a)-L|t-a|+L|x-t|\\ge f(a)-L|x-a|.\\]<br>Taking \\(t=a\\) gives the finite upper bound \\(f(a)+L|x-a|\\). For \\(x\\in E\\) choose \\(a=x\\) to squeeze \\(F(x)\\) to \\(f(x)\\).<br>For each \\(t\\), \\(F(x)\\le f(t)+L|y-t|+L|x-y|\\). Take the infimum over \\(t\\) and swap \\(x,y\\) to prove the Lipschitz estimate. Finally every competing extension \\(G\\) satisfies \\(G(x)\\le f(t)+L|x-t|\\) for all \\(t\\), so \\(G(x)\\le F(x)\\).<br><b>Marks</b> · Lower bound 2, upper bound 1, agreement 1, Lipschitz estimate 2, maximality 2.",
+   "solutionSource": "Independent proof for A07. McShane–Whitney",
+   "themes": [
+    "Lipschitz envelopes",
+    "Def 5.58"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $E\\subseteq\\mathbb R$ be nonempty and $f:E\\to\\mathbb R$ be $L$-Lipschitz for $L>0$. For real $x$ put $F(x)=\\inf_{t\\in E}(f(t)+L|x-t|)$.\nProve that $F$ is finite, agrees with $f$ on $E$, is $L$-Lipschitz, and is pointwise largest among all such extensions. Neither $E$ nor $f$ need be bounded.",
+    "key": "One fixed anchor prevents the infimum from being minus infinity. Each trial cone bounds every extension.",
+    "solution": "Fix $a\\in E$. For any $t\\in E$,\n$$f(t)+L|x-t|\\ge f(a)-L|t-a|+L|x-t|\\ge f(a)-L|x-a|.$$\nTaking $t=a$ gives the finite upper bound $f(a)+L|x-a|$. For $x\\in E$ choose $a=x$ to squeeze $F(x)$ to $f(x)$.\nFor each $t$, $F(x)\\le f(t)+L|y-t|+L|x-y|$. Take the infimum over $t$ and swap $x,y$ to prove the Lipschitz estimate. Finally every competing extension $G$ satisfies $G(x)\\le f(t)+L|x-t|$ for all $t$, so $G(x)\\le F(x)$.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which of the four conclusions would follow immediately if you could fix a single point of $E$?"
+     },
+     {
+      "pct": 25,
+      "text": "For a lower bound, anchor at $a\\in E$ and estimate $f(t)$ from below using $f(a)$."
+     },
+     {
+      "pct": 55,
+      "text": "Use $|t-a|\\le |t-x|+|x-a|$. For $x\\in E$ take $a=x$."
+     },
+     {
+      "pct": 90,
+      "text": "Compare two infima using a common trial point as in Problem 1. Then ask how large any extension can be at $x$ given its value at $t$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "UNDO",
+   "n": 7,
+   "sec": "Delayed checks",
+   "title": "Reversing a map",
+   "source": "Classical inverse theorem",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(K\\subseteq\\mathbb R\\) be compact and \\(f:K\\to\\mathbb R\\) continuous and injective. Prove directly, using sequences, that \\(f^{-1}:f(K)\\to K\\) is uniformly continuous. Show by example that closedness alone does not suffice, even for a strictly increasing \\(f\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What would failure say about pairs in the image?"
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "Find preimages a fixed distance apart whose images approach each other."
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "Extract once for the first preimages, then again at the retained indices for the second."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "For a counterexample, squeeze an infinite ray into a bounded interval using \\(x/(1+x)\\)."
+    }
+   ],
+   "key": "Compactness prevents witness pairs escaping. Injectivity rules out distinct limits with identical images.",
+   "insights": [],
+   "solution": "Otherwise there are \\(\\varepsilon_0&gt;0\\) and \\(a_n,b_n\\in K\\) with \\(|a_n-b_n|\\ge\\varepsilon_0\\) but \\(|f(a_n)-f(b_n)|&lt;1/n\\). Extract a subsequence along which \\(a_n\\to a\\in K\\), then a further subsequence along which \\(b_n\\to b\\in K\\). At these common indices continuity implies \\(f(a)=f(b)\\), although \\(|a-b|\\ge\\varepsilon_0\\), contradicting injectivity.<br>On the closed ray \\([0,\\infty)\\) take \\(f(x)=1-1/(1+x)\\), continuous and strictly increasing. The images of \\(n,n+1\\) differ by \\(1/((n+1)(n+2))\\to0\\) but their preimages remain one unit apart.<br><b>Marks</b> · Witnesses 2, matching subsequences 2, contradiction 1, verified counterexample 2.",
+   "solutionSource": "Independent proof for A07. Classical inverse theorem",
+   "themes": [
+    "Compactness",
+    "Thm 5.48",
+    "Def 5.54"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $K\\subseteq\\mathbb R$ be compact and $f:K\\to\\mathbb R$ continuous and injective. Prove directly, using sequences, that $f^{-1}:f(K)\\to K$ is uniformly continuous. Show by example that closedness alone does not suffice, even for a strictly increasing $f$.",
+    "key": "Compactness prevents witness pairs escaping. Injectivity rules out distinct limits with identical images.",
+    "solution": "Otherwise there are $\\varepsilon_0>0$ and $a_n,b_n\\in K$ with $|a_n-b_n|\\ge\\varepsilon_0$ but $|f(a_n)-f(b_n)|<1/n$. Extract a subsequence along which $a_n\\to a\\in K$, then a further subsequence along which $b_n\\to b\\in K$. At these common indices continuity implies $f(a)=f(b)$, although $|a-b|\\ge\\varepsilon_0$, contradicting injectivity.\nOn the closed ray $[0,\\infty)$ take $f(x)=1-1/(1+x)$, continuous and strictly increasing. The images of $n,n+1$ differ by $1/((n+1)(n+2))\\to0$ but their preimages remain one unit apart.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What would failure say about pairs in the image?"
+     },
+     {
+      "pct": 25,
+      "text": "Find preimages a fixed distance apart whose images approach each other."
+     },
+     {
+      "pct": 55,
+      "text": "Extract once for the first preimages, then again at the retained indices for the second."
+     },
+     {
+      "pct": 90,
+      "text": "For a counterexample, squeeze an infinite ray into a bounded interval using $x/(1+x)$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "MESH",
+   "n": 8,
+   "sec": "Delayed checks",
+   "title": "Which samples suffice?",
+   "source": "Original",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(0\\le a_1&lt;a_2&lt;\\cdots\\) tend to infinity. Characterise the sequences for which every uniformly continuous \\(f:[0,\\infty)\\to\\mathbb R\\) satisfying \\(f(a_n)\\to0\\) must satisfy \\(f(x)\\to0\\) as \\(x\\to\\infty\\). State your criterion using only the gaps \\(a_{n+1}-a_n\\), and test it on \\(a_n=\\sqrt n\\) and \\(a_n=n\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Draw the largest empty interval between neighbouring samples."
+    },
+    {
+     "pct": 25,
+     "kw": "First move",
+     "html": "If the gaps shrink, compare \\(f(x)\\) with its sample immediately on the left. Budget for both errors."
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "If infinitely many gaps have length at least \\(c&gt;0\\), where inside them are you farthest from any sample?"
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "Use the distance to the entire sample set as your function. Evaluate it at the midpoints."
+    }
+   ],
+   "key": "Vanishing gaps let uniform continuity interpolate. Persistent holes are detected by distance to the samples.",
+   "insights": [],
+   "solution": "Exactly the sequences with \\(a_{n+1}-a_n\\to0\\) work. Given \\(\\varepsilon&gt;0\\), take \\(\\delta\\) for tolerance \\(\\varepsilon/2\\). For all sufficiently large \\(n\\) the gap is below \\(\\delta\\) and \\(|f(a_n)|&lt;\\varepsilon/2\\). For \\(a_n\\le x&lt;a_{n+1}\\) we then have \\(|f(x)|\\le|f(x)-f(a_n)|+|f(a_n)|&lt;\\varepsilon\\).<br>Otherwise infinitely many gaps have length at least some \\(c&gt;0\\). The distance to \\(\\{a_n:n\\ge1\\}\\) is 1-Lipschitz by Problem 1 and vanishes at every sample. At the midpoints of these gaps it is at least \\(c/2\\), so it does not tend to zero.<br>Square roots work since the gaps are \\(1/(\\sqrt{n+1}+\\sqrt n)\\). The integers have constant gap one and fail.<br><b>Marks</b> · Condition 1, forward estimate 3, distance counterexample with midpoints 3, tests 1.",
+   "solutionSource": "Independent proof for A07. Original",
+   "themes": [
+    "Separation",
+    "Def 5.54",
+    "Def 5.58"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $0\\le a_1<a_2<\\cdots$ tend to infinity. Characterise the sequences for which every uniformly continuous $f:[0,\\infty)\\to\\mathbb R$ satisfying $f(a_n)\\to0$ must satisfy $f(x)\\to0$ as $x\\to\\infty$. State your criterion using only the gaps $a_{n+1}-a_n$, and test it on $a_n=\\sqrt n$ and $a_n=n$.",
+    "key": "Vanishing gaps let uniform continuity interpolate. Persistent holes are detected by distance to the samples.",
+    "solution": "Exactly the sequences with $a_{n+1}-a_n\\to0$ work. Given $\\varepsilon>0$, take $\\delta$ for tolerance $\\varepsilon/2$. For all sufficiently large $n$ the gap is below $\\delta$ and $|f(a_n)|<\\varepsilon/2$. For $a_n\\le x<a_{n+1}$ we then have $|f(x)|\\le|f(x)-f(a_n)|+|f(a_n)|<\\varepsilon$.\nOtherwise infinitely many gaps have length at least some $c>0$. The distance to $\\{a_n:n\\ge1\\}$ is 1-Lipschitz by Problem 1 and vanishes at every sample. At the midpoints of these gaps it is at least $c/2$, so it does not tend to zero.\nSquare roots work since the gaps are $1/(\\sqrt{n+1}+\\sqrt n)$. The integers have constant gap one and fail.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Draw the largest empty interval between neighbouring samples."
+     },
+     {
+      "pct": 25,
+      "text": "If the gaps shrink, compare $f(x)$ with its sample immediately on the left. Budget for both errors."
+     },
+     {
+      "pct": 55,
+      "text": "If infinitely many gaps have length at least $c>0$, where inside them are you farthest from any sample?"
+     },
+     {
+      "pct": 90,
+      "text": "Use the distance to the entire sample set as your function. Evaluate it at the midpoints."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CANCEL",
+   "n": 9,
+   "sec": "Beyond the term",
+   "title": "An alternating family",
+   "source": "Variation on Unseen 7, 1–3",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "On \\([0,1]\\) put \\(u_n(x)=(-1)^n(1-x)x^n\\) for \\(n\\ge1\\). For a bounded function \\(v\\) write \\(\\|v\\|_\\infty=\\sup_{0\\le x\\le1}|v(x)|\\).<br>(a) Find the sum \\(S\\) of \\(\\sum_{n=1}^{\\infty}u_n\\) and prove uniform convergence by bounding \\(\\|S-\\sum_{n=1}^N u_n\\|_\\infty\\).<br>(b) Is convergence normal, meaning \\(\\sum_{n=1}^\\infty\\|u_n\\|_\\infty&lt;\\infty\\)? Prove your answer.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Do the signs matter equally in the two parts?"
+    },
+    {
+     "pct": 20,
+     "kw": "First move",
+     "html": "Write down the exact geometric remainder for \\(x&lt;1\\). What happens at \\(1\\)?"
+    },
+    {
+     "pct": 45,
+     "kw": "Key step",
+     "html": "Compare \\((N+1)x^N\\) with \\(1+x+\\cdots+x^N\\)."
+    },
+    {
+     "pct": 65,
+     "kw": "Next step",
+     "html": "To disprove normal convergence, let the test point depend on \\(n\\). Aim for a harmonic lower bound."
+    },
+    {
+     "pct": 90,
+     "kw": "Finish",
+     "html": "At \\(x=1-1/(2n)\\), Bernoulli gives \\(x^n\\ge1/2\\)."
+    }
+   ],
+   "key": "Alternation controls the tail. Taking norms first discards the cancellation.",
+   "insights": [],
+   "solution": "For \\(0\\le x&lt;1\\), the ratio is \\(-x\\). Thus \\(S(x)=-x(1-x)/(1+x)\\), and this also holds at \\(1\\) because every term vanishes there. For the partial sum \\(S_N\\),<br>\\[|S(x)-S_N(x)|=\\frac{(1-x)x^{N+1}}{1+x} \\le (1-x)x^N\\le\\frac{1-x^{N+1}}{N+1}\\le\\frac1{N+1}.\\]<br>The penultimate bound follows by summing \\(x^j\\ge x^N\\) for \\(0\\le j\\le N\\). Taking the supremum proves uniform convergence.<br>At \\(x_n=1-1/(2n)\\), Bernoulli's inequality gives<br>\\[\\|u_n\\|_\\infty\\ge\\frac1{2n}\\left(1-\\frac1{2n}\\right)^n \\ge\\frac1{2n}\\left(1-\\frac{n}{2n}\\right)=\\frac1{4n}.\\]<br>The harmonic series diverges, so convergence is not normal. The alternating signs help only when the terms are added before taking absolute values.<br><b>Marks</b> · Sum and endpoint 2, remainder 1, uniform bound 2, lower bound 2, divergence 1.",
+   "solutionSource": "Independent proof for A07. Variation on Unseen 7, 1–3",
+   "themes": [
+    "Function series",
+    "Def 5.66",
+    "Def 5.68"
+   ],
+   "solutionFig": null,
+   "tutor": {
+    "statement": "On $[0,1]$ put $u_n(x)=(-1)^n(1-x)x^n$ for $n\\ge1$. For a bounded function $v$ write $\\|v\\|_\\infty=\\sup_{0\\le x\\le1}|v(x)|$.\n(a) Find the sum $S$ of $\\sum_{n=1}^{\\infty}u_n$ and prove uniform convergence by bounding $\\|S-\\sum_{n=1}^N u_n\\|_\\infty$.\n(b) Is convergence normal, meaning $\\sum_{n=1}^\\infty\\|u_n\\|_\\infty<\\infty$? Prove your answer.",
+    "key": "Alternation controls the tail. Taking norms first discards the cancellation.",
+    "solution": "For $0\\le x<1$, the ratio is $-x$. Thus $S(x)=-x(1-x)/(1+x)$, and this also holds at $1$ because every term vanishes there. For the partial sum $S_N$,\n$$\n|S(x)-S_N(x)|=\\frac{(1-x)x^{N+1}}{1+x}\n\\le (1-x)x^N\\le\\frac{1-x^{N+1}}{N+1}\\le\\frac1{N+1}.\n$$\nThe penultimate bound follows by summing $x^j\\ge x^N$ for $0\\le j\\le N$. Taking the supremum proves uniform convergence.\nAt $x_n=1-1/(2n)$, Bernoulli's inequality gives\n$$\n\\|u_n\\|_\\infty\\ge\\frac1{2n}\\left(1-\\frac1{2n}\\right)^n\n\\ge\\frac1{2n}\\left(1-\\frac{n}{2n}\\right)=\\frac1{4n}.\n$$\nThe harmonic series diverges, so convergence is not normal. The alternating signs help only when the terms are added before taking absolute values.",
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Do the signs matter equally in the two parts?"
+     },
+     {
+      "pct": 20,
+      "text": "Write down the exact geometric remainder for $x<1$. What happens at $1$?"
+     },
+     {
+      "pct": 45,
+      "text": "Compare $(N+1)x^N$ with $1+x+\\cdots+x^N$."
+     },
+     {
+      "pct": 65,
+      "text": "To disprove normal convergence, let the test point depend on $n$. Aim for a harmonic lower bound."
+     },
+     {
+      "pct": 90,
+      "text": "At $x=1-1/(2n)$, Bernoulli gives $x^n\\ge1/2$."
+     }
+    ]
+   }
+  }
+ ],
+ "archivedExamples": [
+  {
+   "code": "PHASE",
+   "title": "Two travellers approaching zero",
+   "source": "Classical exercise, adapted for Sheet 7",
+   "statement": "On \\((0,1]\\) consider \\(u(x)=\\sin(1/x)\\) and \\(v(x)=x\\sin(1/x)\\). Which are uniformly continuous? Which are Lipschitz?",
+   "intro": "What would a graph drawn at just one magnification hide?",
+   "steps": [
+    "Choose phases \\(a_n,b_n\\) a fixed distance apart with \\(\\sin a_n=1\\) and \\(\\sin b_n=-1\\). What happens to their reciprocals?",
+    "Use that pair to rule out uniform continuity for one function. Why does the same argument fail for the other?",
+    "Can you add one value to the domain of the second function and use a compactness theorem?",
+    "Reuse your original pair. Divide the output difference for \\(v\\) by the input difference before taking a limit. What cancels?"
+   ],
+   "solution": "Take \\(a_n=2\\pi n+\\pi/2\\) and \\(b_n=a_n+\\pi\\) for \\(n\\ge1\\). Put \\(s_n=1/a_n\\) and \\(t_n=1/b_n\\). The inputs differ by \\(\\pi/(a_nb_n)\\to0\\), yet \\(u(s_n)-u(t_n)=2\\). Thus \\(u\\) is neither uniformly continuous nor Lipschitz.<br>Since \\(|v(x)|\\le x\\), setting \\(v(0)=0\\) gives a continuous extension to \\([0,1]\\). Heine's theorem gives uniform continuity there and hence on \\((0,1]\\). For the same pair we now have<br>\\[\\frac{|v(s_n)-v(t_n)|}{|s_n-t_n|}=\\frac{1/a_n+1/b_n}{\\pi/(a_nb_n)}=\\frac{a_n+b_n}{\\pi}\\longrightarrow\\infty.\\]<br>Thus \\(v\\) is not Lipschitz. Shrinking the amplitude removed one obstruction but left the other intact.",
+   "fig": null,
+   "solutionFig": null,
+   "after": "",
+   "n": 1
+  }
+ ]
+}

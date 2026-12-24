@@ -1,0 +1,1670 @@
+{
+ "code": "BCS",
+ "title": "Basic Complete Search",
+ "course": "Competitive programming",
+ "updated": "2026-12-23",
+ "book": "USACO Bronze",
+ "chapter": 4,
+ "chapterTitle": "Basic Complete Search",
+ "target": [
+  40,
+  56
+ ],
+ "total": 78,
+ "hasPdf": true,
+ "reading": "Read the USACO Guide module <a href=\"https://usaco.guide/bronze/intro-complete\" target=\"_blank\" rel=\"noreferrer\">Basic Complete Search</a>, and <a href=\"https://usaco.guide/bronze/time-comp\" target=\"_blank\" rel=\"noreferrer\">Time Complexity</a> if you cannot yet say how many steps a double loop takes. For more, read Chapter 6 of Darren Yao's <a href=\"https://darrenyao.com/usacobook/cpp.pdf\" target=\"_blank\" rel=\"noreferrer\">An Introduction to the USA Computing Olympiad</a>. Submit every practice problem on <a href=\"https://usaco.org\" target=\"_blank\" rel=\"noreferrer\">usaco.org</a>: each problem's name links to its page there, which has the full statement.",
+ "recipe": "<b>Write a complete search.</b>\n<ol><li>Say in words what a candidate is.</li>\n<li>Write down how many candidates there are and what one check costs. Multiply, using the largest \\(N\\) in the statement.</li>\n<li>If the product is far above \\(10^{8}\\), find a smaller set of candidates or a cheaper check. Do this on paper.</li>\n<li>Write the check for <b>one</b> candidate first, then put the loops around it.</li>\n<li>Run the sample. Then try the smallest input and an input where all the values are equal.</li></ol>",
+ "warning": "<b>Reset inside the loop.</b> A flag, sum or array that belongs to one candidate must be set again for every candidate. If it is declared above the loop, the first candidate works and later ones inherit its leftovers.<br><b>Files.</b> USACO problems up to early 2020 name an input and an output file, for example <code>pails.in</code> and <code>pails.out</code>. Start <code>main</code> with <code>freopen(\"pails.in\", \"r\", stdin);</code> and <code>freopen(\"pails.out\", \"w\", stdout);</code>, then use <code>cin</code> and <code>cout</code> as usual.",
+ "topics": [
+  {
+   "head": "Name the candidate.",
+   "text": "A <b>complete search</b> lists every possible answer, or every possible cause, and checks each one. Before you write a loop, finish this sentence: \"A candidate is ...\". It may be one item, a pair of items, an interval, or a guess for something the problem does not tell you."
+  },
+  {
+   "head": "Count before you code.",
+   "text": "The cost is the number of candidates times the cost of checking one. Aim for at most about \\(10^{8}\\) simple steps: USACO usually gives C++ two seconds. All pairs of 5000 items is \\(1.25 \\cdot 10^{7}\\) pairs, which is fine. All triples of 5000 items is \\(2 \\cdot 10^{10}\\), which is not."
+  },
+  {
+   "head": "Count each thing once.",
+   "text": "For unordered pairs of different items, start the inner loop at <code>j = i + 1</code>. For intervals from <code>i</code> to <code>j</code> that may have length one, start it at <code>j = i</code>. If you want a maximum, looking at a pair twice only wastes time. If you want a count, it makes the answer wrong."
+  },
+  {
+   "head": "Choose less, work out the rest.",
+   "text": "Often one part of a candidate forces the other parts. Then loop over the first part only and calculate the others. Every loop you remove divides the running time by its length."
+  }
+ ],
+ "examples": [
+  {
+   "code": "MAXDIST",
+   "n": 1,
+   "title": "Maximum Distance",
+   "source": "USACO Guide, focus problem of this chapter",
+   "statement": "You are given \\(N\\) points with whole-number coordinates (\\(N \\le 5000\\)). Print the <b>square</b> of the largest distance between two of them. Every squared distance fits in an <code>int</code>. The input is \\(N\\), then all the \\(x\\)-coordinates, then all the \\(y\\)-coordinates. (<a href=\"https://codeforces.com/gym/102951/problem/A\" target=\"_blank\" rel=\"noreferrer\">Codeforces gym 102951 A</a>)<br><b>Example.</b> For the points \\((0, 2)\\), \\((3, 0)\\), \\((1, 5)\\) and \\((-2, 1)\\) the input is\n<pre class=\"code io\"><code>4\n0 3 1 -2\n2 0 5 1</code></pre>\nand the output is <code>29</code>, from \\((3, 0)\\) and \\((1, 5)\\).",
+   "fig": null,
+   "intro": "The recipe on the simplest kind of candidate, a pair.",
+   "steps": [
+    "What is a candidate? How many are there when \\(N = 5000\\)? Is that fast enough?",
+    "Where does the inner loop start? What goes wrong if it starts at 0?",
+    "You could keep the largest distance as a <code>double</code> and square it at the end. Try this by hand on the two points \\((0, 2)\\) and \\((3, 0)\\). What can go wrong?",
+    "Write the line that updates the answer. What is the answer's starting value?",
+    "Now suppose you had to <b>count</b> the pairs whose squared distance is at least \\(D\\). What changes, and what would the loop from 0 do now?"
+   ],
+   "after": "",
+   "solutionFig": null,
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> x(n), y(n);\n    for (int &v : x) cin >> v;\n    for (int &v : y) cin >> v;\n    int best = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = i + 1; j < n; j++) {\n            int dx = x[i] - x[j], dy = y[i] - y[j];\n            best = max(best, dx * dx + dy * dy);\n        }\n    cout << best << \"\\n\";\n}",
+   "solution": "<b>Step 1.</b> A candidate is a pair of different points. There are \\(5000 \\cdot 4999 / 2 = 12\\,497\\,500\\) of them. Each takes a few steps to check, so the total is well below \\(10^{8}\\).<br><b>Step 2.</b> At <code>j = i + 1</code>, so that each pair is looked at once and no point is paired with itself. Starting at 0 also gives the right <b>maximum</b> here: the extra pairs are repeats, or have distance 0. It only does twice the work.<br><b>Step 3.</b> The distance is \\(\\sqrt{13}\\), which a <code>double</code> stores only approximately. Its square comes out as \\(12.999 \\dots\\), and converting that to an <code>int</code> gives 12, not 13. Squared distances are whole numbers, so keep those and never take a square root.<br><b>Step 4.</b> <code>best = max(best, dx * dx + dy * dy);</code> with <code>dx = x[i] - x[j]</code> and <code>dy = y[i] - y[j]</code>. Start with <code>best = 0</code>, which no squared distance is below.<br><b>Step 5.</b> Replace the update by <code>if (dx * dx + dy * dy &gt;= D) cnt++;</code>. A loop from 0 would count every pair twice, and if \\(D \\le 0\\) also each point with itself. For a count, where the inner loop starts decides whether the answer is right."
+  },
+  {
+   "code": "ABC112C",
+   "n": 2,
+   "title": "Pyramid",
+   "source": "AtCoder Beginner Contest 112 C",
+   "statement": "A pyramid has its centre at \\((C_{x}, C_{y})\\) and height \\(H\\). Its altitude at \\((x, y)\\) is \\(\\max (H - |x - C_{x}| - |y - C_{y}|, 0)\\). The three numbers are unknown whole numbers with \\(0 \\le C_{x}, C_{y} \\le 100\\) and \\(H \\ge 1\\). You are given \\(N\\) clues (\\(1 \\le N \\le 100\\)). Clue \\(i\\) says that the altitude at \\((x_{i}, y_{i})\\) is \\(h_{i}\\), where \\(0 \\le x_{i}, y_{i} \\le 100\\) and \\(0 \\le h_{i} \\le 10^{9}\\). The points are different, and exactly one pyramid fits all the clues. Print \\(C_{x}\\), \\(C_{y}\\) and \\(H\\). (<a href=\"https://atcoder.jp/contests/abc112/tasks/abc112_c\" target=\"_blank\" rel=\"noreferrer\">AtCoder</a>)<br><b>Example.</b> For the input\n<pre class=\"code io\"><code>2\n0 0 100\n1 1 98</code></pre>\nthe output is <code>0 0 100</code>.",
+   "fig": null,
+   "intro": "Three unknowns, but not three loops.",
+   "steps": [
+    "A candidate is a triple \\((C_{x}, C_{y}, H)\\). Roughly how many triples are there? Can you try them all?",
+    "Suppose you have guessed the centre. Which clues tell you \\(H\\) exactly, and what is it?",
+    "Why is there always a clue with \\(h_{i} &gt; 0\\)?",
+    "Now the centre and \\(H\\) are fixed. How do you check them? What does the whole search cost?",
+    "Which step made the search fast? Say it as a rule for other problems."
+   ],
+   "after": "",
+   "solutionFig": null,
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> x(n), y(n), h(n);\n    for (int i = 0; i < n; i++) cin >> x[i] >> y[i] >> h[i];\n    int p = 0;  // a clue with positive altitude\n    while (h[p] == 0) p++;\n    for (int cx = 0; cx <= 100; cx++)\n        for (int cy = 0; cy <= 100; cy++) {\n            long long H = h[p] + abs(x[p] - cx) + abs(y[p] - cy);\n            bool ok = true;\n            for (int i = 0; i < n; i++) {\n                long long alt = H - abs(x[i] - cx) - abs(y[i] - cy);\n                if (max(alt, 0LL) != h[i]) ok = false;\n            }\n            if (ok) {\n                cout << cx << \" \" << cy << \" \" << H << \"\\n\";\n                return 0;\n            }\n        }\n}",
+   "solution": "<b>Step 1.</b> There are \\(101 \\cdot 101\\) centres, and \\(H\\) can be as large as about \\(10^{9}\\). That is around \\(10^{13}\\) triples, far too many.<br><b>Step 2.</b> Any clue with \\(h_{i} &gt; 0\\). There the maximum is not 0, so \\(h_{i} = H - |x_{i} - C_{x}| - |y_{i} - C_{y}|\\) and \\(H = h_{i} + |x_{i} - C_{x}| + |y_{i} - C_{y}|\\). A clue with \\(h_{i} = 0\\) only says that \\(H\\) is at most \\(|x_{i} - C_{x}| + |y_{i} - C_{y}|\\).<br><b>Step 3.</b> Suppose all the clues were 0. A pyramid of height 1 is positive only at its centre, so it would fit whenever its centre is not one of the at most 100 clue points. There are \\(10\\,201\\) centres, so many pyramids would fit. The statement says that only one does.<br><b>Step 4.</b> Compare \\(\\max (H - |x_{i} - C_{x}| - |y_{i} - C_{y}|, 0)\\) with \\(h_{i}\\) for every clue, including the clues with \\(h_{i} = 0\\). That is 100 steps for each of \\(10\\,201\\) centres, about \\(10^{6}\\) in total.<br><b>Step 5.</b> Working out \\(H\\) from the centre and one clue. The search over \\(10^{9}\\) heights became one calculation. The rule: guess as little as possible, let the data force the rest, then check everything."
+  }
+ ],
+ "problems": [
+  {
+   "code": "USACO16FB1",
+   "n": 1,
+   "sec": "Easy",
+   "title": "Milk Pails",
+   "source": "USACO 2016 February, Bronze 1",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=615",
+   "D": 1,
+   "points": 2,
+   "required": false,
+   "guide": {
+    "difficulty": "Easy",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "You have an empty pail of size \\(M\\) and two smaller pails of sizes \\(X &lt; Y &lt; M\\). In one move you fill a small pail to the top and pour all of it into the big pail. You may do this as often as you like with either small pail, as long as the big pail never overflows. What is the largest amount of milk that can be in the big pail at the end?<br><b>Input</b> (<code>pails.in</code>): \\(X\\), \\(Y\\) and \\(M\\) on one line, with \\(1 \\le X &lt; Y &lt; M \\le 1000\\).<br><b>Output</b> (<code>pails.out</code>): the largest amount.<br><b>Example.</b> For <code>17 25 77</code> the answer is <code>76</code>: three pours of 17 and one of 25.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Does the order of the pours matter? What numbers describe a whole sequence of pours?<details><summary>Show answer</summary>The order does not matter, only how many pours of each size you make. With \\(i\\) pours of \\(X\\) and \\(j\\) pours of \\(Y\\) the big pail holds \\(i\\,X + j\\,Y\\).</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "Candidates",
+     "html": "So what is a candidate? How large can \\(i\\) and \\(j\\) be?<details><summary>Show answer</summary>A candidate is a pair \\((i, j)\\) with \\(i\\,X + j\\,Y \\le M\\). So \\(i\\) is at most \\(M/X\\) and \\(j\\) is at most \\(M/Y\\), both at most 1000.</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "Loops",
+     "html": "Write one loop inside the other. Where do you test for overflow?<details><summary>Show answer</summary>In the loop conditions. Let <code>a</code> run through \\(0, X, 2\\,X, \\dots\\) while <code>a &lt;= M</code>. Inside it, let <code>b</code> run through \\(0, Y, 2\\,Y, \\dots\\) while <code>a + b &lt;= M</code>. Keep the largest <code>a + b</code>.</details>"
+    },
+    {
+     "pct": 150,
+     "kw": "One loop",
+     "html": "Once \\(i\\) is fixed, do you need to try every \\(j\\)?<details><summary>Show answer</summary>No. The largest \\(j\\) that fits is best, and it is <code>(M - i*X) / Y</code> with integer division. One loop is enough.</details>"
+    }
+   ],
+   "key": "Only the numbers of pours matter, so try every pair of counts that fits.",
+   "insights": [],
+   "solution": "Pours can be reordered freely, because every partial total is at most the final total. So a result is described by the number of pours of each size, and every pair with \\(i\\,X + j\\,Y \\le M\\) can be reached. Try them all and keep the largest total. There are at most \\(1000 \\cdot 1000\\) pairs, so this is instant.<br><b>Think back.</b> Pouring the larger pail as often as possible gives \\(3 \\cdot 25 = 75\\) in the example, which is not the best. When a rule of thumb fails on the sample, try everything.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "pairs",
+    "greedy fails"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"pails.in\", \"r\", stdin);\n    freopen(\"pails.out\", \"w\", stdout);\n    int x, y, m;\n    cin >> x >> y >> m;\n    int best = 0;\n    for (int a = 0; a <= m; a += x)\n        for (int b = 0; a + b <= m; b += y)\n            best = max(best, a + b);\n    cout << best << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "You have an empty pail of size $M$ and two smaller pails of sizes $X Input (`pails.in`): $X$, $Y$ and $M$ on one line, with $1 Output (`pails.out`): the largest amount.\nExample. For `17 25 77` the answer is `76`: three pours of 17 and one of 25.",
+    "key": "Only the numbers of pours matter, so try every pair of counts that fits.",
+    "solution": "Pours can be reordered freely, because every partial total is at most the final total. So a result is described by the number of pours of each size, and every pair with $i X + j Y Think back. Pouring the larger pail as often as possible gives $3 dot 25 = 75$ in the example, which is not the best. When a rule of thumb fails on the sample, try everything.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"pails.in\", \"r\", stdin);\n    freopen(\"pails.out\", \"w\", stdout);\n    int x, y, m;\n    cin >> x >> y >> m;\n    int best = 0;\n    for (int a = 0; a <= m; a += x)\n        for (int b = 0; a + b <= m; b += y)\n            best = max(best, a + b);\n    cout << best << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Does the order of the pours matter? What numbers describe a whole sequence of pours?\nAnswer: The order does not matter, only how many pours of each size you make. With $i$ pours of $X$ and $j$ pours of $Y$ the big pail holds $i X + j Y$."
+     },
+     {
+      "pct": 35,
+      "text": "So what is a candidate? How large can $i$ and $j$ be?\nAnswer: A candidate is a pair $(i, j)$ with $i X + j Y <= M$. So $i$ is at most $M\\/X$ and $j$ is at most $M\\/Y$, both at most 1000."
+     },
+     {
+      "pct": 75,
+      "text": "Write one loop inside the other. Where do you test for overflow?\nAnswer: In the loop conditions. Let `a` run through $0, X, 2 X, dots$ while `a <= M`. Inside it, let `b` run through $0, Y, 2 Y, dots$ while `a + b <= M`. Keep the largest `a + b`."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO16OB1",
+   "n": 2,
+   "sec": "Easy",
+   "title": "Diamond Collector",
+   "source": "USACO 2016 US Open, Bronze 1",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=639",
+   "D": 1,
+   "points": 3,
+   "required": false,
+   "guide": {
+    "difficulty": "Easy",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "Bessie has \\(N\\) diamonds (\\(N \\le 1000\\)). She will put some of them in a display case, but no two diamonds in the case may differ in size by more than \\(K\\). A difference of exactly \\(K\\) is allowed. What is the largest number of diamonds the case can hold?<br><b>Input</b> (<code>diamond.in</code>): \\(N\\) and \\(K\\) (\\(0 \\le K \\le 10\\,000\\)), then \\(N\\) lines with one size each, between 1 and \\(10\\,000\\).<br><b>Output</b> (<code>diamond.out</code>): the largest number.<br><b>Example.</b> For \\(K = 3\\) and the sizes \\(1, 6, 4, 3, 1\\) the answer is <code>4</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Which two diamonds in the case decide whether the case is allowed?<details><summary>Show answer</summary>The smallest and the largest. If those two differ by at most \\(K\\), then so does every other pair.</details>"
+    },
+    {
+     "pct": 40,
+     "kw": "Candidates",
+     "html": "Trying all sets of diamonds is hopeless. Fix one diamond in a special role instead. Which role makes the rest easy to count?<details><summary>Show answer</summary>The smallest. If it has size \\(x\\), the others must have sizes from \\(x\\) to \\(x + K\\), and you may take all of those together.</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "Check",
+     "html": "What do you count for each \\(x\\), and what does the search cost? What happens with equal sizes?<details><summary>Show answer</summary>Count the diamonds \\(y\\) with <code>x &lt;= y &amp;&amp; y &lt;= x + K</code>. This includes the diamond itself and any of the same size, as it should. The cost is \\(N^{2} = 10^{6}\\) steps.</details>"
+    },
+    {
+     "pct": 150,
+     "kw": "Faster",
+     "html": "If the sizes are sorted, how does the block of diamonds from \\(x\\) to \\(x + K\\) move as \\(x\\) grows?<details><summary>Show answer</summary>Both ends only move to the right. Two indices that walk through the sorted list once find every count in \\(N\\) steps. This is the two pointers method, a Silver topic.</details>"
+    }
+   ],
+   "key": "Fix the smallest diamond in the case. Everything from its size \\(x\\) to \\(x + K\\) then fits.",
+   "insights": [],
+   "solution": "Take any allowed case and let \\(x\\) be its smallest size. All its diamonds lie between \\(x\\) and \\(x + K\\). In the other direction, <b>all</b> diamonds in that range can be shown together, since any two of them differ by at most \\(K\\). So the answer is the largest count over the \\(N\\) choices of \\(x\\). The cost is \\(O(N^{2})\\).<br><b>Think back.</b> The candidates are sizes of single diamonds, not sets of diamonds. Asking for the extreme element of an answer often gives a short list of candidates.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "fix the smallest"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"diamond.in\", \"r\", stdin);\n    freopen(\"diamond.out\", \"w\", stdout);\n    int n, k;\n    cin >> n >> k;\n    vector<int> size(n);\n    for (int &s : size) cin >> s;\n    int best = 0;\n    for (int x : size) {  // x is the smallest size in the case\n        int cnt = 0;\n        for (int y : size)\n            if (x <= y && y <= x + k) cnt++;\n        best = max(best, cnt);\n    }\n    cout << best << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Bessie has $N$ diamonds ($N Input (`diamond.in`): $N$ and $K$ ($0 Output (`diamond.out`): the largest number.\nExample. For $K = 3$ and the sizes $1, 6, 4, 3, 1$ the answer is `4`.",
+    "key": "Fix the smallest diamond in the case. Everything from its size $x$ to $x + K$ then fits.",
+    "solution": "Take any allowed case and let $x$ be its smallest size. All its diamonds lie between $x$ and $x + K$. In the other direction, all diamonds in that range can be shown together, since any two of them differ by at most $K$. So the answer is the largest count over the $N$ choices of $x$. The cost is $O(N^2)$.\nThink back. The candidates are sizes of single diamonds, not sets of diamonds. Asking for the extreme element of an answer often gives a short list of candidates.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"diamond.in\", \"r\", stdin);\n    freopen(\"diamond.out\", \"w\", stdout);\n    int n, k;\n    cin >> n >> k;\n    vector<int> size(n);\n    for (int &s : size) cin >> s;\n    int best = 0;\n    for (int x : size) {  // x is the smallest size in the case\n        int cnt = 0;\n        for (int y : size)\n            if (x <= y && y <= x + k) cnt++;\n        best = max(best, cnt);\n    }\n    cout << best << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which two diamonds in the case decide whether the case is allowed?\nAnswer: The smallest and the largest. If those two differ by at most $K$, then so does every other pair."
+     },
+     {
+      "pct": 40,
+      "text": "Trying all sets of diamonds is hopeless. Fix one diamond in a special role instead. Which role makes the rest easy to count?\nAnswer: The smallest. If it has size $x$, the others must have sizes from $x$ to $x + K$, and you may take all of those together."
+     },
+     {
+      "pct": 80,
+      "text": "What do you count for each $x$, and what does the search cost? What happens with equal sizes?\nAnswer: Count the diamonds $y$ with `x <= y && y <= x + K`. This includes the diamond itself and any of the same size, as it should. The cost is $N^2 = 10^6$ steps."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO20DB2",
+   "n": 3,
+   "sec": "Easy",
+   "title": "Daisy Chains",
+   "source": "USACO 2020 December, Bronze 2",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=1060",
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "guide": {
+    "difficulty": "Easy",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "There are \\(N\\) flowers in a row (\\(1 \\le N \\le 100\\)), and flower \\(i\\) has \\(p_{i}\\) petals (\\(1 \\le p_{i} \\le 1000\\)). For every pair \\(i \\le j\\) Bessie takes a photo of flowers \\(i\\) to \\(j\\). A photo has an <b>average flower</b> if some flower in it has exactly the average number of petals of the flowers in that photo. How many photos have one?<br><b>Input</b>: \\(N\\), then \\(p_{1}, \\dots , p_{N}\\).<br><b>Output</b>: the number of photos with an average flower.<br><b>Example.</b> For\n<pre class=\"code io\"><code>4\n1 1 2 3</code></pre>\nthe answer is <code>6</code>: the four photos of a single flower, flowers 1 to 2, and flowers 2 to 4.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "How many photos are there for \\(N = 4\\)? Does a photo of a single flower always count?<details><summary>Show answer</summary>There are \\(4 \\cdot 5 / 2 = 10\\). A single flower is its own average, so those four always count.</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "Candidates",
+     "html": "Two loops can produce each photo exactly once. Where does the inner loop start?<details><summary>Show answer</summary>At <code>j = i</code>, because a photo may show one flower. Then every photo appears once, as its pair of ends.</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "Exact average",
+     "html": "The average may not be a whole number. How can you test a flower against it with whole numbers only?<details><summary>Show answer</summary>Multiply by the length. A flower with \\(p\\) petals is average exactly when <code>p * (j - i + 1) == sum</code>.</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "Count and cost",
+     "html": "A photo may contain several average flowers. How do you still count it once? How many steps does everything take?<details><summary>Show answer</summary>Set a flag when you find one, or <code>break</code>, and add 1 per photo. There are 5050 photos with at most 100 flowers each, so about \\(5 \\cdot 10^{5}\\) steps. The sum can grow by <code>p[j]</code> each time <code>j</code> moves.</details>"
+    }
+   ],
+   "key": "Go through all intervals once, and compare <code>p * length</code> with the sum instead of dividing.",
+   "insights": [],
+   "solution": "Loop over the left end \\(i\\) and over the right end \\(j\\) from \\(i\\) upwards. Keep the sum of the photo by adding \\(p_{j}\\) when \\(j\\) moves. Then look for a flower \\(k\\) between \\(i\\) and \\(j\\) with \\(p_{k} \\cdot (j - i + 1) = \\text{sum}\\). If there is one, count the photo once. The cost is \\(O(N^{3})\\), at most \\(10^{6}\\) steps.<br><b>Think back.</b> Integer division would round the average down and accept photos that should not count. For example, petals 1 and 2 have average \\(1.5\\), but <code>3 / 2</code> is 1.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "intervals",
+    "integers only"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> p(n);\n    for (int &v : p) cin >> v;\n    int photos = 0;\n    for (int i = 0; i < n; i++) {\n        int sum = 0;\n        for (int j = i; j < n; j++) {\n            sum += p[j];\n            bool found = false;\n            for (int k = i; k <= j; k++)\n                if (p[k] * (j - i + 1) == sum) found = true;\n            if (found) photos++;\n        }\n    }\n    cout << photos << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "There are $N$ flowers in a row ($1 average flower if some flower in it has exactly the average number of petals of the flowers in that photo. How many photos have one?\nInput: $N$, then $p_1, dots, p_N$.\nOutput: the number of photos with an average flower.\nExample. For\n\n```\n4\n1 1 2 3\n```\n\nthe answer is `6`: the four photos of a single flower, flowers 1 to 2, and flowers 2 to 4.",
+    "key": "Go through all intervals once, and compare `p * length` with the sum instead of dividing.",
+    "solution": "Loop over the left end $i$ and over the right end $j$ from $i$ upwards. Keep the sum of the photo by adding $p_j$ when $j$ moves. Then look for a flower $k$ between $i$ and $j$ with $p_k dot (j - i + 1) = \"sum\"$. If there is one, count the photo once. The cost is $O(N^3)$, at most $10^6$ steps.\nThink back. Integer division would round the average down and accept photos that should not count. For example, petals 1 and 2 have average $1.5$, but `3 / 2` is 1.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> p(n);\n    for (int &v : p) cin >> v;\n    int photos = 0;\n    for (int i = 0; i < n; i++) {\n        int sum = 0;\n        for (int j = i; j < n; j++) {\n            sum += p[j];\n            bool found = false;\n            for (int k = i; k <= j; k++)\n                if (p[k] * (j - i + 1) == sum) found = true;\n            if (found) photos++;\n        }\n    }\n    cout << photos << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "How many photos are there for $N = 4$? Does a photo of a single flower always count?\nAnswer: There are $4 dot 5 \\/ 2 = 10$. A single flower is its own average, so those four always count."
+     },
+     {
+      "pct": 30,
+      "text": "Two loops can produce each photo exactly once. Where does the inner loop start?\nAnswer: At `j = i`, because a photo may show one flower. Then every photo appears once, as its pair of ends."
+     },
+     {
+      "pct": 60,
+      "text": "The average may not be a whole number. How can you test a flower against it with whole numbers only?\nAnswer: Multiply by the length. A flower with $p$ petals is average exactly when `p * (j - i + 1) == sum`."
+     },
+     {
+      "pct": 85,
+      "text": "A photo may contain several average flowers. How do you still count it once? How many steps does everything take?\nAnswer: Set a flag when you find one, or `break`, and add 1 per photo. There are 5050 photos with at most 100 flowers each, so about $5 dot 10^5$ steps. The sum can grow by `p[j]` each time `j` moves."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO22OB2",
+   "n": 4,
+   "sec": "Medium",
+   "title": "Counting Liars",
+   "source": "USACO 2022 US Open, Bronze 2",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=1228",
+   "D": 2,
+   "points": 5,
+   "required": false,
+   "guide": {
+    "difficulty": "Medium",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search",
+     "Sorting"
+    ]
+   },
+   "statement": "Bessie hides at some point of the number line. Each of \\(N\\) cows (\\(1 \\le N \\le 1000\\)) makes one claim. <code>L p</code> means “Bessie is at a position less than or equal to \\(p\\)”. <code>G p</code> means “Bessie is at a position greater than or equal to \\(p\\)”. Here \\(0 \\le p \\le 10^{9}\\). The claims may contradict each other. What is the smallest number of cows that must be lying?<br><b>Input</b>: \\(N\\), then \\(N\\) lines, each with <code>L</code> or <code>G</code> and a number \\(p_{i}\\).<br><b>Output</b>: the smallest number of liars.<br><b>Example.</b> For the claims <code>G 3</code> and <code>L 5</code> the answer is <code>0</code>. For <code>G 3</code> and <code>L 2</code> it is <code>1</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Suppose you knew Bessie's position \\(x\\). How would you count the liars?<details><summary>Show answer</summary>Go through the cows. A cow that says <code>L p</code> lies if \\(x &gt; p\\). A cow that says <code>G p</code> lies if \\(x &lt; p\\). This takes \\(N\\) steps.</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "Too many places",
+     "html": "There are \\(10^{9}\\) whole positions. As \\(x\\) moves slowly to the right, when does the number of liars change?<details><summary>Show answer</summary>Only when \\(x\\) reaches or leaves one of the numbers \\(p_{i}\\). Between two neighbouring values of \\(p\\) the number stays the same.</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "Candidates",
+     "html": "Which few positions are enough? Compare standing in a gap with standing at an end of that gap.<details><summary>Show answer</summary>The positions \\(p_{1}, \\dots , p_{N}\\) are enough. If a claim is true at a point in a gap, it is also true at both ends of the gap, because \"less than or equal\" and \"greater than or equal\" include the end. So an end of the gap has no more liars than the gap.</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "Cost",
+     "html": "What are the loops, and how many steps do they take?<details><summary>Show answer</summary>For each \\(p_{i}\\), set \\(x = p_{i}\\) and count the liars among all \\(N\\) cows. That is \\(N^{2} = 10^{6}\\) steps. Print the smallest count.</details>"
+    },
+    {
+     "pct": 150,
+     "kw": "Faster",
+     "html": "How would sorting the claims by \\(p\\) remove the inner loop?<details><summary>Show answer</summary>Moving \\(x\\) to the next value turns some <code>L</code> cows into liars and some <code>G</code> cows into truth-tellers. Update the count instead of recounting. After sorting, the whole sweep takes \\(N\\) steps.</details>"
+    }
+   ],
+   "key": "The number of liars only changes at the positions \\(p_{i}\\), and standing exactly on one is never worse than standing beside it. So only \\(N\\) positions need checking.",
+   "insights": [
+    "For a fixed position, counting liars is easy.",
+    "The count is constant between neighbouring \\(p\\) values, and an end of a gap is at least as good as the gap.",
+    "So try \\(x = p_{1}, \\dots , p_{N}\\)."
+   ],
+   "solution": "Let Bessie be at \\(x\\), where \\(x\\) is not one of the \\(p_{i}\\). Suppose some \\(p_{i}\\) is larger than \\(x\\), and move her right to the nearest one, \\(v\\). A true claim <code>L p</code> has \\(p &gt; x\\), so \\(p \\ge v\\) and it stays true. A true claim <code>G p</code> has \\(p &lt; x &lt; v\\), so it stays true as well. If no \\(p_{i}\\) is larger than \\(x\\), only claims <code>G p</code> are true. Move her left to the largest \\(p_{i}\\), and they all stay true. The number of liars never goes up.<br>So some \\(p_{i}\\) is a best position. For each one, count the liars in \\(N\\) steps, and take the smallest count. The cost is \\(O(N^{2})\\).<br><b>Think back.</b> There were infinitely many positions, but only \\(N\\) different situations. Ask \"when does anything change?\" whenever a candidate is a point on a line.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "critical points"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<char> side(n);\n    vector<int> p(n);\n    for (int i = 0; i < n; i++) cin >> side[i] >> p[i];\n    int best = n;\n    for (int x : p) {  // Bessie hides at x\n        int liars = 0;\n        for (int i = 0; i < n; i++) {\n            if (side[i] == 'L' && x > p[i]) liars++;\n            if (side[i] == 'G' && x < p[i]) liars++;\n        }\n        best = min(best, liars);\n    }\n    cout << best << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Bessie hides at some point of the number line. Each of $N$ cows ($1 <= N <= 1000$) makes one claim. `L p` means “Bessie is at a position less than or equal to $p$”. `G p` means “Bessie is at a position greater than or equal to $p$”. Here $0 Input: $N$, then $N$ lines, each with `L` or `G` and a number $p_i$.\nOutput: the smallest number of liars.\nExample. For the claims `G 3` and `L 5` the answer is `0`. For `G 3` and `L 2` it is `1`.",
+    "key": "The number of liars only changes at the positions $p_i$, and standing exactly on one is never worse than standing beside it. So only $N$ positions need checking.",
+    "solution": "Let Bessie be at $x$, where $x$ is not one of the $p_i$. Suppose some $p_i$ is larger than $x$, and move her right to the nearest one, $v$. A true claim `L p` has $p > x$, so $p >= v$ and it stays true. A true claim `G p` has $p < x < v$, so it stays true as well. If no $p_i$ is larger than $x$, only claims `G p` are true. Move her left to the largest $p_i$, and they all stay true. The number of liars never goes up.\nSo some $p_i$ is a best position. For each one, count the liars in $N$ steps, and take the smallest count. The cost is $O(N^2)$.\nThink back. There were infinitely many positions, but only $N$ different situations. Ask \"when does anything change?\" whenever a candidate is a point on a line.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<char> side(n);\n    vector<int> p(n);\n    for (int i = 0; i < n; i++) cin >> side[i] >> p[i];\n    int best = n;\n    for (int x : p) {  // Bessie hides at x\n        int liars = 0;\n        for (int i = 0; i < n; i++) {\n            if (side[i] == 'L' && x > p[i]) liars++;\n            if (side[i] == 'G' && x < p[i]) liars++;\n        }\n        best = min(best, liars);\n    }\n    cout << best << \"\\n\";\n}",
+    "insights": [
+     "For a fixed position, counting liars is easy.",
+     "The count is constant between neighbouring $p$ values, and an end of a gap is at least as good as the gap.",
+     "So try $x = p_1, dots, p_N$."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Suppose you knew Bessie's position $x$. How would you count the liars?\nAnswer: Go through the cows. A cow that says `L p` lies if $x > p$. A cow that says `G p` lies if $x < p$. This takes $N$ steps."
+     },
+     {
+      "pct": 30,
+      "text": "There are $10^9$ whole positions. As $x$ moves slowly to the right, when does the number of liars change?\nAnswer: Only when $x$ reaches or leaves one of the numbers $p_i$. Between two neighbouring values of $p$ the number stays the same."
+     },
+     {
+      "pct": 60,
+      "text": "Which few positions are enough? Compare standing in a gap with standing at an end of that gap.\nAnswer: The positions $p_1, dots, p_N$ are enough. If a claim is true at a point in a gap, it is also true at both ends of the gap, because \"less than or equal\" and \"greater than or equal\" include the end. So an end of the gap has no more liars than the gap."
+     },
+     {
+      "pct": 85,
+      "text": "What are the loops, and how many steps do they take?\nAnswer: For each $p_i$, set $x = p_i$ and count the liars among all $N$ cows. That is $N^2 = 10^6$ steps. Print the smallest count."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO19DB1",
+   "n": 5,
+   "sec": "Medium",
+   "title": "Cow Gymnastics",
+   "source": "USACO 2019 December, Bronze 1",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=963",
+   "D": 1,
+   "points": 3,
+   "required": true,
+   "guide": {
+    "difficulty": "Medium",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "In each of \\(K\\) practice sessions (\\(1 \\le K \\le 10\\)) the \\(N\\) cows (\\(1 \\le N \\le 20\\)) are ranked from best to worst. A pair of different cows is <b>consistent</b> if one of them did better than the other in every session. Count the consistent pairs.<br><b>Input</b> (<code>gymnastics.in</code>): \\(K\\) and \\(N\\), then \\(K\\) lines. Each line lists the cows \\(1\\) to \\(N\\) from best to worst.<br><b>Output</b> (<code>gymnastics.out</code>): the number of consistent pairs.<br><b>Example.</b> For\n<pre class=\"code io\"><code>3 4\n4 1 2 3\n4 1 3 2\n4 2 1 3</code></pre>\nthe answer is <code>4</code>: the pairs \\((1, 4)\\), \\((2, 4)\\), \\((3, 4)\\) and \\((1, 3)\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What is a candidate? How many are there at most?<details><summary>Show answer</summary>An unordered pair of cows. There are at most \\(20 \\cdot 19 / 2 = 190\\).</details>"
+    },
+    {
+     "pct": 40,
+     "kw": "One pair",
+     "html": "Fix cows \\(a\\) and \\(b\\). What do you need to know about each session? How can you look it up in one step?<details><summary>Show answer</summary>Whether \\(a\\) is listed before \\(b\\). While reading the input, store <code>pos[s][a]</code>, the place of cow \\(a\\) in session \\(s\\). Then compare <code>pos[s][a]</code> with <code>pos[s][b]</code>.</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "Consistent",
+     "html": "Turn \"one of them always did better\" into a number you can test. How do you avoid counting the pair twice?<details><summary>Show answer</summary>Count the sessions in which \\(a\\) is ahead of \\(b\\). The pair is consistent when this count is 0 or \\(K\\). Loop over \\(a &lt; b\\) only, so each pair appears once.</details>"
+    }
+   ],
+   "key": "For each pair, count the sessions that \\(a\\) wins. The pair is consistent when the count is 0 or \\(K\\).",
+   "insights": [],
+   "solution": "Store the place of every cow in every session. For each pair \\(a &lt; b\\) count the sessions where \\(a\\) is ahead. If the count is \\(K\\), cow \\(a\\) always did better. If it is 0, cow \\(b\\) always did. Otherwise each won at least once, and the pair is not consistent. The cost is \\(O(K\\,N^{2})\\), about 2000 steps.<br><b>Think back.</b> The input gives “who is in place \\(j\\)”, but the check needs “in which place is cow \\(a\\)”. Storing the inverse while reading made the check a single comparison.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "pairs",
+    "inverse array"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"gymnastics.in\", \"r\", stdin);\n    freopen(\"gymnastics.out\", \"w\", stdout);\n    int k, n;\n    cin >> k >> n;\n    // pos[s][cow] = place in session s\n    vector<vector<int>> pos(k, vector<int>(n + 1));\n    for (int s = 0; s < k; s++)\n        for (int place = 0; place < n; place++) {\n            int cow;\n            cin >> cow;\n            pos[s][cow] = place;\n        }\n    int pairs = 0;\n    for (int a = 1; a <= n; a++)\n        for (int b = a + 1; b <= n; b++) {\n            int wins = 0;\n            for (int s = 0; s < k; s++)\n                if (pos[s][a] < pos[s][b]) wins++;\n            if (wins == 0 || wins == k) pairs++;\n        }\n    cout << pairs << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "In each of $K$ practice sessions ($1 consistent if one of them did better than the other in every session. Count the consistent pairs.\nInput (`gymnastics.in`): $K$ and $N$, then $K$ lines. Each line lists the cows $1$ to $N$ from best to worst.\nOutput (`gymnastics.out`): the number of consistent pairs.\nExample. For\n\n```\n3 4\n4 1 2 3\n4 1 3 2\n4 2 1 3\n```\n\nthe answer is `4`: the pairs $(1, 4)$, $(2, 4)$, $(3, 4)$ and $(1, 3)$.",
+    "key": "For each pair, count the sessions that $a$ wins. The pair is consistent when the count is 0 or $K$.",
+    "solution": "Store the place of every cow in every session. For each pair $a Think back. The input gives “who is in place $j$”, but the check needs “in which place is cow $a$”. Storing the inverse while reading made the check a single comparison.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"gymnastics.in\", \"r\", stdin);\n    freopen(\"gymnastics.out\", \"w\", stdout);\n    int k, n;\n    cin >> k >> n;\n    // pos[s][cow] = place in session s\n    vector<vector<int>> pos(k, vector<int>(n + 1));\n    for (int s = 0; s < k; s++)\n        for (int place = 0; place < n; place++) {\n            int cow;\n            cin >> cow;\n            pos[s][cow] = place;\n        }\n    int pairs = 0;\n    for (int a = 1; a <= n; a++)\n        for (int b = a + 1; b <= n; b++) {\n            int wins = 0;\n            for (int s = 0; s < k; s++)\n                if (pos[s][a] < pos[s][b]) wins++;\n            if (wins == 0 || wins == k) pairs++;\n        }\n    cout << pairs << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What is a candidate? How many are there at most?\nAnswer: An unordered pair of cows. There are at most $20 dot 19 \\/ 2 = 190$."
+     },
+     {
+      "pct": 40,
+      "text": "Fix cows $a$ and $b$. What do you need to know about each session? How can you look it up in one step?\nAnswer: Whether $a$ is listed before $b$. While reading the input, store `pos[s][a]`, the place of cow $a$ in session $s$. Then compare `pos[s][a]` with `pos[s][b]`."
+     },
+     {
+      "pct": 75,
+      "text": "Turn \"one of them always did better\" into a number you can test. How do you avoid counting the pair twice?\nAnswer: Count the sessions in which $a$ is ahead of $b$. The pair is consistent when this count is 0 or $K$. Loop over $a < b$ only, so each pair appears once."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO17OB2",
+   "n": 6,
+   "sec": "Medium",
+   "title": "Bovine Genomics",
+   "source": "USACO 2017 US Open, Bronze 2",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=736",
+   "D": 2,
+   "points": 3,
+   "required": true,
+   "guide": {
+    "difficulty": "Medium",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "Farmer John has \\(N\\) spotty cows and \\(N\\) plain cows. The genome of each cow is a string of \\(M\\) letters from A, C, G, T. A position <b>explains</b> the spots if, by looking only at a cow's letter at that position, he can always tell whether she is spotty or plain. Count the positions that explain the spots.<br><b>Input</b> (<code>cownomics.in</code>): \\(N\\) and \\(M\\), both between 1 and 100, then the \\(N\\) genomes of the spotty cows, then the \\(N\\) genomes of the plain cows.<br><b>Output</b> (<code>cownomics.out</code>): the number of positions.<br><b>Example.</b> For\n<pre class=\"code io\"><code>3 8\nAATCCCAT\nGATTGCAA\nGGTCGCAA\nACTCCCAG\nACTCGCAT\nACTTCCAT</code></pre>\nthe answer is <code>1</code> (position 2).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "In the example, compare position 1 with position 2. Why does 2 work when 1 does not?<details><summary>Show answer</summary>At position 1 the spotty cows have A, G, G and the plain cows A, A, A. A cow with an A could be either. At position 2 the letters are A, A, G and C, C, C, and no letter is in both groups.</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "Check",
+     "html": "Say in one sentence when a position fails. How do you test that?<details><summary>Show answer</summary>It fails when some spotty cow and some plain cow have the same letter there. Compare each spotty cow with each plain cow. Over all positions this is \\(M\\,N^{2} = 10^{6}\\) comparisons.</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "Flag",
+     "html": "You use a flag that says \"still fine\". Where do you set it back to true?<details><summary>Show answer</summary>Inside the loop over positions, before you compare any cows. After the two inner loops, add 1 to the answer if the flag is still true.</details>"
+    },
+    {
+     "pct": 150,
+     "kw": "Fewer comparisons",
+     "html": "There are only four letters. How can you check a position without comparing pairs of cows?<details><summary>Show answer</summary>Mark which letters occur among the spotty cows. Then test whether any plain cow has a marked letter. This takes \\(2\\,N\\) steps per position instead of \\(N^{2}\\).</details>"
+    }
+   ],
+   "key": "A position fails exactly when a spotty cow and a plain cow share a letter there.",
+   "insights": [],
+   "solution": "If no letter occurs in both groups at a position, then the letter tells Farmer John the group. If some letter occurs in both, a cow with that letter could be either, and the position fails. So for each of the \\(M\\) positions compare all pairs of one spotty and one plain cow, and count the positions with no match. The cost is \\(O(M\\,N^{2})\\), or \\(10^{6}\\) steps.<br><b>Think back.</b> \"Can always tell\" sounded vague. Asking when it <b>fails</b> gave a condition that a loop can test.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "negate the condition",
+    "flag"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"cownomics.in\", \"r\", stdin);\n    freopen(\"cownomics.out\", \"w\", stdout);\n    int n, m;\n    cin >> n >> m;\n    vector<string> spotty(n), plain(n);\n    for (string &s : spotty) cin >> s;\n    for (string &s : plain) cin >> s;\n    int cnt = 0;\n    for (int pos = 0; pos < m; pos++) {\n        bool ok = true;\n        for (int i = 0; i < n; i++)\n            for (int j = 0; j < n; j++)\n                if (spotty[i][pos] == plain[j][pos]) ok = false;\n        if (ok) cnt++;\n    }\n    cout << cnt << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Farmer John has $N$ spotty cows and $N$ plain cows. The genome of each cow is a string of $M$ letters from A, C, G, T. A position explains the spots if, by looking only at a cow's letter at that position, he can always tell whether she is spotty or plain. Count the positions that explain the spots.\nInput (`cownomics.in`): $N$ and $M$, both between 1 and 100, then the $N$ genomes of the spotty cows, then the $N$ genomes of the plain cows.\nOutput (`cownomics.out`): the number of positions.\nExample. For\n\n```\n3 8\nAATCCCAT\nGATTGCAA\nGGTCGCAA\nACTCCCAG\nACTCGCAT\nACTTCCAT\n```\n\nthe answer is `1` (position 2).",
+    "key": "A position fails exactly when a spotty cow and a plain cow share a letter there.",
+    "solution": "If no letter occurs in both groups at a position, then the letter tells Farmer John the group. If some letter occurs in both, a cow with that letter could be either, and the position fails. So for each of the $M$ positions compare all pairs of one spotty and one plain cow, and count the positions with no match. The cost is $O(M N^2)$, or $10^6$ steps.\nThink back. \"Can always tell\" sounded vague. Asking when it fails gave a condition that a loop can test.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"cownomics.in\", \"r\", stdin);\n    freopen(\"cownomics.out\", \"w\", stdout);\n    int n, m;\n    cin >> n >> m;\n    vector<string> spotty(n), plain(n);\n    for (string &s : spotty) cin >> s;\n    for (string &s : plain) cin >> s;\n    int cnt = 0;\n    for (int pos = 0; pos < m; pos++) {\n        bool ok = true;\n        for (int i = 0; i < n; i++)\n            for (int j = 0; j < n; j++)\n                if (spotty[i][pos] == plain[j][pos]) ok = false;\n        if (ok) cnt++;\n    }\n    cout << cnt << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "In the example, compare position 1 with position 2. Why does 2 work when 1 does not?\nAnswer: At position 1 the spotty cows have A, G, G and the plain cows A, A, A. A cow with an A could be either. At position 2 the letters are A, A, G and C, C, C, and no letter is in both groups."
+     },
+     {
+      "pct": 45,
+      "text": "Say in one sentence when a position fails. How do you test that?\nAnswer: It fails when some spotty cow and some plain cow have the same letter there. Compare each spotty cow with each plain cow. Over all positions this is $M N^2 = 10^6$ comparisons."
+     },
+     {
+      "pct": 80,
+      "text": "You use a flag that says \"still fine\". Where do you set it back to true?\nAnswer: Inside the loop over positions, before you compare any cows. After the two inner loops, add 1 to the answer if the flag is still true."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO20FB1",
+   "n": 7,
+   "sec": "Medium",
+   "title": "Triangles",
+   "source": "USACO 2020 February, Bronze 1",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=1011",
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "guide": {
+    "difficulty": "Medium",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "There are \\(N\\) fence posts (\\(3 \\le N \\le 100\\)) at different points of the plane. Farmer John picks three of them as the corners of a triangle. One side of the triangle must be parallel to the \\(x\\)-axis and another side must be parallel to the \\(y\\)-axis. What is the largest area he can get? At least one such triangle exists.<br><b>Input</b> (<code>triangles.in</code>): \\(N\\), then \\(N\\) lines with \\(X_{i}\\) and \\(Y_{i}\\), each between \\(-10^{4}\\) and \\(10^{4}\\).<br><b>Output</b> (<code>triangles.out</code>): <b>twice</b> the largest area, which is always a whole number.<br><b>Example.</b> For the posts \\((0, 0)\\), \\((0, 1)\\), \\((1, 0)\\) and \\((1, 2)\\) the answer is <code>2</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Draw a triangle that is allowed. What kind of triangle is it?<details><summary>Show answer</summary>A right-angled one. The right angle is at the corner where the horizontal side meets the vertical side.</details>"
+    },
+    {
+     "pct": 40,
+     "kw": "Roles",
+     "html": "Let post \\(i\\) be the corner with the right angle. What must be true of the other two posts \\(j\\) and \\(k\\)?<details><summary>Show answer</summary>One is level with \\(i\\) and the other is straight above or below it. So \\(Y_{j} = Y_{i}\\) and \\(X_{k} = X_{i}\\).</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "Area",
+     "html": "What is twice the area? Does it fit in an <code>int</code>? How many triples do you try?<details><summary>Show answer</summary>It is \\(|X_{j} - X_{i}| \\cdot |Y_{k} - Y_{i}|\\). Each factor is at most \\(2 \\cdot 10^{4}\\), so the product is at most \\(4 \\cdot 10^{8}\\) and fits. With all \\(i\\), \\(j\\), \\(k\\) there are \\(10^{6}\\) triples.</details>"
+    },
+    {
+     "pct": 150,
+     "kw": "Two loops",
+     "html": "For a fixed corner \\(i\\), do \\(j\\) and \\(k\\) depend on each other?<details><summary>Show answer</summary>No. Take the longest horizontal side from \\(i\\) and the longest vertical side from \\(i\\) separately, then multiply. This takes \\(N^{2}\\) steps.</details>"
+    }
+   ],
+   "key": "The triangle has a right angle. Loop over the post at that corner, one post level with it, and one post above or below it.",
+   "insights": [],
+   "solution": "The horizontal and the vertical side share a corner, and the angle there is right. Give the three posts roles: \\(i\\) is that corner, \\(j\\) is the other end of the horizontal side, and \\(k\\) is the other end of the vertical side. Try all \\(N^{3}\\) choices. When \\(Y_{j} = Y_{i}\\) and \\(X_{k} = X_{i}\\), twice the area is \\(|X_{j} - X_{i}| \\cdot |Y_{k} - Y_{i}|\\). If two of the posts are the same, this product is 0, so it does no harm to a maximum.<br><b>Think back.</b> Giving each loop variable a role replaced a test of all three sides by two simple equations.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "triples",
+    "roles"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"triangles.in\", \"r\", stdin);\n    freopen(\"triangles.out\", \"w\", stdout);\n    int n;\n    cin >> n;\n    vector<int> x(n), y(n);\n    for (int i = 0; i < n; i++) cin >> x[i] >> y[i];\n    int best = 0;\n    for (int i = 0; i < n; i++)          // right angle here\n        for (int j = 0; j < n; j++)      // same height as i\n            for (int k = 0; k < n; k++)  // above or below i\n                if (y[j] == y[i] && x[k] == x[i])\n                    best = max(best, abs((x[j] - x[i]) * (y[k] - y[i])));\n    cout << best << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "There are $N$ fence posts ($3 Input (`triangles.in`): $N$, then $N$ lines with $X_i$ and $Y_i$, each between $-10^4$ and $10^4$.\nOutput (`triangles.out`): twice the largest area, which is always a whole number.\nExample. For the posts $(0, 0)$, $(0, 1)$, $(1, 0)$ and $(1, 2)$ the answer is `2`.",
+    "key": "The triangle has a right angle. Loop over the post at that corner, one post level with it, and one post above or below it.",
+    "solution": "The horizontal and the vertical side share a corner, and the angle there is right. Give the three posts roles: $i$ is that corner, $j$ is the other end of the horizontal side, and $k$ is the other end of the vertical side. Try all $N^3$ choices. When $Y_j = Y_i$ and $X_k = X_i$, twice the area is $|X_j - X_i| dot |Y_k - Y_i|$. If two of the posts are the same, this product is 0, so it does no harm to a maximum.\nThink back. Giving each loop variable a role replaced a test of all three sides by two simple equations.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"triangles.in\", \"r\", stdin);\n    freopen(\"triangles.out\", \"w\", stdout);\n    int n;\n    cin >> n;\n    vector<int> x(n), y(n);\n    for (int i = 0; i < n; i++) cin >> x[i] >> y[i];\n    int best = 0;\n    for (int i = 0; i < n; i++)          // right angle here\n        for (int j = 0; j < n; j++)      // same height as i\n            for (int k = 0; k < n; k++)  // above or below i\n                if (y[j] == y[i] && x[k] == x[i])\n                    best = max(best, abs((x[j] - x[i]) * (y[k] - y[i])));\n    cout << best << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Draw a triangle that is allowed. What kind of triangle is it?\nAnswer: A right-angled one. The right angle is at the corner where the horizontal side meets the vertical side."
+     },
+     {
+      "pct": 40,
+      "text": "Let post $i$ be the corner with the right angle. What must be true of the other two posts $j$ and $k$?\nAnswer: One is level with $i$ and the other is straight above or below it. So $Y_j = Y_i$ and $X_k = X_i$."
+     },
+     {
+      "pct": 75,
+      "text": "What is twice the area? Does it fit in an `int`? How many triples do you try?\nAnswer: It is $|X_j - X_i| dot |Y_k - Y_i|$. Each factor is at most $2 dot 10^4$, so the product is at most $4 dot 10^8$ and fits. With all $i$, $j$, $k$ there are $10^6$ triples."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO18JB2",
+   "n": 8,
+   "sec": "Medium",
+   "title": "Lifeguards",
+   "source": "USACO 2018 January, Bronze 2",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=784",
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "guide": {
+    "difficulty": "Medium",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "A pool is open from time 0 to time 1000. Each of \\(N\\) lifeguards (\\(1 \\le N \\le 100\\)) works one shift, from a start time to an end time. For example, the shift from 4 to 7 covers three units of time. Farmer John must fire exactly one lifeguard. What is the largest amount of time that the others can still cover? Time counts as covered if at least one lifeguard is there.<br><b>Input</b> (<code>lifeguards.in</code>): \\(N\\), then \\(N\\) lines with a start and an end time, whole numbers between 0 and 1000. All these times are different.<br><b>Output</b> (<code>lifeguards.out</code>): the largest amount of covered time.<br><b>Example.</b> For the shifts 5 to 9, 1 to 4 and 3 to 7 the answer is <code>7</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What does Farmer John decide? How many options does he have?<details><summary>Show answer</summary>Which lifeguard to fire. There are \\(N\\) options, at most 100.</details>"
+    },
+    {
+     "pct": 40,
+     "kw": "Covered time",
+     "html": "Fix who is fired. Cut the day into 1000 slots of one unit. How do you measure the covered time?<details><summary>Show answer</summary>Call the time from \\(t\\) to \\(t + 1\\) slot \\(t\\). A shift from \\(s\\) to \\(e\\) covers slots \\(s, \\dots , e - 1\\). Mark them for every lifeguard who stays, and count the marked slots.</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "Reset",
+     "html": "What must be cleared before the next option? What is the total cost?<details><summary>Show answer</summary>The array of marks. For each of \\(N\\) options you mark up to 1000 slots for \\(N - 1\\) lifeguards, about \\(10^{7}\\) steps in total.</details>"
+    },
+    {
+     "pct": 150,
+     "kw": "Count instead of mark",
+     "html": "Store <b>how many</b> lifeguards cover each slot. How much time is lost when one of them is fired?<details><summary>Show answer</summary>The number of slots in that lifeguard's shift with a count of exactly 1. The answer is the total covered time minus the smallest loss, and it takes only \\(1000\\,N\\) steps.</details>"
+    }
+   ],
+   "key": "Try firing each lifeguard. For each choice, mark the unit slots that the others cover and count them.",
+   "insights": [],
+   "solution": "Fire each lifeguard in turn. For each choice start with an empty array of 1000 slots, mark the slots \\(s, \\dots , e - 1\\) of every other shift, and count the marks. Keep the largest count. The cost is \\(O(1000\\,N^{2})\\), about \\(10^{7}\\) steps.<br><b>Think back.</b> The loop runs while <code>t &lt; e</code>, not <code>t &lt;= e</code>. The numbers in the input are points in time, and there is one slot fewer than there are points.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "leave one out",
+    "unit slots"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"lifeguards.in\", \"r\", stdin);\n    freopen(\"lifeguards.out\", \"w\", stdout);\n    int n;\n    cin >> n;\n    vector<int> s(n), e(n);\n    for (int i = 0; i < n; i++) cin >> s[i] >> e[i];\n    int best = 0;\n    for (int fired = 0; fired < n; fired++) {\n        vector<bool> covered(1000, false);\n        for (int i = 0; i < n; i++) {\n            if (i == fired) continue;\n            for (int t = s[i]; t < e[i]; t++) covered[t] = true;\n        }\n        int total = 0;\n        for (int t = 0; t < 1000; t++) total += covered[t];\n        best = max(best, total);\n    }\n    cout << best << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "A pool is open from time 0 to time 1000. Each of $N$ lifeguards ($1 Input (`lifeguards.in`): $N$, then $N$ lines with a start and an end time, whole numbers between 0 and 1000. All these times are different.\nOutput (`lifeguards.out`): the largest amount of covered time.\nExample. For the shifts 5 to 9, 1 to 4 and 3 to 7 the answer is `7`.",
+    "key": "Try firing each lifeguard. For each choice, mark the unit slots that the others cover and count them.",
+    "solution": "Fire each lifeguard in turn. For each choice start with an empty array of 1000 slots, mark the slots $s, dots, e - 1$ of every other shift, and count the marks. Keep the largest count. The cost is $O(1000 N^2)$, about $10^7$ steps.\nThink back. The loop runs while `t < e`, not `t <= e`. The numbers in the input are points in time, and there is one slot fewer than there are points.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"lifeguards.in\", \"r\", stdin);\n    freopen(\"lifeguards.out\", \"w\", stdout);\n    int n;\n    cin >> n;\n    vector<int> s(n), e(n);\n    for (int i = 0; i < n; i++) cin >> s[i] >> e[i];\n    int best = 0;\n    for (int fired = 0; fired < n; fired++) {\n        vector<bool> covered(1000, false);\n        for (int i = 0; i < n; i++) {\n            if (i == fired) continue;\n            for (int t = s[i]; t < e[i]; t++) covered[t] = true;\n        }\n        int total = 0;\n        for (int t = 0; t < 1000; t++) total += covered[t];\n        best = max(best, total);\n    }\n    cout << best << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What does Farmer John decide? How many options does he have?\nAnswer: Which lifeguard to fire. There are $N$ options, at most 100."
+     },
+     {
+      "pct": 40,
+      "text": "Fix who is fired. Cut the day into 1000 slots of one unit. How do you measure the covered time?\nAnswer: Call the time from $t$ to $t + 1$ slot $t$. A shift from $s$ to $e$ covers slots $s, dots, e - 1$. Mark them for every lifeguard who stays, and count the marked slots."
+     },
+     {
+      "pct": 75,
+      "text": "What must be cleared before the next option? What is the total cost?\nAnswer: The array of marks. For each of $N$ options you mark up to 1000 slots for $N - 1$ lifeguards, about $10^7$ steps in total."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO17FB2",
+   "n": 9,
+   "sec": "Medium",
+   "title": "Why Did the Cow Cross the Road II",
+   "source": "USACO 2017 February, Bronze 2",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=712",
+   "D": 2,
+   "points": 5,
+   "required": true,
+   "guide": {
+    "difficulty": "Medium",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "A circular road runs around a field. Each of 26 cows, named A to Z, crosses the road once to enter the field and once to leave it, at two different points. All 52 crossing points are different. Going once around the circle, Farmer John writes down the name of the cow at each point, so he gets a string in which each letter appears twice. Two cows are a <b>crossing pair</b> if, inside the field, any path of the first from entry to exit must cross any path of the second. Count the crossing pairs.<br><b>Input</b> (<code>circlecross.in</code>): a string of 52 capital letters, each appearing twice.<br><b>Output</b> (<code>circlecross.out</code>): the number of crossing pairs.<br><b>Example.</b> For\n<pre class=\"code io\"><code>ABCCABDDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTTUUVVWWXXYYZZ</code></pre>\nthe answer is <code>1</code>: only A and B cross.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Draw",
+     "html": "Draw a circle with the points A, B, A, B in this order, and another with A, B, B, A. In which one must the paths cross?<details><summary>Show answer</summary>In A, B, A, B. The path of A cuts the field in two, and the two points of B are on different sides. In A, B, B, A both points of B are on the same side, so B can stay there.</details>"
+    },
+    {
+     "pct": 40,
+     "kw": "One pair",
+     "html": "Let cow A have places \\(a_{1} &lt; a_{2}\\) in the string and cow B places \\(b_{1} &lt; b_{2}\\). Write \"they cross\" with inequalities.<details><summary>Show answer</summary>\\(a_{1} &lt; b_{1} &lt; a_{2} &lt; b_{2}\\) or \\(b_{1} &lt; a_{1} &lt; b_{2} &lt; a_{2}\\).</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "Count once",
+     "html": "Which loops count each crossing pair exactly once?<details><summary>Show answer</summary>Loop over all ordered pairs of cows and test only \\(a_{1} &lt; b_{1} &lt; a_{2} &lt; b_{2}\\). A crossing pair passes in exactly one of its two orders. Or loop over A before B in the alphabet and test both conditions.</details>"
+    }
+   ],
+   "key": "Two cows cross exactly when their letters alternate around the circle: \\(a_{1} &lt; b_{1} &lt; a_{2} &lt; b_{2}\\), or the same with the names swapped.",
+   "insights": [],
+   "solution": "The path of cow \\(a\\) splits the field into two parts. The points of cow \\(b\\) are in different parts exactly when one of them lies between \\(a_{1}\\) and \\(a_{2}\\) in the string and the other does not. Suppose \\(a\\) is the cow whose letter comes first. Then this says \\(a_{1} &lt; b_{1} &lt; a_{2} &lt; b_{2}\\). Store both places of each letter, loop over all ordered pairs of cows, and count the pairs that satisfy this chain. Each crossing pair is counted once, in the order in which \\(a\\) comes first. That is only \\(26^{2}\\) checks.<br><b>Think back.</b> The circle has no first point, but the string does. Why does it not matter where Farmer John started? Alternating around a circle stays alternating when you start somewhere else.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "pairs",
+    "ordered or unordered"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"circlecross.in\", \"r\", stdin);\n    freopen(\"circlecross.out\", \"w\", stdout);\n    string s;\n    cin >> s;\n    vector<int> first(26, -1), second(26, -1);\n    for (int i = 0; i < 52; i++) {\n        int cow = s[i] - 'A';\n        if (first[cow] == -1) first[cow] = i;\n        else second[cow] = i;\n    }\n    int pairs = 0;\n    for (int a = 0; a < 26; a++)\n        for (int b = 0; b < 26; b++)\n            if (first[a] < first[b] && first[b] < second[a] &&\n                second[a] < second[b]) pairs++;\n    cout << pairs << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "A circular road runs around a field. Each of 26 cows, named A to Z, crosses the road once to enter the field and once to leave it, at two different points. All 52 crossing points are different. Going once around the circle, Farmer John writes down the name of the cow at each point, so he gets a string in which each letter appears twice. Two cows are a crossing pair if, inside the field, any path of the first from entry to exit must cross any path of the second. Count the crossing pairs.\nInput (`circlecross.in`): a string of 52 capital letters, each appearing twice.\nOutput (`circlecross.out`): the number of crossing pairs.\nExample. For\n\n```\nABCCABDDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTTUUVVWWXXYYZZ\n```\n\nthe answer is `1`: only A and B cross.",
+    "key": "Two cows cross exactly when their letters alternate around the circle: $a_1 < b_1 < a_2 < b_2$, or the same with the names swapped.",
+    "solution": "The path of cow $a$ splits the field into two parts. The points of cow $b$ are in different parts exactly when one of them lies between $a_1$ and $a_2$ in the string and the other does not. Suppose $a$ is the cow whose letter comes first. Then this says $a_1 Think back. The circle has no first point, but the string does. Why does it not matter where Farmer John started? Alternating around a circle stays alternating when you start somewhere else.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"circlecross.in\", \"r\", stdin);\n    freopen(\"circlecross.out\", \"w\", stdout);\n    string s;\n    cin >> s;\n    vector<int> first(26, -1), second(26, -1);\n    for (int i = 0; i < 52; i++) {\n        int cow = s[i] - 'A';\n        if (first[cow] == -1) first[cow] = i;\n        else second[cow] = i;\n    }\n    int pairs = 0;\n    for (int a = 0; a < 26; a++)\n        for (int b = 0; b < 26; b++)\n            if (first[a] < first[b] && first[b] < second[a] &&\n                second[a] < second[b]) pairs++;\n    cout << pairs << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Draw a circle with the points A, B, A, B in this order, and another with A, B, B, A. In which one must the paths cross?\nAnswer: In A, B, A, B. The path of A cuts the field in two, and the two points of B are on different sides. In A, B, B, A both points of B are on the same side, so B can stay there."
+     },
+     {
+      "pct": 40,
+      "text": "Let cow A have places $a_1 < a_2$ in the string and cow B places $b_1 < b_2$. Write \"they cross\" with inequalities.\nAnswer: $a_1 < b_1 < a_2 < b_2$ or $b_1 < a_1 < b_2 < a_2$."
+     },
+     {
+      "pct": 75,
+      "text": "Which loops count each crossing pair exactly once?\nAnswer: Loop over all ordered pairs of cows and test only $a_1 < b_1 < a_2 < b_2$. A crossing pair passes in exactly one of its two orders. Or loop over A before B in the alphabet and test both conditions."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO19JB3",
+   "n": 10,
+   "sec": "Hard",
+   "title": "Guess the Animal",
+   "source": "USACO 2019 January, Bronze 3",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=893",
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "guide": {
+    "difficulty": "Hard",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "Bessie thinks of one of \\(N\\) animals (\\(2 \\le N \\le 100\\)). Each animal has a list of characteristics, and no two animals have exactly the same ones. Elsie asks questions of the form \"does the animal have characteristic \\(c\\)?\" and gets the answer yes or no. An animal is <b>feasible</b> if it agrees with all the answers so far. Each question must be about a characteristic of some animal that is still feasible, and Elsie never asks the same question twice. She stops as soon as only one animal is feasible. What is the largest number of \"yes\" answers she could get?<br><b>Input</b> (<code>guess.in</code>): \\(N\\), then \\(N\\) lines. Each has the animal's name, the number \\(K\\) of its characteristics (\\(1 \\le K \\le 100\\)) and those \\(K\\) words.<br><b>Output</b> (<code>guess.out</code>): the largest number of \"yes\" answers.<br><b>Example.</b> For\n<pre class=\"code io\"><code>4\nbird 2 flies eatsworms\ncow 4 eatsgrass isawesome makesmilk goesmoo\nsheep 1 eatsgrass\ngoat 2 makesmilk eatsgrass</code></pre>\nthe answer is <code>3</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "Look at the moment just before Elsie's last question. How many animals are feasible?<details><summary>Show answer</summary>At least two. With only one left she would already have stopped.</details>"
+    },
+    {
+     "pct": 35,
+     "kw": "Two left",
+     "html": "Suppose animals \\(A\\) and \\(B\\) are both still feasible. Which characteristics can have got a \"yes\" so far?<details><summary>Show answer</summary>Only characteristics that both have. So the number of \"yes\" answers so far is at most the number of characteristics shared by \\(A\\) and \\(B\\).</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "Upper bound",
+     "html": "How many \"yes\" answers can there be in the whole game?<details><summary>Show answer</summary>Before the last question, at most the number shared by some pair of animals. The last question adds at most one. So the total is at most the largest shared number plus 1.</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "Reaching it",
+     "html": "Take the pair \\(A\\), \\(B\\) that shares the most characteristics. Which animal should Bessie pick, and what should Elsie ask, to reach the bound?<details><summary>Show answer</summary>\\(A\\) and \\(B\\) are different, so one of them, say \\(A\\), has a characteristic \\(c\\) that the other lacks. Bessie picks \\(A\\). Elsie first asks about everything that \\(A\\) and \\(B\\) share, then about \\(c\\). All the answers are \"yes\". A third animal with all of these would share more with \\(A\\) than \\(B\\) does, which is impossible, so the game ends here.</details>"
+    }
+   ],
+   "key": "Just before the last question two animals are still possible, so every \"yes\" so far is a shared characteristic. The answer is the largest number shared by a pair, plus 1.",
+   "insights": [
+    "Look at the moment just before the end, when at least two animals are feasible.",
+    "Every earlier \"yes\" is shared by those two, so the total is at most the largest shared number plus 1.",
+    "The pair that shares the most reaches this bound."
+   ],
+   "solution": "<b>At most.</b> Just before the last question at least two animals \\(A\\) and \\(B\\) are feasible. Each \"yes\" so far is a characteristic of both, so there are at most as many as \\(A\\) and \\(B\\) share. The last question gives at most one more.<br><b>Reached.</b> Let \\(A\\) and \\(B\\) share the largest number \\(m\\) of characteristics. Their lists differ, so one of them has a characteristic \\(c\\) that the other lacks. Call that one \\(A\\), and let Bessie pick it. Elsie asks about the \\(m\\) shared ones and then about \\(c\\). Both \\(A\\) and \\(B\\) are feasible until \\(c\\) is asked, so she does not stop early. She gets \\(m + 1\\) times \"yes\". No third animal has all \\(m + 1\\), since it would share \\(m + 1\\) with \\(A\\). So only \\(A\\) is left.<br>Compare all pairs of animals and count what they share. With a <code>set</code> of words for each animal, this takes about \\(5000 \\cdot 100\\) lookups.<br><b>Think back.</b> The game looked complicated, but the search is over pairs. The work was in finding out what the candidates are.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "pairs",
+    "upper bound and example"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"guess.in\", \"r\", stdin);\n    freopen(\"guess.out\", \"w\", stdout);\n    int n;\n    cin >> n;\n    vector<set<string>> has(n);\n    for (int i = 0; i < n; i++) {\n        string name, word;\n        int k;\n        cin >> name >> k;\n        for (int j = 0; j < k; j++) {\n            cin >> word;\n            has[i].insert(word);\n        }\n    }\n    int best = 0;\n    for (int a = 0; a < n; a++)\n        for (int b = a + 1; b < n; b++) {\n            int shared = 0;\n            for (const string &w : has[a])\n                if (has[b].count(w)) shared++;\n            best = max(best, shared);\n        }\n    cout << best + 1 << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Bessie thinks of one of $N$ animals ($2 feasible if it agrees with all the answers so far. Each question must be about a characteristic of some animal that is still feasible, and Elsie never asks the same question twice. She stops as soon as only one animal is feasible. What is the largest number of \"yes\" answers she could get?\nInput (`guess.in`): $N$, then $N$ lines. Each has the animal's name, the number $K$ of its characteristics ($1 Output (`guess.out`): the largest number of \"yes\" answers.\nExample. For\n\n```\n4\nbird 2 flies eatsworms\ncow 4 eatsgrass isawesome makesmilk goesmoo\nsheep 1 eatsgrass\ngoat 2 makesmilk eatsgrass\n```\n\nthe answer is `3`.",
+    "key": "Just before the last question two animals are still possible, so every \"yes\" so far is a shared characteristic. The answer is the largest number shared by a pair, plus 1.",
+    "solution": "At most. Just before the last question at least two animals $A$ and $B$ are feasible. Each \"yes\" so far is a characteristic of both, so there are at most as many as $A$ and $B$ share. The last question gives at most one more.\nReached. Let $A$ and $B$ share the largest number $m$ of characteristics. Their lists differ, so one of them has a characteristic $c$ that the other lacks. Call that one $A$, and let Bessie pick it. Elsie asks about the $m$ shared ones and then about $c$. Both $A$ and $B$ are feasible until $c$ is asked, so she does not stop early. She gets $m + 1$ times \"yes\". No third animal has all $m + 1$, since it would share $m + 1$ with $A$. So only $A$ is left.\nCompare all pairs of animals and count what they share. With a `set` of words for each animal, this takes about $5000 dot 100$ lookups.\nThink back. The game looked complicated, but the search is over pairs. The work was in finding out what the candidates are.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"guess.in\", \"r\", stdin);\n    freopen(\"guess.out\", \"w\", stdout);\n    int n;\n    cin >> n;\n    vector<set<string>> has(n);\n    for (int i = 0; i < n; i++) {\n        string name, word;\n        int k;\n        cin >> name >> k;\n        for (int j = 0; j < k; j++) {\n            cin >> word;\n            has[i].insert(word);\n        }\n    }\n    int best = 0;\n    for (int a = 0; a < n; a++)\n        for (int b = a + 1; b < n; b++) {\n            int shared = 0;\n            for (const string &w : has[a])\n                if (has[b].count(w)) shared++;\n            best = max(best, shared);\n        }\n    cout << best + 1 << \"\\n\";\n}",
+    "insights": [
+     "Look at the moment just before the end, when at least two animals are feasible.",
+     "Every earlier \"yes\" is shared by those two, so the total is at most the largest shared number plus 1.",
+     "The pair that shares the most reaches this bound."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Look at the moment just before Elsie's last question. How many animals are feasible?\nAnswer: At least two. With only one left she would already have stopped."
+     },
+     {
+      "pct": 35,
+      "text": "Suppose animals $A$ and $B$ are both still feasible. Which characteristics can have got a \"yes\" so far?\nAnswer: Only characteristics that both have. So the number of \"yes\" answers so far is at most the number of characteristics shared by $A$ and $B$."
+     },
+     {
+      "pct": 60,
+      "text": "How many \"yes\" answers can there be in the whole game?\nAnswer: Before the last question, at most the number shared by some pair of animals. The last question adds at most one. So the total is at most the largest shared number plus 1."
+     },
+     {
+      "pct": 85,
+      "text": "Take the pair $A$, $B$ that shares the most characteristics. Which animal should Bessie pick, and what should Elsie ask, to reach the bound?\nAnswer: $A$ and $B$ are different, so one of them, say $A$, has a characteristic $c$ that the other lacks. Bessie picks $A$. Elsie first asks about everything that $A$ and $B$ share, then about $c$. All the answers are \"yes\". A third animal with all of these would share more with $A$ than $B$ does, which is impossible, so the game ends here."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO17OS2",
+   "n": 11,
+   "sec": "Hard",
+   "title": "Bovine Genomics",
+   "source": "USACO 2017 US Open, Silver 2",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=739",
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "guide": {
+    "difficulty": "Hard",
+    "source": "Silver",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "Farmer John has \\(N\\) spotty cows and \\(N\\) plain cows (\\(1 \\le N \\le 500\\)). The genome of each cow is a string of \\(M\\) letters from A, C, G, T (\\(3 \\le M \\le 50\\)). A set of three different positions <b>explains</b> the spots if, by looking only at a cow's letters at those three positions, he can always tell whether she is spotty or plain. Count the sets of three positions that explain the spots.<br><b>Input</b> (<code>cownomics.in</code>): \\(N\\) and \\(M\\), then the \\(N\\) genomes of the spotty cows, then the \\(N\\) genomes of the plain cows.<br><b>Output</b> (<code>cownomics.out</code>): the number of sets.<br><b>Example.</b> For\n<pre class=\"code io\"><code>3 8\nAATCCCAT\nGATTGCAA\nGGTCGCAA\nACTCCCAG\nACTCGCAT\nACTTCCAT</code></pre>\nthe answer is <code>22</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Count",
+     "html": "How many sets of three positions are there for \\(M = 50\\)? How many steps can you spend on each?<details><summary>Show answer</summary>\\(50 \\cdot 49 \\cdot 48 / 6 = 19\\,600\\). With \\(10^{8}\\) steps in total you have about 5000 for each set.</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "Too slow",
+     "html": "The Bronze version compares every spotty cow with every plain cow. Is that fast enough here?<details><summary>Show answer</summary>No. \\(500 \\cdot 500 = 250\\,000\\) comparisons for each of \\(19\\,600\\) sets is about \\(5 \\cdot 10^{9}\\) steps.</details>"
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "How many different patterns can a cow show at three positions? How does that help you avoid comparing cows with cows?<details><summary>Show answer</summary>Only \\(4^{3} = 64\\). Keep a table with one entry per pattern. Mark the patterns of the spotty cows, then look up the pattern of each plain cow. That is \\(2\\,N = 1000\\) steps per set.</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "Pattern to number",
+     "html": "How do you turn a pattern into an index from 0 to 63? What must happen to the table between sets?<details><summary>Show answer</summary>Replace A, C, G, T by \\(0, 1, 2, 3\\). The letters \\(a, b, c\\) give the index \\(16\\,a + 4\\,b + c\\). Clear the table for each new set. The total is about \\(19\\,600 \\cdot 1064\\), or \\(2 \\cdot 10^{7}\\) steps.</details>"
+    }
+   ],
+   "key": "Three positions show only 64 patterns. Mark those of the spotty cows in a table and look up the plain cows, instead of comparing every pair of cows.",
+   "insights": [
+    "The \\(19\\,600\\) sets are few enough. The check has to be made cheaper.",
+    "A pattern of three letters is a number from 0 to 63 in base 4.",
+    "Mark and look up: \\(2\\,N\\) steps instead of \\(N^{2}\\)."
+   ],
+   "solution": "Go through all positions \\(i &lt; j &lt; k\\). A set fails exactly when some spotty cow and some plain cow show the same three letters there. Number the letters 0 to 3 and read the three letters as a number in base 4, from 0 to 63. Mark the numbers of all the spotty cows in a table of size 64. If the number of some plain cow is marked, the set fails. Otherwise count it. Each set costs \\(64 + 2\\,N\\) steps, so the total is about \\(2 \\cdot 10^{7}\\).<br><b>Think back.</b> You had a pair loop whose only question was \"are these two equal?\". A table of what has been seen answers that without the pair loop. The chapter on sets and maps does the same when the keys are not small numbers.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "triples",
+    "lookup table"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"cownomics.in\", \"r\", stdin);\n    freopen(\"cownomics.out\", \"w\", stdout);\n    int n, m;\n    cin >> n >> m;\n    // cows 0 to n - 1 are spotty, n to 2n - 1 are plain\n    vector<vector<int>> g(2 * n, vector<int>(m));\n    string letters = \"ACGT\", s;\n    for (auto &cow : g) {\n        cin >> s;\n        for (int i = 0; i < m; i++) cow[i] = letters.find(s[i]);\n    }\n    int cnt = 0;\n    for (int i = 0; i < m; i++)\n        for (int j = i + 1; j < m; j++)\n            for (int k = j + 1; k < m; k++) {\n                vector<bool> seen(64, false);\n                bool ok = true;\n                for (int c = 0; c < 2 * n; c++) {\n                    int pattern = 16 * g[c][i] + 4 * g[c][j] + g[c][k];\n                    if (c < n) seen[pattern] = true;\n                    else if (seen[pattern]) ok = false;\n                }\n                if (ok) cnt++;\n            }\n    cout << cnt << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Farmer John has $N$ spotty cows and $N$ plain cows ($1 explains the spots if, by looking only at a cow's letters at those three positions, he can always tell whether she is spotty or plain. Count the sets of three positions that explain the spots.\nInput (`cownomics.in`): $N$ and $M$, then the $N$ genomes of the spotty cows, then the $N$ genomes of the plain cows.\nOutput (`cownomics.out`): the number of sets.\nExample. For\n\n```\n3 8\nAATCCCAT\nGATTGCAA\nGGTCGCAA\nACTCCCAG\nACTCGCAT\nACTTCCAT\n```\n\nthe answer is `22`.",
+    "key": "Three positions show only 64 patterns. Mark those of the spotty cows in a table and look up the plain cows, instead of comparing every pair of cows.",
+    "solution": "Go through all positions $i Think back. You had a pair loop whose only question was \"are these two equal?\". A table of what has been seen answers that without the pair loop. The chapter on sets and maps does the same when the keys are not small numbers.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"cownomics.in\", \"r\", stdin);\n    freopen(\"cownomics.out\", \"w\", stdout);\n    int n, m;\n    cin >> n >> m;\n    // cows 0 to n - 1 are spotty, n to 2n - 1 are plain\n    vector<vector<int>> g(2 * n, vector<int>(m));\n    string letters = \"ACGT\", s;\n    for (auto &cow : g) {\n        cin >> s;\n        for (int i = 0; i < m; i++) cow[i] = letters.find(s[i]);\n    }\n    int cnt = 0;\n    for (int i = 0; i < m; i++)\n        for (int j = i + 1; j < m; j++)\n            for (int k = j + 1; k < m; k++) {\n                vector<bool> seen(64, false);\n                bool ok = true;\n                for (int c = 0; c < 2 * n; c++) {\n                    int pattern = 16 * g[c][i] + 4 * g[c][j] + g[c][k];\n                    if (c < n) seen[pattern] = true;\n                    else if (seen[pattern]) ok = false;\n                }\n                if (ok) cnt++;\n            }\n    cout << cnt << \"\\n\";\n}",
+    "insights": [
+     "The $19\\,600$ sets are few enough. The check has to be made cheaper.",
+     "A pattern of three letters is a number from 0 to 63 in base 4.",
+     "Mark and look up: $2 N$ steps instead of $N^2$."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "How many sets of three positions are there for $M = 50$? How many steps can you spend on each?\nAnswer: $50 dot 49 dot 48 \\/ 6 = 19\\,600$. With $10^8$ steps in total you have about 5000 for each set."
+     },
+     {
+      "pct": 30,
+      "text": "The Bronze version compares every spotty cow with every plain cow. Is that fast enough here?\nAnswer: No. $500 dot 500 = 250\\,000$ comparisons for each of $19\\,600$ sets is about $5 dot 10^9$ steps."
+     },
+     {
+      "pct": 55,
+      "text": "How many different patterns can a cow show at three positions? How does that help you avoid comparing cows with cows?\nAnswer: Only $4^3 = 64$. Keep a table with one entry per pattern. Mark the patterns of the spotty cows, then look up the pattern of each plain cow. That is $2 N = 1000$ steps per set."
+     },
+     {
+      "pct": 80,
+      "text": "How do you turn a pattern into an index from 0 to 63? What must happen to the table between sets?\nAnswer: Replace A, C, G, T by $0, 1, 2, 3$. The letters $a, b, c$ give the index $16 a + 4 b + c$. Clear the table for each new set. The total is about $19\\,600 dot 1064$, or $2 dot 10^7$ steps."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO16FB3",
+   "n": 12,
+   "sec": "Hard",
+   "title": "Load Balancing",
+   "source": "USACO 2016 February, Bronze 3",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=617",
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "guide": {
+    "difficulty": "Hard",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "\\(N\\) cows (\\(1 \\le N \\le 100\\)) stand at different points whose coordinates are positive <b>odd</b> whole numbers, at most \\(B\\) (\\(B \\le 10^{6}\\)). Farmer John builds one fence along a vertical line \\(x = a\\) and one along a horizontal line \\(y = b\\), where \\(a\\) and \\(b\\) are <b>even</b>. The fences divide the field into four regions. Let \\(M\\) be the number of cows in the fullest region. What is the smallest possible \\(M\\)?<br><b>Input</b> (<code>balancing.in</code>): \\(N\\) and \\(B\\), then \\(N\\) lines with the coordinates of a cow.<br><b>Output</b> (<code>balancing.out</code>): the smallest possible \\(M\\).<br><b>Example.</b> For\n<pre class=\"code io\"><code>7 10\n7 3\n5 5\n9 7\n3 1\n7 7\n5 3\n9 1</code></pre>\nthe answer is <code>2</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "If someone gives you both fences, how do you find \\(M\\), and in how many steps?<details><summary>Show answer</summary>Go through the cows once and count how many are in each of the four regions. \\(M\\) is the largest of the four counts. This takes \\(N\\) steps.</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "Too many fences",
+     "html": "For \\(B = 10^{6}\\), how many pairs of fences are there?<details><summary>Show answer</summary>About \\(5 \\cdot 10^{5}\\) even positions for each fence, so \\(2.5 \\cdot 10^{11}\\) pairs. Trying all of them only works for small \\(B\\).</details>"
+    },
+    {
+     "pct": 55,
+     "kw": "Key step",
+     "html": "Move the vertical fence slowly to the right. When do the counts change?<details><summary>Show answer</summary>Only when it passes a cow. So it is enough to try the fence just to the right of a cow: \\(a = x_{i} + 1\\) for each cow \\(i\\). In the same way try \\(b = y_{j} + 1\\) for each cow \\(j\\).</details>"
+    },
+    {
+     "pct": 75,
+     "kw": "Nothing missed",
+     "html": "What about a fence to the left of all the cows?<details><summary>Show answer</summary>It puts all the cows on one side, just like a fence to the right of all the cows. The four counts are the same numbers in other places, so \\(M\\) is the same.</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Cost",
+     "html": "How many pairs of fences do you try now, and what is the total cost?<details><summary>Show answer</summary>\\(N^{2} = 10^{4}\\) pairs with \\(N\\) steps each, so \\(10^{6}\\) steps.</details>"
+    }
+   ],
+   "key": "A fence matters only through which cows are on each side, so try only the positions just past a cow: \\(a = x_{i} + 1\\) and \\(b = y_{j} + 1\\).",
+   "insights": [
+    "For given fences, \\(M\\) takes \\(N\\) steps.",
+    "Fences between the same neighbouring cows give the same counts.",
+    "So \\(N\\) positions for each fence are enough."
+   ],
+   "solution": "Two vertical fences with no cow between them divide the cows in the same way. Take any vertical fence with at least one cow on its left, and move it left until it is just past the nearest cow. The counts do not change, and now \\(a = x_{i} + 1\\) for that cow, which is even. If no cow is on its left, all the cows are on its right, and a fence just past the last cow gives the same four numbers. The same holds for the horizontal fence. So try all \\(N^{2}\\) pairs \\((x_{i} + 1, y_{j} + 1)\\) and count the four regions for each. The cost is \\(O(N^{3}) = 10^{6}\\) steps.<br><b>Think back.</b> The bound \\(B\\) is a distraction. The number of candidates depends on how many different <b>situations</b> there are, not on how many positions.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "critical points",
+    "pairs"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"balancing.in\", \"r\", stdin);\n    freopen(\"balancing.out\", \"w\", stdout);\n    int n, B;\n    cin >> n >> B;\n    vector<int> x(n), y(n);\n    for (int i = 0; i < n; i++) cin >> x[i] >> y[i];\n    int best = n;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) {\n            int a = x[i] + 1, b = y[j] + 1;\n            int cnt[2][2] = {{0, 0}, {0, 0}};\n            for (int c = 0; c < n; c++) cnt[x[c] > a][y[c] > b]++;\n            int most = max({cnt[0][0], cnt[0][1], cnt[1][0], cnt[1][1]});\n            best = min(best, most);\n        }\n    cout << best << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "$N$ cows ($1 odd whole numbers, at most $B$ ($B even. The fences divide the field into four regions. Let $M$ be the number of cows in the fullest region. What is the smallest possible $M$?\nInput (`balancing.in`): $N$ and $B$, then $N$ lines with the coordinates of a cow.\nOutput (`balancing.out`): the smallest possible $M$.\nExample. For\n\n```\n7 10\n7 3\n5 5\n9 7\n3 1\n7 7\n5 3\n9 1\n```\n\nthe answer is `2`.",
+    "key": "A fence matters only through which cows are on each side, so try only the positions just past a cow: $a = x_i + 1$ and $b = y_j + 1$.",
+    "solution": "Two vertical fences with no cow between them divide the cows in the same way. Take any vertical fence with at least one cow on its left, and move it left until it is just past the nearest cow. The counts do not change, and now $a = x_i + 1$ for that cow, which is even. If no cow is on its left, all the cows are on its right, and a fence just past the last cow gives the same four numbers. The same holds for the horizontal fence. So try all $N^2$ pairs $(x_i + 1, y_j + 1)$ and count the four regions for each. The cost is $O(N^3) = 10^6$ steps.\nThink back. The bound $B$ is a distraction. The number of candidates depends on how many different situations there are, not on how many positions.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"balancing.in\", \"r\", stdin);\n    freopen(\"balancing.out\", \"w\", stdout);\n    int n, B;\n    cin >> n >> B;\n    vector<int> x(n), y(n);\n    for (int i = 0; i < n; i++) cin >> x[i] >> y[i];\n    int best = n;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) {\n            int a = x[i] + 1, b = y[j] + 1;\n            int cnt[2][2] = {{0, 0}, {0, 0}};\n            for (int c = 0; c < n; c++) cnt[x[c] > a][y[c] > b]++;\n            int most = max({cnt[0][0], cnt[0][1], cnt[1][0], cnt[1][1]});\n            best = min(best, most);\n        }\n    cout << best << \"\\n\";\n}",
+    "insights": [
+     "For given fences, $M$ takes $N$ steps.",
+     "Fences between the same neighbouring cows give the same counts.",
+     "So $N$ positions for each fence are enough."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "If someone gives you both fences, how do you find $M$, and in how many steps?\nAnswer: Go through the cows once and count how many are in each of the four regions. $M$ is the largest of the four counts. This takes $N$ steps."
+     },
+     {
+      "pct": 30,
+      "text": "For $B = 10^6$, how many pairs of fences are there?\nAnswer: About $5 dot 10^5$ even positions for each fence, so $2.5 dot 10^11$ pairs. Trying all of them only works for small $B$."
+     },
+     {
+      "pct": 55,
+      "text": "Move the vertical fence slowly to the right. When do the counts change?\nAnswer: Only when it passes a cow. So it is enough to try the fence just to the right of a cow: $a = x_i + 1$ for each cow $i$. In the same way try $b = y_j + 1$ for each cow $j$."
+     },
+     {
+      "pct": 75,
+      "text": "What about a fence to the left of all the cows?\nAnswer: It puts all the cows on one side, just like a fence to the right of all the cows. The four counts are the same numbers in other places, so $M$ is the same."
+     },
+     {
+      "pct": 90,
+      "text": "How many pairs of fences do you try now, and what is the total cost?\nAnswer: $N^2 = 10^4$ pairs with $N$ steps each, so $10^6$ steps."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO22FB1",
+   "n": 13,
+   "sec": "Hard",
+   "title": "Sleeping in Class",
+   "source": "USACO 2022 February, Bronze 1",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=1203",
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "guide": {
+    "difficulty": "Hard",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "A log is a list of \\(N\\) whole numbers \\(a_{1}, \\dots , a_{N}\\) (\\(1 \\le N \\le 10^{5}\\), \\(0 \\le a_{i} \\le 10^{6}\\)) whose sum is at most \\(10^{6}\\). One modification replaces two neighbouring entries by their sum. What is the smallest number of modifications that makes all the entries equal?<br><b>Input</b>: the number \\(T\\) of test cases (\\(1 \\le T \\le 10\\)). For each test case, \\(N\\) on one line and the entries on the next. The values of \\(N\\) add up to at most \\(10^{5}\\).<br><b>Output</b>: one line with the answer for each test case.<br><b>Example.</b> For\n<pre class=\"code io\"><code>3\n6\n1 2 3 1 1 1\n3\n2 2 3\n5\n0 0 0 0 0</code></pre>\nthe answers are <code>3</code>, <code>2</code> and <code>0</code>. In the first case the log becomes \\(3, 3, 3\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What stays the same in a modification, and what changes by exactly one?<details><summary>Show answer</summary>The sum \\(S\\) of the log stays the same. The number of entries goes down by one.</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "Candidates",
+     "html": "Suppose the final log has \\(k\\) equal entries. What is each one worth? Which \\(k\\) are possible, and which is best?<details><summary>Show answer</summary>Each is \\(S/k\\), so \\(k\\) must divide \\(S\\). Getting from \\(N\\) entries to \\(k\\) takes \\(N - k\\) modifications, so you want the largest \\(k\\) that works.</details>"
+    },
+    {
+     "pct": 60,
+     "kw": "Check one",
+     "html": "Fix \\(k\\). How do you test whether the log can be cut into blocks of neighbours that each add up to \\(S/k\\)?<details><summary>Show answer</summary>Go from left to right and add up. When the running sum equals \\(S/k\\), start a new block. If it ever becomes larger, this \\(k\\) is impossible. There is nothing to choose, because no entry is negative.</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "Cost and zeros",
+     "html": "How many values of \\(k\\) get a full check? What happens when \\(S = 0\\)?<details><summary>Show answer</summary>Only divisors of \\(S\\). A number up to \\(10^{6}\\) has at most 240 divisors, so at most \\(240 \\cdot 10^{5} = 2.4 \\cdot 10^{7}\\) steps. If \\(S = 0\\) all the entries are 0, \\(k = N\\) works, and the answer is 0.</details>"
+    }
+   ],
+   "key": "The sum never changes, so a final log of \\(k\\) equal entries needs \\(k\\) to divide the sum. Try the few possible \\(k\\), largest first, and check each by adding from left to right.",
+   "insights": [
+    "The sum is fixed, and \\(N - k\\) modifications leave \\(k\\) entries.",
+    "Guessing \\(k\\) fixes the value \\(S/k\\) of every block.",
+    "With the value fixed, the blocks are forced from left to right.",
+    "A number up to \\(10^{6}\\) has at most 240 divisors."
+   ],
+   "solution": "After some modifications each entry of the log is the sum of a block of neighbouring original entries. If there are \\(k\\) equal entries, each is \\(S/k\\), so \\(k\\) divides \\(S\\), and \\(N - k\\) modifications were used. Try \\(k = N, N - 1, \\dots , 1\\), skip those that do not divide \\(S\\), and stop at the first that works.<br><b>The check.</b> Add entries from the left. The first block must end when the running sum reaches \\(S/k\\). If the sum jumps past this value, no cut is possible, since entries are never negative. Entries equal to 0 at the end of a block can go to either block without changing anything. If no jump happens, the blocks add up to \\(S\\), so there are \\(k\\) of them.<br>\\(k = 1\\) always works, so the search ends. The cost is (number of divisors of \\(S\\)) \\(\\cdot N\\), at most \\(2.4 \\cdot 10^{7}\\) steps over all the test cases.<br><b>Think back.</b> You did not search over modifications at all. You guessed the <b>result</b>, and the result forced the modifications.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "guess the result",
+    "divisors"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nbool works(const vector<int> &a, int target) {\n    int sum = 0;\n    for (int v : a) {\n        sum += v;\n        if (sum > target) return false;\n        if (sum == target) sum = 0;\n    }\n    return true;\n}\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        vector<int> a(n);\n        for (int &v : a) cin >> v;\n        int total = accumulate(a.begin(), a.end(), 0);\n        for (int k = n; k >= 1; k--)\n            if (total % k == 0 && works(a, total / k)) {\n                cout << n - k << \"\\n\";\n                break;\n            }\n    }\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "A log is a list of $N$ whole numbers $a_1, dots, a_N$ ($1 Input: the number $T$ of test cases ($1 Output: one line with the answer for each test case.\nExample. For\n\n```\n3\n6\n1 2 3 1 1 1\n3\n2 2 3\n5\n0 0 0 0 0\n```\n\nthe answers are `3`, `2` and `0`. In the first case the log becomes $3, 3, 3$.",
+    "key": "The sum never changes, so a final log of $k$ equal entries needs $k$ to divide the sum. Try the few possible $k$, largest first, and check each by adding from left to right.",
+    "solution": "After some modifications each entry of the log is the sum of a block of neighbouring original entries. If there are $k$ equal entries, each is $S\\/k$, so $k$ divides $S$, and $N - k$ modifications were used. Try $k = N, N - 1, dots, 1$, skip those that do not divide $S$, and stop at the first that works.\nThe check. Add entries from the left. The first block must end when the running sum reaches $S\\/k$. If the sum jumps past this value, no cut is possible, since entries are never negative. Entries equal to 0 at the end of a block can go to either block without changing anything. If no jump happens, the blocks add up to $S$, so there are $k$ of them.\n$k = 1$ always works, so the search ends. The cost is (number of divisors of $S$) $dot N$, at most $2.4 dot 10^7$ steps over all the test cases.\nThink back. You did not search over modifications at all. You guessed the result, and the result forced the modifications.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nbool works(const vector<int> &a, int target) {\n    int sum = 0;\n    for (int v : a) {\n        sum += v;\n        if (sum > target) return false;\n        if (sum == target) sum = 0;\n    }\n    return true;\n}\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        vector<int> a(n);\n        for (int &v : a) cin >> v;\n        int total = accumulate(a.begin(), a.end(), 0);\n        for (int k = n; k >= 1; k--)\n            if (total % k == 0 && works(a, total / k)) {\n                cout << n - k << \"\\n\";\n                break;\n            }\n    }\n}",
+    "insights": [
+     "The sum is fixed, and $N - k$ modifications leave $k$ entries.",
+     "Guessing $k$ fixes the value $S\\/k$ of every block.",
+     "With the value fixed, the blocks are forced from left to right.",
+     "A number up to $10^6$ has at most 240 divisors."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What stays the same in a modification, and what changes by exactly one?\nAnswer: The sum $S$ of the log stays the same. The number of entries goes down by one."
+     },
+     {
+      "pct": 30,
+      "text": "Suppose the final log has $k$ equal entries. What is each one worth? Which $k$ are possible, and which is best?\nAnswer: Each is $S\\/k$, so $k$ must divide $S$. Getting from $N$ entries to $k$ takes $N - k$ modifications, so you want the largest $k$ that works."
+     },
+     {
+      "pct": 60,
+      "text": "Fix $k$. How do you test whether the log can be cut into blocks of neighbours that each add up to $S\\/k$?\nAnswer: Go from left to right and add up. When the running sum equals $S\\/k$, start a new block. If it ever becomes larger, this $k$ is impossible. There is nothing to choose, because no entry is negative."
+     },
+     {
+      "pct": 85,
+      "text": "How many values of $k$ get a full check? What happens when $S = 0$?\nAnswer: Only divisors of $S$. A number up to $10^6$ has at most 240 divisors, so at most $240 dot 10^5 = 2.4 dot 10^7$ steps. If $S = 0$ all the entries are 0, $k = N$ works, and the answer is 0."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO25JB3",
+   "n": 14,
+   "sec": "Hard",
+   "title": "Cow Checkups",
+   "source": "USACO 2025 January, Bronze 3",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=1469",
+   "D": 4,
+   "points": 9,
+   "required": true,
+   "guide": {
+    "difficulty": "Hard",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "\\(N\\) cows (\\(1 \\le N \\le 7500\\)) stand in a line, and cow \\(i\\) has species \\(a_{i}\\). A vet will check the cow at place \\(i\\) only if her species is \\(b_{i}\\). All species are numbers from 1 to \\(N\\). Farmer John chooses \\(l \\le r\\) and reverses the part of the line from place \\(l\\) to place \\(r\\), exactly once. For each \\(c = 0, 1, \\dots , N\\), count the choices of \\((l, r)\\) after which exactly \\(c\\) cows are checked.<br><b>Input</b>: \\(N\\), then \\(a_{1}, \\dots , a_{N}\\), then \\(b_{1}, \\dots , b_{N}\\).<br><b>Output</b>: \\(N + 1\\) lines, the counts for \\(c = 0, 1, \\dots , N\\).<br><b>Example.</b> For\n<pre class=\"code io\"><code>3\n1 3 2\n3 2 1</code></pre>\nthe output is <code>3</code>, <code>3</code>, <code>0</code>, <code>0</code>, one per line.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Count",
+     "html": "How many choices of \\((l, r)\\) are there for \\(N = 7500\\)? How many steps can you spend on each?<details><summary>Show answer</summary>\\(7500 \\cdot 7501 / 2\\), about \\(2.8 \\cdot 10^{7}\\). So you can afford only a few steps each. Reversing every part from scratch costs up to \\(N\\) steps each, about \\(10^{11}\\) in total.</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "Small change",
+     "html": "Compare the line after reversing \\([l, r]\\) with the line after reversing \\([l + 1, r - 1]\\). At which places do they differ?<details><summary>Show answer</summary>Only at \\(l\\) and \\(r\\). In both cases place \\(i\\) inside gets the cow from place \\(l + r - i\\), and the two ends add up to the same number.</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "Technique",
+     "html": "Expand from the centre.<details><summary>Show answer</summary>Fix the centre of the reversed part. Start with the shortest part that has this centre and widen it by one place on each side. Each step changes only two places, so the number of checked cows can be updated instead of recounted.</details>"
+    },
+    {
+     "pct": 70,
+     "kw": "Update",
+     "html": "You know the number of checked cows after reversing \\([l + 1, r - 1]\\). How does it change for \\([l, r]\\)?<details><summary>Show answer</summary>Places \\(l\\) and \\(r\\) held their own cows and now hold each other's. Subtract \\(1\\) for each of \\(a_{l} = b_{l}\\) and \\(a_{r} = b_{r}\\) that is true. Add \\(1\\) for each of \\(a_{r} = b_{l}\\) and \\(a_{l} = b_{r}\\) that is true.</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Starting values",
+     "html": "Which centres are there, and what number do you start from?<details><summary>Show answer</summary>A part of odd length starts from \\(l = r = c\\), and a part of even length from \\(l = c\\), \\(r = c + 1\\). In both cases start from the number of cows checked with no reversal. For \\(l = r\\) the update gives 0, as it should. Add 1 to the count of the current number after each step.</details>"
+    },
+    {
+     "pct": 150,
+     "kw": "Same idea",
+     "html": "How would you count the substrings of a string that are palindromes, in \\(O(N^{2})\\) steps?<details><summary>Show answer</summary>Expand from each of the \\(2\\,N - 1\\) centres. \\([l, r]\\) is a palindrome exactly when its ends are equal and \\([l + 1, r - 1]\\) is one, so you can stop at the first mismatch.</details>"
+    }
+   ],
+   "key": "Reversing \\([l, r]\\) and reversing \\([l + 1, r - 1]\\) differ only at the two ends. Fix the centre, widen step by step, and update the number of checked cows in constant time.",
+   "insights": [
+    "There are \\(2.8 \\cdot 10^{7}\\) choices, so each must cost a few steps.",
+    "Choices with the same \\(l + r\\) send inner cows to the same places.",
+    "Widening by one changes only places \\(l\\) and \\(r\\): four comparisons."
+   ],
+   "solution": "After reversing \\([l, r]\\), place \\(i\\) in this range holds the cow from place \\(l + r - i\\). The rest of the line does not change. The part \\([l + 1, r - 1]\\) has the same value of \\(l + r\\), so all the places strictly inside hold the same cows in both cases. Only \\(l\\) and \\(r\\) differ. With \\([l + 1, r - 1]\\) reversed they hold \\(a_{l}\\) and \\(a_{r}\\), and with \\([l, r]\\) reversed they hold \\(a_{r}\\) and \\(a_{l}\\). Writing \\([P]\\) for 1 if \\(P\\) is true and 0 if not, the number of checked cows changes by \\([a_{r} = b_{l}] + [a_{l} = b_{r}] - [a_{l} = b_{l}] - [a_{r} = b_{r}].\\)<br>Start each centre from the number of places with \\(a_{i} = b_{i}\\), which is the result of reversing nothing. Expand from all \\(N\\) centres of odd length and all \\(N - 1\\) of even length. Every \\((l, r)\\) belongs to one centre, so each choice is counted once. The cost is \\(O(N^{2})\\), about \\(2.8 \\cdot 10^{7}\\) updates.<br><b>Think back.</b> The candidates did not change, only the order in which you visit them. When a check is too slow, look for an order in which neighbouring candidates are almost the same.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "intervals",
+    "expand from the centre",
+    "update instead of recount"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n), b(n);\n    for (int &v : a) cin >> v;\n    for (int &v : b) cin >> v;\n    int base = 0;  // cows checked with no reversal\n    for (int i = 0; i < n; i++) base += a[i] == b[i];\n    vector<int> ways(n + 1, 0);\n    for (int c = 0; c < n; c++)\n        for (int len = 0; len < 2; len++) {  // odd and even lengths\n            int cur = base;\n            for (int l = c, r = c + len; l >= 0 && r < n; l--, r++) {\n                cur += (a[r] == b[l]) + (a[l] == b[r]);\n                cur -= (a[l] == b[l]) + (a[r] == b[r]);\n                ways[cur]++;\n            }\n        }\n    for (int w : ways) cout << w << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "$N$ cows ($1 Input: $N$, then $a_1, dots, a_N$, then $b_1, dots, b_N$.\nOutput: $N + 1$ lines, the counts for $c = 0, 1, dots, N$.\nExample. For\n\n```\n3\n1 3 2\n3 2 1\n```\n\nthe output is `3`, `3`, `0`, `0`, one per line.",
+    "key": "Reversing $[l, r]$ and reversing $[l + 1, r - 1]$ differ only at the two ends. Fix the centre, widen step by step, and update the number of checked cows in constant time.",
+    "solution": "After reversing $[l, r]$, place $i$ in this range holds the cow from place $l + r - i$. The rest of the line does not change. The part $[l + 1, r - 1]$ has the same value of $l + r$, so all the places strictly inside hold the same cows in both cases. Only $l$ and $r$ differ. With $[l + 1, r - 1]$ reversed they hold $a_l$ and $a_r$, and with $[l, r]$ reversed they hold $a_r$ and $a_l$. Writing $[P]$ for 1 if $P$ is true and 0 if not, the number of checked cows changes by $ [a_r = b_l] + [a_l = b_r] - [a_l = b_l] - [a_r = b_r]. $\nStart each centre from the number of places with $a_i = b_i$, which is the result of reversing nothing. Expand from all $N$ centres of odd length and all $N - 1$ of even length. Every $(l, r)$ belongs to one centre, so each choice is counted once. The cost is $O(N^2)$, about $2.8 dot 10^7$ updates.\nThink back. The candidates did not change, only the order in which you visit them. When a check is too slow, look for an order in which neighbouring candidates are almost the same.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n), b(n);\n    for (int &v : a) cin >> v;\n    for (int &v : b) cin >> v;\n    int base = 0;  // cows checked with no reversal\n    for (int i = 0; i < n; i++) base += a[i] == b[i];\n    vector<int> ways(n + 1, 0);\n    for (int c = 0; c < n; c++)\n        for (int len = 0; len < 2; len++) {  // odd and even lengths\n            int cur = base;\n            for (int l = c, r = c + len; l >= 0 && r < n; l--, r++) {\n                cur += (a[r] == b[l]) + (a[l] == b[r]);\n                cur -= (a[l] == b[l]) + (a[r] == b[r]);\n                ways[cur]++;\n            }\n        }\n    for (int w : ways) cout << w << \"\\n\";\n}",
+    "insights": [
+     "There are $2.8 dot 10^7$ choices, so each must cost a few steps.",
+     "Choices with the same $l + r$ send inner cows to the same places.",
+     "Widening by one changes only places $l$ and $r$: four comparisons."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "How many choices of $(l, r)$ are there for $N = 7500$? How many steps can you spend on each?\nAnswer: $7500 dot 7501 \\/ 2$, about $2.8 dot 10^7$. So you can afford only a few steps each. Reversing every part from scratch costs up to $N$ steps each, about $10^11$ in total."
+     },
+     {
+      "pct": 25,
+      "text": "Compare the line after reversing $[l, r]$ with the line after reversing $[l + 1, r - 1]$. At which places do they differ?\nAnswer: Only at $l$ and $r$. In both cases place $i$ inside gets the cow from place $l + r - i$, and the two ends add up to the same number."
+     },
+     {
+      "pct": 45,
+      "text": "Expand from the centre.\nAnswer: Fix the centre of the reversed part. Start with the shortest part that has this centre and widen it by one place on each side. Each step changes only two places, so the number of checked cows can be updated instead of recounted."
+     },
+     {
+      "pct": 70,
+      "text": "You know the number of checked cows after reversing $[l + 1, r - 1]$. How does it change for $[l, r]$?\nAnswer: Places $l$ and $r$ held their own cows and now hold each other's. Subtract $1$ for each of $a_l = b_l$ and $a_r = b_r$ that is true. Add $1$ for each of $a_r = b_l$ and $a_l = b_r$ that is true."
+     },
+     {
+      "pct": 90,
+      "text": "Which centres are there, and what number do you start from?\nAnswer: A part of odd length starts from $l = r = c$, and a part of even length from $l = c$, $r = c + 1$. In both cases start from the number of cows checked with no reversal. For $l = r$ the update gives 0, as it should. Add 1 to the count of the current number after each step."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO15DB3",
+   "n": 15,
+   "sec": "Very Hard",
+   "title": "Contaminated Milk",
+   "source": "USACO 2015 December, Bronze 3",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=569",
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "guide": {
+    "difficulty": "Very Hard",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "At a party with \\(N\\) people and \\(M\\) types of milk (both at most 50), exactly one type is bad. Everyone who drinks the bad milk gets sick at some later time, during the party or after it. You know who drank what and when, and who got sick when during the party. How many doses of medicine must Farmer John have to be sure that he can treat everyone who gets sick, now or later?<br><b>Input</b> (<code>badmilk.in</code>): \\(N\\), \\(M\\), \\(D\\), \\(S\\). Then \\(D\\) lines (\\(D \\le 1000\\)) with \\(p\\), \\(m\\), \\(t\\): person \\(p\\) drank milk \\(m\\) at time \\(t\\). Then \\(S\\) lines (\\(S \\le N\\)) with \\(p\\), \\(t\\): person \\(p\\) got sick at time \\(t\\), always strictly after drinking the bad milk. All times are from 1 to 100, and nobody gets sick twice.<br><b>Output</b> (<code>badmilk.out</code>): the smallest number of doses that is surely enough.<br><b>Example.</b> For\n<pre class=\"code io\"><code>3 4 7 2\n1 1 1\n1 4 1\n1 3 4\n1 2 2\n3 1 3\n2 1 5\n2 2 7\n1 3\n2 8</code></pre>\nthe answer is <code>3</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What is the one thing you do not know? How many possibilities are there?<details><summary>Show answer</summary>Which milk is bad. There are at most 50 possibilities, so you can suppose each one in turn.</details>"
+    },
+    {
+     "pct": 30,
+     "kw": "Suppose",
+     "html": "Suppose milk \\(m\\) is bad. What must be true for every person who got sick?<details><summary>Show answer</summary>They drank milk \\(m\\) at some time strictly before they got sick. If this fails for one sick person, milk \\(m\\) is not the bad one.</details>"
+    },
+    {
+     "pct": 55,
+     "kw": "Doses",
+     "html": "Suppose milk \\(m\\) passes the test. How many people would need medicine?<details><summary>Show answer</summary>Everyone who drank \\(m\\) at any time, including people who are not sick yet. Count each person once, even if they drank it several times.</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "Answer",
+     "html": "Several milks may pass. Which one decides the answer? What is worth storing so that both checks are quick?<details><summary>Show answer</summary>The one with the most drinkers, because he must be ready for the worst case. Store the earliest time that person \\(p\\) drank milk \\(m\\), or a huge number if they never did. Then each check is one lookup per person.</details>"
+    }
+   ],
+   "key": "Suppose each milk in turn is the bad one. Keep it if every sick person drank it before getting sick, and take the largest number of drinkers among those kept.",
+   "insights": [],
+   "solution": "Let <code>first[p][m]</code> be the earliest time person \\(p\\) drank milk \\(m\\), or a huge number if they never did. Milk \\(m\\) could be bad exactly when <code>first[p][m] &lt; t</code> for every sick person \\(p\\) with sick time \\(t\\). If it is bad, everyone with a finite <code>first[p][m]</code> gets sick sooner or later, so that many doses are needed. Farmer John does not know which possible milk it is, so the answer is the maximum over all milks that could be bad. The cost is about \\(M\\,(S + N)\\) steps after reading the input.<br><b>Think back.</b> \"Smallest number that is surely enough\" means the <b>largest</b> need over all possibilities. Also check that you used \"strictly before\": in the example person 1 drank milk 3 at time 4 but was sick at time 3.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "suppose and check",
+    "worst case"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"badmilk.in\", \"r\", stdin);\n    freopen(\"badmilk.out\", \"w\", stdout);\n    int n, m, d, s;\n    cin >> n >> m >> d >> s;\n    const int NEVER = 1000;\n    vector<vector<int>> first(n + 1, vector<int>(m + 1, NEVER));\n    for (int i = 0; i < d; i++) {\n        int p, milk, t;\n        cin >> p >> milk >> t;\n        first[p][milk] = min(first[p][milk], t);\n    }\n    vector<int> person(s), sick(s);\n    for (int i = 0; i < s; i++) cin >> person[i] >> sick[i];\n    int doses = 0;\n    for (int milk = 1; milk <= m; milk++) {\n        bool possible = true;\n        for (int i = 0; i < s; i++)\n            if (first[person[i]][milk] >= sick[i]) possible = false;\n        if (!possible) continue;\n        int drinkers = 0;\n        for (int p = 1; p <= n; p++)\n            if (first[p][milk] < NEVER) drinkers++;\n        doses = max(doses, drinkers);\n    }\n    cout << doses << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "At a party with $N$ people and $M$ types of milk (both at most 50), exactly one type is bad. Everyone who drinks the bad milk gets sick at some later time, during the party or after it. You know who drank what and when, and who got sick when during the party. How many doses of medicine must Farmer John have to be sure that he can treat everyone who gets sick, now or later?\nInput (`badmilk.in`): $N$, $M$, $D$, $S$. Then $D$ lines ($D Output (`badmilk.out`): the smallest number of doses that is surely enough.\nExample. For\n\n```\n3 4 7 2\n1 1 1\n1 4 1\n1 3 4\n1 2 2\n3 1 3\n2 1 5\n2 2 7\n1 3\n2 8\n```\n\nthe answer is `3`.",
+    "key": "Suppose each milk in turn is the bad one. Keep it if every sick person drank it before getting sick, and take the largest number of drinkers among those kept.",
+    "solution": "Let `first[p][m]` be the earliest time person $p$ drank milk $m$, or a huge number if they never did. Milk $m$ could be bad exactly when `first[p][m] < t` for every sick person $p$ with sick time $t$. If it is bad, everyone with a finite `first[p][m]` gets sick sooner or later, so that many doses are needed. Farmer John does not know which possible milk it is, so the answer is the maximum over all milks that could be bad. The cost is about $M (S + N)$ steps after reading the input.\nThink back. \"Smallest number that is surely enough\" means the largest need over all possibilities. Also check that you used \"strictly before\": in the example person 1 drank milk 3 at time 4 but was sick at time 3.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"badmilk.in\", \"r\", stdin);\n    freopen(\"badmilk.out\", \"w\", stdout);\n    int n, m, d, s;\n    cin >> n >> m >> d >> s;\n    const int NEVER = 1000;\n    vector<vector<int>> first(n + 1, vector<int>(m + 1, NEVER));\n    for (int i = 0; i < d; i++) {\n        int p, milk, t;\n        cin >> p >> milk >> t;\n        first[p][milk] = min(first[p][milk], t);\n    }\n    vector<int> person(s), sick(s);\n    for (int i = 0; i < s; i++) cin >> person[i] >> sick[i];\n    int doses = 0;\n    for (int milk = 1; milk <= m; milk++) {\n        bool possible = true;\n        for (int i = 0; i < s; i++)\n            if (first[person[i]][milk] >= sick[i]) possible = false;\n        if (!possible) continue;\n        int drinkers = 0;\n        for (int p = 1; p <= n; p++)\n            if (first[p][milk] < NEVER) drinkers++;\n        doses = max(doses, drinkers);\n    }\n    cout << doses << \"\\n\";\n}",
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What is the one thing you do not know? How many possibilities are there?\nAnswer: Which milk is bad. There are at most 50 possibilities, so you can suppose each one in turn."
+     },
+     {
+      "pct": 30,
+      "text": "Suppose milk $m$ is bad. What must be true for every person who got sick?\nAnswer: They drank milk $m$ at some time strictly before they got sick. If this fails for one sick person, milk $m$ is not the bad one."
+     },
+     {
+      "pct": 55,
+      "text": "Suppose milk $m$ passes the test. How many people would need medicine?\nAnswer: Everyone who drank $m$ at any time, including people who are not sick yet. Count each person once, even if they drank it several times."
+     },
+     {
+      "pct": 80,
+      "text": "Several milks may pass. Which one decides the answer? What is worth storing so that both checks are quick?\nAnswer: The one with the most drinkers, because he must be ready for the worst case. Store the earliest time that person $p$ drank milk $m$, or a huge number if they never did. Then each check is one lookup per person."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO20OB3",
+   "n": 16,
+   "sec": "Very Hard",
+   "title": "Cowntact Tracing",
+   "source": "USACO 2020 US Open, Bronze 3",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=1037",
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "guide": {
+    "difficulty": "Very Hard",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "An infection started with exactly one of \\(N\\) cows (\\(2 \\le N \\le 100\\)), called patient zero. It spreads when two cows shake hooves. Once a cow is infected, she passes the infection on in her next \\(K\\) hoof shakes, even if some are with the same cow, and in none after that. A cow who is infected stays infected. You know every hoof shake and which cows are infected at the end, but not patient zero or \\(K\\). At least one combination fits.<br><b>Input</b> (<code>tracing.in</code>): \\(N\\) and \\(T\\) (\\(1 \\le T \\le 250\\)), then a string of \\(N\\) digits, where 1 means infected at the end. Then \\(T\\) lines with \\(t\\), \\(x\\), \\(y\\): cows \\(x\\) and \\(y\\) shook hooves at time \\(t\\). The times are different, at most 250, and <b>not</b> always in order.<br><b>Output</b> (<code>tracing.out</code>): the number of cows who could be patient zero, the smallest possible \\(K\\), and the largest possible \\(K\\). If \\(K\\) can be as large as you like, print <code>Infinity</code> for the last.<br><b>Example.</b> For\n<pre class=\"code io\"><code>4 3\n1100\n7 1 2\n5 2 3\n6 2 4</code></pre>\nthe output is <code>1 1 Infinity</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What is unknown? If you knew it, could you work out who is infected at the end?<details><summary>Show answer</summary>Patient zero \\(z\\) and the number \\(K\\). With both known, put the hoof shakes in order of time and play them through.</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "How many K",
+     "html": "\\(K\\) has no upper limit in the statement. Which values do you need to try?<details><summary>Show answer</summary>\\(K = 0, 1, \\dots , T\\). A cow shakes hooves at most \\(T\\) times, so every \\(K \\ge T\\) gives the same result as \\(K = T\\). If \\(K = T\\) works, the largest possible \\(K\\) is <code>Infinity</code>.</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "What to store",
+     "html": "You play through the hoof shakes for one pair \\((z, K)\\). What do you need to remember about each cow?<details><summary>Show answer</summary>Whether she is infected, and how many hoof shakes she has had <b>since</b> she was infected. She passes the infection on while that number, including the current shake, is at most \\(K\\).</details>"
+    },
+    {
+     "pct": 70,
+     "kw": "One hoof shake",
+     "html": "Both cows may already be infected, or one may get infected right now. In what order do you update?<details><summary>Show answer</summary>First add 1 to the number of shakes for each cow who was already infected. Then decide who passes it on, using the infections from <b>before</b> this shake. Then infect. A shake never counts for the cow it infects. If both were infected, both use up a shake.</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Answers and cost",
+     "html": "How do you get the three outputs? How many steps are there in total?<details><summary>Show answer</summary>Count the \\(z\\) for which at least one \\(K\\) gives the right final string. Over all pairs that fit, keep the smallest and largest \\(K\\), and print <code>Infinity</code> if the largest is \\(T\\). The cost is \\(100 \\cdot 251 \\cdot 250\\), about \\(6 \\cdot 10^{6}\\) steps.</details>"
+    }
+   ],
+   "key": "Guess patient zero and \\(K\\), play the hoof shakes through in order of time, and compare with the final string. \\(K\\) up to \\(T\\) is enough, and \\(K = T\\) stands for infinity.",
+   "insights": [
+    "Two unknowns, few values each: at most \\(100 \\cdot 251\\) guesses.",
+    "Nobody shakes more than \\(T\\) times, so \\(K = T\\) behaves like any larger \\(K\\).",
+    "Update the counters first, then use the infections from before the shake."
+   ],
+   "solution": "Store the hoof shake of each time \\(t\\) from 1 to 250, which also puts them in order. For each cow \\(z\\) and each \\(K\\) from 0 to \\(T\\) simulate: at a hoof shake of \\(x\\) and \\(y\\), first add 1 to the counter of each of them who is infected. Then \\(x\\) infects \\(y\\) if \\(x\\) was infected before this shake and her counter is at most \\(K\\), and the same with \\(x\\) and \\(y\\) swapped. At the end compare with the given string.<br>If \\(K \\ge T\\), no counter ever goes above \\(K\\), so all these \\(K\\) behave alike. That is why \\(K = T\\) working means there is no upper limit.<br>Count the cows \\(z\\) with at least one \\(K\\) that works, and keep the smallest and largest working \\(K\\). The cost is \\(N\\,(T + 1) \\cdot 250\\), about \\(6 \\cdot 10^{6}\\) steps.<br><b>Think back.</b> An unknown without a limit still had only \\(T + 1\\) different behaviours. The hard part is the order of the updates within one hoof shake, so test a shake between two infected cows by hand.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "suppose and simulate",
+    "bounded parameter"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"tracing.in\", \"r\", stdin);\n    freopen(\"tracing.out\", \"w\", stdout);\n    int n, T;\n    string final_state;\n    cin >> n >> T >> final_state;\n    // the hoof shake at each time, -1 if there is none\n    vector<int> x(251, -1), y(251, -1);\n    for (int i = 0; i < T; i++) {\n        int t, a, b;\n        cin >> t >> a >> b;\n        x[t] = a - 1;\n        y[t] = b - 1;\n    }\n    int cows = 0, lowest = T + 1, highest = -1;\n    for (int z = 0; z < n; z++) {\n        bool possible = false;\n        for (int K = 0; K <= T; K++) {\n            string state(n, '0');\n            vector<int> shakes(n, 0);  // since infection\n            state[z] = '1';\n            for (int t = 1; t <= 250; t++) {\n                if (x[t] == -1) continue;\n                int a = x[t], b = y[t];\n                if (state[a] == '1') shakes[a]++;\n                if (state[b] == '1') shakes[b]++;\n                bool a_gives = state[a] == '1' && shakes[a] <= K;\n                bool b_gives = state[b] == '1' && shakes[b] <= K;\n                if (a_gives) state[b] = '1';\n                if (b_gives) state[a] = '1';\n            }\n            if (state == final_state) {\n                possible = true;\n                lowest = min(lowest, K);\n                highest = max(highest, K);\n            }\n        }\n        if (possible) cows++;\n    }\n    cout << cows << \" \" << lowest << \" \";\n    if (highest == T) cout << \"Infinity\\n\";\n    else cout << highest << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "An infection started with exactly one of $N$ cows ($2 Input (`tracing.in`): $N$ and $T$ ($1 not always in order.\nOutput (`tracing.out`): the number of cows who could be patient zero, the smallest possible $K$, and the largest possible $K$. If $K$ can be as large as you like, print `Infinity` for the last.\nExample. For\n\n```\n4 3\n1100\n7 1 2\n5 2 3\n6 2 4\n```\n\nthe output is `1 1 Infinity`.",
+    "key": "Guess patient zero and $K$, play the hoof shakes through in order of time, and compare with the final string. $K$ up to $T$ is enough, and $K = T$ stands for infinity.",
+    "solution": "Store the hoof shake of each time $t$ from 1 to 250, which also puts them in order. For each cow $z$ and each $K$ from 0 to $T$ simulate: at a hoof shake of $x$ and $y$, first add 1 to the counter of each of them who is infected. Then $x$ infects $y$ if $x$ was infected before this shake and her counter is at most $K$, and the same with $x$ and $y$ swapped. At the end compare with the given string.\nIf $K >= T$, no counter ever goes above $K$, so all these $K$ behave alike. That is why $K = T$ working means there is no upper limit.\nCount the cows $z$ with at least one $K$ that works, and keep the smallest and largest working $K$. The cost is $N (T + 1) dot 250$, about $6 dot 10^6$ steps.\nThink back. An unknown without a limit still had only $T + 1$ different behaviours. The hard part is the order of the updates within one hoof shake, so test a shake between two infected cows by hand.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"tracing.in\", \"r\", stdin);\n    freopen(\"tracing.out\", \"w\", stdout);\n    int n, T;\n    string final_state;\n    cin >> n >> T >> final_state;\n    // the hoof shake at each time, -1 if there is none\n    vector<int> x(251, -1), y(251, -1);\n    for (int i = 0; i < T; i++) {\n        int t, a, b;\n        cin >> t >> a >> b;\n        x[t] = a - 1;\n        y[t] = b - 1;\n    }\n    int cows = 0, lowest = T + 1, highest = -1;\n    for (int z = 0; z < n; z++) {\n        bool possible = false;\n        for (int K = 0; K <= T; K++) {\n            string state(n, '0');\n            vector<int> shakes(n, 0);  // since infection\n            state[z] = '1';\n            for (int t = 1; t <= 250; t++) {\n                if (x[t] == -1) continue;\n                int a = x[t], b = y[t];\n                if (state[a] == '1') shakes[a]++;\n                if (state[b] == '1') shakes[b]++;\n                bool a_gives = state[a] == '1' && shakes[a] <= K;\n                bool b_gives = state[b] == '1' && shakes[b] <= K;\n                if (a_gives) state[b] = '1';\n                if (b_gives) state[a] = '1';\n            }\n            if (state == final_state) {\n                possible = true;\n                lowest = min(lowest, K);\n                highest = max(highest, K);\n            }\n        }\n        if (possible) cows++;\n    }\n    cout << cows << \" \" << lowest << \" \";\n    if (highest == T) cout << \"Infinity\\n\";\n    else cout << highest << \"\\n\";\n}",
+    "insights": [
+     "Two unknowns, few values each: at most $100 dot 251$ guesses.",
+     "Nobody shakes more than $T$ times, so $K = T$ behaves like any larger $K$.",
+     "Update the counters first, then use the infections from before the shake."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What is unknown? If you knew it, could you work out who is infected at the end?\nAnswer: Patient zero $z$ and the number $K$. With both known, put the hoof shakes in order of time and play them through."
+     },
+     {
+      "pct": 25,
+      "text": "$K$ has no upper limit in the statement. Which values do you need to try?\nAnswer: $K = 0, 1, dots, T$. A cow shakes hooves at most $T$ times, so every $K >= T$ gives the same result as $K = T$. If $K = T$ works, the largest possible $K$ is `Infinity`."
+     },
+     {
+      "pct": 50,
+      "text": "You play through the hoof shakes for one pair $(z, K)$. What do you need to remember about each cow?\nAnswer: Whether she is infected, and how many hoof shakes she has had since she was infected. She passes the infection on while that number, including the current shake, is at most $K$."
+     },
+     {
+      "pct": 70,
+      "text": "Both cows may already be infected, or one may get infected right now. In what order do you update?\nAnswer: First add 1 to the number of shakes for each cow who was already infected. Then decide who passes it on, using the infections from before this shake. Then infect. A shake never counts for the cow it infects. If both were infected, both use up a shake."
+     },
+     {
+      "pct": 90,
+      "text": "How do you get the three outputs? How many steps are there in total?\nAnswer: Count the $z$ for which at least one $K$ gives the right final string. Over all pairs that fit, keep the smallest and largest $K$, and print `Infinity` if the largest is $T$. The cost is $100 dot 251 dot 250$, about $6 dot 10^6$ steps."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO16OB2",
+   "n": 17,
+   "sec": "Very Hard",
+   "title": "Bull in a China Shop",
+   "source": "USACO 2016 US Open, Bronze 2",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=640",
+   "D": 4,
+   "points": 3,
+   "required": false,
+   "guide": {
+    "difficulty": "Very Hard",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "A glass figurine is drawn in an \\(N \\times N\\) grid (\\(3 \\le N \\le 8\\)), with <code>#</code> for glass and <code>.</code> for empty. It broke into exactly two pieces, which now lie among \\(K\\) pieces on the floor (\\(3 \\le K \\le 10\\)). Each piece is drawn in its own \\(N \\times N\\) grid. Pieces were not turned or flipped, but a piece may have to be shifted up, down, left or right, all its parts together. No <code>#</code> may leave the grid. The two right pieces, once shifted, do not overlap and together form the figurine exactly. Find them.<br><b>Input</b> (<code>bcs.in</code>): \\(N\\) and \\(K\\), then the \\(N\\) lines of the figurine, then the \\(K\\) pieces with \\(N\\) lines each.<br><b>Output</b> (<code>bcs.out</code>): the numbers of the two pieces, smaller first. There is exactly one solution.<br><b>Example.</b> For\n<pre class=\"code io\"><code>4 3\n####\n#..#\n#.##\n....\n.#..\n.#..\n##..\n....\n####\n##..\n#..#\n####\n....\n.###\n.#..\n.#..</code></pre>\nthe answer is <code>1 3</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "How many pairs of pieces are there? In how many ways can one piece be shifted?<details><summary>Show answer</summary>At most \\(10 \\cdot 9 / 2 = 45\\) pairs. A piece can move by \\(-7\\) to \\(7\\) in each direction, which gives \\(15 \\cdot 15 = 225\\) shifts.</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "Rough cost",
+     "html": "What does it cost to try all shifts of both pieces, for all pairs?<details><summary>Show answer</summary>\\(45 \\cdot 225 \\cdot 225 \\cdot 64\\), about \\(1.5 \\cdot 10^{8}\\) steps. That is on the limit. Before you accept it, look for a loop you can remove.</details>"
+    },
+    {
+     "pct": 50,
+     "kw": "Key step",
+     "html": "Place the first piece in the grid. What do you now know about the second piece?<details><summary>Show answer</summary>Everything except its shift. It must cover exactly the cells of the figurine that the first piece left free.</details>"
+    },
+    {
+     "pct": 70,
+     "kw": "Same shape",
+     "html": "You have the free cells as a grid, and a second piece that may be shifted. How can you compare the two without trying shifts?<details><summary>Show answer</summary>Push both into the top left corner: remove empty rows at the top and empty columns on the left. They are the same shape exactly when the two results are equal.</details>"
+    },
+    {
+     "pct": 85,
+     "kw": "Placing",
+     "html": "When is a placement of the first piece not allowed? What do you compute from an allowed one?<details><summary>Show answer</summary>When some <code>#</code> leaves the grid or lands on a <code>.</code> of the figurine. Otherwise change its cells in a copy of the figurine to <code>.</code>. What is left is what the second piece must be.</details>"
+    },
+    {
+     "pct": 95,
+     "kw": "Cost",
+     "html": "How many steps does this version take?<details><summary>Show answer</summary>\\(10\\) pieces, \\(225\\) shifts, and at most \\(9\\) comparisons of 64 cells for each: about \\(1.4 \\cdot 10^{6}\\) steps.</details>"
+    }
+   ],
+   "key": "Place one piece, and the other is forced: it must have the shape of the cells that are left. Compare shapes after pushing both into the top left corner.",
+   "insights": [
+    "Search only over the first piece and its shift.",
+    "The second piece must equal the part of the figurine that is left.",
+    "Two shapes are equal up to a shift when they agree after both are pushed into a corner."
+   ],
+   "solution": "Write a function <code>corner(g)</code> that shifts a grid so that its first <code>#</code>-row is row 0 and its first <code>#</code>-column is column 0. Two shapes are equal up to a shift exactly when <code>corner</code> gives the same grid for both.<br>For each piece \\(i\\) and each shift, try to remove the shifted piece from a copy of the figurine. This fails if a <code>#</code> falls outside the grid or on an empty cell. If it succeeds, the other piece must be exactly what is left. So look for a piece \\(j \\ne i\\) with <code>corner(piece[j]) == corner(left)</code>. Such a piece can be shifted onto the cells that are left, stays inside the grid, does not overlap piece \\(i\\), and completes the figurine.<br>The cost is about \\(K \\cdot 225 \\cdot K \\cdot 64\\), or \\(1.4 \\cdot 10^{6}\\) steps.<br><b>Think back.</b> This is walkthrough 2 again: guess one part and calculate the other. It also makes the program shorter, because only one piece is ever shifted.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "one part forces the other",
+    "grid shifts"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint n, k;\n\n// Push the shape into the top left corner.\nvector<string> corner(const vector<string> &g) {\n    int top = n, left = n;\n    for (int r = 0; r < n; r++)\n        for (int c = 0; c < n; c++)\n            if (g[r][c] == '#') {\n                top = min(top, r);\n                left = min(left, c);\n            }\n    vector<string> out(n, string(n, '.'));\n    for (int r = top; r < n; r++)\n        for (int c = left; c < n; c++) out[r - top][c - left] = g[r][c];\n    return out;\n}\n\n// Remove the piece, shifted by (dr, dc), from the figurine.\n// Return false if it does not fit.\nbool remove_piece(vector<string> &fig, const vector<string> &piece,\n                  int dr, int dc) {\n    for (int r = 0; r < n; r++)\n        for (int c = 0; c < n; c++) {\n            if (piece[r][c] != '#') continue;\n            int nr = r + dr, nc = c + dc;\n            if (nr < 0 || nr >= n || nc < 0 || nc >= n) return false;\n            if (fig[nr][nc] != '#') return false;\n            fig[nr][nc] = '.';\n        }\n    return true;\n}\n\nint main() {\n    freopen(\"bcs.in\", \"r\", stdin);\n    freopen(\"bcs.out\", \"w\", stdout);\n    cin >> n >> k;\n    vector<string> fig(n);\n    for (string &row : fig) cin >> row;\n    vector<vector<string>> piece(k, vector<string>(n));\n    for (auto &p : piece)\n        for (string &row : p) cin >> row;\n    for (int i = 0; i < k; i++)\n        for (int dr = -n + 1; dr < n; dr++)\n            for (int dc = -n + 1; dc < n; dc++) {\n                vector<string> left = fig;\n                if (!remove_piece(left, piece[i], dr, dc)) continue;\n                left = corner(left);\n                for (int j = 0; j < k; j++)\n                    if (j != i && corner(piece[j]) == left) {\n                        int a = min(i, j) + 1, b = max(i, j) + 1;\n                        cout << a << \" \" << b << \"\\n\";\n                        return 0;\n                    }\n            }\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "A glass figurine is drawn in an $N times N$ grid ($3 <= N <= 8$), with `#` for glass and `.` for empty. It broke into exactly two pieces, which now lie among $K$ pieces on the floor ($3 <= K <= 10$). Each piece is drawn in its own $N times N$ grid. Pieces were not turned or flipped, but a piece may have to be shifted up, down, left or right, all its parts together. No `#` may leave the grid. The two right pieces, once shifted, do not overlap and together form the figurine exactly. Find them.\nInput (`bcs.in`): $N$ and $K$, then the $N$ lines of the figurine, then the $K$ pieces with $N$ lines each.\nOutput (`bcs.out`): the numbers of the two pieces, smaller first. There is exactly one solution.\nExample. For\n\n```\n4 3\n####\n#..#\n#.##\n....\n.#..\n.#..\n##..\n....\n####\n##..\n#..#\n####\n....\n.###\n.#..\n.#..\n```\n\nthe answer is `1 3`.",
+    "key": "Place one piece, and the other is forced: it must have the shape of the cells that are left. Compare shapes after pushing both into the top left corner.",
+    "solution": "Write a function `corner(g)` that shifts a grid so that its first `#`-row is row 0 and its first `#`-column is column 0. Two shapes are equal up to a shift exactly when `corner` gives the same grid for both.\nFor each piece $i$ and each shift, try to remove the shifted piece from a copy of the figurine. This fails if a `#` falls outside the grid or on an empty cell. If it succeeds, the other piece must be exactly what is left. So look for a piece $j != i$ with `corner(piece[j]) == corner(left)`. Such a piece can be shifted onto the cells that are left, stays inside the grid, does not overlap piece $i$, and completes the figurine.\nThe cost is about $K dot 225 dot K dot 64$, or $1.4 dot 10^6$ steps.\nThink back. This is walkthrough 2 again: guess one part and calculate the other. It also makes the program shorter, because only one piece is ever shifted.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint n, k;\n\n// Push the shape into the top left corner.\nvector<string> corner(const vector<string> &g) {\n    int top = n, left = n;\n    for (int r = 0; r < n; r++)\n        for (int c = 0; c < n; c++)\n            if (g[r][c] == '#') {\n                top = min(top, r);\n                left = min(left, c);\n            }\n    vector<string> out(n, string(n, '.'));\n    for (int r = top; r < n; r++)\n        for (int c = left; c < n; c++) out[r - top][c - left] = g[r][c];\n    return out;\n}\n\n// Remove the piece, shifted by (dr, dc), from the figurine.\n// Return false if it does not fit.\nbool remove_piece(vector<string> &fig, const vector<string> &piece,\n                  int dr, int dc) {\n    for (int r = 0; r < n; r++)\n        for (int c = 0; c < n; c++) {\n            if (piece[r][c] != '#') continue;\n            int nr = r + dr, nc = c + dc;\n            if (nr < 0 || nr >= n || nc < 0 || nc >= n) return false;\n            if (fig[nr][nc] != '#') return false;\n            fig[nr][nc] = '.';\n        }\n    return true;\n}\n\nint main() {\n    freopen(\"bcs.in\", \"r\", stdin);\n    freopen(\"bcs.out\", \"w\", stdout);\n    cin >> n >> k;\n    vector<string> fig(n);\n    for (string &row : fig) cin >> row;\n    vector<vector<string>> piece(k, vector<string>(n));\n    for (auto &p : piece)\n        for (string &row : p) cin >> row;\n    for (int i = 0; i < k; i++)\n        for (int dr = -n + 1; dr < n; dr++)\n            for (int dc = -n + 1; dc < n; dc++) {\n                vector<string> left = fig;\n                if (!remove_piece(left, piece[i], dr, dc)) continue;\n                left = corner(left);\n                for (int j = 0; j < k; j++)\n                    if (j != i && corner(piece[j]) == left) {\n                        int a = min(i, j) + 1, b = max(i, j) + 1;\n                        cout << a << \" \" << b << \"\\n\";\n                        return 0;\n                    }\n            }\n}",
+    "insights": [
+     "Search only over the first piece and its shift.",
+     "The second piece must equal the part of the figurine that is left.",
+     "Two shapes are equal up to a shift when they agree after both are pushed into a corner."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "How many pairs of pieces are there? In how many ways can one piece be shifted?\nAnswer: At most $10 dot 9 \\/ 2 = 45$ pairs. A piece can move by $-7$ to $7$ in each direction, which gives $15 dot 15 = 225$ shifts."
+     },
+     {
+      "pct": 25,
+      "text": "What does it cost to try all shifts of both pieces, for all pairs?\nAnswer: $45 dot 225 dot 225 dot 64$, about $1.5 dot 10^8$ steps. That is on the limit. Before you accept it, look for a loop you can remove."
+     },
+     {
+      "pct": 50,
+      "text": "Place the first piece in the grid. What do you now know about the second piece?\nAnswer: Everything except its shift. It must cover exactly the cells of the figurine that the first piece left free."
+     },
+     {
+      "pct": 70,
+      "text": "You have the free cells as a grid, and a second piece that may be shifted. How can you compare the two without trying shifts?\nAnswer: Push both into the top left corner: remove empty rows at the top and empty columns on the left. They are the same shape exactly when the two results are equal."
+     },
+     {
+      "pct": 85,
+      "text": "When is a placement of the first piece not allowed? What do you compute from an allowed one?\nAnswer: When some `#` leaves the grid or lands on a `.` of the figurine. Otherwise change its cells in a copy of the figurine to `.`. What is left is what the second piece must be."
+     },
+     {
+      "pct": 95,
+      "text": "How many steps does this version take?\nAnswer: $10$ pieces, $225$ shifts, and at most $9$ comparisons of 64 cells for each: about $1.4 dot 10^6$ steps."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO16FS2",
+   "n": 18,
+   "sec": "Very Hard",
+   "title": "Load Balancing",
+   "source": "USACO 2016 February, Silver 2",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=619",
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "guide": {
+    "difficulty": "Very Hard",
+    "source": "Silver",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "This is the Load Balancing problem from above with more cows. \\(N\\) cows (\\(1 \\le N \\le 1000\\)) stand at different points whose coordinates are positive odd whole numbers, at most \\(10^{6}\\). Farmer John builds a vertical fence \\(x = a\\) and a horizontal fence \\(y = b\\) with \\(a\\) and \\(b\\) even. Let \\(M\\) be the number of cows in the fullest of the four regions. What is the smallest possible \\(M\\)?<br><b>Input</b> (<code>balancing.in</code>): \\(N\\), then \\(N\\) lines with the coordinates of a cow. (There is no \\(B\\) this time.)<br><b>Output</b> (<code>balancing.out</code>): the smallest possible \\(M\\).<br><b>Example.</b> For\n<pre class=\"code io\"><code>7\n7 3\n5 5\n7 13\n3 1\n11 7\n5 3\n9 1</code></pre>\nthe answer is <code>2</code>.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "Start",
+     "html": "What does the Bronze solution cost for \\(N = 1000\\)? How much time do you have for one pair of fences?<details><summary>Show answer</summary>\\(N^{3} = 10^{9}\\) steps, too slow. There are \\(N^{2} = 10^{6}\\) useful pairs, so you can spend up to about 100 steps on each. Counting all the cows again is too much.</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "Fix one fence",
+     "html": "Keep the horizontal fence where it is and move the vertical fence to the right past one cow. What changes?<details><summary>Show answer</summary>Only that cow. She moves from a region on the right to the region on the left at the same height. One count goes down by 1 and another goes up by 1.</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "Technique",
+     "html": "A sweep line.<details><summary>Show answer</summary>Sort the cows by \\(x\\) once. For each horizontal fence, start with the vertical fence to the left of all the cows and sweep it to the right. Keep the four counts up to date as it passes each cow.</details>"
+    },
+    {
+     "pct": 70,
+     "kw": "Equal x",
+     "html": "Several cows can have the same \\(x\\). When may you look at the four counts?<details><summary>Show answer</summary>Only after all the cows with this \\(x\\) have moved to the left side, because the fence cannot stand between them.</details>"
+    },
+    {
+     "pct": 90,
+     "kw": "Cost",
+     "html": "What does the whole search cost?<details><summary>Show answer</summary>\\(N\\) horizontal fences with one sweep of \\(N\\) cows each: \\(10^{6}\\) steps, plus the sorting.</details>"
+    }
+   ],
+   "key": "Fix the horizontal fence and sweep the vertical one across the cows sorted by \\(x\\). Passing a cow changes only two of the four counts.",
+   "insights": [
+    "The candidates are the same as in Bronze: fences just past a cow.",
+    "Moving a fence past one cow changes two counts by 1.",
+    "Cows with equal \\(x\\) must be moved together."
+   ],
+   "solution": "As in the Bronze version, it is enough to try fences just past a cow. Sort the cows by \\(x\\). For each \\(b = y_{j} + 1\\), count the cows above and below the fence. At first they are all to the right of the vertical fence. Then go through the cows in order of \\(x\\). Each cow moves from the right to the left, so one count on the right goes down and one on the left goes up. After the last cow with a given \\(x\\), take the largest of the four counts and update the best answer. The cost is \\(O(N^{2})\\).<br><b>Think back.</b> In Cow Checkups you widened an interval, and here you moved a fence. In both the candidates are visited in an order where each differs from the one before in only one or two places.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "sweep",
+    "update instead of recount"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"balancing.in\", \"r\", stdin);\n    freopen(\"balancing.out\", \"w\", stdout);\n    int n;\n    cin >> n;\n    vector<pair<int, int>> cow(n);\n    for (auto &c : cow) cin >> c.first >> c.second;\n    sort(cow.begin(), cow.end());\n    int best = n;\n    for (int j = 0; j < n; j++) {\n        int b = cow[j].second + 1;\n        // index 1: above the fence y = b\n        int left[2] = {0, 0}, right[2] = {0, 0};\n        for (auto &c : cow) right[c.second > b]++;\n        for (int i = 0; i < n; i++) {\n            int above = cow[i].second > b;\n            right[above]--;\n            left[above]++;\n            if (i + 1 < n && cow[i + 1].first == cow[i].first) continue;\n            int most = max({left[0], left[1], right[0], right[1]});\n            best = min(best, most);\n        }\n    }\n    cout << best << \"\\n\";\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "This is the Load Balancing problem from above with more cows. $N$ cows ($1 Input (`balancing.in`): $N$, then $N$ lines with the coordinates of a cow. (There is no $B$ this time.)\nOutput (`balancing.out`): the smallest possible $M$.\nExample. For\n\n```\n7\n7 3\n5 5\n7 13\n3 1\n11 7\n5 3\n9 1\n```\n\nthe answer is `2`.",
+    "key": "Fix the horizontal fence and sweep the vertical one across the cows sorted by $x$. Passing a cow changes only two of the four counts.",
+    "solution": "As in the Bronze version, it is enough to try fences just past a cow. Sort the cows by $x$. For each $b = y_j + 1$, count the cows above and below the fence. At first they are all to the right of the vertical fence. Then go through the cows in order of $x$. Each cow moves from the right to the left, so one count on the right goes down and one on the left goes up. After the last cow with a given $x$, take the largest of the four counts and update the best answer. The cost is $O(N^2)$.\nThink back. In Cow Checkups you widened an interval, and here you moved a fence. In both the candidates are visited in an order where each differs from the one before in only one or two places.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    freopen(\"balancing.in\", \"r\", stdin);\n    freopen(\"balancing.out\", \"w\", stdout);\n    int n;\n    cin >> n;\n    vector<pair<int, int>> cow(n);\n    for (auto &c : cow) cin >> c.first >> c.second;\n    sort(cow.begin(), cow.end());\n    int best = n;\n    for (int j = 0; j < n; j++) {\n        int b = cow[j].second + 1;\n        // index 1: above the fence y = b\n        int left[2] = {0, 0}, right[2] = {0, 0};\n        for (auto &c : cow) right[c.second > b]++;\n        for (int i = 0; i < n; i++) {\n            int above = cow[i].second > b;\n            right[above]--;\n            left[above]++;\n            if (i + 1 < n && cow[i + 1].first == cow[i].first) continue;\n            int most = max({left[0], left[1], right[0], right[1]});\n            best = min(best, most);\n        }\n    }\n    cout << best << \"\\n\";\n}",
+    "insights": [
+     "The candidates are the same as in Bronze: fences just past a cow.",
+     "Moving a fence past one cow changes two counts by 1.",
+     "Cows with equal $x$ must be moved together."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "What does the Bronze solution cost for $N = 1000$? How much time do you have for one pair of fences?\nAnswer: $N^3 = 10^9$ steps, too slow. There are $N^2 = 10^6$ useful pairs, so you can spend up to about 100 steps on each. Counting all the cows again is too much."
+     },
+     {
+      "pct": 25,
+      "text": "Keep the horizontal fence where it is and move the vertical fence to the right past one cow. What changes?\nAnswer: Only that cow. She moves from a region on the right to the region on the left at the same height. One count goes down by 1 and another goes up by 1."
+     },
+     {
+      "pct": 45,
+      "text": "A sweep line.\nAnswer: Sort the cows by $x$ once. For each horizontal fence, start with the vertical fence to the left of all the cows and sweep it to the right. Keep the four counts up to date as it passes each cow."
+     },
+     {
+      "pct": 70,
+      "text": "Several cows can have the same $x$. When may you look at the four counts?\nAnswer: Only after all the cows with this $x$ have moved to the left side, because the fence cannot stand between them."
+     },
+     {
+      "pct": 90,
+      "text": "What does the whole search cost?\nAnswer: $N$ horizontal fences with one sweep of $N$ cows each: $10^6$ steps, plus the sorting."
+     }
+    ]
+   }
+  },
+  {
+   "code": "USACO23OB2",
+   "n": 19,
+   "sec": "Very Hard",
+   "title": "Moo Language",
+   "source": "USACO 2023 US Open, Bronze 2",
+   "link": "https://usaco.org/index.php?page=viewproblem2&cpid=1324",
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "guide": {
+    "difficulty": "Very Hard",
+    "source": "Bronze",
+    "tags": [
+     "Complete Search"
+    ]
+   },
+   "statement": "Moo language has four types of words: nouns, transitive verbs, intransitive verbs and conjunctions. There are two types of sentence.\n<ul><li>Type 1: a noun, then an intransitive verb.</li>\n<li>Type 2: a noun, then a transitive verb, then one or more nouns. Among the nouns after the verb, each one except the first has a comma in front of it.</li></ul>\nTwo sentences can be joined by a conjunction between them, and the result cannot be joined again. Every sentence, or joined pair of sentences, ends with a period. A comma or period comes directly after a word, and words are separated by single spaces. You have a bank of \\(N\\) words, \\(C\\) commas and \\(P\\) periods (\\(1 \\le P, C \\le N \\le 1000\\)), and each can be used once. Write sentences with as many words as possible.<br><b>Input</b>: the number of test cases, at most 100. For each one, \\(N\\), \\(C\\) and \\(P\\), then \\(N\\) lines with a word and its type: <code>noun</code>, <code>transitive-verb</code>, <code>intransitive-verb</code> or <code>conjunction</code>.<br><b>Output</b>: for each test case, the largest number of words on one line and sentences that reach it on the next. Any correct text is accepted, but there must be no extra spaces.<br><b>Example</b> (shorter than the official one). For\n<pre class=\"code io\"><code>1\n5 1 1\nbessie noun\nelsie noun\njohn noun\ntaught transitive-verb\nflew intransitive-verb</code></pre>\na correct output is\n<pre class=\"code io\"><code>4\nbessie taught elsie, john.</code></pre>",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "What matters",
+     "html": "Which facts about the word bank decide the largest number of words?<details><summary>Show answer</summary>Only how many words there are of each type, and \\(C\\) and \\(P\\). Call the numbers of nouns, transitive verbs, intransitive verbs and conjunctions \\(n\\), \\(t\\), \\(i\\) and \\(c\\). The words themselves matter only when you print.</details>"
+    },
+    {
+     "pct": 25,
+     "kw": "Candidates",
+     "html": "Which two numbers describe most of a plan? What limits them?<details><summary>Show answer</summary>The number \\(p\\) of type 1 sentences and the number \\(q\\) of type 2 sentences. You need \\(p \\le i\\), \\(q \\le t\\) and \\(p + 2\\,q \\le n\\), since type 1 uses one noun and type 2 at least two.</details>"
+    },
+    {
+     "pct": 45,
+     "kw": "Conjunctions",
+     "html": "Fix \\(p\\) and \\(q\\), so there are \\(s = p + q\\) sentences. How many conjunctions should you use? When are there enough periods?<details><summary>Show answer</summary>Each joins two sentences, and no sentence is joined twice, so at most \\(j = \\min (c, \\left\\lfloor s/2 \\right\\rfloor)\\). Use all \\(j\\): each adds a word and saves a period. The plan needs \\(s - j\\) periods, so it is possible when \\(s - j \\le P\\).</details>"
+    },
+    {
+     "pct": 65,
+     "kw": "Spare nouns",
+     "html": "After \\(p\\) and \\(q\\) are fixed, \\(n - p - 2\\,q\\) nouns are left. How many of them can you still use?<details><summary>Show answer</summary>If \\(q \\ge 1\\), add them to the end of one type 2 sentence, with one comma each: \\(e = \\min (C, n - p - 2\\,q)\\) nouns. If \\(q = 0\\) there is nowhere to put them, so \\(e = 0\\).</details>"
+    },
+    {
+     "pct": 80,
+     "kw": "Total and cost",
+     "html": "How many words does the plan use? What does it cost to try every plan?<details><summary>Show answer</summary>\\(2\\,p + 3\\,q + j + e\\) words. Since \\(i + t \\le 1000\\), there are at most about \\(501 \\cdot 501\\) plans, each with a few steps. For 100 test cases that is \\(2.5 \\cdot 10^{7}\\).</details>"
+    },
+    {
+     "pct": 92,
+     "kw": "Printing",
+     "html": "How do you print the best plan without extra spaces?<details><summary>Show answer</summary>Build each of the \\(s\\) sentences as a string without a period, with the spare nouns in the first type 2 sentence. Join the first \\(2\\,j\\) sentences in pairs with conjunctions. Add a period to each result, and print them with one space <b>between</b> them.</details>"
+    }
+   ],
+   "key": "Only the numbers of type 1 and type 2 sentences need guessing. The best numbers of conjunctions and of extra nouns follow from them.",
+   "insights": [
+    "Only the number of words of each type matters.",
+    "Guess \\(p\\) and \\(q\\). Then use as many conjunctions as possible, since each adds a word and saves a period.",
+    "All spare nouns can go into a single type 2 sentence, as far as the commas last."
+   ],
+   "solution": "Let the plan have \\(p\\) sentences of type 1 and \\(q\\) of type 2, and let \\(s = p + q\\). It needs \\(p \\le i\\), \\(q \\le t\\) and \\(p + 2\\,q \\le n\\).<br><b>Conjunctions.</b> At most \\(\\left\\lfloor s/2 \\right\\rfloor\\) pairs can be joined, so at most \\(j = \\min (c, \\left\\lfloor s/2 \\right\\rfloor)\\) conjunctions are used. Using one more never hurts, since it adds a word and frees a period. So use \\(j\\) of them, and the plan is possible exactly when \\(s - j \\le P\\).<br><b>Extra nouns.</b> A noun beyond the \\(p + 2\\,q\\) needed ones can only follow the object of a type 2 sentence, and it costs one comma. So at most \\(e = \\min (C, n - p - 2\\,q)\\) can be used if \\(q \\ge 1\\), and none if \\(q = 0\\). One sentence can hold all of them.<br>The plan has \\(2\\,p + 3\\,q + j + e\\) words. Try all \\((p, q)\\) and keep the best. The empty plan with 0 words is always possible. Then build the sentences as strings and print them.<br>Since \\(i + t \\le N\\), there are at most about \\((N/2)^{2}\\) plans, so \\(2.5 \\cdot 10^{7}\\) steps for 100 test cases.<br><b>Think back.</b> Four numbers describe a plan, but two loops were enough. For each of the other two you can prove that \"as many as possible\" is best.",
+   "solutionSource": "own write-up, checked against the USACO Guide's solution",
+   "themes": [
+    "counts",
+    "guess two, derive two",
+    "construction"
+   ],
+   "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int tests;\n    cin >> tests;\n    while (tests--) {\n        int N, C, P;\n        cin >> N >> C >> P;\n        vector<string> noun, trans, intrans, conj;\n        for (int k = 0; k < N; k++) {\n            string word, type;\n            cin >> word >> type;\n            if (type == \"noun\") noun.push_back(word);\n            else if (type == \"transitive-verb\") trans.push_back(word);\n            else if (type == \"intransitive-verb\")\n                intrans.push_back(word);\n            else conj.push_back(word);\n        }\n        int n = noun.size(), t = trans.size();\n        int i = intrans.size(), c = conj.size();\n        int best = 0, bp = 0, bq = 0;\n        for (int p = 0; p <= i; p++)\n            for (int q = 0; q <= t && p + 2 * q <= n; q++) {\n                int s = p + q, j = min(c, s / 2);\n                // more sentences need at least as many periods\n                if (s - j > P) break;\n                int e = q > 0 ? min(C, n - p - 2 * q) : 0;\n                int words = 2 * p + 3 * q + j + e;\n                if (words > best) best = words, bp = p, bq = q;\n            }\n\n        vector<string> sentence;\n        int next = 0;  // next unused noun\n        for (int k = 0; k < bq; k++) {\n            string object = noun[next + 1];\n            sentence.push_back(noun[next] + \" \" + trans[k] + \" \" + object);\n            next += 2;\n        }\n        for (int k = 0; k < bp; k++)\n            sentence.push_back(noun[next++] + \" \" + intrans[k]);\n        if (bq > 0)\n            for (int e = min(C, n - next); e > 0; e--)\n                sentence[0] += \", \" + noun[next++];\n\n        int s = bp + bq, j = min(c, s / 2);\n        string text;\n        for (int k = 0; k < s; k++) {\n            if (k > 0) text += \" \";\n            text += sentence[k];\n            if (k < 2 * j) {  // the first 2j are joined in pairs\n                if (k % 2 == 0) text += \" \" + conj[k / 2];\n                else text += \".\";\n            } else text += \".\";\n        }\n        cout << best << \"\\n\" << text << \"\\n\";\n    }\n}",
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Moo language has four types of words: nouns, transitive verbs, intransitive verbs and conjunctions. There are two types of sentence.\n\n- Type 1: a noun, then an intransitive verb.\n\n- Type 2: a noun, then a transitive verb, then one or more nouns. Among the nouns after the verb, each one except the first has a comma in front of it.\nTwo sentences can be joined by a conjunction between them, and the result cannot be joined again. Every sentence, or joined pair of sentences, ends with a period. A comma or period comes directly after a word, and words are separated by single spaces. You have a bank of $N$ words, $C$ commas and $P$ periods ($1 Input: the number of test cases, at most 100. For each one, $N$, $C$ and $P$, then $N$ lines with a word and its type: `noun`, `transitive-verb`, `intransitive-verb` or `conjunction`.\nOutput: for each test case, the largest number of words on one line and sentences that reach it on the next. Any correct text is accepted, but there must be no extra spaces.\nExample (shorter than the official one). For\n\n```\n1\n5 1 1\nbessie noun\nelsie noun\njohn noun\ntaught transitive-verb\nflew intransitive-verb\n```\n\na correct output is\n\n```\n4\nbessie taught elsie, john.\n```",
+    "key": "Only the numbers of type 1 and type 2 sentences need guessing. The best numbers of conjunctions and of extra nouns follow from them.",
+    "solution": "Let the plan have $p$ sentences of type 1 and $q$ of type 2, and let $s = p + q$. It needs $p Conjunctions. At most $floor(s\\/2)$ pairs can be joined, so at most $j = min(c, floor(s\\/2))$ conjunctions are used. Using one more never hurts, since it adds a word and frees a period. So use $j$ of them, and the plan is possible exactly when $s - j Extra nouns. A noun beyond the $p + 2 q$ needed ones can only follow the object of a type 2 sentence, and it costs one comma. So at most $e = min(C, n - p - 2 q)$ can be used if $q >= 1$, and none if $q = 0$. One sentence can hold all of them.\nThe plan has $2 p + 3 q + j + e$ words. Try all $(p, q)$ and keep the best. The empty plan with 0 words is always possible. Then build the sentences as strings and print them.\nSince $i + t Think back. Four numbers describe a plan, but two loops were enough. For each of the other two you can prove that \"as many as possible\" is best.",
+    "program": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int tests;\n    cin >> tests;\n    while (tests--) {\n        int N, C, P;\n        cin >> N >> C >> P;\n        vector<string> noun, trans, intrans, conj;\n        for (int k = 0; k < N; k++) {\n            string word, type;\n            cin >> word >> type;\n            if (type == \"noun\") noun.push_back(word);\n            else if (type == \"transitive-verb\") trans.push_back(word);\n            else if (type == \"intransitive-verb\")\n                intrans.push_back(word);\n            else conj.push_back(word);\n        }\n        int n = noun.size(), t = trans.size();\n        int i = intrans.size(), c = conj.size();\n        int best = 0, bp = 0, bq = 0;\n        for (int p = 0; p <= i; p++)\n            for (int q = 0; q <= t && p + 2 * q <= n; q++) {\n                int s = p + q, j = min(c, s / 2);\n                // more sentences need at least as many periods\n                if (s - j > P) break;\n                int e = q > 0 ? min(C, n - p - 2 * q) : 0;\n                int words = 2 * p + 3 * q + j + e;\n                if (words > best) best = words, bp = p, bq = q;\n            }\n\n        vector<string> sentence;\n        int next = 0;  // next unused noun\n        for (int k = 0; k < bq; k++) {\n            string object = noun[next + 1];\n            sentence.push_back(noun[next] + \" \" + trans[k] + \" \" + object);\n            next += 2;\n        }\n        for (int k = 0; k < bp; k++)\n            sentence.push_back(noun[next++] + \" \" + intrans[k]);\n        if (bq > 0)\n            for (int e = min(C, n - next); e > 0; e--)\n                sentence[0] += \", \" + noun[next++];\n\n        int s = bp + bq, j = min(c, s / 2);\n        string text;\n        for (int k = 0; k < s; k++) {\n            if (k > 0) text += \" \";\n            text += sentence[k];\n            if (k < 2 * j) {  // the first 2j are joined in pairs\n                if (k % 2 == 0) text += \" \" + conj[k / 2];\n                else text += \".\";\n            } else text += \".\";\n        }\n        cout << best << \"\\n\" << text << \"\\n\";\n    }\n}",
+    "insights": [
+     "Only the number of words of each type matters.",
+     "Guess $p$ and $q$. Then use as many conjunctions as possible, since each adds a word and saves a period.",
+     "All spare nouns can go into a single type 2 sentence, as far as the commas last."
+    ],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which facts about the word bank decide the largest number of words?\nAnswer: Only how many words there are of each type, and $C$ and $P$. Call the numbers of nouns, transitive verbs, intransitive verbs and conjunctions $n$, $t$, $i$ and $c$. The words themselves matter only when you print."
+     },
+     {
+      "pct": 25,
+      "text": "Which two numbers describe most of a plan? What limits them?\nAnswer: The number $p$ of type 1 sentences and the number $q$ of type 2 sentences. You need $p <= i$, $q <= t$ and $p + 2 q <= n$, since type 1 uses one noun and type 2 at least two."
+     },
+     {
+      "pct": 45,
+      "text": "Fix $p$ and $q$, so there are $s = p + q$ sentences. How many conjunctions should you use? When are there enough periods?\nAnswer: Each joins two sentences, and no sentence is joined twice, so at most $j = min(c, floor(s\\/2))$. Use all $j$: each adds a word and saves a period. The plan needs $s - j$ periods, so it is possible when $s - j <= P$."
+     },
+     {
+      "pct": 65,
+      "text": "After $p$ and $q$ are fixed, $n - p - 2 q$ nouns are left. How many of them can you still use?\nAnswer: If $q >= 1$, add them to the end of one type 2 sentence, with one comma each: $e = min(C, n - p - 2 q)$ nouns. If $q = 0$ there is nowhere to put them, so $e = 0$."
+     },
+     {
+      "pct": 80,
+      "text": "How many words does the plan use? What does it cost to try every plan?\nAnswer: $2 p + 3 q + j + e$ words. Since $i + t <= 1000$, there are at most about $501 dot 501$ plans, each with a few steps. For 100 test cases that is $2.5 dot 10^7$."
+     },
+     {
+      "pct": 92,
+      "text": "How do you print the best plan without extra spaces?\nAnswer: Build each of the $s$ sentences as a string without a period, with the spare nouns in the first type 2 sentence. Join the first $2 j$ sentences in pairs with conjunctions. Add a period to each result, and print them with one space between them."
+     }
+    ]
+   }
+  }
+ ]
+}

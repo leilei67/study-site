@@ -1,0 +1,799 @@
+{
+ "code": "SER",
+ "title": "Series: comparison, grouping, decay",
+ "course": "Analysis",
+ "updated": "2026-12-08",
+ "book": "Analysis",
+ "chapter": null,
+ "chapterTitle": "Series: comparison, grouping, decay",
+ "target": [
+  20,
+  30
+ ],
+ "total": 49,
+ "hasPdf": true,
+ "reading": "Your Analysis Ch 4 cards (chapter view, Lecture order), §4.1–4.3. Make sure you can reproduce Ex 4.9 (grouping the harmonic series into dyadic blocks), Prop 4.10, Prop 4.12 and the Dirichlet test Prop 4.30 without looking.",
+ "recipe": "<b>Does \\(\\sum a_{n}\\) converge?</b>\n<ol><li>Check \\(a_{n} \\to 0\\) (Prop 4.8). If not, it diverges and you are done.</li>\n<li>Find the size of \\(a_{n}\\) for large \\(n\\): compare with \\(\\frac{1}{n^{p}}\\), \\(r^{n}\\), \\(\\frac{1}{n \\ln n}\\).</li>\n<li>Guess, then prove: comparison (Prop 4.12) with a convergent upper bound or a divergent lower bound; ratio/root (Prop 4.19, Prop 4.21) when there are factorials or \\(n\\)th powers; Dirichlet/Leibniz when signs oscillate.</li>\n<li>Write it up: name the test and check every hypothesis (non-negative? decreasing? \\(\\to 0\\)?).</li></ol>",
+ "warning": "Ratio and root tests are blunt: they say nothing when the limit is \\(1\\), which is exactly the case for \\(\\sum \\frac{1}{n^{p}}\\) and for most \"borderline\" exam series. If a ratio limit comes out as \\(1\\), stop and compare instead.",
+ "topics": [
+  {
+   "head": "Non-negative series are about bounded partial sums.",
+   "text": "For \\(a_{n} \\ge 0\\) the partial sums increase, so \\(\\sum a_{n}\\) converges ⇔ \\((s_{n})\\) is bounded above (Prop 4.10). Every comparison argument is really this: bound the partial sums of one series by those of another."
+  },
+  {
+   "head": "Group terms into blocks.",
+   "text": "A monotone sequence is roughly constant on each dyadic block \\(2^{k} \\le n &lt; 2^{k+1}\\). Ex 4.9 is the model: replace each block by (number of terms) × (smallest or largest term)."
+  },
+  {
+   "head": "Tails go to zero.",
+   "text": "If \\(\\sum a_{n}\\) converges then \\(s_{m} - s_{n} \\to 0\\) as \\(m, n \\to \\infty\\). Almost every \"how fast must \\(a_{n}\\) decay\" result bounds a block of terms by such a difference."
+  },
+  {
+   "head": "Telescoping.",
+   "text": "If \\(a_{n} = b_{n} - b_{n+1}\\) then \\(s_{N} = b_{1} - b_{N+1}\\). Often the work is in spotting (or forcing, via an inequality) this shape."
+  },
+  {
+   "head": "Oscillation needs a different tool.",
+   "text": "Signs that oscillate: bounded partial sums × a factor decreasing to \\(0\\) (Dirichlet Prop 4.30, Leibniz Prop 4.16)."
+  }
+ ],
+ "examples": [
+  {
+   "code": "CONDENSE",
+   "n": 1,
+   "title": "Cauchy condensation",
+   "source": "classical",
+   "statement": "Let \\((a_{n})\\) be weakly decreasing with \\(a_{n} \\ge 0\\). Prove that \\(\\sum_{n\\ge 1} a_{n}\\) converges if and only if \\(\\sum_{k\\ge 0} 2^{k}\\,a_{2^{k}}\\) converges.",
+   "fig": null,
+   "intro": "This is the grouping of Ex 4.9, done once and for all.",
+   "solutionFig": null,
+   "steps": [
+    "On the block \\(2^{k} \\le n &lt; 2^{k+1}\\), which term is largest and which smallest? Bound \\(B_{k} \\coloneqq \\sum_{n=2^{k}}^{2^{k+1}-1} a_{n}\\) above and below using \\(a_{2^{k}}\\) and \\(a_{2^{k+1}}\\).",
+    "Deduce \\(s_{2^{K+1}-1} \\le \\sum_{k=0}^{K} 2^{k}\\,a_{2^{k}}\\).",
+    "Deduce \\(\\frac{1}{2} \\sum_{k=1}^{K+1} 2^{k}\\,a_{2^{k}} \\le s_{2^{K+1}-1}\\).",
+    "Finish with Prop 4.10. (Why is it enough to bound \\(s_{n}\\) only along \\(n = 2^{K+1} - 1\\)?)",
+    "For which \\(p &gt; 0\\) does \\(\\sum \\frac{1}{n^{p}}\\) converge?"
+   ],
+   "after": "",
+   "solution": "The block \\(B_{k}\\) has \\(2^{k}\\) terms, each between \\(a_{2^{k+1}}\\) and \\(a_{2^{k}}\\) since \\((a_{n})\\) decreases, so \\(2^{k}\\,a_{2^{k+1}} \\le B_{k} \\le 2^{k}\\,a_{2^{k}}\\). Summing over \\(k = 0, \\dots , K\\):\n\\[\\frac{1}{2} \\sum_{k=1}^{K+1} 2^{k}\\,a_{2^{k}} \\le s_{2^{K+1}-1} = \\sum_{k=0}^{K} B_{k} \\le \\sum_{k=0}^{K} 2^{k}\\,a_{2^{k}}.\\]\nBoth series have non-negative terms, so their partial sums increase, and any \\(s_{n}\\) is at most \\(s_{2^{K+1}-1}\\) for \\(2^{K+1} &gt; n\\). Hence \\((s_{n})\\) is bounded ⇔ the condensed partial sums are bounded, and Prop 4.10 gives the claim.<br>\nFor \\(a_{n} = n^{-p}\\): \\(2^{k}\\,a_{2^{k}} = (2^{1-p})^{k}\\), a geometric series, convergent ⇔ \\(2^{1-p} &lt; 1\\) ⇔ \\(p &gt; 1\\) (Ex 4.6).",
+   "program": null
+  },
+  {
+   "code": "SQRTAN",
+   "n": 2,
+   "title": "√aₙ/n",
+   "source": "classical",
+   "statement": "Let \\(a_{n} \\ge 0\\) with \\(\\sum a_{n}\\) convergent. Prove that \\(\\sum \\frac{\\sqrt{a_{n}}}{n}\\) converges.",
+   "fig": null,
+   "intro": "A product of two things you control separately: the standard move is AM–GM.",
+   "solutionFig": null,
+   "steps": [
+    "Show \\(x\\,y \\le \\frac{x^{2} + y^{2}}{2}\\) for all real \\(x, y\\).",
+    "Apply it with \\(x = \\sqrt{a_{n}}\\), \\(y = \\frac{1}{n}\\).",
+    "Finish with Prop 4.10 and Ex 4.11.",
+    "(Test the converse.) If \\(\\sum \\frac{\\sqrt{a_{n}}}{n}\\) converges, must \\(\\sum a_{n}\\) converge?"
+   ],
+   "after": "",
+   "solution": "(a) \\((x - y)^{2} \\ge 0\\). (b) \\(0 \\le \\frac{\\sqrt{a_{n}}}{n} \\le \\frac{a_{n} + \\frac{1}{n^{2}}}{2}\\). (c) The right side is summable (Lem 4.5, Ex 4.11), so the partial sums of \\(\\sum \\frac{\\sqrt{a_{n}}}{n}\\) are bounded by its sum, and Prop 4.10 applies.<br>\n(d) No: \\(a_{n} = \\frac{1}{n}\\) diverges (Ex 4.9) but \\(\\sum \\frac{\\sqrt{a_{n}}}{n} = \\sum n^{-3/2}\\) converges (SER Example 2.1(e) with \\(p = 3/2\\)).",
+   "program": null
+  }
+ ],
+ "problems": [
+  {
+   "code": "NPOW1N",
+   "n": 1,
+   "sec": "Does it converge?",
+   "title": "n^(1+1/n)",
+   "source": "classical",
+   "link": null,
+   "D": 2,
+   "points": 2,
+   "required": false,
+   "statement": "Does \\(\\sum_{n=1}^{\\infty} \\frac{1}{n^{1 + \\frac{1}{n}}}\\) converge?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "",
+     "html": "Which series does it look like for large \\(n\\)? Is \"exponent \\(&gt; 1\\)\" enough here?"
+    },
+    {
+     "pct": 50,
+     "kw": "bound",
+     "html": "\\(n^{1/n}\\) is bounded. Find an explicit bound."
+    },
+    {
+     "pct": 80,
+     "kw": "",
+     "html": "\\(n &lt; 2^{n}\\), so \\(n^{1/n} &lt; 2\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "moral",
+     "html": "The exponent \\(1 + \\frac{1}{n} \\to 1\\), and that is what matters: \\(\\sum \\frac{1}{n^{p}}\\) needs a <i>fixed</i> \\(p &gt; 1\\)."
+    }
+   ],
+   "key": "\\(n^{1/n} &lt; 2\\), so the terms exceed \\(\\frac{1}{2n}\\): diverges by comparison with the harmonic series.",
+   "insights": [],
+   "solution": "<b>Diverges.</b> \\(n &lt; 2^{n}\\) for all \\(n \\ge 1\\) (induction), so \\(n^{1/n} &lt; 2\\) and\n\\[\\frac{1}{n^{1 + \\frac{1}{n}}} = \\frac{1}{n \\cdot n^{1/n}} &gt; \\frac{1}{2n} &gt; 0.\\]\nIf the series converged, then so would \\(\\sum \\frac{1}{2n}\\) (Prop 4.12) and hence \\(\\sum \\frac{1}{n}\\) (Lem 4.5), contradicting Ex 4.9.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "comparison"
+   ],
+   "program": null,
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Does $sum_(n=1)^infinity 1/n^(1 + 1/n)$ converge?",
+    "key": "$n^(1\\/n) < 2$, so the terms exceed $1/(2n)$: diverges by comparison with the harmonic series.",
+    "solution": "Diverges. $n = 1$ (induction), so $n^(1\\/n)  1/(2n) > 0.$$\nIf the series converged, then so would $sum 1/(2n)$ (Prop 4.12) and hence $sum 1/n$ (Lem 4.5), contradicting Ex 4.9.",
+    "program": null,
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Which series does it look like for large $n$? Is \"exponent $> 1$\" enough here?"
+     },
+     {
+      "pct": 50,
+      "text": "$n^(1\\/n)$ is bounded. Find an explicit bound."
+     },
+     {
+      "pct": 80,
+      "text": "$n < 2^n$, so $n^(1\\/n) < 2$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "LOGLOG",
+   "n": 2,
+   "sec": "Does it converge?",
+   "title": "(ln n)^(ln n)",
+   "source": "classical",
+   "link": null,
+   "D": 2,
+   "points": 3,
+   "required": false,
+   "statement": "Does \\(\\sum_{n=2}^{\\infty} \\frac{1}{(\\ln n)^{\\ln n}}\\) converge?",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "rewrite",
+     "html": "Rewrite \\((\\ln n)^{\\ln n}\\) as a power of \\(n\\)."
+    },
+    {
+     "pct": 40,
+     "kw": "",
+     "html": "\\((\\ln n)^{\\ln n} = e^{(\\ln n)(\\ln \\ln n)} = n^{\\ln \\ln n}\\)."
+    },
+    {
+     "pct": 70,
+     "kw": "",
+     "html": "For large \\(n\\), \\(\\ln \\ln n \\ge 2\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "compare",
+     "html": "For each <i>fixed</i> \\(k\\), \\(\\sum \\frac{1}{(\\ln n)^{k}}\\) diverges: \\((\\ln n)^{k} \\le n\\) eventually (Thm 2.24). The growing exponent is what saves the series."
+    }
+   ],
+   "key": "\\((\\ln n)^{\\ln n} = n^{\\ln \\ln n} \\ge n^{2}\\) once \\(\\ln \\ln n \\ge 2\\): compare with \\(\\sum \\frac{1}{n^{2}}\\).",
+   "insights": [],
+   "solution": "<b>Converges.</b> \\((\\ln n)^{\\ln n} = e^{(\\ln n)(\\ln \\ln n)} = n^{\\ln \\ln n}\\). For \\(n \\ge N \\coloneqq \\left\\lceil e^{e^{2}} \\right\\rceil\\) we have \\(\\ln \\ln n \\ge 2\\), so \\(0 &lt; \\frac{1}{(\\ln n)^{\\ln n}} \\le \\frac{1}{n^{2}}\\). Finitely many terms do not affect convergence, and \\(\\sum \\frac{1}{n^{2}}\\) converges (Ex 4.11), so the series converges by comparison (Prop 4.10).",
+   "solutionSource": "own write-up",
+   "themes": [
+    "comparison",
+    "rewrite as a power"
+   ],
+   "program": null,
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Does $sum_(n=2)^infinity 1/(ln n)^(ln n)$ converge?",
+    "key": "$(ln n)^(ln n) = n^(ln ln n) >= n^2$ once $ln ln n >= 2$: compare with $sum 1/n^2$.",
+    "solution": "Converges. $(ln n)^(ln n) = e^((ln n)(ln ln n)) = n^(ln ln n)$. For $n >= N := ceil(e^(e^2))$ we have $ln ln n >= 2$, so $0 < 1/(ln n)^(ln n) <= 1/n^2$. Finitely many terms do not affect convergence, and $sum 1/n^2$ converges (Ex 4.11), so the series converges by comparison (Prop 4.10).",
+    "program": null,
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Rewrite $(ln n)^(ln n)$ as a power of $n$."
+     },
+     {
+      "pct": 40,
+      "text": "$(ln n)^(ln n) = e^((ln n)(ln ln n)) = n^(ln ln n)$."
+     },
+     {
+      "pct": 70,
+      "text": "For large $n$, $ln ln n >= 2$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "SINN",
+   "n": 3,
+   "sec": "Does it converge?",
+   "title": "sin n / n",
+   "source": "classical",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": false,
+   "statement": "(a) Show that \\(\\sum_{n=1}^{\\infty} \\frac{\\sin n}{n}\\) converges.<br>(b) Does \\(\\sum_{n=1}^{\\infty} \\frac{|\\sin n|}{n}\\) converge?",
+   "hints": [
+    {
+     "pct": 10,
+     "kw": "(a)",
+     "html": "Look at Ex 4.31."
+    },
+    {
+     "pct": 35,
+     "kw": "(a)",
+     "html": "Ex 4.31 with \\(\\theta = 1\\), then take imaginary parts."
+    },
+    {
+     "pct": 55,
+     "kw": "(b)",
+     "html": "\\(|\\sin n| \\ge \\sin^{2} n\\)."
+    },
+    {
+     "pct": 80,
+     "kw": "(b)",
+     "html": "\\(\\sin^{2} n = \\frac{1 - \\cos 2n}{2}\\), and \\(\\sum \\cos \\frac{2n}{n}\\) converges by the method of (a)."
+    },
+    {
+     "pct": 150,
+     "kw": "theme",
+     "html": "Lower-bounding an absolute value by a square is a standard way to turn \\(|\\cdot|\\) into something you can compute with."
+    }
+   ],
+   "key": "(a) Dirichlet: \\(\\sum \\frac{e^{i\\,n}}{n}\\) converges (Ex 4.31). (b) \\(\\frac{|\\sin n|}{n} \\ge \\frac{\\sin^{2} n}{n} = \\frac{1}{2n} - \\frac{\\cos 2n}{2n}\\): diverges.",
+   "insights": [],
+   "solution": "(a) \\(1\\) is not a multiple of \\(2\\,\\pi\\), so Ex 4.31 (Dirichlet, Prop 4.30) with \\(\\theta = 1\\) shows \\(\\sum \\frac{e^{i\\,n}}{n}\\) converges. Imaginary parts of convergent partial sums converge, so \\(\\sum \\frac{\\sin n}{n}\\) converges.<br>\n(b) <b>Diverges.</b> Suppose it converged. Since \\(0 \\le \\frac{\\sin^{2} n}{n} \\le \\frac{|\\sin n|}{n}\\), \\(\\sum \\frac{\\sin^{2} n}{n}\\) converges (Prop 4.10). By Ex 4.31 with \\(\\theta = 2\\) (real parts), \\(\\sum \\cos \\frac{2n}{n}\\) converges. Then\n\\[\\sum \\frac{1}{2n} = \\sum \\left(\\frac{\\sin^{2} n}{n} + \\frac{\\cos 2n}{2n}\\right)\\]\nconverges (Lem 4.5), contradicting Ex 4.9.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "Dirichlet",
+    "comparison"
+   ],
+   "program": null,
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "(a) Show that $sum_(n=1)^infinity (sin n)/n$ converges.\n(b) Does $sum_(n=1)^infinity |sin n|/n$ converge?",
+    "key": "(a) Dirichlet: $sum e^(i n)/n$ converges (Ex 4.31). (b) $|sin n|/n >= (sin^2 n)/n = 1/(2n) - (cos 2n)/(2n)$: diverges.",
+    "solution": "(a) $1$ is not a multiple of $2 pi$, so Ex 4.31 (Dirichlet, Prop 4.30) with $theta = 1$ shows $sum e^(i n)/n$ converges. Imaginary parts of convergent partial sums converge, so $sum (sin n)/n$ converges.\n\n(b) Diverges. Suppose it converged. Since $0 <= (sin^2 n)/n <= |sin n|/n$, $sum (sin^2 n)/n$ converges (Prop 4.10). By Ex 4.31 with $theta = 2$ (real parts), $sum cos(2n)/n$ converges. Then\n$$sum 1/(2n) = sum ((sin^2 n)/n + (cos 2n)/(2n))$$\nconverges (Lem 4.5), contradicting Ex 4.9.",
+    "program": null,
+    "insights": [],
+    "hints": [
+     {
+      "pct": 10,
+      "text": "Look at Ex 4.31."
+     },
+     {
+      "pct": 35,
+      "text": "Ex 4.31 with $theta = 1$, then take imaginary parts."
+     },
+     {
+      "pct": 55,
+      "text": "$|sin n| >= sin^2 n$."
+     },
+     {
+      "pct": 80,
+      "text": "$sin^2 n = (1 - cos 2n)/2$, and $sum cos(2n)/n$ converges by the method of (a)."
+     }
+    ]
+   }
+  },
+  {
+   "code": "OLIVIER",
+   "n": 4,
+   "sec": "How fast must the terms decay?",
+   "title": "Olivier's theorem",
+   "source": "Olivier, 1827",
+   "link": null,
+   "D": 3,
+   "points": 5,
+   "required": true,
+   "statement": "Let \\((a_{n})\\) be weakly decreasing with \\(a_{n} \\ge 0\\) and \\(\\sum a_{n}\\) convergent. Prove that \\(n\\,a_{n} \\to 0\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "",
+     "html": "Bound \\(n\\,a_{2n}\\) above by a sum of terms of the series."
+    },
+    {
+     "pct": 30,
+     "kw": "",
+     "html": "\\((a_{n})\\) decreases, so \\(a_{n+1} + \\cdots + a_{2n} \\ge n\\,a_{2n}\\)."
+    },
+    {
+     "pct": 60,
+     "kw": "",
+     "html": "The left side is \\(s_{2n} - s_{n}\\). What does it tend to?"
+    },
+    {
+     "pct": 85,
+     "kw": "odd indices",
+     "html": "You have \\(2n\\,a_{2n} \\to 0\\). Handle \\((2n+1)\\,a_{2n+1}\\) using \\(a_{2n+1} \\le a_{2n}\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "converse",
+     "html": "The converse is false: \\(a_{n} = \\frac{1}{n \\ln n}\\) has \\(n\\,a_{n} \\to 0\\), but condensation (SER Example 2.1) gives \\(\\sum \\frac{2^{k}}{2^{k}\\,k \\ln 2} = \\sum \\frac{1}{k \\ln 2}\\), which diverges."
+    },
+    {
+     "pct": 160,
+     "kw": "hypothesis",
+     "html": "Monotonicity is needed: Problem 5."
+    }
+   ],
+   "key": "Grouping: \\(0 \\le n\\,a_{2n} \\le s_{2n} - s_{n} \\to 0\\).",
+   "insights": [],
+   "solution": "Let \\(s_{n} \\to S\\). For each \\(n\\), the terms \\(a_{n+1}, \\dots , a_{2n}\\) are all \\(\\ge a_{2n} \\ge 0\\), so\n\\[0 \\le n\\,a_{2n} \\le s_{2n} - s_{n}.\\]\n\\(s_{2n} - s_{n} \\to S - S = 0\\) (Thm 2.19), so \\(n\\,a_{2n} \\to 0\\) by the Sandwich rule, hence \\(2n\\,a_{2n} \\to 0\\). For odd indices, \\(0 \\le (2n+1)\\,a_{2n+1} \\le (2n+1)\\,a_{2n} = \\frac{2n+1}{2n} \\cdot 2n\\,a_{2n} \\to 0\\). Given \\(\\varepsilon &gt; 0\\), take \\(N\\) working for both the even and the odd terms: then \\(|n\\,a_{n}| &lt; \\varepsilon\\) for all \\(n \\ge 2N + 1\\).",
+   "solutionSource": "own write-up",
+   "themes": [
+    "grouping",
+    "tails"
+   ],
+   "program": null,
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $(a_n)$ be weakly decreasing with $a_n >= 0$ and $sum a_n$ convergent. Prove that $n a_n -> 0$.",
+    "key": "Grouping: $0  0$.",
+    "solution": "Let $s_n -> S$. For each $n$, the terms $a_(n+1), dots, a_(2n)$ are all $>= a_(2n) >= 0$, so\n$$0  S - S = 0$ (Thm 2.19), so $n a_(2n) -> 0$ by the Sandwich rule, hence $2n a_(2n) -> 0$. For odd indices, $0  0$. Given $epsilon > 0$, take $N$ working for both the even and the odd terms: then $|n a_n| = 2N + 1$.",
+    "program": null,
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Bound $n a_(2n)$ above by a sum of terms of the series."
+     },
+     {
+      "pct": 30,
+      "text": "$(a_n)$ decreases, so $a_(n+1) + dots.c + a_(2n) >= n a_(2n)$."
+     },
+     {
+      "pct": 60,
+      "text": "The left side is $s_(2n) - s_n$. What does it tend to?"
+     },
+     {
+      "pct": 85,
+      "text": "You have $2n a_(2n) -> 0$. Handle $(2n+1) a_(2n+1)$ using $a_(2n+1) <= a_(2n)$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "NOMONO",
+   "n": 5,
+   "sec": "How fast must the terms decay?",
+   "title": "dropping monotonicity",
+   "source": "classical",
+   "link": null,
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "statement": "Show that \"weakly decreasing\" cannot be dropped from Problem 4: find \\(a_{n} \\ge 0\\) with \\(\\sum a_{n}\\) convergent but \\(n\\,a_{n} \\not\\to 0\\).",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "",
+     "html": "Make \\(n\\,a_{n} = 1\\) on a sparse set of \\(n\\), and make \\(a_{n}\\) tiny elsewhere."
+    },
+    {
+     "pct": 50,
+     "kw": "",
+     "html": "Take \\(a_{n} = \\frac{1}{n}\\) when \\(n\\) is a perfect square."
+    },
+    {
+     "pct": 80,
+     "kw": "",
+     "html": "Elsewhere take \\(a_{n} = \\frac{1}{n^{2}}\\), and bound the partial sums."
+    },
+    {
+     "pct": 150,
+     "kw": "theme",
+     "html": "Dropping a hypothesis and building a counterexample is a soft technique: it shows you what the hypothesis is <i>for</i> (here: monotonicity lets a single term control a whole block)."
+    }
+   ],
+   "key": "\\(a_{n} = \\frac{1}{n}\\) at perfect squares, \\(\\frac{1}{n^{2}}\\) elsewhere.",
+   "insights": [],
+   "solution": "Let \\(a_{n} = \\frac{1}{n}\\) if \\(n = m^{2}\\) is a perfect square and \\(a_{n} = \\frac{1}{n^{2}}\\) otherwise. Then\n\\[s_{N} \\le \\sum_{m=1}^{N} \\frac{1}{m^{2}} + \\sum_{n=1}^{N} \\frac{1}{n^{2}} &lt; 2 + 2 = 4\\]\n(Ex 4.11), so \\(\\sum a_{n}\\) converges (Prop 4.10). But \\(n\\,a_{n} = 1\\) whenever \\(n\\) is a square, so \\(n\\,a_{n} \\not\\to 0\\).",
+   "solutionSource": "own write-up",
+   "themes": [
+    "counterexample"
+   ],
+   "program": null,
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Show that \"weakly decreasing\" cannot be dropped from Problem 4: find $a_n >= 0$ with $sum a_n$ convergent but $n a_n arrow.r.not 0$.",
+    "key": "$a_n = 1/n$ at perfect squares, $1/n^2$ elsewhere.",
+    "solution": "Let $a_n = 1/n$ if $n = m^2$ is a perfect square and $a_n = 1/n^2$ otherwise. Then\n$$s_N <= sum_(m=1)^N 1/m^2 + sum_(n=1)^N 1/n^2 < 2 + 2 = 4$$\n(Ex 4.11), so $sum a_n$ converges (Prop 4.10). But $n a_n = 1$ whenever $n$ is a square, so $n a_n arrow.r.not 0$.",
+    "program": null,
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Make $n a_n = 1$ on a sparse set of $n$, and make $a_n$ tiny elsewhere."
+     },
+     {
+      "pct": 50,
+      "text": "Take $a_n = 1/n$ when $n$ is a perfect square."
+     },
+     {
+      "pct": 80,
+      "text": "Elsewhere take $a_n = 1/n^2$, and bound the partial sums."
+     }
+    ]
+   }
+  },
+  {
+   "code": "ABELDINI",
+   "n": 6,
+   "sec": "How fast must the terms decay?",
+   "title": "Abel–Dini",
+   "source": "Abel, Dini",
+   "link": null,
+   "D": 4,
+   "points": 9,
+   "required": true,
+   "statement": "Let \\(a_{n} &gt; 0\\) with \\(\\sum a_{n}\\) divergent, and \\(S_{n} \\coloneqq a_{1} + \\cdots + a_{n}\\).<br>(a) Prove that \\(\\sum \\frac{a_{n}}{S_{n}}\\) diverges.<br>(b) Prove that \\(\\sum \\frac{a_{n}}{S_{n}^{2}}\\) converges.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "(a)",
+     "html": "Try \\(a_{n} = 1\\): then (a) says \\(\\sum \\frac{1}{n}\\) diverges. How was that proved (Ex 4.9)?"
+    },
+    {
+     "pct": 30,
+     "kw": "(a)",
+     "html": "Bound a block from below: in \\(\\sum_{k=n+1}^{m} \\frac{a_{k}}{S_{k}}\\), replace each \\(S_{k}\\) by the largest one."
+    },
+    {
+     "pct": 55,
+     "kw": "(a)",
+     "html": "\\(\\sum_{k=n+1}^{m} \\frac{a_{k}}{S_{k}} \\ge \\frac{S_{m} - S_{n}}{S_{m}} = 1 - \\frac{S_{n}}{S_{m}}\\). Fix \\(n\\) and let \\(m \\to \\infty\\)."
+    },
+    {
+     "pct": 60,
+     "kw": "(b)",
+     "html": "Try \\(a_{n} = 1\\): then (b) says \\(\\sum \\frac{1}{n^{2}}\\) converges, proved by telescoping (Ex 4.11)."
+    },
+    {
+     "pct": 80,
+     "kw": "(b)",
+     "html": "\\(\\frac{a_{n}}{S_{n}^{2}} \\le \\frac{a_{n}}{S_{n-1}\\,S_{n}} = \\frac{1}{S_{n-1}} - \\frac{1}{S_{n}}\\) for \\(n \\ge 2\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "consequence",
+     "html": "Given any divergent \\(\\sum a_{n}\\), the series \\(\\sum \\frac{a_{n}}{S_{n}}\\) diverges \"more slowly\" (\\(\\frac{a_{n}}{S_{n}}\\) is eventually much smaller than \\(a_{n}\\)). So there is no slowest-diverging series."
+    }
+   ],
+   "key": "(a) Blocks: \\(\\sum_{k=n+1}^{m} \\frac{a_{k}}{S_{k}} \\ge 1 - \\frac{S_{n}}{S_{m}} \\to 1\\) as \\(m \\to \\infty\\), so the partial sums are not Cauchy. (b) Telescope: \\(\\frac{a_{n}}{S_{n}^{2}} \\le \\frac{1}{S_{n-1}} - \\frac{1}{S_{n}}\\).",
+   "insights": [],
+   "solution": "\\((S_{n})\\) is increasing and unbounded (Prop 4.10), so \\(S_{n} \\to \\infty\\).<br>\n(a) Let \\(T_{n} \\coloneqq \\sum_{k\\le n} \\frac{a_{k}}{S_{k}}\\). For \\(m &gt; n\\), \\(S_{k} \\le S_{m}\\) for \\(k \\le m\\), so\n\\[T_{m} - T_{n} = \\sum_{k=n+1}^{m} \\frac{a_{k}}{S_{k}} \\ge \\frac{S_{m} - S_{n}}{S_{m}} = 1 - \\frac{S_{n}}{S_{m}}.\\]\nGiven \\(n\\), choose \\(m &gt; n\\) with \\(S_{m} \\ge 2\\,S_{n}\\): then \\(T_{m} - T_{n} \\ge 1/2\\). So \\((T_{n})\\) is not Cauchy (Def 2.37), hence not convergent.<br>\n(b) For \\(n \\ge 2\\), \\(S_{n-1} \\le S_{n}\\) gives\n\\[0 &lt; \\frac{a_{n}}{S_{n}^{2}} \\le \\frac{a_{n}}{S_{n-1}\\,S_{n}} = \\frac{S_{n} - S_{n-1}}{S_{n-1}\\,S_{n}} = \\frac{1}{S_{n-1}} - \\frac{1}{S_{n}}.\\]\nSumming from \\(2\\) to \\(N\\): the partial sums are at most \\(\\frac{a_{1}}{S_{1}^{2}} + \\frac{1}{S_{1}} - \\frac{1}{S_{N}} &lt; \\frac{2}{a_{1}}\\). Bounded, so convergent (Prop 4.10). (This part does not need \\(\\sum a_{n}\\) to diverge.)",
+   "solutionSource": "own write-up",
+   "themes": [
+    "grouping",
+    "tails",
+    "telescoping"
+   ],
+   "program": null,
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $a_n > 0$ with $sum a_n$ divergent, and $S_n := a_1 + dots.c + a_n$.\n(a) Prove that $sum a_n / S_n$ diverges.\n(b) Prove that $sum a_n / S_n^2$ converges.",
+    "key": "(a) Blocks: $sum_(k=n+1)^m a_k/S_k >= 1 - S_n/S_m -> 1$ as $m -> infinity$, so the partial sums are not Cauchy. (b) Telescope: $a_n/S_n^2 <= 1/S_(n-1) - 1/S_n$.",
+    "solution": "$(S_n)$ is increasing and unbounded (Prop 4.10), so $S_n -> infinity$.\n\n(a) Let $T_n := sum_(k n$, $S_k = (S_m - S_n)/S_m = 1 - S_n/S_m.$$\nGiven $n$, choose $m > n$ with $S_m >= 2 S_n$: then $T_m - T_n >= 1\\/2$. So $(T_n)$ is not Cauchy (Def 2.37), hence not convergent.\n\n(b) For $n >= 2$, $S_(n-1) <= S_n$ gives\n$$0 < a_n/S_n^2 <= a_n/(S_(n-1) S_n) = (S_n - S_(n-1))/(S_(n-1) S_n) = 1/S_(n-1) - 1/S_n.$$\nSumming from $2$ to $N$: the partial sums are at most $a_1/S_1^2 + 1/S_1 - 1/S_N < 2/a_1$. Bounded, so convergent (Prop 4.10). (This part does not need $sum a_n$ to diverge.)",
+    "program": null,
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Try $a_n = 1$: then (a) says $sum 1/n$ diverges. How was that proved (Ex 4.9)?"
+     },
+     {
+      "pct": 30,
+      "text": "Bound a block from below: in $sum_(k=n+1)^m a_k/S_k$, replace each $S_k$ by the largest one."
+     },
+     {
+      "pct": 55,
+      "text": "$sum_(k=n+1)^m a_k/S_k >= (S_m - S_n)/S_m = 1 - S_n/S_m$. Fix $n$ and let $m -> infinity$."
+     },
+     {
+      "pct": 60,
+      "text": "Try $a_n = 1$: then (b) says $sum 1/n^2$ converges, proved by telescoping (Ex 4.11)."
+     },
+     {
+      "pct": 80,
+      "text": "$a_n/S_n^2 = 2$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "ROOTN",
+   "n": 7,
+   "sec": "How fast must the terms decay?",
+   "title": "a_n^(1−1/n)",
+   "source": "classical",
+   "link": null,
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(a_{n} &gt; 0\\) with \\(\\sum a_{n}\\) convergent. Prove that \\(\\sum a_{n}^{1 - \\frac{1}{n}}\\) converges.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "",
+     "html": "\\(a_{n}^{1 - \\frac{1}{n}} = a_{n} \\cdot a_{n}^{-\\frac{1}{n}}\\). When is \\(a_{n}^{-\\frac{1}{n}}\\) large?"
+    },
+    {
+     "pct": 40,
+     "kw": "case split",
+     "html": "Split into the \\(n\\) with \\(a_{n} \\ge 2^{-n}\\) and those with \\(a_{n} &lt; 2^{-n}\\)."
+    },
+    {
+     "pct": 70,
+     "kw": "",
+     "html": "If \\(a_{n} \\ge 2^{-n}\\) then \\(a_{n}^{-\\frac{1}{n}} \\le 2\\). If \\(a_{n} &lt; 2^{-n}\\) then \\(a_{n}^{1 - \\frac{1}{n}} \\le 2^{-n\\left(1 - \\frac{1}{n}\\right)} = 2^{1-n}\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "theme",
+     "html": "When a bound fails, check <i>where</i> it fails: here only where the terms are already tiny. Splitting by size is a recurring competition move."
+    }
+   ],
+   "key": "Split by size: \\(a_{n}^{1-\\frac{1}{n}} \\le 2\\,a_{n} + 2^{1-n}\\) for every \\(n\\).",
+   "insights": [],
+   "solution": "Fix \\(n\\). If \\(a_{n} \\ge 2^{-n}\\) then \\(a_{n}^{-\\frac{1}{n}} \\le (2^{-n})^{-\\frac{1}{n}} = 2\\), so \\(a_{n}^{1-\\frac{1}{n}} = a_{n}\\,a_{n}^{-\\frac{1}{n}} \\le 2\\,a_{n}\\). If \\(a_{n} &lt; 2^{-n}\\) then, as \\(x \\mapsto x^{1-\\frac{1}{n}}\\) is non-decreasing on \\((0, \\infty)\\) (exponent \\(\\ge 0\\)), \\(a_{n}^{1-\\frac{1}{n}} \\le (2^{-n})^{1-\\frac{1}{n}} = 2^{1-n}\\). Either way\n\\[0 &lt; a_{n}^{1-\\frac{1}{n}} \\le 2\\,a_{n} + 2^{1-n},\\]\nand the right side is summable (Lem 4.5, Ex 4.6), so the series converges (Prop 4.10).",
+   "solutionSource": "own write-up",
+   "themes": [
+    "split by size",
+    "comparison"
+   ],
+   "program": null,
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $a_n > 0$ with $sum a_n$ convergent. Prove that $sum a_n^(1 - 1/n)$ converges.",
+    "key": "Split by size: $a_n^(1-1/n) <= 2 a_n + 2^(1-n)$ for every $n$.",
+    "solution": "Fix $n$. If $a_n >= 2^(-n)$ then $a_n^(-1/n)  x^(1-1/n)$ is non-decreasing on $(0, infinity)$ (exponent $>= 0$), $a_n^(1-1/n) <= (2^(-n))^(1-1/n) = 2^(1-n)$. Either way\n$$0 < a_n^(1-1/n) <= 2 a_n + 2^(1-n),$$\nand the right side is summable (Lem 4.5, Ex 4.6), so the series converges (Prop 4.10).",
+    "program": null,
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "$a_n^(1 - 1/n) = a_n dot a_n^(-1/n)$. When is $a_n^(-1/n)$ large?"
+     },
+     {
+      "pct": 40,
+      "text": "Split into the $n$ with $a_n >= 2^(-n)$ and those with $a_n < 2^(-n)$."
+     },
+     {
+      "pct": 70,
+      "text": "If $a_n >= 2^(-n)$ then $a_n^(-1/n) <= 2$. If $a_n < 2^(-n)$ then $a_n^(1 - 1/n) <= 2^(-n(1 - 1/n)) = 2^(1-n)$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "94PTNA1",
+   "n": 8,
+   "sec": "Telescoping and grouping",
+   "title": "Putnam 1994 A1",
+   "source": "Putnam 1994 A1",
+   "link": "https://kskedlaya.org/putnam-archive/1994.pdf",
+   "D": 3,
+   "points": 3,
+   "required": false,
+   "statement": "Suppose that a sequence \\(a_{1}, a_{2}, a_{3}, \\dots\\) satisfies \\(0 &lt; a_{n} \\le a_{2n} + a_{2n+1}\\) for all \\(n \\ge 1\\). Prove that the series \\(\\sum_{n=1}^{\\infty} a_{n}\\) diverges.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "",
+     "html": "Group the terms into blocks \\(2^{k} \\le n &lt; 2^{k+1}\\), as in Ex 4.9."
+    },
+    {
+     "pct": 50,
+     "kw": "",
+     "html": "Let \\(B_{k}\\) be the sum over block \\(k\\). Compare \\(B_{k+1}\\) with \\(B_{k}\\)."
+    },
+    {
+     "pct": 80,
+     "kw": "",
+     "html": "\\(B_{k+1} \\ge B_{k} \\ge \\cdots \\ge B_{0} = a_{1} &gt; 0\\)."
+    }
+   ],
+   "key": "Dyadic blocks: block \\(k+1\\) is the union of the pairs \\(\\{2n, 2n+1\\}\\) over block \\(k\\), so \\(B_{k+1} \\ge B_{k} \\ge a_{1}\\).",
+   "insights": [],
+   "solution": "Let \\(B_{k} \\coloneqq \\sum_{n=2^{k}}^{2^{k+1}-1} a_{n}\\). As \\(n\\) runs over \\([2^{k}, 2^{k+1})\\), the pairs \\(\\{2n, 2n+1\\}\\) partition \\([2^{k+1}, 2^{k+2})\\), so\n\\[B_{k+1} = \\sum_{n=2^{k}}^{2^{k+1}-1} (a_{2n} + a_{2n+1}) \\ge B_{k}.\\]\nHence \\(B_{k} \\ge B_{0} = a_{1} &gt; 0\\) for all \\(k\\), and \\(s_{2^{K} - 1} = B_{0} + \\cdots + B_{K-1} \\ge K\\,a_{1} \\to \\infty\\). The partial sums are unbounded, so the series diverges (Prop 4.10).",
+   "solutionSource": "own write-up; statement from the Putnam archive",
+   "themes": [
+    "grouping"
+   ],
+   "program": null,
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Suppose that a sequence $a_1, a_2, a_3, dots$ satisfies $0 = 1$. Prove that the series $sum_(n=1)^infinity a_n$ diverges.",
+    "key": "Dyadic blocks: block $k+1$ is the union of the pairs $\\{2n, 2n+1\\}$ over block $k$, so $B_(k+1) >= B_k >= a_1$.",
+    "solution": "Let $B_k := sum_(n=2^k)^(2^(k+1)-1) a_n$. As $n$ runs over $[2^k, 2^(k+1))$, the pairs $\\{2n, 2n+1\\}$ partition $[2^(k+1), 2^(k+2))$, so\n$$B_(k+1) = sum_(n=2^k)^(2^(k+1)-1) (a_(2n) + a_(2n+1)) >= B_k.$$\nHence $B_k >= B_0 = a_1 > 0$ for all $k$, and $s_(2^K - 1) = B_0 + dots.c + B_(K-1) >= K a_1 -> infinity$. The partial sums are unbounded, so the series diverges (Prop 4.10).",
+    "program": null,
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Group the terms into blocks $2^k <= n < 2^(k+1)$, as in Ex 4.9."
+     },
+     {
+      "pct": 50,
+      "text": "Let $B_k$ be the sum over block $k$. Compare $B_(k+1)$ with $B_k$."
+     },
+     {
+      "pct": 80,
+      "text": "$B_(k+1) >= B_k >= dots.c >= B_0 = a_1 > 0$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "16PTNB1",
+   "n": 9,
+   "sec": "Telescoping and grouping",
+   "title": "Putnam 2016 B1",
+   "source": "Putnam 2016 B1",
+   "link": "https://kskedlaya.org/putnam-archive/2016s.pdf",
+   "D": 4,
+   "points": 5,
+   "required": false,
+   "statement": "Let \\(x_{0}, x_{1}, x_{2}, \\dots\\) be the sequence such that \\(x_{0} = 1\\) and for \\(n \\ge 0\\),\n\\[x_{n+1} = \\ln (e^{x_{n}} - x_{n}).\\]\nShow that the infinite series \\(x_{0} + x_{1} + x_{2} + \\cdots\\) converges and find its sum.",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "",
+     "html": "Exponentiate the recursion."
+    },
+    {
+     "pct": 30,
+     "kw": "telescoping",
+     "html": "\\(x_{n} = e^{x_{n}} - e^{x_{n+1}}\\): the sum telescopes."
+    },
+    {
+     "pct": 60,
+     "kw": "limit",
+     "html": "You need \\(x_{n} \\to 0\\). Show \\(x_{n} &gt; 0\\) and that \\((x_{n})\\) decreases."
+    },
+    {
+     "pct": 80,
+     "kw": "limit",
+     "html": "\\(e^{x} - x &gt; 1\\) for \\(x &gt; 0\\). Then Thm 2.27, and take limits in \\(x_{n} = e^{x_{n}} - e^{x_{n+1}}\\)."
+    }
+   ],
+   "key": "\\(x_{n} = e^{x_{n}} - e^{x_{n+1}}\\) telescopes to \\(e - e^{x_{N+1}}\\); and \\(x_{n} \\to 0\\). Sum: \\(e - 1\\).",
+   "insights": [],
+   "solution": "<b>The sum is \\(e - 1\\).</b> For \\(x &gt; 0\\), \\(e^{x} = 1 + x + \\frac{x^{2}}{2}! + \\cdots &gt; 1 + x\\), so \\(e^{x} - x &gt; 1\\). By induction \\(x_{n} &gt; 0\\) for all \\(n\\) (and the logarithm is defined). Exponentiating, \\(x_{n} = e^{x_{n}} - e^{x_{n+1}}\\).\n<ul><li>\\(x_{n} &gt; 0\\) ⇒ \\(e^{x_{n+1}} &lt; e^{x_{n}}\\) ⇒ \\(x_{n+1} &lt; x_{n}\\): decreasing and bounded below by \\(0\\), so \\(x_{n} \\to L \\ge 0\\) (Thm 2.27).</li>\n<li>\\(e^{x}\\) is continuous, so letting \\(n \\to \\infty\\) (Prop 5.26): \\(L = e^{L} - e^{L} = 0\\).</li>\n<li>Telescoping: \\(x_{0} + \\cdots + x_{N} = e^{x_{0}} - e^{x_{N+1}} = e - e^{x_{N+1}} \\to e - 1\\).</li></ul>",
+   "solutionSource": "official solution (Kedlaya's Putnam archive), rewritten",
+   "themes": [
+    "telescoping"
+   ],
+   "program": null,
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $x_0, x_1, x_2, dots$ be the sequence such that $x_0 = 1$ and for $n >= 0$,\n$$x_(n+1) = ln(e^(x_n) - x_n).$$\nShow that the infinite series $x_0 + x_1 + x_2 + dots.c$ converges and find its sum.",
+    "key": "$x_n = e^(x_n) - e^(x_(n+1))$ telescopes to $e - e^(x_(N+1))$; and $x_n -> 0$. Sum: $e - 1$.",
+    "solution": "The sum is $e - 1$. For $x > 0$, $e^x = 1 + x + x^2/2! + dots.c > 1 + x$, so $e^x - x > 1$. By induction $x_n > 0$ for all $n$ (and the logarithm is defined). Exponentiating, $x_n = e^(x_n) - e^(x_(n+1))$.\n\n- $x_n > 0$ ⇒ $e^(x_(n+1))  L >= 0$ (Thm 2.27).\n\n- $e^x$ is continuous, so letting $n -> infinity$ (Prop 5.26): $L = e^L - e^L = 0$.\n\n- Telescoping: $x_0 + dots.c + x_N = e^(x_0) - e^(x_(N+1)) = e - e^(x_(N+1)) -> e - 1$.",
+    "program": null,
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Exponentiate the recursion."
+     },
+     {
+      "pct": 30,
+      "text": "$x_n = e^(x_n) - e^(x_(n+1))$: the sum telescopes."
+     },
+     {
+      "pct": 60,
+      "text": "You need $x_n -> 0$. Show $x_n > 0$ and that $(x_n)$ decreases."
+     },
+     {
+      "pct": 80,
+      "text": "$e^x - x > 1$ for $x > 0$. Then Thm 2.27, and take limits in $x_n = e^(x_n) - e^(x_(n+1))$."
+     }
+    ]
+   }
+  },
+  {
+   "code": "CARLEMAN",
+   "n": 10,
+   "sec": "Extra",
+   "title": "Carleman's inequality",
+   "source": "Carleman, 1923",
+   "link": null,
+   "D": 5,
+   "points": 9,
+   "required": false,
+   "statement": "Let \\(a_{n} \\ge 0\\) with \\(\\sum a_{n}\\) convergent. Prove that\n\\[\\sum_{n=1}^{\\infty} (a_{1}\\,a_{2} \\cdots a_{n})^{\\frac{1}{n}} \\le e \\sum_{n=1}^{\\infty} a_{n}.\\]\n(You may use AM–GM: the geometric mean of non-negative numbers is at most their arithmetic mean.)",
+   "hints": [
+    {
+     "pct": 0,
+     "kw": "",
+     "html": "Plain AM–GM gives \\((a_{1} \\cdots a_{n})^{\\frac{1}{n}} \\le \\frac{s_{n}}{n}\\). Why is that too weak? (If \\(a_{1} &gt; 0\\) then \\(\\frac{s_{n}}{n} \\ge \\frac{a_{1}}{n}\\), whose sum diverges.)"
+    },
+    {
+     "pct": 25,
+     "kw": "weights",
+     "html": "Insert weights \\(c_{k} &gt; 0\\): \\((a_{1} \\cdots a_{n})^{\\frac{1}{n}} = (c_{1}\\,a_{1} \\cdots c_{n}\\,a_{n})^{\\frac{1}{n}} / (c_{1} \\cdots c_{n})^{\\frac{1}{n}}\\), then AM–GM the numerator."
+    },
+    {
+     "pct": 50,
+     "kw": "choosing c_k",
+     "html": "Choose \\(c_{k}\\) with \\((c_{1} \\cdots c_{n})^{\\frac{1}{n}} = n + 1\\): \\(c_{k} = \\frac{(k+1)^{k}}{k^{k-1}}\\)."
+    },
+    {
+     "pct": 75,
+     "kw": "swapping sums",
+     "html": "You get \\(\\sum_{n} \\frac{1}{n(n+1)} \\sum_{k\\le n} c_{k}\\,a_{k}\\). Swap the order of summation (finite sums first) and use \\(\\sum_{n\\ge k} \\frac{1}{n(n+1)} = \\frac{1}{k}\\)."
+    },
+    {
+     "pct": 90,
+     "kw": "",
+     "html": "\\(\\frac{c_{k}}{k} = \\left(1 + \\frac{1}{k}\\right)^{k} &lt; e\\)."
+    },
+    {
+     "pct": 150,
+     "kw": "sharpness",
+     "html": "The constant \\(e\\) cannot be improved (take \\(a_{n} = \\frac{1}{n}\\) for \\(n \\le N\\) and \\(0\\) after, and let \\(N \\to \\infty\\); harder)."
+    }
+   ],
+   "key": "Weighted AM–GM with \\(c_{k} = \\frac{(k+1)^{k}}{k^{k-1}}\\), so \\((c_{1} \\cdots c_{n})^{\\frac{1}{n}} = n+1\\); swap sums; \\(\\frac{c_{k}}{k} = \\left(1+\\frac{1}{k}\\right)^{k} &lt; e\\).",
+   "insights": [],
+   "solution": "Let \\(c_{k} \\coloneqq \\frac{(k+1)^{k}}{k^{k-1}}\\). The product telescopes: \\(c_{1} \\cdots c_{n} = \\frac{\\prod_{j=2}^{n+1} j^{j-1}}{\\prod_{j=1}^{n} j^{j-1}} = (n+1)^{n}\\). By AM–GM,\n\\[(a_{1} \\cdots a_{n})^{\\frac{1}{n}} = \\frac{(c_{1}\\,a_{1} \\cdots c_{n}\\,a_{n})^{\\frac{1}{n}}}{n+1} \\le \\frac{1}{n(n+1)} \\sum_{k=1}^{n} c_{k}\\,a_{k}.\\]\nSum over \\(n \\le N\\) and swap the (finite) sums:\n\\[\\sum_{n=1}^{N} (a_{1} \\cdots a_{n})^{\\frac{1}{n}} \\le \\sum_{k=1}^{N} c_{k}\\,a_{k} \\sum_{n=k}^{N} \\frac{1}{n(n+1)} \\le \\sum_{k=1}^{N} \\left(\\frac{c_{k}}{k}\\right)\\,a_{k},\\]\nsince \\(\\sum_{n=k}^{N} \\left(\\frac{1}{n} - \\frac{1}{n+1}\\right) \\le \\frac{1}{k}\\). Finally \\(\\frac{c_{k}}{k} = \\left(1 + \\frac{1}{k}\\right)^{k} &lt; e\\), so the partial sums are at most \\(e \\sum a_{n}\\): the series converges (Prop 4.10) with the stated bound.",
+   "solutionSource": "own write-up",
+   "themes": [
+    "weighted AM–GM",
+    "swap sums",
+    "telescoping"
+   ],
+   "program": null,
+   "lang": "cpp",
+   "solutionFig": null,
+   "tutor": {
+    "statement": "Let $a_n >= 0$ with $sum a_n$ convergent. Prove that\n$$sum_(n=1)^infinity (a_1 a_2 dots.c a_n)^(1/n) <= e sum_(n=1)^infinity a_n.$$\n(You may use AM–GM: the geometric mean of non-negative numbers is at most their arithmetic mean.)",
+    "key": "Weighted AM–GM with $c_k = (k+1)^k/k^(k-1)$, so $(c_1 dots.c c_n)^(1/n) = n+1$; swap sums; $c_k/k = (1+1/k)^k < e$.",
+    "solution": "Let $c_k := (k+1)^k / k^(k-1)$. The product telescopes: $c_1 dots.c c_n = (product_(j=2)^(n+1) j^(j-1)) / (product_(j=1)^n j^(j-1)) = (n+1)^n$. By AM–GM,\n$$(a_1 dots.c a_n)^(1/n) = (c_1 a_1 dots.c c_n a_n)^(1/n) / (n+1) <= 1/(n(n+1)) sum_(k=1)^n c_k a_k.$$\nSum over $n <= N$ and swap the (finite) sums:\n$$sum_(n=1)^N (a_1 dots.c a_n)^(1/n) <= sum_(k=1)^N c_k a_k sum_(n=k)^N 1/(n(n+1)) <= sum_(k=1)^N (c_k/k) a_k,$$\nsince $sum_(n=k)^N (1/n - 1/(n+1)) <= 1/k$. Finally $c_k/k = (1 + 1/k)^k < e$, so the partial sums are at most $e sum a_n$: the series converges (Prop 4.10) with the stated bound.",
+    "program": null,
+    "insights": [],
+    "hints": [
+     {
+      "pct": 0,
+      "text": "Plain AM–GM gives $(a_1 dots.c a_n)^(1/n)  0$ then $s_n/n >= a_1/n$, whose sum diverges.)"
+     },
+     {
+      "pct": 25,
+      "text": "Insert weights $c_k > 0$: $(a_1 dots.c a_n)^(1/n) = (c_1 a_1 dots.c c_n a_n)^(1/n) \\/ (c_1 dots.c c_n)^(1/n)$, then AM–GM the numerator."
+     },
+     {
+      "pct": 50,
+      "text": "Choose $c_k$ with $(c_1 dots.c c_n)^(1/n) = n + 1$: $c_k = (k+1)^k / k^(k-1)$."
+     },
+     {
+      "pct": 75,
+      "text": "You get $sum_n 1/(n(n+1)) sum_(k=k) 1/(n(n+1)) = 1/k$."
+     },
+     {
+      "pct": 90,
+      "text": "$c_k/k = (1 + 1/k)^k < e$."
+     }
+    ]
+   }
+  }
+ ]
+}

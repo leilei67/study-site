@@ -1,0 +1,11 @@
+import Link from "next/link";
+
+/** The bar at the top of my profile: the profile itself, under my name, and my favourite problems. */
+export function ProfileTabs({ name, at }: { name: string; at: "/profile" | "/profile/problems" }) {
+  return (
+    <nav className="cf-tabs" aria-label="Profile">
+      {([["/profile", name], ["/profile/problems", "Problems"]] as const).map(([href, label]) =>
+        <Link key={href} href={href} aria-current={href === at ? "page" : undefined}>{label}</Link>)}
+    </nav>
+  );
+}
