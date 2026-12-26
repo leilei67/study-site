@@ -95,7 +95,7 @@ export function AddScript({ save }: { save: (form: FormData) => Promise<string |
           else router.refresh();
         });
       }}>
-        <p>Choose one PDF or photos in filename order, up to 80 MB. A copy stays on this Mac beside the paper.</p>
+        <p>Choose one PDF or photos in filename order, up to 80 MB. A copy stays on this computer beside the paper.</p>
         <input type="file" multiple required aria-label="Exam script" accept="application/pdf,image/jpeg,image/png,image/webp,image/heic"
           disabled={pending} onChange={event => {
             setError(null);
@@ -148,9 +148,9 @@ export function PaperReflection({ text, save, children }: {
           if (pending || !dirty) return;
           setError(null);
           start(async () => {
-            const problem = await save(draft.original, draft.value).catch(() => "Could not save on this Mac. Your draft is still here.");
+            const problem = await save(draft.original, draft.value).catch(() => "Could not save on this computer. Your draft is still here.");
             if (problem) return setError(problem);
-            setStatus(draft.value.trim() ? "Saved on this Mac" : "Reflection cleared");
+            setStatus(draft.value.trim() ? "Saved on this computer" : "Reflection cleared");
             setDraft(null);
           });
         }}>
@@ -168,7 +168,7 @@ export function PaperReflection({ text, save, children }: {
               {pending ? "Saving…" : draft.value.trim() || !draft.original ? "Save reflection" : "Clear reflection"}
             </button>
             <button className="btn sm out" type="button" disabled={pending} onClick={() => { setError(null); setDraft(null); }}>Cancel</button>
-            <span className="small muted">⌘ Enter to save · Typst, with maths like $epsilon/2$</span>
+            <span className="small muted">⌘ or Ctrl Enter to save · Typst, with maths like $epsilon/2$</span>
           </div>
           {error && <p className="mark-error" role="alert">{error}</p>}
         </form>

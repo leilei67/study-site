@@ -8,15 +8,17 @@
   --n0: #808080; --n1: #008000; --n2: #03a89e; --n3: #0000ff; --n4: #aa00aa; --n5: #ff8c00; --n7: #ff0000;
   --fade: 100%; /* how much of a band's or bar's own colour is left */
 }
-html[data-theme=plum-dark] {
+html:is([data-theme=dark], [data-theme=plum-dark]) {
   --cf-link: var(--link); --cf-line: var(--mint-line); --cf-cell: var(--line); --cf-stripe: var(--soft); --cf-caption: var(--head); --cf-notice: var(--muted);
   --cf-ok: #5fd08a; --cf-bad: #8db8ff; --cf-frame: #8a7cc4; --cf-newest: #ff5c5c; --cf-pill: #3b3458;
   --n0: #b3b3b3; --n1: #5fd08a; --n2: #4fd1c5; --n3: #8db8ff; --n4: #e39be0; --n5: #ffa940; --n7: #ff7b7b;
   --fade: 62%;
 }
+html[data-theme=dark] { --cf-frame: var(--mint-line); --cf-pill: #29514e; }
+html[data-theme=dark] .userpill .me a { color: var(--ink); }
 
 .suit { --suit-ink: var(--suit); }
-html[data-theme=plum-dark] .suit { --suit-ink: color-mix(in oklab, var(--suit) 45%, #fff); }
+html:is([data-theme=dark], [data-theme=plum-dark]) .suit { --suit-ink: color-mix(in oklab, var(--suit) 45%, #fff); }
 
 .avatar { display: grid; place-items: center; object-fit: cover; background: var(--brand); color: #fff; font: 600 1rem var(--font-serif), serif; }
 .userpill .me { padding: 0; }
@@ -106,7 +108,7 @@ html[data-theme=plum-dark] .suit { --suit-ink: color-mix(in oklab, var(--suit) 4
 .points-graph .scroll { position: relative; }
 .points-graph svg { min-width: 500px; }
 .points-graph text { fill: var(--cf-frame); font: 11.5px var(--cf-sans); }
-html[data-theme=plum-dark] .points-graph text { fill: var(--muted); }
+html:is([data-theme=dark], [data-theme=plum-dark]) .points-graph text { fill: var(--muted); }
 .band { fill: color-mix(in srgb, var(--band) var(--fade), var(--card)); }
 .frame-line { fill: none; stroke: var(--cf-frame); stroke-width: 2; }
 .points-graph .line { fill: none; stroke: var(--cf-gold); stroke-width: 2; stroke-linejoin: round; filter: drop-shadow(0 2px 1px #0006); }

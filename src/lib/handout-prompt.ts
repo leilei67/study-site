@@ -1,4 +1,4 @@
-// The message that gets a new handout made by an AI that can open files on this Mac. The rules for handouts are in skills/uni-handouts, not here.
+// The message that gets a new handout made by an AI that can open files on this computer. The rules for handouts are in skills/uni-handouts, not here.
 import { chatName, nameChat } from "./paper-marks.ts";
 
 export type Folders = { site: string; library: string }; // absolute paths

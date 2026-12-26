@@ -11,6 +11,7 @@ import { progressFor } from "@/lib/progress";
 import { GuideTable } from "@/components/guide-table";
 import { SolveButton } from "@/components/solve-button";
 import { ClubBar, Weight } from "@/components/ui";
+import { simpleView } from "@/components/view";
 import { moduleHref, moduleOf } from "@/lib/wiki";
 
 export async function generateMetadata({ params }: PageProps<"/unit/[code]">): Promise<Metadata> {
@@ -34,6 +35,27 @@ export default async function UnitPage({ params }: PageProps<"/unit/[code]">) {
     .where(and(eq(schema.reviewItems.userId, user.id), eq(schema.reviewItems.unit, code)))).map((r) => r.problem));
   const guided = unit.problems.some((p) => p.guide);
   const firstOfSec = new Set(unit.problems.filter((p, i) => i === 0 || unit.problems[i - 1].sec !== p.sec).map((p) => p.code));
+  if (await simpleView()) return (
+    <>
+      <h1>{unit.chapterTitle}</h1>
+      <p className="muted">{prog.solved.size} of {unit.problems.length} solved</p>
+      <div className="row">
+        {unit.hasPdf && <a className="btn" href={`/pdf/${unit.code}`} target="_blank">Open handout</a>}
+        <Link className="btn out" href={`/unit/${unit.code}/submit`}>Record work</Link>
+      </div>
+      <h2>Problems</h2>
+      <table className="t problems"><tbody>
+        {unit.problems.map((p) => (
+          <tr key={p.code}>
+            <td className="muted">{p.n}</td>
+            <td><Link href={`/arch/${p.code}`}>{p.title}</Link>{p.required && <span className="small muted"> · important</span>}</td>
+            <td className="num"><SolveButton code={p.code} progress={prog} /></td>
+          </tr>
+        ))}
+      </tbody></table>
+      <details className="study-panel simple-ai"><summary>Ask ChatGPT or Claude</summary><UnitAiChats code={unit.code} /></details>
+    </>
+  );
   return (
     <>
       <div className="unit-top">

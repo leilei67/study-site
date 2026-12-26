@@ -9,8 +9,14 @@
 .themes [aria-pressed=true] { border-color: var(--brand2); box-shadow: inset 0 0 0 1px var(--brand2); }
 .swatch { flex-shrink: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid #0006; }
 .swatch.classic { background: linear-gradient(90deg, #5266c0 50%, #72fee1 50%); }
+.swatch.dark { background: linear-gradient(90deg, #3d4fa3 50%, #1d4a48 50%); border-color: #fff8; }
 .swatch.plum-light { background: linear-gradient(90deg, #5266c0 50%, #d5ccf0 50%); }
 .swatch.plum-dark { background: linear-gradient(90deg, #5266c0 50%, #211c38 50%); border-color: #fff8; }
+
+/* The light/dark switch at the top of every page */
+.userpill { align-items: center; gap: .9rem; }
+.userpill .mode { margin: 0; color: inherit; font-size: .88rem; }
+.userpill .mode:hover { text-decoration: underline; }
 
 /* Plum: Classic with its mint page, frame and sidebar swapped for the lavender and plum of haskell-prep.vercel.app */
 html[data-theme=plum-light] {
@@ -33,8 +39,8 @@ html[data-theme^=plum] {
   .reflection b { color: #453a62; }
 }
 
-/* Plum dark: the rest of Classic, relit for a dark panel */
-html[data-theme=plum-dark] {
+/* Both dark themes: the rest of Classic, relit for a dark panel */
+html:is([data-theme=dark], [data-theme=plum-dark]) {
   accent-color: var(--brand2); caret-color: var(--brand2); scrollbar-color: var(--mint-line) transparent;
   ::selection { background: var(--brand2); color: var(--on); }
   :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
@@ -130,11 +136,9 @@ html[data-theme=plum-dark] {
   .activity .l1 { background: #1f5a3c; } .activity .l2 { background: #2a8a52; } .activity .l3 { background: #3cb56a; } .activity .l4 { background: #7be89c; }
 }
 
-/* Module wiki on plum dark. Its unit rows keep their bright colours and dark text, like the dashboard's. */
-html[data-theme=plum-dark] {
+/* Module wiki on both dark themes */
+html:is([data-theme=dark], [data-theme=plum-dark]) {
   .chips a { border-color: var(--line); }
-  .wiki-module { color: #212529; }
-  .wiki-module .btn.out { color: #102b40; border-color: #102b40; }
   .wiki-list li { border-color: var(--line); }
   .wiki-list p { color: var(--muted); }
   .wiki-thumb, .infobox { background: var(--sunk); }
@@ -144,4 +148,67 @@ html[data-theme=plum-dark] {
   .subcode.done { color: var(--ok); }
   .subcode.started { color: var(--link); }
   .unit-quote { background: var(--soft); }
+}
+/* Plum dark's wiki rows keep their bright colours and dark text, like the dashboard's. */
+html[data-theme=plum-dark] {
+  .wiki-module { color: #212529; }
+  .wiki-module .btn.out { color: #102b40; border-color: #102b40; }
+}
+
+/* Dark: Classic's indigo and mint, on deep blue slate */
+html[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #0f1720; --card: #17212c; --soft: #1e2b38; --sunk: #111a23; --line: #2f3f4e; --ink: #e4ebf1; --muted: #a3b3c1;
+  --brand: #3d4fa3; --brand-dark: #8cc8ff; --brand2: #2f6cd6; --on: #fff; --link: #8cc8ff; --head: #dbe7ff; --purple: #83e2cf;
+  --mint: #1d4a48; --mint-line: #3f8f82; --side: #162b2e; --side-line: #2f5a56;
+  --ok: #6bd6a8; --warn: #edc365; --accent: #ff9aa2; --info: #8cc8ff;
+  --ok-bg: #16362c; --warn-bg: #3a2f14; --err-bg: #41202a; --info-bg: #1c3556;
+  --club: #2f6cd6; --heart: #1b7a51; --spade: #a3590f; --diam: #b3303e;
+
+  .banner { border-color: #6f82dd; }
+  .banner a { color: #fff; }
+  h2, .assign-form legend { color: var(--purple); }
+  .panel { background: var(--card); border-color: var(--mint-line); }
+  .side { background: var(--side); border-color: var(--mint-line); }
+  .side .sec { color: var(--muted); }
+  .side a:hover { background: var(--side-line); }
+  .sbar, .quiet { color: inherit; }
+  .userpill .me { background: var(--side); border-color: var(--mint-line); }
+  h3 { color: var(--ink); }
+  .sbar .cap b { color: color-mix(in oklab, var(--suit) 45%, #fff); }
+  .clubs, .toggles button:hover { color: var(--ink); }
+  .hint .pct { color: var(--link); }
+
+  .btn.green { background: #1b7a51; border-color: #1b7a51; }
+  .btn.red { background: #b3303e; border-color: #b3303e; }
+  .btn.gray { background: #48596a; border-color: #48596a; color: #fff; }
+  .btn.cyan { background: #1f6f7c; border-color: #1f6f7c; }
+
+  /* sheet and unit rows: mint started, blue current, amber waiting, violet coding */
+  .module { background: #1c3f3b; }
+  .module:nth-of-type(even) { background: #193835; }
+  .module.cur { background: #1d3f5c; }
+  .module.pend { background: #463a18; }
+  .module.done { background: var(--soft); }
+  .module.coding { background: #332c57; box-shadow: inset 4px 0 #9279ea; }
+  .module.dropped { background: var(--sunk); }
+  .module .manage .btn.out { background: transparent; border-color: var(--mint-line); color: var(--link); }
+  .row-bar { background: #ffffff24; } .row-bar i { background: var(--ok); }
+  .sub { color: #bccbd3; }
+  .expand:hover { background: #ffffff1f; }
+  .module-list { background: #0000002e; }
+
+  .assignment { background: var(--soft); }
+  .assignment.complete { background: var(--ok-bg); }
+  .problem-links a { background: var(--sunk); }
+  .chips a { border-color: var(--line); }
+  .wiki-module { background: var(--soft); }
+  .wiki-module.started { background: #1d3f5c; }
+  .wiki-module.done { background: var(--ok-bg); }
+  .daily-points circle { fill: var(--card); }
+  .daily-points { --club: #6ea2ff; --spade: #e39a4d; } /* thin lines need more light than filled bars */
+  .note-popover { box-shadow: 0 8px 32px #000a; }
+  .property-note { box-shadow: 0 8px 32px #000a; }
+  .property-note::backdrop { background: #0008; }
+  .activity .l1 { background: #1f5a50; } .activity .l2 { background: #2b8573; } .activity .l3 { background: #45b59d; } .activity .l4 { background: #83f0d8; }
 }

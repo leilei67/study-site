@@ -5,6 +5,7 @@ import { listAiChats } from "@/lib/ai-chats";
 import { handoutJobs, saveContext, unitFrom } from "@/lib/context";
 import { handoutPrompt } from "@/lib/handout-prompt";
 import { fileHref, papers, STUDY_DIR, type LibFile, type Section } from "@/lib/library";
+import { FILE_MANAGER } from "@/lib/platform";
 import { CopyProject } from "@/app/chats/ai-client";
 import { CopySmall } from "@/components/forms";
 import { openStudyFolder, showInFinder } from "./actions";
@@ -15,7 +16,7 @@ function Files({ files, notes }: { files: LibFile[]; notes: boolean }) {
   return files.map((f) => (
     <div key={f.path} className="file">
       {f.ok ? <a href={fileHref(f)} target="_blank">{notes ? "Open" : f.role}</a> : <span className="badge req">{f.role} missing</span>}{" "}
-      {f.ok && <form action={showInFinder.bind(null, f.path)} className="inline"><button className="linklike small muted" title={f.from ? `Copied from ${f.from}` : undefined}>Show in Finder</button></form>}
+      {f.ok && <form action={showInFinder.bind(null, f.path)} className="inline"><button className="linklike small muted" title={f.from ? `Copied from ${f.from}` : undefined}>Show in {FILE_MANAGER}</button></form>}
     </div>
   ));
 }
@@ -29,7 +30,7 @@ export default async function FilesPage({ searchParams }: PageProps<"/files">) {
   const courses = [...new Set(all.map((p) => p.course))].sort();
   return (
     <>
-      <div className="row spread"><h1>Files</h1><form action={openStudyFolder}><button className="btn sm">Open folder in Finder</button></form></div>
+      <div className="row spread"><h1>Files</h1><form action={openStudyFolder}><button className="btn sm">Open folder in {FILE_MANAGER}</button></form></div>
       <p className="muted small">Copies of your files, all in <code>study-site/{path.basename(STUDY_DIR)}</code>. To add one, put it in a course&apos;s folder there. Name papers “Sheet 8 - Questions.pdf” and “Sheet 8 - Solutions.pdf”. Past papers are under <Link href="/papers">Past papers</Link>.</p>
       {!all.length && <p className="card soft">The folder {STUDY_DIR} is empty or missing.</p>}
       <nav className="toggles" aria-label="Course">

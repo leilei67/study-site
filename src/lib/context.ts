@@ -12,6 +12,7 @@ import { papers, STUDY_DIR, type Paper } from "./library";
 import { chatName, sameSheet, sheetNumber } from "./paper-marks";
 import { closest, type NoteCard } from "./note-cards";
 import { noteCards, noteCourses } from "./notes";
+import { safeName } from "./platform";
 import { progressFor } from "./progress";
 import { getUser } from "./session";
 import { notesBlock, notesFile } from "./tutor";
@@ -57,12 +58,12 @@ export async function chatContext(id: string, question?: string): Promise<string
 
 /** The file below that this site wrote about a unit: its questions, hints and solutions. */
 function writtenFile(course: string, key: string): string | undefined {
-  const dir = path.join(path.resolve(STUDY_DIR), "AI", safe(course));
+  const dir = path.join(path.resolve(STUDY_DIR), "AI", safeName(course));
   const name = existsSync(dir) ? readdirSync(dir).find((f) => f.endsWith(".md") && readFileSync(path.join(dir, f), "utf8").slice(0, 400).includes(`${refOf(key)}\n`)) : undefined;
   return name && path.join(dir, name);
 }
 
-/** The first message for a chat that can open files on this Mac. `id` is a unit's code or the key of a sheet in the study folder. */
+/** The first message for a chat that can open files on this computer. `id` is a unit's code or the key of a sheet in the study folder. */
 export function projectPrompt(id: string, question?: string): string | null {
   const asUnit = getUnit(id), sheets = papers(["Problem sheets", "PPQs"]);
   const paper = sheets.find((p) => (asUnit ? unitFrom(p)?.code === asUnit.code : p.key === id)), unit = asUnit ?? (paper ? unitFrom(paper) : null);
@@ -99,8 +100,6 @@ export function handoutJobs(): { folders: Folders; jobs: HandoutJob[] } {
   return { folders: { site: process.cwd(), library }, jobs };
 }
 
-const safe = (s: string) => s.replace(/[/\\:\x00-\x1f]/g, "-").replace(/^\.+/, "").trim() || "untitled";
-
 function put(file: string, text: string) {
   if (existsSync(file) && readFileSync(file, "utf8") === text) return;
   mkdirSync(path.dirname(file), { recursive: true });
@@ -120,7 +119,7 @@ async function write() {
   for (const { code } of allUnits()) {
     const unit = await unitPack(code);
     if (!unit?.questions.length) continue;
-    const file = path.join(dir, safe(unit.course), `${safe(unit.title)}.md`); // the title starts with the unit's code
+    const file = path.join(dir, safeName(unit.course), `${safeName(unit.title)}.md`); // the title starts with the unit's code
     made.add(file);
     put(file, packText(unit));
   }

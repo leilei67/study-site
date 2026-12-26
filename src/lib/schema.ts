@@ -101,7 +101,7 @@ export const favourites = pgTable("favourite_problems", {
   at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [uniqueIndex("favourite_problems_u").on(t.userId, t.problem)]);
 
-// Chats held in ChatGPT or Claude outside this site: a saved link, one from a data export, or a session file on this Mac.
+// Chats held in ChatGPT or Claude outside this site: a saved link, one from a data export, or a session file on this computer.
 export const aiChats = pgTable("ai_chats", {
   id: serial("id").primaryKey(),
   source: text("source").$type<Source>().notNull(),

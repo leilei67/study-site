@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { link, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { promisify } from "node:util";
+import { toolEnv } from "./platform.ts";
 
 const convert = promisify(execFile);
 const images: Record<string, string> = { "image/jpeg": "jpeg", "image/png": "png", "image/webp": "webp", "image/heic": "heic" };
@@ -28,7 +29,7 @@ export async function saveScript(files: File[], destination: string, rotation: n
       }
       await convert("magick", [...inputs, "-auto-orient", "-rotate", String(rotation), "-strip",
         "-background", "white", "-alpha", "remove", "-units", "PixelsPerInch", "-density", "180",
-        "-compress", "jpeg", "-quality", "95", output], { timeout: 90000 });
+        "-compress", "jpeg", "-quality", "95", output], { env: toolEnv(), timeout: 90000, windowsHide: true });
     }
     await link(output, destination);
     return null;
