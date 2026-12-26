@@ -8,6 +8,7 @@ export const fullName = (title: string) => title.replace(/^(\d{4}) \d\d /, "$1 "
 export type MarkingJob = {
   course: string; title: string; total: number | null; saveTo: string;
   questions: string; solutions?: string; answers?: string; scriptPath?: string; rules?: string; // absolute paths
+  noFile?: string; // the system's /dev/null
 };
 
 export function markingPrompt(p: MarkingJob): string {
@@ -59,7 +60,7 @@ Mark: <my marks>/${p.total ?? "<total>"}
 - <a specific exercise or proof step to redo>
 
 Include every part in the table in order. Repeat the deduction section for each part that lost marks. Use the actual script page number in [p. 1], omitting the reference if unknown. Identify omissions instead of inventing quotations. For full marks, replace the deductions section with a worked example of a strong step. Flag any scheme errors and your own mark splits. Replace every <placeholder>. Write maths like $abs(a_n - L) < epsilon$, or with spaces inside the dollars to display it: $ sum_(i=1)^n a_i $. Put code in \`backticks\`, and a backslash before a literal $, #, *, _, @ or <. Use only text, lists, quotes, tables and maths, without images, packages or page settings.
-5. Compile the file and fix every error: typst compile --features html --format html "${p.saveTo}" /dev/null. Then read it back. Check both columns against the part rows${p.total ? `, that the marks available add up to ${p.total},` : ""} and that the saved mark matches the chat.
+5. Compile the file and fix every error: typst compile --features html --format html "${p.saveTo}" ${p.noFile ?? "/dev/null"}. Then read it back. Check both columns against the part rows${p.total ? `, that the marks available add up to ${p.total},` : ""} and that the saved mark matches the chat.
 `;
 }
 

@@ -11,6 +11,7 @@ import { SolveButton } from "@/components/solve-button";
 import { StarButton } from "@/components/star-button";
 import { progressFor } from "@/lib/progress";
 import { Weight } from "@/components/ui";
+import { simpleView } from "@/components/view";
 import { addToAnkiDeck, removeFromReview } from "./actions";
 import { AskElsewhere } from "@/app/chats/ai-client";
 import { QuestionChat } from "@/components/chat";
@@ -56,7 +57,7 @@ export default async function ProblemPage({ params }: PageProps<"/arch/[code]">)
       </>
     );
   }
-  const { unit, problem: p } = found;
+  const { unit, problem: p } = found, simple = await simpleView();
   const archived = unit.archivedProblems?.includes(p);
   const db = await getDb();
   const { byUnit, hintViews } = await progressFor(user);
@@ -75,6 +76,13 @@ export default async function ProblemPage({ params }: PageProps<"/arch/[code]">)
   );
   return (
     <>
+      {simple ? <>
+        <Link href={`/unit/${unit.code}`}>← {unit.chapterTitle}</Link>
+        <div className="row spread">
+          <h1>{p.title}</h1>
+          {!archived && <SolveButton code={code} progress={byUnit.get(unit.code)!} />}
+        </div>
+      </> : <>
       <Link href={`/unit/${unit.code}`}>⬅️ Back to {unit.chapterTitle}</Link>
       <hr className="sep" />
       <div className="row spread">
@@ -87,11 +95,11 @@ export default async function ProblemPage({ params }: PageProps<"/arch/[code]">)
       </div>
       <div className="muted small" style={{ marginBottom: ".6rem" }}>
         Problem {p.n} · {p.title} · {p.sec}{!archived && <> · <Weight suit={unit.mode === "uni" ? "♠" : "♣"} p={p} />{p.required && <> <span className="badge req">important</span></>}</>}
-      </div>
+      </div></>}
       <Rich book={unit.book} className="stmtbox statement" html={p.statement} />
-      <details className="archsrc"><summary>Show problem source</summary>
+      {!simple && <details className="archsrc"><summary>Show problem source</summary>
         <p>{p.link ? <a href={p.link} target="_blank" rel="noreferrer">{p.source} ↗</a> : p.source}</p>
-      </details>
+      </details>}
 
       <h2>Hints</h2>
       <p className="small muted">Higher percentages reveal more. Stop as soon as you have a next move.</p>
@@ -108,6 +116,7 @@ export default async function ProblemPage({ params }: PageProps<"/arch/[code]">)
           <div className="hint-list">{extensions.map(hintCard)}</div>
         </details>
       )}
+      {simple ? <p><Link className="btn out" prefetch={false} href={`/arch/${code}/solution`}>Show solution</Link></p> : <>
       <hr className="sep" />
       <div className="btnrow" style={{ marginTop: 0 }}>
         {!archived && <a className="btn" href="#chat">Ask Claude</a>}
@@ -123,7 +132,7 @@ export default async function ProblemPage({ params }: PageProps<"/arch/[code]">)
           </form>
         )}
         <a className="btn dark" href={`/anki/${unit.code}`} download>🗂️ Download Anki deck</a>
-      </div>
+      </div></>}
 
       {!archived && <>
         <h2>Chat and marking</h2>

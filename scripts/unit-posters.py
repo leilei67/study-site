@@ -79,7 +79,7 @@ def save(code, title, defs, body):
     # w: a slight wobble, so lines look drawn by hand
     wob = '<filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>'
     (out / f"unit-{code}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" stroke-linecap="round" stroke-linejoin="round"><title>{title}</title>'
-        f'<defs>{wob}{defs}</defs>{"".join(body)}</svg>\n')
+        f'<defs>{wob}{defs}</defs>{"".join(body)}</svg>\n', encoding="utf8")
 
 def cloud(x, y, s, fill="#fff", stroke="none", sw=0):
     return P(f"M{n(x-46*s)} {n(y)}a{n(18*s)} {n(18*s)} 0 0 1 {n(14*s)} {n(-28*s)}a{n(26*s)} {n(26*s)} 0 0 1 {n(48*s)} {n(-8*s)}a{n(20*s)} {n(20*s)} 0 0 1 {n(28*s)} {n(36*s)}Z", fill, stroke, sw)

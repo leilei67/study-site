@@ -3,8 +3,9 @@ import { connect } from "node:net";
 import { homedir } from "node:os";
 import path from "node:path";
 import type { NoteCard } from "./note-cards";
+import { WINDOWS } from "./platform";
 
-// Anki on this Mac, through the AnkiConnect add-on. Only looks things up and opens cards; never changes one.
+// Anki on this computer, through the AnkiConnect add-on. Only looks things up and opens cards; never changes one.
 async function anki<T>(action: string, params: object): Promise<T> {
   const res = await fetch("http://127.0.0.1:8765", { method: "POST", body: JSON.stringify({ action, version: 6, params }), signal: AbortSignal.timeout(2000), cache: "no-store" });
   const { result, error } = (await res.json()) as { result: T; error: string | null };
@@ -14,10 +15,11 @@ async function anki<T>(action: string, params: object): Promise<T> {
 
 const query = (c: NoteCard) => `"note:Lecture Note" "Number:${c.num}" "Kind:${c.kind}" "PDF:${c.pdf}*"`;
 
-// The lecture_notes add-on listens here while Anki is open (SOCKET in its __init__.py).
+// The lecture_notes add-on listens here while Anki is open (SOCKET in its __init__.py). Python on Windows has no such sockets, so there the card browser opens.
 const NOTES_VIEW = path.join(homedir(), ".cache", "lecture-flashcards", "anki.sock");
 /** Asks the add-on to open its notes view at the card. False if it is not listening or does not have the card. */
 function openInNotesView(c: NoteCard): Promise<boolean> {
+  if (WINDOWS) return Promise.resolve(false);
   return new Promise((resolve) => {
     let said = "";
     const socket = connect(NOTES_VIEW, () => socket.write(`${c.deck.split("::")[0]}|${c.id}\n`));

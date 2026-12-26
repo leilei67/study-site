@@ -1,12 +1,12 @@
 "use server";
-import { execFile } from "node:child_process";
 import { libraryFile, STUDY_DIR } from "@/lib/library";
+import { showInFileManager } from "@/lib/platform";
 
 /** Shows a file where it really is. */
 export async function showInFinder(rel: string) {
   const file = libraryFile(rel);
-  if (file) execFile("open", ["-R", file]);
+  if (file) showInFileManager(file, true);
 }
 export async function openStudyFolder() {
-  execFile("open", [STUDY_DIR]);
+  showInFileManager(STUDY_DIR);
 }

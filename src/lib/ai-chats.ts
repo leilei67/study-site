@@ -1,11 +1,9 @@
 import "server-only";
-import { execFile } from "node:child_process";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { promisify } from "node:util";
 import { and, desc, eq, ne, sql } from "drizzle-orm";
 import { matchPaper, parseLink, readExport, readSession, type Known, type Log, type Said, type Source } from "./ai-log";
 import { allQuestions } from "./chats";
@@ -14,6 +12,7 @@ import { unitKey } from "./context";
 import { getDb, schema } from "./db";
 import { SAME, similarity } from "./learner/core";
 import { paperHref, papers, type Paper } from "./library";
+import { resumeCommand, zipNames, zipText } from "./platform";
 
 const { aiChats: t } = schema;
 const SAID_MAX = 20_000;
@@ -44,7 +43,7 @@ async function save(log: Log, all: Known[], extra: { file?: string; stamp?: stri
     .onConflictDoUpdate({ target: [t.source, t.ext], set: { ...row, paper: sql`CASE WHEN ${t.manual} THEN ${t.paper} ELSE ${paper} END` } });
 }
 
-// ---- Chats kept as files on this Mac ----
+// ---- Chats kept as files on this computer ----
 
 type SessionFile = { kind: "claude-code" | "chatgpt-app"; id: string; file: string; stamp: string };
 const HOME = process.env.AI_HOME || homedir();
@@ -107,13 +106,13 @@ export async function importExport(file: File): Promise<number> {
   const bytes = Buffer.from(await file.arrayBuffer());
   let texts = [bytes.toString("utf8")];
   if (bytes.subarray(0, 2).toString("latin1") === "PK") {
-    const zip = path.join(tmpdir(), `${randomUUID()}.zip`), run = promisify(execFile);
+    const zip = path.join(tmpdir(), `${randomUUID()}.zip`);
     try {
       await writeFile(zip, bytes, { mode: 0o600 });
-      const names = (await run("unzip", ["-Z1", zip], { maxBuffer: 1e8 })).stdout.split("\n").filter((n) => /(^|\/)conversations(-\d+)?\.json$/.test(n));
+      const names = (await zipNames(zip)).filter((n) => /(^|\/)conversations(-\d+)?\.json$/.test(n));
       if (!names.length) throw new Error("There is no conversations.json in this file.");
       texts = [];
-      for (const n of names) texts.push((await run("unzip", ["-p", zip, n], { maxBuffer: 1e9, encoding: "utf8" })).stdout);
+      for (const n of names) texts.push(await zipText(zip, n));
     } finally {
       await rm(zip, { force: true });
     }
@@ -141,9 +140,8 @@ export async function getAiChat(id: number): Promise<{ chat: AiChat; messages: S
   if (!row.file) return { chat: row, messages: row.messages, resume: "" };
   const kind = row.source === "claude-code" ? "claude-code" as const : "chatgpt-app" as const;
   const text = await readFile(row.file, "utf8").catch(() => ""), cwd = text.match(/"cwd":\s*("(?:[^"\\]|\\.)*")/)?.[1];
-  const shell = (s: string) => `'${s.replace(/'/g, "'\\''")}'`;
   return { chat: row, messages: readSession(kind, row.ext, text)?.messages ?? [],
-    resume: kind === "claude-code" && cwd ? `cd ${shell(JSON.parse(cwd))} && claude --resume ${row.ext}` : "" };
+    resume: kind === "claude-code" && cwd ? resumeCommand(JSON.parse(cwd), row.ext) : "" };
 }
 
 /** Files a chat under a paper, under nothing (""), or as not being about one ("-"). */

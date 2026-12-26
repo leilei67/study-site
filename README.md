@@ -5,13 +5,13 @@ server: the pages, the database and every file stay in this folder. Only Claude'
 
 ## Start
 
-Double-click `Start study site.command`, or:
+Double-click `Start study site.command` (Mac) or `Start study site.cmd` (Windows), or:
 
 ```bash
 npm run dev
 ```
 
-Then open <http://localhost:3100>. The site only answers this Mac (`src/lib/local-only.ts`), because it has no login.
+Then open <http://localhost:3100>. The site only answers this computer (`src/lib/local-only.ts`), because it has no login.
 In Safari, File > Add to Dock gives it its own window; the server still has to be running.
 Run one server at a time: two on the same `.data/` can damage the database.
 
@@ -28,7 +28,7 @@ Run one server at a time: two on the same `.data/` can damage the database.
 Type `34`, `34/40` or `85%` and press Enter; clear the box to remove the mark. "Sols" opens the solutions, and the rest of the box opens the paper's page.
 `library/paper-totals.json` says what each paper is out of (`"Analysis/2025 05 May Exam": 120`). For a paper that is not listed, type `34/40`.
 
-**Marking:** on a paper's page, "Copy marking prompt" copies a message for an AI that can read and write files on this Mac (Claude Code or the ChatGPT app,
+**Marking:** on a paper's page, "Copy marking prompt" copies a message for an AI that can read and write files on this computer (Claude Code or the ChatGPT app,
 with this folder in its project). It has the chat's name (“Analysis 2020 Jan”), the paths of the paper and its solutions, and where to save the result. Attach your answers, or save them
 as `<title> - My answers.pdf` beside the paper and their path is included. Haskell papers have no solutions, so their prompt points to the `haskell-marking` skill.
 
@@ -37,9 +37,9 @@ Use **Add my script** before copying the prompt to save one PDF or a set of phot
 The AI writes a Typst file, `library/Marking/<course>/<title>.typ`, with a line like `Mark: 31/40`, a summary, a table of marks and examiner comments, quotations, corrections and practice suggestions. In a section heading, `[p. 2]` links to that page of the saved script. Typing a mark changes only the mark line, so recheck the breakdown if you edit it.
 Marking a paper again replaces the file. Reports from before 24 December 2026 are `.md` files with LaTeX: they still show, until a `.typ` report for the same paper takes over. The site shows the new mark when you come back to its window. The prompt's text is in `src/lib/paper-marking.ts`.
 
-**My reflections** on each paper lets you write and edit personal notes before or after marking. Save with the button or ⌘ Enter. They are written in Typst, like the reports, and stored in `library/Reflections/<course>/<title>.typ` on this Mac. Re-marking leaves this file alone.
+**My reflections** on each paper lets you write and edit personal notes before or after marking. Save with the button, ⌘ Enter or Ctrl Enter. They are written in Typst, like the reports, and stored in `library/Reflections/<course>/<title>.typ` on this computer. Re-marking leaves this file alone.
 
-**Typst:** `src/lib/typst.ts` runs the `typst` program (0.15 or later, `brew install typst`) to turn both kinds of file into HTML, and keeps only text, tables and maths. A file that does not compile is shown as written, with the error above it. Handouts stay in LaTeX.
+**Typst:** `src/lib/typst.ts` runs the `typst` program (0.15 or later, `brew install typst` on a Mac, `winget install --id Typst.Typst` on Windows) to turn both kinds of file into HTML, and keeps only text, tables and maths. A file that does not compile is shown as written, with the error above it. Handouts stay in LaTeX.
 
 **Strength:** a paper with a mark above 0 is worth ♠, whatever the mark is: 10♠ for a January test, 20♠ for a Haskell test or any other paper (`paperWorth` in `src/lib/paper-marks.ts`).
 It counts from the day the paper was first marked. Setting the mark to 0 or clearing it takes the ♠ away again.
@@ -69,18 +69,18 @@ records where each copy came from. The folder is not in git.
   solutions, progress, matching note results and Anki cards), `what-i-know.md`, `how-to-teach-me.md` and each course's searchable
   `lecture-notes.md`. `library/AGENTS.md` and `CLAUDE.md` tell Claude Code and the ChatGPT app to use them, so open `library/` as the
   project there. It is rewritten when something changes and costs no Claude call.
-- **In a project on this Mac:** "Copy project prompt" on a unit or a question, and "Copy prompt" beside a problem sheet on `/files`, copies a short message: the chat's name
+- **In a project on this computer:** "Copy project prompt" on a unit or a question, and "Copy prompt" beside a problem sheet on `/files`, copies a short message: the chat's name
   ("Analysis PS6"), and the paths of the sheet, its handout, the ARCH hints and solutions, the official solutions and `how-to-teach-me.md`. A unit belongs to a sheet when its course is the same and its
   chapter title starts with the sheet's name, like "Sheet 7 · Uniform continuity". ARCH hints and solutions are in the unit's file in `library/AI/<course>/`; its walkthroughs are in `content/units/<CODE>.json`.
 - **In the browser:** "Ask ChatGPT" and "Ask Claude" on a question copy its context (on a unit, all of it); paste it as the first message.
-- **Finding chats again:** `/chats` groups chats by unit, sheet or paper. Claude Code and ChatGPT app chats on this Mac are read from
+- **Finding chats again:** `/chats` groups chats by unit, sheet or paper. Claude Code and ChatGPT app chats on this computer are read from
   `~/.claude/projects` and `~/.codex/sessions`. For chatgpt.com and claude.ai, save the link or import the data export. A chat is filed by
   itself if it names the sheet's file, contains a unit's question or began with the copied context; otherwise file it by hand.
 
 ## Chats and marking
 
 Every question of a unit has **one chat**: send your solution (text, photos or a PDF) to get it marked, or ask for a nudge.
-Claude's part runs the `claude` command on this Mac with your own sign-in (`src/lib/claude.ts`). Your message, its files and the question are sent to Anthropic.
+Claude's part runs the `claude` command on this computer with your own sign-in (`src/lib/claude.ts`). Your message, its files and the question are sent to Anthropic.
 
 - **Not sending things twice:** `/chats` lists every chat and finds a pasted question even when it is worded a little differently. The site refuses a file
   already sent to that chat.
@@ -141,6 +141,11 @@ uv run scripts/build-wiki.py
 
 A unit that no page lists appears on `/wiki` under "Not in a module yet". Nothing needs unlocking here, unlike in `tutor-site`.
 
+## Mac and Windows
+
+The site runs on both. Everything that differs (opening folders, finding programs, zip files, Anki's folder) is in `src/lib/platform.ts`.
+On Windows a lecture-note link opens Anki's card browser, not the add-on's notes view, and `scripts/unit-posters.py` still needs a Mac for its fonts.
+
 ## Settings (optional, in `.env.local`)
 
 | Name | Meaning |
@@ -179,8 +184,14 @@ npm test && npx tsc --noEmit && npm run lint
 
 ## Themes
 
-Pick Classic, Plum light or Plum dark on `/settings`; a cookie remembers it. Their colours are in
+Switch between light and dark at the top of any page, or pick Classic, Dark, Plum light or Plum dark on `/settings`; a cookie remembers it. Their colours are in
 `src/app/themes.css`. To add one, add a block there, a swatch, and a name in `src/components/theme.tsx`.
+
+## Simple view
+
+"Simple view" at the top of any page swaps the frame, sidebar, levels and pictures for one plain column with a short menu. It lists Uni and Non-uni
+units together and starts with the problem to do next. The other pages are under "More", with the way back to the full view. It works with every theme.
+Favourites, adding to Anki, points and managing units are only in the full view. A cookie remembers the choice. See `src/components/view.tsx` and `src/app/simple.css`.
 
 ## Adaptive handouts
 

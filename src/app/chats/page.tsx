@@ -55,7 +55,7 @@ export default async function ChatsPage({ searchParams }: PageProps<"/chats">) {
         <label>Find a question or chat<textarea name="q" rows={2} defaultValue={query} placeholder="A few words, or the whole question" maxLength={4000} /></label>
         <div className="row"><button className="btn">Search</button>{(query || picked) && <Link href="/chats">Show all chats</Link>}</div>
       </form>
-      {!ready && <Working>Reading the chats on this Mac. The first time takes a little longer.</Working>}
+      {!ready && <Working>Reading the chats on this computer. The first time takes a little longer.</Working>}
 
       {query && <>
         {found.length + hits.length === 0 && <p className="card soft">Nothing like this yet, in a unit or in a chat.</p>}
@@ -85,10 +85,10 @@ export default async function ChatsPage({ searchParams }: PageProps<"/chats">) {
         {hidden.length > 0 && <details className="study-panel"><summary>Hidden <span className="muted small">{hidden.length}</span></summary>{hidden.map((c) => <AiChatRow key={c.id} c={c} />)}</details>}
 
         <h2 className="sec-title" id="import">Add chats</h2>
-        <p className="small muted">Claude Code and ChatGPT app (Work and Codex) chats on this Mac appear by themselves. Chats on chatgpt.com and claude.ai do not: save a link, or import your data export to have them all, with their text.</p>
+        <p className="small muted">Claude Code and ChatGPT app (Work and Codex) chats on this computer appear by themselves. Chats on chatgpt.com and claude.ai do not: save a link, or import your data export to have them all, with their text.</p>
         <details className="study-panel"><summary>Save a link</summary><LinkForm action={addLink.bind(null, "")} /></details>
         <details className="study-panel"><summary>Import a data export</summary>
-          <p className="small">ChatGPT: Settings → Data controls → Export data. Claude: Settings → Privacy → Export data. Each sends you a .zip by email. Choose it here; if it is over 80 MB, unzip it and choose conversations.json. Importing again adds only what is new. Nothing leaves this Mac.</p>
+          <p className="small">ChatGPT: Settings → Data controls → Export data. Claude: Settings → Privacy → Export data. Each sends you a .zip by email. Choose it here; if it is over 80 MB, unzip it and choose conversations.json. Importing again adds only what is new. Nothing leaves this computer.</p>
           <FileForm action={importChats} name="file" accept=".zip,.json" label="Data export" button="Import" />
         </details>
       </>}

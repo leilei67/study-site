@@ -12,10 +12,12 @@ import Link from "next/link";
 import "./globals.css";
 import "./themes.css";
 import "./profile/profile.css";
+import "./simple.css";
 import { FrameTitle } from "@/components/frame-title";
 import { NotePopover } from "@/components/note-popover";
-import { Sidebar } from "@/components/sidebar";
-import { currentTheme } from "@/components/theme";
+import { Sidebar, SimpleNav } from "@/components/sidebar";
+import { currentTheme, ModeSwitch } from "@/components/theme";
+import { simpleView, ViewSwitch } from "@/components/view";
 import { getProfile } from "@/lib/learner/store";
 import { pictureUrl } from "@/lib/picture";
 import { requireUser } from "@/lib/session";
@@ -25,20 +27,23 @@ const SITE_TITLE = process.env.SITE_TITLE || "♣ Study";
 export const metadata: Metadata = { title: { default: "Study", template: "%s · Study" }, description: "My problem units and past papers" };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [theme, me, picture, user] = await Promise.all([currentTheme(), getProfile(), pictureUrl(), requireUser()]);
+  const [theme, simple, me, picture, user] = await Promise.all([currentTheme(), simpleView(), getProfile(), pictureUrl(), requireUser()]);
   const name = me.name || user.name;
   return (
-    <html lang="en" data-theme={theme === "classic" ? undefined : theme}>
+    <html lang="en" data-theme={theme === "classic" ? undefined : theme} data-view={simple ? "simple" : undefined}>
       <body>
         <div className="wrap">
+          {simple ? <SimpleNav><ModeSwitch theme={theme} /><ViewSwitch simple /></SimpleNav> : <>
           <header className="banner"><Link href="/">{SITE_TITLE}</Link></header>
           <div className="userpill">
             <a className="menu" href="#side">☰ Menu</a>
+            <ViewSwitch simple={false} />
+            <ModeSwitch theme={theme} />
             <span className="me"><Link href="/profile"><Avatar picture={picture} name={name} />{name}</Link></span>
-          </div>
+          </div></>}
           <div className="frame">
             <div className="maincard"><FrameTitle /><div className="panel">{children}</div></div>
-            <Sidebar />
+            {!simple && <Sidebar />}
           </div>
         </div>
         <NotePopover />

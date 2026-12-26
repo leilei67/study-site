@@ -19,7 +19,7 @@ export const paperId = (p: Pick<Paper, "course" | "title">) => `${p.course}/${p.
 export const paperHref = (p: Pick<Paper, "course" | "title">) => `/papers/${encodeURIComponent(p.course)}/${encodeURIComponent(p.title)}`;
 export const fileHref = (f: LibFile) => `/files/open/${f.path.split("/").map(encodeURIComponent).join("/")}`;
 
-const list = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((f) => !f.startsWith(".")) : []);
+const list = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((f) => !/^(\.|desktop\.ini$|thumbs\.db$)/i.test(f)) : []);
 const hashes = new Map<string, string>();
 
 /** A paper's key: chats are filed under it, so it stays the same when the file is renamed or moved. */
@@ -79,7 +79,7 @@ export function papers(sections: readonly Section[] = SECTIONS): Paper[] {
     const groups = new Map<string, LibFile[]>();
     for (const f of list(dir)) {
       const { title } = splitName(f);
-      groups.set(title, [...(groups.get(title) ?? []), readFileEntry(path.join(section, course, f), from[`${section}/${course}/${f}`])]);
+      groups.set(title, [...(groups.get(title) ?? []), readFileEntry(`${section}/${course}/${f}`, from[`${section}/${course}/${f}`])]);
     }
     return [...groups].sort(([a], [b]) => (section === "PPQs" ? natural.compare(b, a) : natural.compare(a, b))).map(([title, files]) => {
       const order = ["Questions", "Solutions", "My answers"], sorted = files.sort((a, b) => order.indexOf(a.role) - order.indexOf(b.role));
