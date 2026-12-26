@@ -64,10 +64,10 @@
      "html": "Use a subsequence in one set for (b). For (d), show both inclusions before testing the left endpoints."
     }
    ],
-   "key": "Turn a failed neighbourhood condition into a sequence. Finiteness matters in the union proof.",
+   "key": "",
    "insights": [],
-   "solution": "(a) Let \\(A\\) be closed and \\(z\\notin A\\). If no disc about \\(z\\) lies in the complement, choose \\(a_n\\in A\\) with \\(|a_n-z|&lt;1/n\\). Then \\(a_n\\to z\\), a contradiction. Conversely, if the complement is open and \\(a_n\\in A\\) tends to \\(z\\notin A\\), a disc about \\(z\\) misses \\(A\\) but contains all sufficiently late \\(a_n\\). This is impossible.<br>(b) For any convergent sequence in the union, some \\(A_j\\) contains infinitely many terms. Their subsequence has the original limit. Closedness of \\(A_j\\) puts that limit in the union.<br>(c) A convergent sequence in the intersection lies in every \\(A_i\\). Its limit lies in every \\(A_i\\) by closedness, hence in their intersection. An empty family has intersection \\(\\mathbb C\\), also closed.<br>(d) Every interval is contained in \\((0,1]\\). Given \\(0&lt;x\\le1\\), choose \\(n\\ge1/x\\) to include \\(x\\). The sequence \\(1/n\\) belongs to the union but converges to the missing point zero.<br><b>Marks</b> · (a) Both directions 4, (b) subsequence 2, (c) arbitrary index 2, (d) equality and missing limit 2.",
-   "solutionSource": "Independent proof for A07. Sheet 7, Q1",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Closed sets",
     "Def 5.41"
@@ -75,8 +75,8 @@
    "solutionFig": null,
    "tutor": {
     "statement": "Let $A\\subset\\mathbb C$. In the following use our latest definition: $A$ is closed if for every convergent sequence $(a_n)$ in $A$ we have $\\lim_{n\\to\\infty}a_n\\in A$. Justify your answers.\n(a) Show that $A$ is closed if and only if its complement $\\mathbb C\\setminus A$ is open.\nReminder: A subset $U\\subset\\mathbb C$ is called open if for every $z\\in U$ there exists $\\varepsilon>0$ such that $\\{w\\in\\mathbb C:|w-z|<\\varepsilon\\}\\subset U$.\n(b) Let $A_1,\\ldots,A_k\\subset\\mathbb C$ be closed. Prove that $\\bigcup_{j=1}^k A_j$ is closed.\n(c) Let $(A_i)_{i\\in I}$ be any family of closed subsets of $\\mathbb C$ (the index set $I$ may be infinite). Prove that $\\bigcap_{i\\in I}A_i$ is closed.\n(d) Show that the union of infinitely many closed sets need not be closed by proving that $\\bigcup_{n=1}^{\\infty}[1/n,1]=(0,1]$ is not closed in $\\mathbb R$.",
-    "key": "Turn a failed neighbourhood condition into a sequence. Finiteness matters in the union proof.",
-    "solution": "(a) Let $A$ be closed and $z\\notin A$. If no disc about $z$ lies in the complement, choose $a_n\\in A$ with $|a_n-z|<1/n$. Then $a_n\\to z$, a contradiction. Conversely, if the complement is open and $a_n\\in A$ tends to $z\\notin A$, a disc about $z$ misses $A$ but contains all sufficiently late $a_n$. This is impossible.\n(b) For any convergent sequence in the union, some $A_j$ contains infinitely many terms. Their subsequence has the original limit. Closedness of $A_j$ puts that limit in the union.\n(c) A convergent sequence in the intersection lies in every $A_i$. Its limit lies in every $A_i$ by closedness, hence in their intersection. An empty family has intersection $\\mathbb C$, also closed.\n(d) Every interval is contained in $(0,1]$. Given $0<x\\le1$, choose $n\\ge1/x$ to include $x$. The sequence $1/n$ belongs to the union but converges to the missing point zero.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
@@ -135,10 +135,10 @@
      "html": "Use \\(a_n=2\\pi n+\\pi/2\\), \\(b_n=a_n+\\pi\\). At \\(1/a_n\\) and \\(1/b_n\\), divide the sum of the reciprocals by their difference."
     }
    ],
-   "key": "Distinguish an output gap from a ratio of gaps. Compactness guarantees only the uniform conclusion.",
+   "key": "",
    "insights": [],
-   "solution": "(a) Yes, yes, yes. Since \\(2|x|\\le1+x^2\\) and similarly for \\(y\\), we have \\(|x+y|\\le1+(x^2+y^2)/2\\le(1+x^2)(1+y^2)\\). Hence<br>\\[|f_1(x)-f_1(y)|=|x-y|\\frac{|x+y|}{(1+x^2)(1+y^2)}\\le |x-y|.\\]<br>Lipschitz continuity implies uniform continuity, which implies continuity.<br>(b) Yes, no, no. The polynomial is continuous, but at \\(n\\) and \\(n+1/n\\) the input gap tends to zero while the output difference is \\(3n+1/n^3\\). Uniform continuity fails and so does any Lipschitz bound.<br>(c) Yes, yes, no. The real cube root is continuous. For example \\(4(u^2+uv+v^2)\\ge(u-v)^2\\) gives \\(|u-v|^3\\le4|u^3-v^3|\\). Apply this to the cube roots of the two inputs. Heine's theorem also gives uniform continuity on the compact domain. The slope from zero to \\(x&gt;0\\) is \\(x^{-2/3}\\), unbounded near zero.<br>(d) Yes, yes, no. Continuity away from zero is immediate and \\(|f_4(x)|\\le|x|\\) proves continuity at zero. Apply Heine's theorem. Take \\(a_n=2\\pi n+\\pi/2\\), \\(b_n=a_n+\\pi\\) for \\(n\\ge1\\). The sines are \\(1\\) and \\(-1\\). Thus<br>\\[\\frac{|f_4(1/a_n)-f_4(1/b_n)|}{|1/a_n-1/b_n|}=\\frac{a_n+b_n}{b_n-a_n}=4n+2.\\]<br>No single Lipschitz constant suffices.<br><b>Marks</b> · Each part carries 3, one for each correctly justified classification. An implication with its hypotheses checked earns full credit.",
-   "solutionSource": "Independent proof for A07. Sheet 7, Q2",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Continuity classes",
     "Def 5.54",
@@ -149,8 +149,8 @@
    "solutionFig": null,
    "tutor": {
     "statement": "For each of the following functions, defined on the indicated domain, decide whether it is: (i) continuous on its domain, (ii) uniformly continuous on its domain, (iii) Lipschitz continuous on its domain. In each case, justify your answers.\n(a) $f_1:\\mathbb R\\to\\mathbb R,\\quad f_1(x)=\\dfrac{x^2}{1+x^2}$.\n(b) $f_2:\\mathbb R\\to\\mathbb R,\\quad f_2(x)=x^3-3x$.\n(c) $f_3:[-1,1]\\to\\mathbb R,\\quad f_3(x)=x^{1/3}$.\n(d) $f_4:[-1,1]\\to\\mathbb R,\\quad f_4(x)=\\begin{cases}x\\sin(1/x),&x\\ne0,\\\\0,&x=0.\\end{cases}$",
-    "key": "Distinguish an output gap from a ratio of gaps. Compactness guarantees only the uniform conclusion.",
-    "solution": "(a) Yes, yes, yes. Since $2|x|\\le1+x^2$ and similarly for $y$, we have $|x+y|\\le1+(x^2+y^2)/2\\le(1+x^2)(1+y^2)$. Hence\n$$|f_1(x)-f_1(y)|=|x-y|\\frac{|x+y|}{(1+x^2)(1+y^2)}\\le |x-y|.$$\nLipschitz continuity implies uniform continuity, which implies continuity.\n(b) Yes, no, no. The polynomial is continuous, but at $n$ and $n+1/n$ the input gap tends to zero while the output difference is $3n+1/n^3$. Uniform continuity fails and so does any Lipschitz bound.\n(c) Yes, yes, no. The real cube root is continuous. For example $4(u^2+uv+v^2)\\ge(u-v)^2$ gives $|u-v|^3\\le4|u^3-v^3|$. Apply this to the cube roots of the two inputs. Heine's theorem also gives uniform continuity on the compact domain. The slope from zero to $x>0$ is $x^{-2/3}$, unbounded near zero.\n(d) Yes, yes, no. Continuity away from zero is immediate and $|f_4(x)|\\le|x|$ proves continuity at zero. Apply Heine's theorem. Take $a_n=2\\pi n+\\pi/2$, $b_n=a_n+\\pi$ for $n\\ge1$. The sines are $1$ and $-1$. Thus\n$$\\frac{|f_4(1/a_n)-f_4(1/b_n)|}{|1/a_n-1/b_n|}=\\frac{a_n+b_n}{b_n-a_n}=4n+2.$$\nNo single Lipschitz constant suffices.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
@@ -208,10 +208,10 @@
      "html": "For (c), a strictly increasing function on the whole line works."
     }
    ],
-   "key": "Reduce the entire range to the image of one closed period.",
+   "key": "",
    "insights": [],
-   "solution": "(a) Iterating periodicity in either direction gives \\(f(x)=f(x-\\lfloor x\\rfloor)\\). The fractional part lies in \\([0,1)\\), so \\(f(\\mathbb R)=f([0,1])\\). On this compact interval the continuous function is bounded and attains its extrema.<br>(b) If \\(t\\) gives an extremal value then every \\(t+k\\) with \\(k\\in\\mathbb Z\\) gives the same value.<br>(c) Take \\(g(x)=x\\). At each \\(x\\), the values at \\(x-1\\) and \\(x+1\\) are smaller and larger respectively.<br><b>Marks</b> · Range reduction 1, extrema 2, repeated attainment 1, example 1.",
-   "solutionSource": "Independent proof for A07. Sheet 7, Q3",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Periodicity",
     "Thm 5.35",
@@ -220,8 +220,8 @@
    "solutionFig": null,
    "tutor": {
     "statement": "Let $f:\\mathbb R\\to\\mathbb R$ be continuous and $1$-periodic, i.e. $f(x+1)=f(x)$ for all $x\\in\\mathbb R$.\n(a) Show that $f$ is bounded and that it attains both a maximum and a minimum value.\n(b) Show that each of these extremal values is attained infinitely many times.\n(c) Give an example of a continuous function $g:\\mathbb R\\to\\mathbb R$ which does not attain a maximum or a minimum value on $\\mathbb R$.",
-    "key": "Reduce the entire range to the image of one closed period.",
-    "solution": "(a) Iterating periodicity in either direction gives $f(x)=f(x-\\lfloor x\\rfloor)$. The fractional part lies in $[0,1)$, so $f(\\mathbb R)=f([0,1])$. On this compact interval the continuous function is bounded and attains its extrema.\n(b) If $t$ gives an extremal value then every $t+k$ with $k\\in\\mathbb Z$ gives the same value.\n(c) Take $g(x)=x$. At each $x$, the values at $x-1$ and $x+1$ are smaller and larger respectively.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
@@ -280,10 +280,10 @@
      "html": "Try \\(h(x)=\\sqrt{|x|}/(1+|x|)\\). Compare its values at \\(x\\) and zero."
     }
    ],
-   "key": "Let the compact region overlap the tails so no close pair can slip between the estimates.",
+   "key": "",
    "insights": [],
-   "solution": "(a) Write \\(L\\) for the limit. Given \\(\\varepsilon&gt;0\\), choose \\(M&gt;1\\) such that \\(|f(t)-L|&lt;\\varepsilon/3\\) for \\(|t|&gt;M\\). On \\(K=[-M-1,M+1]\\) Heine's theorem gives a scale \\(\\eta&gt;0\\) for tolerance \\(\\varepsilon\\). Set \\(\\delta=\\min\\{\\eta,1\\}\\).<br>For \\(|x-y|&lt;\\delta\\), if both points lie in \\(K\\) the compact estimate works. Otherwise relabel so that \\(|x|&gt;M+1\\). Then \\(|y|\\ge |x|-|x-y|&gt;M\\), hence<br>\\[|f(x)-f(y)|\\le |f(x)-L|+|f(y)-L|&lt;2\\varepsilon/3&lt;\\varepsilon.\\]<br>(b) The function \\(h(x)=\\sqrt{|x|}/(1+|x|)\\) is continuous and tends to zero since \\(0\\le h(x)\\le1/\\sqrt{|x|}\\) for \\(x\\ne0\\). But \\(|h(x)-h(0)|/|x|=1/(\\sqrt{|x|}(1+|x|))\\) is unbounded near zero.<br>Check on the provided key. Using only \\([-M,M]\\) leaves crossing pairs unaccounted for. The proposed function \\(x/(1+x^2)\\) is actually 1-Lipschitz, as Q8(b) shows.<br><b>Marks</b> · Tail choice 1, compact estimate 2, common scale 1, crossing case and bound 2, verified example 3.",
-   "solutionSource": "Independent proof for A07. Sheet 7, Q4",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Global estimates",
     "Def 5.54",
@@ -293,8 +293,8 @@
    "solutionFig": null,
    "tutor": {
     "statement": "Let $f:\\mathbb R\\to\\mathbb R$ be continuous and assume that $\\lim_{|x|\\to\\infty}f(x)$ exists and is finite.\n(a) Prove that $f$ is uniformly continuous on $\\mathbb R$.\n(b) Give an example of such a function which is not Lipschitz continuous.",
-    "key": "Let the compact region overlap the tails so no close pair can slip between the estimates.",
-    "solution": "(a) Write $L$ for the limit. Given $\\varepsilon>0$, choose $M>1$ such that $|f(t)-L|<\\varepsilon/3$ for $|t|>M$. On $K=[-M-1,M+1]$ Heine's theorem gives a scale $\\eta>0$ for tolerance $\\varepsilon$. Set $\\delta=\\min\\{\\eta,1\\}$.\nFor $|x-y|<\\delta$, if both points lie in $K$ the compact estimate works. Otherwise relabel so that $|x|>M+1$. Then $|y|\\ge |x|-|x-y|>M$, hence\n$$|f(x)-f(y)|\\le |f(x)-L|+|f(y)-L|<2\\varepsilon/3<\\varepsilon.$$\n(b) The function $h(x)=\\sqrt{|x|}/(1+|x|)$ is continuous and tends to zero since $0\\le h(x)\\le1/\\sqrt{|x|}$ for $x\\ne0$. But $|h(x)-h(0)|/|x|=1/(\\sqrt{|x|}(1+|x|))$ is unbounded near zero.\nCheck on the provided key. Using only $[-M,M]$ leaves crossing pairs unaccounted for. The proposed function $x/(1+x^2)$ is actually 1-Lipschitz, as Q8(b) shows.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
@@ -352,10 +352,10 @@
      "html": "Use \\(g(t)=t^2\\) and compare \\(n\\) with \\(n+1/n\\)."
     }
    ],
-   "key": "Choose tolerances backwards through the composition and apply them forwards.",
+   "key": "",
    "insights": [],
-   "solution": "(a) For \\(\\varepsilon&gt;0\\) choose \\(\\eta&gt;0\\) so that \\(u,v\\in E\\) and \\(|u-v|&lt;\\eta\\) imply \\(|g(u)-g(v)|&lt;\\varepsilon\\). Now choose \\(\\delta&gt;0\\) so that \\(x,y\\in D\\) and \\(|x-y|&lt;\\delta\\) imply \\(|f(x)-f(y)|&lt;\\eta\\). Both values belong to \\(E\\), so \\(|g(f(x))-g(f(y))|&lt;\\varepsilon\\). The choices do not depend on \\(x,y\\).<br>(b) Take \\(D=E=\\mathbb R\\), \\(f(x)=x\\) and \\(g(t)=t^2\\). The identity is 1-Lipschitz and \\(g\\) is continuous, but \\(g\\circ f=g\\) has output gap \\(2+1/n^2\\) at \\(n,n+1/n\\) while their input gap tends to zero.<br><b>Marks</b> · Outer scale 1, inner scale 1, domain and conclusion 1, example and verified failure 3.",
-   "solutionSource": "Independent proof for A07. Sheet 7, Q5",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Composition",
     "Def 5.54"
@@ -363,8 +363,8 @@
    "solutionFig": null,
    "tutor": {
     "statement": "Let $f:D\\to\\mathbb R$ and $g:E\\to\\mathbb R$ be functions such that $f(D)\\subset E$.\n(a) Prove that if both $f$ and $g$ are uniformly continuous, then $g\\circ f$ is uniformly continuous.\n(b) Show by example that this statement fails if $g$ is merely continuous (but not uniformly continuous).",
-    "key": "Choose tolerances backwards through the composition and apply them forwards.",
-    "solution": "(a) For $\\varepsilon>0$ choose $\\eta>0$ so that $u,v\\in E$ and $|u-v|<\\eta$ imply $|g(u)-g(v)|<\\varepsilon$. Now choose $\\delta>0$ so that $x,y\\in D$ and $|x-y|<\\delta$ imply $|f(x)-f(y)|<\\eta$. Both values belong to $E$, so $|g(f(x))-g(f(y))|<\\varepsilon$. The choices do not depend on $x,y$.\n(b) Take $D=E=\\mathbb R$, $f(x)=x$ and $g(t)=t^2$. The identity is 1-Lipschitz and $g$ is continuous, but $g\\circ f=g$ has output gap $2+1/n^2$ at $n,n+1/n$ while their input gap tends to zero.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
@@ -418,10 +418,10 @@
      "html": "For \\(h(x)=1/x\\), try \\(1/n\\) and \\(1/(2n)\\) with \\(n\\ge2\\)."
     }
    ],
-   "key": "Extend to a compact interval, check continuity at both endpoints, then restrict.",
+   "key": "",
    "insights": [],
-   "solution": "(a) Inside \\((0,1)\\) the functions agree. At zero the right limit of \\(g\\) equals the right limit of \\(f\\), which equals \\(g(0)\\) by definition. At one the left limit of \\(g\\) equals \\(g(1)\\) for the same reason. These one-sided checks suffice on \\([0,1]\\).<br>(b) The continuous extension is uniformly continuous by Heine's theorem on \\([0,1]\\). Its scale for each \\(\\varepsilon\\) remains valid for pairs in \\((0,1)\\).<br>(c) Take \\(h(x)=1/x\\). At \\(1/n,1/(2n)\\) for \\(n\\ge2\\) the input gap is \\(1/(2n)\\) but the output gap is \\(n\\). The function is continuous on the open interval and lacks a finite right limit at zero.<br><b>Marks</b> · Interior and endpoints 3, compactness and restriction 2, example with failure and missing hypothesis 2.",
-   "solutionSource": "Independent proof for A07. Sheet 7, Q6",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Extension",
     "Thm 5.56",
@@ -430,8 +430,8 @@
    "solutionFig": null,
    "tutor": {
     "statement": "Let $f:(0,1)\\to\\mathbb R$ be continuous. Suppose that the one-sided limits $\\lim_{x\\to0^+}f(x)$ and $\\lim_{x\\to1^-}f(x)$ both exist and are finite.\n(a) Define a function $g:[0,1]\\to\\mathbb R$ by\n$$g(x)=\\begin{cases}\\lim_{t\\to0^+}f(t),&x=0,\\\\f(x),&x\\in(0,1),\\\\\\lim_{t\\to1^-}f(t),&x=1.\\end{cases}$$\nShow that $g$ is continuous on $[0,1]$.\n(b) Deduce that $f$ is uniformly continuous on $(0,1)$.\n(c) Give an example of a continuous function $h:(0,1)\\to\\mathbb R$ which is not uniformly continuous, and explain which hypothesis from (a)–(b) fails for this example.",
-    "key": "Extend to a compact interval, check continuity at both endpoints, then restrict.",
-    "solution": "(a) Inside $(0,1)$ the functions agree. At zero the right limit of $g$ equals the right limit of $f$, which equals $g(0)$ by definition. At one the left limit of $g$ equals $g(1)$ for the same reason. These one-sided checks suffice on $[0,1]$.\n(b) The continuous extension is uniformly continuous by Heine's theorem on $[0,1]$. Its scale for each $\\varepsilon$ remains valid for pairs in $(0,1)$.\n(c) Take $h(x)=1/x$. At $1/n,1/(2n)$ for $n\\ge2$ the input gap is $1/(2n)$ but the output gap is $n$. The function is continuous on the open interval and lacks a finite right limit at zero.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
@@ -490,10 +490,10 @@
      "html": "Injectivity rules out a second preimage. For (c) apply Heine on the domain of the inverse."
     }
    ],
-   "key": "Use intermediate values to fill the image. Rule out a bad subsequence to prove convergence of the entire inverse sequence.",
+   "key": "",
    "insights": [],
-   "solution": "(a) Strict increase gives injectivity and \\(f(0)\\le f(x)\\le f(1)\\). The intermediate value theorem supplies every value between \\(m=f(0)\\) and \\(M=f(1)\\). Thus the image is \\([m,M]\\).<br>(b) Let \\(y_n\\to y\\) in \\([m,M]\\) and put \\(x_n=f^{-1}(y_n)\\) and \\(x=f^{-1}(y)\\). If \\(x_n\\) does not tend to \\(x\\), some subsequence stays at least \\(\\varepsilon_0&gt;0\\) away from \\(x\\). Compactness of \\([0,1]\\) gives a further subsequence converging to \\(z\\in[0,1]\\) with \\(|z-x|\\ge\\varepsilon_0\\). Continuity gives \\(f(z)=y=f(x)\\), contradicting injectivity. The sequential criterion proves continuity.<br>(c) Heine's theorem now applies to the inverse on the compact interval \\([m,M]\\).<br>Check on the provided key. Compactness alone does not imply the image is an interval. The set \\(\\{0,1\\}\\) is compact but omits \\(1/2\\).<br><b>Marks</b> · Injectivity, bounds and intermediate values 3, bad subsequence 2, extraction and contradiction 3, final theorem 1.",
-   "solutionSource": "Independent proof for A07. Sheet 7, Q7",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Compactness",
     "Thm 5.36",
@@ -503,8 +503,8 @@
    "solutionFig": null,
    "tutor": {
     "statement": "Let $f:[0,1]\\to\\mathbb R$ be continuous and strictly increasing.\n(a) Show that $f$ is injective, and that $f([0,1])$ is a closed, bounded interval $[m,M]$.\n(b) Show that the inverse function $f^{-1}:[m,M]\\to[0,1]$ is continuous.\n(c) Deduce that $f^{-1}$ is uniformly continuous on $[m,M]$.",
-    "key": "Use intermediate values to fill the image. Rule out a bad subsequence to prove convergence of the entire inverse sequence.",
-    "solution": "(a) Strict increase gives injectivity and $f(0)\\le f(x)\\le f(1)$. The intermediate value theorem supplies every value between $m=f(0)$ and $M=f(1)$. Thus the image is $[m,M]$.\n(b) Let $y_n\\to y$ in $[m,M]$ and put $x_n=f^{-1}(y_n)$ and $x=f^{-1}(y)$. If $x_n$ does not tend to $x$, some subsequence stays at least $\\varepsilon_0>0$ away from $x$. Compactness of $[0,1]$ gives a further subsequence converging to $z\\in[0,1]$ with $|z-x|\\ge\\varepsilon_0$. Continuity gives $f(z)=y=f(x)$, contradicting injectivity. The sequential criterion proves continuity.\n(c) Heine's theorem now applies to the inverse on the compact interval $[m,M]$.\nCheck on the provided key. Compactness alone does not imply the image is an interval. The set $\\{0,1\\}$ is compact but omits $1/2$.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
@@ -562,10 +562,10 @@
      "html": "Factor out \\(x-u\\) and use \\(2|xu|\\le x^2+u^2\\) to bound the remaining factor."
     }
    ],
-   "key": "One bad line refutes uniform continuity on the plane. The real axis still needs its own positive estimate.",
+   "key": "",
    "insights": [],
-   "solution": "(a) The real and imaginary coordinate projections are continuous, and the denominator is always positive. The sum is therefore continuous on \\(\\mathbb C\\). However \\(z_n=in\\) and \\(w_n=i(n+1/n)\\) satisfy \\(|z_n-w_n|=1/n\\) while \\(|f(z_n)-f(w_n)|=2+1/n^2\\). Hence uniform continuity fails.<br>(b) On the real axis \\(r(x)=x/(1+x^2)\\). Subtracting and factoring gives<br>\\[|r(x)-r(u)|=|x-u|\\frac{|1-xu|}{(1+x^2)(1+u^2)}\\le |x-u|,\\]<br>since \\(|1-xu|\\le1+(x^2+u^2)/2\\le(1+x^2)(1+u^2)\\). Thus the restriction is 1-Lipschitz and uniformly continuous.<br><b>Marks</b> · Continuity 1, close pair and output gap 3, factorisation 2, estimate and implication 2.",
-   "solutionSource": "Independent proof for A07. Sheet 7, Q8",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Continuity classes",
     "Def 5.54",
@@ -575,8 +575,8 @@
    "solutionFig": null,
    "tutor": {
     "statement": "Consider the function $f:\\mathbb C\\to\\mathbb R$ defined by\n$$f(x+iy)=y^2+\\frac{x}{1+x^2},\\qquad x,y\\in\\mathbb R.$$\n(a) Is $f$ continuous on $\\mathbb C$? Is it uniformly continuous?\n(b) Is the restriction $f|_{\\mathbb R}:\\mathbb R\\to\\mathbb R$ uniformly continuous?",
-    "key": "One bad line refutes uniform continuity on the plane. The real axis still needs its own positive estimate.",
-    "solution": "(a) The real and imaginary coordinate projections are continuous, and the denominator is always positive. The sum is therefore continuous on $\\mathbb C$. However $z_n=in$ and $w_n=i(n+1/n)$ satisfy $|z_n-w_n|=1/n$ while $|f(z_n)-f(w_n)|=2+1/n^2$. Hence uniform continuity fails.\n(b) On the real axis $r(x)=x/(1+x^2)$. Subtracting and factoring gives\n$$|r(x)-r(u)|=|x-u|\\frac{|1-xu|}{(1+x^2)(1+u^2)}\\le |x-u|,$$\nsince $|1-xu|\\le1+(x^2+u^2)/2\\le(1+x^2)(1+u^2)$. Thus the restriction is 1-Lipschitz and uniformly continuous.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,

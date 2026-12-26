@@ -86,33 +86,33 @@
     {
      "pct": 0,
      "kw": "(i), (ii) Start",
-     "html": "For the even extension use \\(f(|x|)\\). For the odd one use \\(-f(-x)\\) when \\(x&lt;0\\). When does the odd periodic extension jump?<details><summary>Show answer</summary>It jumps at \\(0\\) if \\(f(0)\\ne0\\) and at \\(\\pm\\pi\\) if \\(f(\\pi)\\ne0\\). The even extension never jumps when \\(f\\) is continuous.</details>"
+     "html": "For the even extension use \\(f(|x|)\\). For the odd one use \\(-f(-x)\\) when \\(x&lt;0\\). When does the odd periodic extension jump?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 25,
      "kw": "(ii) Theorem",
-     "html": "The value of a Fourier series at a jump (Def 18.5, Thm 20.2).<details><summary>Show answer</summary>The series converges to the average of the left and right limits. For an odd extension this average is \\(0\\) at \\(0\\) and at \\(\\pm\\pi\\).</details>"
+     "html": "The value of a Fourier series at a jump (Def 18.5, Thm 20.2).<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 45,
      "kw": "(iii) Key step",
-     "html": "Even extensions need only \\(a_n=\\frac2\\pi\\int_0^\\pi f\\cos nx\\), odd ones only \\(b_n=\\frac2\\pi\\int_0^\\pi f\\sin nx\\). For \\(e^x\\), do both at once.<details><summary>Show answer</summary>\\(\\int_0^\\pi e^x(\\cos nx+i\\sin nx)\\,dx=\\int_0^\\pi e^{(1+in)x}dx=\\frac{(-1)^ne^\\pi-1}{1+in}\\). The real part gives \\(a_n\\) and the imaginary part gives \\(b_n\\).</details>"
+     "html": "Even extensions need only \\(a_n=\\frac2\\pi\\int_0^\\pi f\\cos nx\\), odd ones only \\(b_n=\\frac2\\pi\\int_0^\\pi f\\sin nx\\). For \\(e^x\\), do both at once.<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 70,
      "kw": "(iii) Next step",
-     "html": "For \\(\\cos x\\) with sines, which \\(n\\) needs separate treatment? How do you get \\(e^x-1\\) from \\(e^x\\)?<details><summary>Show answer</summary>\\(n=1\\), because \\(\\sin(n-1)x\\) vanishes there. For \\(e^x-1\\), subtract the series of the constant \\(1\\): this changes only \\(a_0\\) in the even case, and subtracts \\(\\frac{2(1-(-1)^n)}{n\\pi}\\) from \\(b_n\\) in the odd case.</details>"
+     "html": "For \\(\\cos x\\) with sines, which \\(n\\) needs separate treatment? How do you get \\(e^x-1\\) from \\(e^x\\)?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 90,
      "kw": "Last part · Finish",
-     "html": "Which extensions are continuous everywhere? What happens to \\(nb_n\\) at a jump?<details><summary>Show answer</summary>The four even ones. They are continuous with piecewise smooth derivative, so their series can be differentiated term by term. For the odd ones \\(nb_n\\not\\to0\\), so the differentiated series does not converge.</details>"
+     "html": "Which extensions are continuous everywhere? What happens to \\(nb_n\\) at a jump?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     }
    ],
-   "key": "Sketch first. Continuity of the extension decides uniform convergence and term-by-term differentiation, and parity halves the integrals.",
+   "key": "",
    "insights": [],
-   "solution": "The even extension on \\([-\\pi,\\pi]\\) is \\(f(|x|)\\). The odd one is \\(f(x)\\) for \\(x&gt;0\\) and \\(-f(-x)\\) for \\(x&lt;0\\). Both are then repeated with period \\(2\\pi\\). At every jump the assumed value is the midpoint.<br><b>\\(\\cos x\\), even.</b> The extension is \\(\\cos x\\) itself. Its Fourier series is the single term \\(\\cos x\\), so the convergence is uniform.<br><b>\\(\\cos x\\), odd.</b> Jumps at every multiple of \\(\\pi\\), with value \\(0\\). For \\(n\\ne1\\),\\[b_n=\\frac2\\pi\\int_0^\\pi\\cos x\\sin nx\\,dx=\\frac1\\pi\\int_0^\\pi\\bigl[\\sin(n+1)x+\\sin(n-1)x\\bigr]dx\\]\\[{}=\\frac{2n\\bigl(1+(-1)^n\\bigr)}{\\pi(n^2-1)},\\]and \\(b_1=\\frac1\\pi\\int_0^\\pi\\sin2x\\,dx=0\\). The series is \\(\\frac8\\pi\\sum_{k\\ge1}\\frac{k\\sin2kx}{4k^2-1}\\). Not uniform.<br><b>\\(x^2\\), even.</b> Continuous. \\(a_0=\\frac{2\\pi^2}3\\) and \\(a_n=\\frac{4(-1)^n}{n^2}\\), so the series is \\(\\frac{\\pi^2}3+4\\sum_{n\\ge1}\\frac{(-1)^n}{n^2}\\cos nx\\). Uniform.<br><b>\\(x^2\\), odd.</b> Continuous at \\(0\\). Jumps from \\(\\pi^2\\) to \\(-\\pi^2\\) at odd multiples of \\(\\pi\\), with value \\(0\\). Two integrations by parts give\\[b_n=\\frac2\\pi\\Bigl[-\\frac{\\pi^2(-1)^n}n+\\frac{2\\bigl((-1)^n-1\\bigr)}{n^3}\\Bigr].\\]Not uniform.<br><b>\\(e^x\\).</b> Both sets of coefficients come from \\(\\int_0^\\pi e^{(1+in)x}dx=\\frac{(-1)^ne^\\pi-1}{1+in}=\\frac{\\bigl((-1)^ne^\\pi-1\\bigr)(1-in)}{1+n^2}\\).<br>Even: continuous, and \\(\\frac{e^\\pi-1}\\pi+\\sum_{n\\ge1}\\frac{2\\bigl((-1)^ne^\\pi-1\\bigr)}{\\pi(1+n^2)}\\cos nx\\). Uniform.<br>Odd: jumps at every multiple of \\(\\pi\\), with value \\(0\\), and \\(\\sum_{n\\ge1}\\frac{2n\\bigl(1-(-1)^ne^\\pi\\bigr)}{\\pi(1+n^2)}\\sin nx\\). Not uniform.<br><b>\\(e^x-1\\).</b> Subtract the series for the constant \\(1\\).<br>Even: only the constant term changes, to \\(\\frac{e^\\pi-1}\\pi-1\\). Continuous, uniform.<br>Odd: the odd extension of \\(1\\) has coefficients \\(\\frac{2(1-(-1)^n)}{n\\pi}\\), so\\[b_n=\\frac{2n\\bigl(1-(-1)^ne^\\pi\\bigr)}{\\pi(1+n^2)}-\\frac{2\\bigl(1-(-1)^n\\bigr)}{n\\pi}.\\]Now \\(f(0)=0\\), so the extension is continuous at \\(0\\). It still jumps at odd multiples of \\(\\pi\\), with value \\(0\\). Not uniform.<br><b>Uniform convergence.</b> By Thm 20.2 the convergence is uniform when the periodic extension is continuous and piecewise smooth. A uniform limit of continuous functions is continuous, so a series whose sum jumps cannot converge uniformly.<br><b>Differentiating term by term.</b> This is allowed when the periodic extension is continuous and its derivative is piecewise smooth, so that the derivative has a convergent Fourier series of its own. That holds for the four even extensions. The new functions are \\(-\\sin x\\), the periodic extension of \\(2x\\), and in both exponential cases the odd extension of \\(e^x\\). As a check, \\(-na_n\\) for \\(e^x\\) even equals \\(b_n\\) for \\(e^x\\) odd.<br>The four odd extensions jump. For them \\(nb_n\\) does not tend to \\(0\\), so the differentiated series does not converge.<br><b>Marks</b> · Extensions and sketches with midpoint values 8, even and odd series for the cosine 4, for the square 4, for the exponential 4, for the shifted exponential 3, uniform convergence 2, term-by-term differentiation with reasons 3.",
-   "solutionSource": "Independent solution for C07. The university has not released solutions to Sheet 7.",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Extensions",
     "Thm 20.2",
@@ -120,31 +120,31 @@
     "Def 18.5",
     "Note 20.9"
    ],
-   "solutionFig": "c7ext.svg",
+   "solutionFig": null,
    "tutor": {
     "statement": "The following functions are defined on the interval $[0,\\pi]$. In each case (i) find the even and odd extensions of the given functions on $[-\\pi,\\pi]$ and extend them periodically with period $2\\pi$ on the real line; (ii) sketch these over the interval $-4\\pi<x<4\\pi$ making sure you include the assumed values of the function at any discontinuities; (iii) find the Fourier series for both even and odd extensions and state whether the convergence of the series is uniform or not. [You can state theorems without proof.]\n$$f(x)=\\cos x,\\qquad f(x)=x^2,\\qquad f(x)=e^x,\\qquad f(x)=e^x-1.$$\nBy inspecting your sketches, which of the Fourier series can be differentiated term-by-term to yield the Fourier series of new functions? Explain using theorems without proofs.",
-    "key": "Sketch first. Continuity of the extension decides uniform convergence and term-by-term differentiation, and parity halves the integrals.",
-    "solution": "The even extension on $[-\\pi,\\pi]$ is $f(|x|)$. The odd one is $f(x)$ for $x>0$ and $-f(-x)$ for $x<0$. Both are then repeated with period $2\\pi$. At every jump the assumed value is the midpoint.\n$\\cos x$, even. The extension is $\\cos x$ itself. Its Fourier series is the single term $\\cos x$, so the convergence is uniform.\n$\\cos x$, odd. Jumps at every multiple of $\\pi$, with value $0$. For $n\\ne1$,\n$$b_n=\\frac2\\pi\\int_0^\\pi\\cos x\\sin nx\\,dx=\\frac1\\pi\\int_0^\\pi\\bigl[\\sin(n+1)x+\\sin(n-1)x\\bigr]dx$$\n$${}=\\frac{2n\\bigl(1+(-1)^n\\bigr)}{\\pi(n^2-1)},$$\nand $b_1=\\frac1\\pi\\int_0^\\pi\\sin2x\\,dx=0$. The series is $\\frac8\\pi\\sum_{k\\ge1}\\frac{k\\sin2kx}{4k^2-1}$. Not uniform.\n$x^2$, even. Continuous. $a_0=\\frac{2\\pi^2}3$ and $a_n=\\frac{4(-1)^n}{n^2}$, so the series is $\\frac{\\pi^2}3+4\\sum_{n\\ge1}\\frac{(-1)^n}{n^2}\\cos nx$. Uniform.\n$x^2$, odd. Continuous at $0$. Jumps from $\\pi^2$ to $-\\pi^2$ at odd multiples of $\\pi$, with value $0$. Two integrations by parts give\n$$b_n=\\frac2\\pi\\Bigl[-\\frac{\\pi^2(-1)^n}n+\\frac{2\\bigl((-1)^n-1\\bigr)}{n^3}\\Bigr].$$\nNot uniform.\n$e^x$. Both sets of coefficients come from $\\int_0^\\pi e^{(1+in)x}dx=\\frac{(-1)^ne^\\pi-1}{1+in}=\\frac{\\bigl((-1)^ne^\\pi-1\\bigr)(1-in)}{1+n^2}$.\nEven: continuous, and $\\frac{e^\\pi-1}\\pi+\\sum_{n\\ge1}\\frac{2\\bigl((-1)^ne^\\pi-1\\bigr)}{\\pi(1+n^2)}\\cos nx$. Uniform.\nOdd: jumps at every multiple of $\\pi$, with value $0$, and $\\sum_{n\\ge1}\\frac{2n\\bigl(1-(-1)^ne^\\pi\\bigr)}{\\pi(1+n^2)}\\sin nx$. Not uniform.\n$e^x-1$. Subtract the series for the constant $1$.\nEven: only the constant term changes, to $\\frac{e^\\pi-1}\\pi-1$. Continuous, uniform.\nOdd: the odd extension of $1$ has coefficients $\\frac{2(1-(-1)^n)}{n\\pi}$, so\n$$b_n=\\frac{2n\\bigl(1-(-1)^ne^\\pi\\bigr)}{\\pi(1+n^2)}-\\frac{2\\bigl(1-(-1)^n\\bigr)}{n\\pi}.$$\nNow $f(0)=0$, so the extension is continuous at $0$. It still jumps at odd multiples of $\\pi$, with value $0$. Not uniform.\nUniform convergence. By Thm 20.2 the convergence is uniform when the periodic extension is continuous and piecewise smooth. A uniform limit of continuous functions is continuous, so a series whose sum jumps cannot converge uniformly.\nDifferentiating term by term. This is allowed when the periodic extension is continuous and its derivative is piecewise smooth, so that the derivative has a convergent Fourier series of its own. That holds for the four even extensions. The new functions are $-\\sin x$, the periodic extension of $2x$, and in both exponential cases the odd extension of $e^x$. As a check, $-na_n$ for $e^x$ even equals $b_n$ for $e^x$ odd.\nThe four odd extensions jump. For them $nb_n$ does not tend to $0$, so the differentiated series does not converge.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
-      "text": "For the even extension use $f(|x|)$. For the odd one use $-f(-x)$ when $x<0$. When does the odd periodic extension jump?\nAnswer: It jumps at $0$ if $f(0)\\ne0$ and at $\\pm\\pi$ if $f(\\pi)\\ne0$. The even extension never jumps when $f$ is continuous."
+      "text": "For the even extension use $f(|x|)$. For the odd one use $-f(-x)$ when $x<0$. When does the odd periodic extension jump?"
      },
      {
       "pct": 25,
-      "text": "The value of a Fourier series at a jump (Def 18.5, Thm 20.2).\nAnswer: The series converges to the average of the left and right limits. For an odd extension this average is $0$ at $0$ and at $\\pm\\pi$."
+      "text": "The value of a Fourier series at a jump (Def 18.5, Thm 20.2)."
      },
      {
       "pct": 45,
-      "text": "Even extensions need only $a_n=\\frac2\\pi\\int_0^\\pi f\\cos nx$, odd ones only $b_n=\\frac2\\pi\\int_0^\\pi f\\sin nx$. For $e^x$, do both at once.\nAnswer: $\\int_0^\\pi e^x(\\cos nx+i\\sin nx)\\,dx=\\int_0^\\pi e^{(1+in)x}dx=\\frac{(-1)^ne^\\pi-1}{1+in}$. The real part gives $a_n$ and the imaginary part gives $b_n$."
+      "text": "Even extensions need only $a_n=\\frac2\\pi\\int_0^\\pi f\\cos nx$, odd ones only $b_n=\\frac2\\pi\\int_0^\\pi f\\sin nx$. For $e^x$, do both at once."
      },
      {
       "pct": 70,
-      "text": "For $\\cos x$ with sines, which $n$ needs separate treatment? How do you get $e^x-1$ from $e^x$?\nAnswer: $n=1$, because $\\sin(n-1)x$ vanishes there. For $e^x-1$, subtract the series of the constant $1$: this changes only $a_0$ in the even case, and subtracts $\\frac{2(1-(-1)^n)}{n\\pi}$ from $b_n$ in the odd case."
+      "text": "For $\\cos x$ with sines, which $n$ needs separate treatment? How do you get $e^x-1$ from $e^x$?"
      },
      {
       "pct": 90,
-      "text": "Which extensions are continuous everywhere? What happens to $nb_n$ at a jump?\nAnswer: The four even ones. They are continuous with piecewise smooth derivative, so their series can be differentiated term by term. For the odd ones $nb_n\\not\\to0$, so the differentiated series does not converge."
+      "text": "Which extensions are continuous everywhere? What happens to $nb_n$ at a jump?"
      }
     ]
    }
@@ -164,28 +164,28 @@
     {
      "pct": 0,
      "kw": "Start",
-     "html": "What is \\(L\\)? Which extension gives sines, and which gives cosines?<details><summary>Show answer</summary>\\(2L=2\\), so \\(L=1\\) and the basic functions are \\(\\sin n\\pi x\\) and \\(\\cos n\\pi x\\). The odd extension \\(\\pi x\\) gives sines, and the even extension \\(\\pi|x|\\) gives cosines.</details>"
+     "html": "What is \\(L\\)? Which extension gives sines, and which gives cosines?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 40,
      "kw": "First move",
-     "html": "Write both coefficients as integrals over \\([0,1]\\).<details><summary>Show answer</summary>\\(b_n=2\\int_0^1\\pi x\\sin(n\\pi x)\\,dx\\) and \\(a_n=2\\int_0^1\\pi x\\cos(n\\pi x)\\,dx\\). The factor \\(2\\) comes from \\(\\frac1L\\int_{-L}^L\\) with an even integrand.</details>"
+     "html": "Write both coefficients as integrals over \\([0,1]\\).<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 70,
      "kw": "Key step",
-     "html": "Integrate by parts once. Which boundary terms survive in each case?<details><summary>Show answer</summary>For sines the boundary term \\(-\\frac{\\cos n\\pi}{n\\pi}\\) survives, so \\(b_n=\\frac{2(-1)^{n+1}}n\\). For cosines it vanishes and the remaining integral gives \\(a_n=\\frac{2((-1)^n-1)}{\\pi n^2}\\).</details>"
+     "html": "Integrate by parts once. Which boundary terms survive in each case?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 90,
      "kw": "Finish",
-     "html": "Treat \\(a_0\\) separately. What do the two series give at \\(x=1\\)?<details><summary>Show answer</summary>\\(a_0=2\\int_0^1\\pi x\\,dx=\\pi\\). At \\(x=1\\) the sine series gives \\(0\\), the midpoint of the jump, and the cosine series gives \\(\\pi\\).</details>"
+     "html": "Treat \\(a_0\\) separately. What do the two series give at \\(x=1\\)?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     }
    ],
-   "key": "Use \\(L=1\\). The odd extension jumps and gives \\(1/n\\), while the even extension is continuous and gives \\(1/n^2\\).",
+   "key": "",
    "insights": [],
-   "solution": "Here \\(L=1\\).<br><b>Sine series.</b> Extend to an odd function, \\(\\pi x\\) on \\((-1,1)\\) with period \\(2\\). Then\\[b_n=2\\int_0^1\\pi x\\sin n\\pi x\\,dx=2\\pi\\Bigl[-\\frac{x\\cos n\\pi x}{n\\pi}+\\frac{\\sin n\\pi x}{n^2\\pi^2}\\Bigr]_0^1=\\frac{2(-1)^{n+1}}n,\\]\\[\\pi x=2\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}n\\sin n\\pi x,\\qquad0\\le x&lt;1.\\]At \\(x=1\\) the extension jumps from \\(\\pi\\) to \\(-\\pi\\) and the series gives the midpoint \\(0\\). The convergence is not uniform.<br><b>Cosine series.</b> Extend to an even function, \\(\\pi|x|\\) on \\([-1,1]\\) with period \\(2\\). Then \\(a_0=2\\int_0^1\\pi x\\,dx=\\pi\\) and\\[a_n=2\\int_0^1\\pi x\\cos n\\pi x\\,dx=2\\pi\\Bigl[\\frac{x\\sin n\\pi x}{n\\pi}+\\frac{\\cos n\\pi x}{n^2\\pi^2}\\Bigr]_0^1=\\frac{2\\bigl((-1)^n-1\\bigr)}{\\pi n^2}.\\]Only odd \\(n\\) survive:\\[\\pi x=\\frac\\pi2-\\frac4\\pi\\sum_{k=0}^\\infty\\frac{\\cos(2k+1)\\pi x}{(2k+1)^2},\\qquad0\\le x\\le1.\\]The extension is continuous, so the convergence is uniform.<br><b>Check.</b> At \\(x=0\\) the cosine series gives \\(\\sum\\frac1{(2k+1)^2}=\\frac{\\pi^2}8\\), as in Example 20.8.<br><b>Marks</b> · Correct extensions and L 2, sine coefficients 2, cosine coefficients with the constant term 3, value at the end point 1.",
-   "solutionSource": "Independent solution for C07. The university has not released solutions to Sheet 7.",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Half-range series",
     "Prop 20.11",
@@ -195,24 +195,24 @@
    "solutionFig": null,
    "tutor": {
     "statement": "Obtain the Fourier series of the function $f(x)=\\pi x$ on the interval $0\\le x\\le1$ as a sine series and a cosine series (extend the function appropriately and note that the interval is 2-periodic not $2\\pi$-periodic).",
-    "key": "Use $L=1$. The odd extension jumps and gives $1/n$, while the even extension is continuous and gives $1/n^2$.",
-    "solution": "Here $L=1$.\nSine series. Extend to an odd function, $\\pi x$ on $(-1,1)$ with period $2$. Then\n$$b_n=2\\int_0^1\\pi x\\sin n\\pi x\\,dx=2\\pi\\Bigl[-\\frac{x\\cos n\\pi x}{n\\pi}+\\frac{\\sin n\\pi x}{n^2\\pi^2}\\Bigr]_0^1=\\frac{2(-1)^{n+1}}n,$$\n$$\\pi x=2\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}n\\sin n\\pi x,\\qquad0\\le x<1.$$\nAt $x=1$ the extension jumps from $\\pi$ to $-\\pi$ and the series gives the midpoint $0$. The convergence is not uniform.\nCosine series. Extend to an even function, $\\pi|x|$ on $[-1,1]$ with period $2$. Then $a_0=2\\int_0^1\\pi x\\,dx=\\pi$ and\n$$a_n=2\\int_0^1\\pi x\\cos n\\pi x\\,dx=2\\pi\\Bigl[\\frac{x\\sin n\\pi x}{n\\pi}+\\frac{\\cos n\\pi x}{n^2\\pi^2}\\Bigr]_0^1=\\frac{2\\bigl((-1)^n-1\\bigr)}{\\pi n^2}.$$\nOnly odd $n$ survive:\n$$\\pi x=\\frac\\pi2-\\frac4\\pi\\sum_{k=0}^\\infty\\frac{\\cos(2k+1)\\pi x}{(2k+1)^2},\\qquad0\\le x\\le1.$$\nThe extension is continuous, so the convergence is uniform.\nCheck. At $x=0$ the cosine series gives $\\sum\\frac1{(2k+1)^2}=\\frac{\\pi^2}8$, as in Example 20.8.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
-      "text": "What is $L$? Which extension gives sines, and which gives cosines?\nAnswer: $2L=2$, so $L=1$ and the basic functions are $\\sin n\\pi x$ and $\\cos n\\pi x$. The odd extension $\\pi x$ gives sines, and the even extension $\\pi|x|$ gives cosines."
+      "text": "What is $L$? Which extension gives sines, and which gives cosines?"
      },
      {
       "pct": 40,
-      "text": "Write both coefficients as integrals over $[0,1]$.\nAnswer: $b_n=2\\int_0^1\\pi x\\sin(n\\pi x)\\,dx$ and $a_n=2\\int_0^1\\pi x\\cos(n\\pi x)\\,dx$. The factor $2$ comes from $\\frac1L\\int_{-L}^L$ with an even integrand."
+      "text": "Write both coefficients as integrals over $[0,1]$."
      },
      {
       "pct": 70,
-      "text": "Integrate by parts once. Which boundary terms survive in each case?\nAnswer: For sines the boundary term $-\\frac{\\cos n\\pi}{n\\pi}$ survives, so $b_n=\\frac{2(-1)^{n+1}}n$. For cosines it vanishes and the remaining integral gives $a_n=\\frac{2((-1)^n-1)}{\\pi n^2}$."
+      "text": "Integrate by parts once. Which boundary terms survive in each case?"
      },
      {
       "pct": 90,
-      "text": "Treat $a_0$ separately. What do the two series give at $x=1$?\nAnswer: $a_0=2\\int_0^1\\pi x\\,dx=\\pi$. At $x=1$ the sine series gives $0$, the midpoint of the jump, and the cosine series gives $\\pi$."
+      "text": "Treat $a_0$ separately. What do the two series give at $x=1$?"
      }
     ]
    }
@@ -232,54 +232,54 @@
     {
      "pct": 0,
      "kw": "(a) Start",
-     "html": "Is \\(|\\sin x|\\) even or odd? On which interval can you drop the modulus?<details><summary>Show answer</summary>It is even, so all \\(b_n=0\\). On \\([0,\\pi]\\) it equals \\(\\sin x\\), so \\(a_n=\\frac2\\pi\\int_0^\\pi\\sin x\\cos nx\\,dx\\).</details>"
+     "html": "Is \\(|\\sin x|\\) even or odd? On which interval can you drop the modulus?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 30,
      "kw": "(a) Key step",
-     "html": "Turn the product into a sum. Which \\(n\\) survive, and which \\(n\\) is special?<details><summary>Show answer</summary>\\(2\\sin x\\cos nx=\\sin(n+1)x-\\sin(n-1)x\\). Odd \\(n\\) give \\(0\\). The value \\(n=1\\) must be done separately, and it also gives \\(0\\).</details>"
+     "html": "Turn the product into a sum. Which \\(n\\) survive, and which \\(n\\) is special?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 55,
      "kw": "(b), (c) Next step",
-     "html": "The extension is continuous. What are the two sides at \\(x=0\\)?<details><summary>Show answer</summary>The left side is \\(0\\) and every cosine is \\(1\\). So \\(0=\\frac2\\pi-\\frac4\\pi\\sum\\frac1{4n^2-1}\\).</details>"
+     "html": "The extension is continuous. What are the two sides at \\(x=0\\)?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 80,
      "kw": "(d) Key step",
-     "html": "The sum in (d) keeps only odd \\(n\\). Which \\(x\\) gives alternating signs \\(\\cos2nx=(-1)^n\\)?<details><summary>Show answer</summary>\\(x=\\frac\\pi2\\). It gives \\(\\sum\\frac{(-1)^n}{4n^2-1}=\\frac12-\\frac\\pi4\\). Subtract this from (c) and halve to keep the odd terms.</details>"
+     "html": "The sum in (d) keeps only odd \\(n\\). Which \\(x\\) gives alternating signs \\(\\cos2nx=(-1)^n\\)?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     }
    ],
-   "key": "Two values of \\(x\\) give the sum with constant signs and with alternating signs. Half their difference isolates the odd terms.",
+   "key": "",
    "insights": [],
-   "solution": "<b>(a)</b> \\(f\\) is even, so \\(b_n=0\\). For \\(n\\ne1\\),\\[a_n=\\frac2\\pi\\int_0^\\pi\\sin x\\cos nx\\,dx=\\frac1\\pi\\int_0^\\pi\\bigl[\\sin(n+1)x-\\sin(n-1)x\\bigr]dx\\]\\[=\\frac{1+(-1)^n}\\pi\\Bigl(\\frac1{n+1}-\\frac1{n-1}\\Bigr)=-\\frac{2\\bigl(1+(-1)^n\\bigr)}{\\pi(n^2-1)}.\\]Also \\(a_1=\\frac1\\pi\\int_0^\\pi\\sin2x\\,dx=0\\). So \\(a_0=\\frac4\\pi\\), odd coefficients vanish, and \\(a_{2m}=-\\frac4{\\pi(4m^2-1)}\\). This is the stated series. Equality holds for every \\(x\\), because the periodic extension is continuous and piecewise smooth.<br><b>(b)</b> The series converges to \\(|\\sin x|\\), which is \\(0\\) at \\(0\\), \\(\\pi\\) and \\(-\\pi\\).<br><b>(c)</b> At \\(x=0\\), \\(0=\\frac2\\pi-\\frac4\\pi\\sum_{n\\ge1}\\frac1{4n^2-1}\\), so the sum is \\(\\frac12\\).<br><b>(d)</b> At \\(x=\\frac\\pi2\\) we have \\(\\cos2nx=(-1)^n\\) and \\(|\\sin x|=1\\), so \\(\\sum_{n\\ge1}\\frac{(-1)^n}{4n^2-1}=\\frac\\pi4\\bigl(\\frac2\\pi-1\\bigr)=\\frac12-\\frac\\pi4\\). Subtracting this from (c) leaves twice the terms with odd \\(n\\):\\[2\\sum_{m=1}^\\infty\\frac1{4(2m-1)^2-1}=\\frac12-\\Bigl(\\frac12-\\frac\\pi4\\Bigr)=\\frac\\pi4.\\]Halving gives \\(\\frac\\pi8\\).<br><b>Check.</b> Part (c) also follows by telescoping, since \\(\\frac1{4n^2-1}=\\frac12\\bigl(\\frac1{2n-1}-\\frac1{2n+1}\\bigr)\\).<br><b>Marks</b> · Sketch and parity 2, coefficients including the special case 4, values in (b) 1, part (c) 2, choice of point in (d) 1, separation of odd terms 2.",
-   "solutionSource": "Independent solution for C07. The university has not released solutions to Sheet 7.",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Point evaluation",
     "Prop 20.6",
     "Thm 20.2"
    ],
-   "solutionFig": "c7abs.svg",
+   "solutionFig": null,
    "tutor": {
     "statement": "(a) Sketch the function $f(x)=|\\sin x|$ defined on $-\\pi\\le x\\le\\pi$, and show that its Fourier series is given by\n$$|\\sin x|=\\frac2\\pi-\\frac4\\pi\\sum_{n=1}^\\infty\\frac{\\cos2nx}{4n^2-1}$$\n(b) What value does the Fourier series converge to at $x=0,\\pi,-\\pi$?\n(c) Use the series result to show that $\\sum_{n=1}^\\infty\\frac1{4n^2-1}=\\frac12$.\n(d) Use your results to also show that\n$$\\sum_{n=1}^\\infty\\frac1{4(2n-1)^2-1}=\\frac1{4\\cdot1}+\\frac1{4\\cdot3^2-1}+\\frac1{4\\cdot5^2-1}+\\ldots=\\frac\\pi8$$\nHandout note. In (d) the first term of the expanded sum should read $\\frac1{4\\cdot1-1}$.",
-    "key": "Two values of $x$ give the sum with constant signs and with alternating signs. Half their difference isolates the odd terms.",
-    "solution": "(a) $f$ is even, so $b_n=0$. For $n\\ne1$,\n$$a_n=\\frac2\\pi\\int_0^\\pi\\sin x\\cos nx\\,dx=\\frac1\\pi\\int_0^\\pi\\bigl[\\sin(n+1)x-\\sin(n-1)x\\bigr]dx$$\n$$=\\frac{1+(-1)^n}\\pi\\Bigl(\\frac1{n+1}-\\frac1{n-1}\\Bigr)=-\\frac{2\\bigl(1+(-1)^n\\bigr)}{\\pi(n^2-1)}.$$\nAlso $a_1=\\frac1\\pi\\int_0^\\pi\\sin2x\\,dx=0$. So $a_0=\\frac4\\pi$, odd coefficients vanish, and $a_{2m}=-\\frac4{\\pi(4m^2-1)}$. This is the stated series. Equality holds for every $x$, because the periodic extension is continuous and piecewise smooth.\n(b) The series converges to $|\\sin x|$, which is $0$ at $0$, $\\pi$ and $-\\pi$.\n(c) At $x=0$, $0=\\frac2\\pi-\\frac4\\pi\\sum_{n\\ge1}\\frac1{4n^2-1}$, so the sum is $\\frac12$.\n(d) At $x=\\frac\\pi2$ we have $\\cos2nx=(-1)^n$ and $|\\sin x|=1$, so $\\sum_{n\\ge1}\\frac{(-1)^n}{4n^2-1}=\\frac\\pi4\\bigl(\\frac2\\pi-1\\bigr)=\\frac12-\\frac\\pi4$. Subtracting this from (c) leaves twice the terms with odd $n$:\n$$2\\sum_{m=1}^\\infty\\frac1{4(2m-1)^2-1}=\\frac12-\\Bigl(\\frac12-\\frac\\pi4\\Bigr)=\\frac\\pi4.$$\nHalving gives $\\frac\\pi8$.\nCheck. Part (c) also follows by telescoping, since $\\frac1{4n^2-1}=\\frac12\\bigl(\\frac1{2n-1}-\\frac1{2n+1}\\bigr)$.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
-      "text": "Is $|\\sin x|$ even or odd? On which interval can you drop the modulus?\nAnswer: It is even, so all $b_n=0$. On $[0,\\pi]$ it equals $\\sin x$, so $a_n=\\frac2\\pi\\int_0^\\pi\\sin x\\cos nx\\,dx$."
+      "text": "Is $|\\sin x|$ even or odd? On which interval can you drop the modulus?"
      },
      {
       "pct": 30,
-      "text": "Turn the product into a sum. Which $n$ survive, and which $n$ is special?\nAnswer: $2\\sin x\\cos nx=\\sin(n+1)x-\\sin(n-1)x$. Odd $n$ give $0$. The value $n=1$ must be done separately, and it also gives $0$."
+      "text": "Turn the product into a sum. Which $n$ survive, and which $n$ is special?"
      },
      {
       "pct": 55,
-      "text": "The extension is continuous. What are the two sides at $x=0$?\nAnswer: The left side is $0$ and every cosine is $1$. So $0=\\frac2\\pi-\\frac4\\pi\\sum\\frac1{4n^2-1}$."
+      "text": "The extension is continuous. What are the two sides at $x=0$?"
      },
      {
       "pct": 80,
-      "text": "The sum in (d) keeps only odd $n$. Which $x$ gives alternating signs $\\cos2nx=(-1)^n$?\nAnswer: $x=\\frac\\pi2$. It gives $\\sum\\frac{(-1)^n}{4n^2-1}=\\frac12-\\frac\\pi4$. Subtract this from (c) and halve to keep the odd terms."
+      "text": "The sum in (d) keeps only odd $n$. Which $x$ gives alternating signs $\\cos2nx=(-1)^n$?"
      }
     ]
    }
@@ -299,64 +299,64 @@
     {
      "pct": 0,
      "kw": "(a), (b) Start",
-     "html": "Which coefficients vanish by parity? How do you turn \\(\\cos x\\sin nx\\) into single sines?<details><summary>Show answer</summary>\\(f\\) is odd, so \\(a_n=0\\). Use \\(2\\cos x\\sin nx=\\sin(n+1)x+\\sin(n-1)x\\).</details>"
+     "html": "Which coefficients vanish by parity? How do you turn \\(\\cos x\\sin nx\\) into single sines?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 25,
      "kw": "(b, first) Key step",
-     "html": "You need \\(\\int_0^\\pi x\\sin mx\\,dx\\) once, for general \\(m\\). Which \\(n\\) is special?<details><summary>Show answer</summary>\\(\\int_0^\\pi x\\sin mx\\,dx=-\\frac{\\pi(-1)^m}m\\). For \\(n=1\\) the second sine is zero, so \\(b_1=-\\frac12\\). For \\(n\\ge2\\), \\(b_n=\\frac{2n(-1)^n}{n^2-1}\\).</details>"
+     "html": "You need \\(\\int_0^\\pi x\\sin mx\\,dx\\) once, for general \\(m\\). Which \\(n\\) is special?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 50,
      "kw": "(b, second) Key step",
-     "html": "Add the series of \\(x\\) and \\(x\\cos x\\). What does \\(\\frac n{n^2-1}-\\frac1n\\) simplify to?<details><summary>Show answer</summary>\\(\\frac1{n(n^2-1)}=\\frac1{(n-1)n(n+1)}\\). For \\(n=1\\) the coefficient is \\(2-\\frac12=\\frac32\\).</details>"
+     "html": "Add the series of \\(x\\) and \\(x\\cos x\\). What does \\(\\frac n{n^2-1}-\\frac1n\\) simplify to?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 75,
      "kw": "(d) First move",
-     "html": "Put \\(x=\\pi-s\\) on the left of \\(\\pi\\). The point just to the right of \\(\\pi\\) corresponds to \\(x=-\\pi+s\\).<details><summary>Show answer</summary>\\(\\chi(\\pi-s)=(\\pi-s)(1-\\cos s)=\\frac\\pi2s^2+\\cdots\\) and \\(\\chi(-\\pi+s)=-(\\pi-s)(1-\\cos s)=-\\frac\\pi2s^2+\\cdots\\).</details>"
+     "html": "Put \\(x=\\pi-s\\) on the left of \\(\\pi\\). The point just to the right of \\(\\pi\\) corresponds to \\(x=-\\pi+s\\).<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 90,
      "kw": "(d) Finish",
-     "html": "Compare the coefficients of \\(s^2\\). Then bound \\(|\\sin nx|\\) by \\(1\\) in the series.<details><summary>Show answer</summary>The values and first derivatives match, but the second derivatives are \\(\\pi\\) and \\(-\\pi\\). In the series, \\(\\frac2{(n-1)n(n+1)}\\le\\frac2{(n-1)^3}\\) for \\(n\\ge2\\), which is summable.</details>"
+     "html": "Compare the coefficients of \\(s^2\\). Then bound \\(|\\sin nx|\\) by \\(1\\) in the series.<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     }
    ],
-   "key": "The jumps of \\(x\\) and \\(x\\cos x\\) at \\(\\pm\\pi\\) cancel, and the coefficients drop from size \\(1/n\\) to size \\(1/n^3\\).",
+   "key": "",
    "insights": [],
-   "solution": "<b>(a)</b> \\(f(-x)=-x\\cos x=-f(x)\\), so \\(f\\) is odd.<br><b>(b), first.</b> \\(a_n=0\\) and\\[b_n=\\frac2\\pi\\int_0^\\pi x\\cos x\\sin nx\\,dx=\\frac1\\pi\\int_0^\\pi x\\bigl[\\sin(n+1)x+\\sin(n-1)x\\bigr]dx.\\]For an integer \\(m\\ge1\\), \\(\\int_0^\\pi x\\sin mx\\,dx=-\\frac{\\pi(-1)^m}m\\). So \\(b_1=-\\frac12\\), and for \\(n\\ge2\\), \\(b_n=(-1)^n\\bigl(\\frac1{n+1}+\\frac1{n-1}\\bigr)=\\frac{2n(-1)^n}{n^2-1}\\). Hence\\[x\\cos x=-\\frac12\\sin x+2\\sum_{n=2}^\\infty\\frac{(-1)^nn}{n^2-1}\\sin nx,\\qquad-\\pi&lt;x&lt;\\pi.\\]At \\(\\pm\\pi\\) the extension jumps between \\(-\\pi\\) and \\(\\pi\\). The series converges to the midpoint \\(0\\), as every term shows.<br><b>(b), second.</b> \\(\\varphi(x)=x=2\\sum_{n\\ge1}\\frac{(-1)^{n+1}}n\\sin nx\\) (Example 20.7). Adding, the coefficient of \\(\\sin x\\) is \\(2-\\frac12=\\frac32\\). For \\(n\\ge2\\) it is\\[2(-1)^n\\Bigl(\\frac n{n^2-1}-\\frac1n\\Bigr)=\\frac{2(-1)^n}{(n-1)n(n+1)}.\\]This is (1).<br><b>(c)</b> \\(\\chi(\\pi)=\\pi(1-1)=0\\) and \\(\\chi(-\\pi)=0\\). The one-sided limits agree, so the periodic extension is continuous everywhere and the series converges to \\(0\\) at both ends. The extension is also piecewise smooth, so the convergence is uniform (Thm 20.2).<br><b>(d)</b> Inside \\((-\\pi,\\pi)\\) all derivatives exist. At the join, let \\(s&gt;0\\) be small. To the left of \\(\\pi\\),\\[\\chi(\\pi-s)=(\\pi-s)(1-\\cos s)=\\frac\\pi2s^2-\\frac12s^3+\\cdots,\\]and to the right, using periodicity,\\[\\chi(\\pi+s)=\\chi(-\\pi+s)=-(\\pi-s)(1-\\cos s)=-\\frac\\pi2s^2+\\frac12s^3-\\cdots.\\]Both sides have value \\(0\\) and slope \\(0\\), so \\(\\chi\\) and \\(\\chi'\\) are continuous. The second derivatives are \\(\\pi\\) on the left and \\(-\\pi\\) on the right. So the extension has one continuous derivative but not two.<br><b>Comparison.</b> For every \\(x\\) and \\(n\\ge2\\), \\(\\bigl|\\frac{2(-1)^n\\sin nx}{(n-1)n(n+1)}\\bigr|\\le\\frac2{(n-1)^3}\\), and \\(\\sum\\frac1{(n-1)^3}\\) converges. So the series converges absolutely for every \\(x\\) by the comparison test. The bound does not depend on \\(x\\), so the convergence is uniform as well.<br><b>Marks</b> · Parity and sketch 2, integral for general m 2, special case 1, first series with end values 3, combined series 3, part (c) 2, one-sided expansions and conclusion 3, comparison 2.",
-   "solutionSource": "Independent solution for C07. The university has not released solutions to Sheet 7.",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Smoothness and decay",
     "Thm 20.2",
     "Ex 20.7",
     "Def 18.5"
    ],
-   "solutionFig": "c7chi.svg",
+   "solutionFig": null,
    "tutor": {
     "statement": "(a) Consider the function $f(x)=x\\cos x$ on $-\\pi<x<\\pi$. Sketch the function. Is it even or odd?\n(b) Find the Fourier series of $f(x)$ extended periodically over the whole of the real line. What values does the series converge to at $x=-\\pi,+\\pi$?\n(b) Now introduce the function $\\varphi(x)=x$ on $-\\pi<x<\\pi$. Write down the Fourier series for $\\varphi(x)$ (extended periodically on the real line) and hence show that the Fourier series of $\\chi(x):=x(1+\\cos x)$ (extended periodically on the real line) is given by\n$$\\chi(x)=\\frac32\\sin x+2\\Bigl(\\frac{\\sin2x}{1\\cdot2\\cdot3}-\\frac{\\sin3x}{2\\cdot3\\cdot4}+\\frac{\\sin4x}{3\\cdot4\\cdot5}+\\ldots\\Bigr)\\tag{1}$$\n(c) What values do you expect the Fourier series of $\\chi(x)$ to converge to at the end points $x=-\\pi$ and $x=\\pi$? Is the periodic extension of $\\chi$ continuous at the end points? Is the convergence uniform or not?\n(d) Does the periodically extended function $\\chi(x)$ have continuous derivatives of any order on the closed interval $[-\\pi,\\pi]$ (clearly the problematic points are the end points, so you may find it useful to carry out a local one-sided Taylor series expansion).\nBy considering the Fourier series (1) can you think of a series comparison test that would establish its absolute convergence for all $x\\in[-\\pi,\\pi]$?",
-    "key": "The jumps of $x$ and $x\\cos x$ at $\\pm\\pi$ cancel, and the coefficients drop from size $1/n$ to size $1/n^3$.",
-    "solution": "(a) $f(-x)=-x\\cos x=-f(x)$, so $f$ is odd.\n(b), first. $a_n=0$ and\n$$b_n=\\frac2\\pi\\int_0^\\pi x\\cos x\\sin nx\\,dx=\\frac1\\pi\\int_0^\\pi x\\bigl[\\sin(n+1)x+\\sin(n-1)x\\bigr]dx.$$\nFor an integer $m\\ge1$, $\\int_0^\\pi x\\sin mx\\,dx=-\\frac{\\pi(-1)^m}m$. So $b_1=-\\frac12$, and for $n\\ge2$, $b_n=(-1)^n\\bigl(\\frac1{n+1}+\\frac1{n-1}\\bigr)=\\frac{2n(-1)^n}{n^2-1}$. Hence\n$$x\\cos x=-\\frac12\\sin x+2\\sum_{n=2}^\\infty\\frac{(-1)^nn}{n^2-1}\\sin nx,\\qquad-\\pi<x<\\pi.$$\nAt $\\pm\\pi$ the extension jumps between $-\\pi$ and $\\pi$. The series converges to the midpoint $0$, as every term shows.\n(b), second. $\\varphi(x)=x=2\\sum_{n\\ge1}\\frac{(-1)^{n+1}}n\\sin nx$ (Example 20.7). Adding, the coefficient of $\\sin x$ is $2-\\frac12=\\frac32$. For $n\\ge2$ it is\n$$2(-1)^n\\Bigl(\\frac n{n^2-1}-\\frac1n\\Bigr)=\\frac{2(-1)^n}{(n-1)n(n+1)}.$$\nThis is (1).\n(c) $\\chi(\\pi)=\\pi(1-1)=0$ and $\\chi(-\\pi)=0$. The one-sided limits agree, so the periodic extension is continuous everywhere and the series converges to $0$ at both ends. The extension is also piecewise smooth, so the convergence is uniform (Thm 20.2).\n(d) Inside $(-\\pi,\\pi)$ all derivatives exist. At the join, let $s>0$ be small. To the left of $\\pi$,\n$$\\chi(\\pi-s)=(\\pi-s)(1-\\cos s)=\\frac\\pi2s^2-\\frac12s^3+\\cdots,$$\nand to the right, using periodicity,\n$$\\chi(\\pi+s)=\\chi(-\\pi+s)=-(\\pi-s)(1-\\cos s)=-\\frac\\pi2s^2+\\frac12s^3-\\cdots.$$\nBoth sides have value $0$ and slope $0$, so $\\chi$ and $\\chi'$ are continuous. The second derivatives are $\\pi$ on the left and $-\\pi$ on the right. So the extension has one continuous derivative but not two.\nComparison. For every $x$ and $n\\ge2$, $\\bigl|\\frac{2(-1)^n\\sin nx}{(n-1)n(n+1)}\\bigr|\\le\\frac2{(n-1)^3}$, and $\\sum\\frac1{(n-1)^3}$ converges. So the series converges absolutely for every $x$ by the comparison test. The bound does not depend on $x$, so the convergence is uniform as well.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
-      "text": "Which coefficients vanish by parity? How do you turn $\\cos x\\sin nx$ into single sines?\nAnswer: $f$ is odd, so $a_n=0$. Use $2\\cos x\\sin nx=\\sin(n+1)x+\\sin(n-1)x$."
+      "text": "Which coefficients vanish by parity? How do you turn $\\cos x\\sin nx$ into single sines?"
      },
      {
       "pct": 25,
-      "text": "You need $\\int_0^\\pi x\\sin mx\\,dx$ once, for general $m$. Which $n$ is special?\nAnswer: $\\int_0^\\pi x\\sin mx\\,dx=-\\frac{\\pi(-1)^m}m$. For $n=1$ the second sine is zero, so $b_1=-\\frac12$. For $n\\ge2$, $b_n=\\frac{2n(-1)^n}{n^2-1}$."
+      "text": "You need $\\int_0^\\pi x\\sin mx\\,dx$ once, for general $m$. Which $n$ is special?"
      },
      {
       "pct": 50,
-      "text": "Add the series of $x$ and $x\\cos x$. What does $\\frac n{n^2-1}-\\frac1n$ simplify to?\nAnswer: $\\frac1{n(n^2-1)}=\\frac1{(n-1)n(n+1)}$. For $n=1$ the coefficient is $2-\\frac12=\\frac32$."
+      "text": "Add the series of $x$ and $x\\cos x$. What does $\\frac n{n^2-1}-\\frac1n$ simplify to?"
      },
      {
       "pct": 75,
-      "text": "Put $x=\\pi-s$ on the left of $\\pi$. The point just to the right of $\\pi$ corresponds to $x=-\\pi+s$.\nAnswer: $\\chi(\\pi-s)=(\\pi-s)(1-\\cos s)=\\frac\\pi2s^2+\\cdots$ and $\\chi(-\\pi+s)=-(\\pi-s)(1-\\cos s)=-\\frac\\pi2s^2+\\cdots$."
+      "text": "Put $x=\\pi-s$ on the left of $\\pi$. The point just to the right of $\\pi$ corresponds to $x=-\\pi+s$."
      },
      {
       "pct": 90,
-      "text": "Compare the coefficients of $s^2$. Then bound $|\\sin nx|$ by $1$ in the series.\nAnswer: The values and first derivatives match, but the second derivatives are $\\pi$ and $-\\pi$. In the series, $\\frac2{(n-1)n(n+1)}\\le\\frac2{(n-1)^3}$ for $n\\ge2$, which is summable."
+      "text": "Compare the coefficients of $s^2$. Then bound $|\\sin nx|$ by $1$ in the series."
      }
     ]
    }
@@ -376,33 +376,33 @@
     {
      "pct": 0,
      "kw": "(a) Start",
-     "html": "Use parity, then turn \\(\\cos\\alpha x\\cos nx\\) into a sum. Why must \\(\\alpha\\) not be an integer?<details><summary>Show answer</summary>\\(2\\cos\\alpha x\\cos nx=\\cos(\\alpha+n)x+\\cos(\\alpha-n)x\\). Integration divides by \\(\\alpha\\pm n\\), which must not be \\(0\\).</details>"
+     "html": "Use parity, then turn \\(\\cos\\alpha x\\cos nx\\) into a sum. Why must \\(\\alpha\\) not be an integer?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 25,
      "kw": "(a), (b) Key step",
-     "html": "Simplify \\(\\sin(\\alpha\\pm n)\\pi\\). What is \\((-1)^n\\cos n\\pi\\)?<details><summary>Show answer</summary>\\(\\sin(\\alpha\\pm n)\\pi=(-1)^n\\sin\\alpha\\pi\\), so \\(a_n=\\frac{2\\alpha(-1)^n\\sin\\alpha\\pi}{\\pi(\\alpha^2-n^2)}\\). At \\(x=\\pi\\) the signs cancel, because \\((-1)^n\\cos n\\pi=1\\).</details>"
+     "html": "Simplify \\(\\sin(\\alpha\\pm n)\\pi\\). What is \\((-1)^n\\cos n\\pi\\)?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 50,
      "kw": "(c) Theorem",
-     "html": "The comparison test with a bound that does not depend on \\(x\\) (the Weierstrass M-test).<details><summary>Show answer</summary>For \\(0\\le x\\le\\beta\\), \\(\\frac{2x}{n^2-x^2}\\le\\frac{2\\beta}{n^2-\\beta^2}\\le\\frac{2\\beta}{1-\\beta^2}\\cdot\\frac1{n^2}\\), and \\(\\sum\\frac1{n^2}\\) converges.</details>"
+     "html": "The comparison test with a bound that does not depend on \\(x\\) (the Weierstrass M-test).<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 75,
      "kw": "(d) Key step",
-     "html": "Integrate from \\(\\delta\\) to \\(x\\) first. What is the limit of the lower end as \\(\\delta\\to0\\)?<details><summary>Show answer</summary>\\(\\int_\\delta^x\\bigl(\\pi\\cot\\pi t-\\frac1t\\bigr)dt=\\log\\frac{\\sin\\pi x}x-\\log\\frac{\\sin\\pi\\delta}\\delta\\), and \\(\\frac{\\sin\\pi\\delta}\\delta\\to\\pi\\).</details>"
+     "html": "Integrate from \\(\\delta\\) to \\(x\\) first. What is the limit of the lower end as \\(\\delta\\to0\\)?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 90,
      "kw": "(e) Finish",
-     "html": "Which value of \\(x\\) turns \\(1-\\frac{x^2}{n^2}\\) into a product of the factors in Wallis’s formula?<details><summary>Show answer</summary>\\(x=\\frac12\\), because \\(1-\\frac1{4n^2}=\\frac{(2n-1)(2n+1)}{(2n)^2}\\) and \\(\\sin\\frac\\pi2=1\\).</details>"
+     "html": "Which value of \\(x\\) turns \\(1-\\frac{x^2}{n^2}\\) into a product of the factors in Wallis’s formula?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     }
    ],
-   "key": "Evaluate at \\(\\pi\\) to get partial fractions for the cotangent, integrate to get a logarithm, then exponentiate to get a product.",
+   "key": "",
    "insights": [],
-   "solution": "<b>(a)</b> \\(f\\) is even, so \\(b_n=0\\). For \\(n\\ge0\\),\\[a_n=\\frac1\\pi\\int_0^\\pi\\bigl[\\cos(\\alpha+n)x+\\cos(\\alpha-n)x\\bigr]dx\\]\\[=\\frac{(-1)^n\\sin\\alpha\\pi}\\pi\\Bigl(\\frac1{\\alpha+n}+\\frac1{\\alpha-n}\\Bigr)=\\frac{2\\alpha\\sin\\alpha\\pi}\\pi\\cdot\\frac{(-1)^n}{\\alpha^2-n^2}.\\]Since \\(\\frac12a_0=\\frac{2\\alpha\\sin\\alpha\\pi}\\pi\\cdot\\frac1{2\\alpha^2}\\), this is (2).<br><b>(b)</b> \\(\\cos(-\\alpha\\pi)=\\cos\\alpha\\pi\\), so the two one-sided limits at \\(\\pm\\pi\\) agree and the extension is continuous. The series therefore equals \\(\\cos\\alpha\\pi\\) at \\(x=\\pi\\). There \\((-1)^n\\cos n\\pi=1\\), so\\[\\cos\\alpha\\pi=\\frac{2\\alpha\\sin\\alpha\\pi}\\pi\\Bigl(\\frac1{2\\alpha^2}+\\sum_{n\\ge1}\\frac1{\\alpha^2-n^2}\\Bigr).\\]Divide by \\(\\sin\\alpha\\pi\\ne0\\) and write \\(x\\) for \\(\\alpha\\). This is (3), valid for every non-integer \\(x\\).<br><b>(c)</b> Multiply (3) by \\(\\pi\\) and move \\(\\frac1x\\) to the left. This gives (4). For \\(0\\le x\\le\\beta&lt;1\\) and \\(n\\ge1\\) we have \\(n^2-x^2\\ge n^2-\\beta^2\\ge n^2(1-\\beta^2)\\), so\\[0\\le\\frac{2x}{n^2-x^2}\\le\\frac{2\\beta}{1-\\beta^2}\\cdot\\frac1{n^2}.\\]The bound does not depend on \\(x\\) and its sum converges. So the series converges uniformly on \\([0,\\beta]\\) and may be integrated term by term.<br><b>(d)</b> Let \\(0&lt;x&lt;1\\) and choose \\(\\beta\\) with \\(x\\le\\beta&lt;1\\). The left side of (4) tends to \\(0\\) as \\(x\\to0\\), so the integral from \\(0\\) is the limit of the integral from \\(\\delta\\):\\[\\int_\\delta^x\\Bigl(\\pi\\cot\\pi t-\\frac1t\\Bigr)dt=\\log\\frac{\\sin\\pi x}x-\\log\\frac{\\sin\\pi\\delta}\\delta.\\]As \\(\\delta\\to0^+\\) we have \\(\\frac{\\sin\\pi\\delta}\\delta\\to\\pi\\), so this tends to \\(\\log\\frac{\\sin\\pi x}{\\pi x}\\).<br>On the right, \\(\\int_0^x\\frac{-2t}{k^2-t^2}dt=\\log\\frac{k^2-x^2}{k^2}=\\log\\bigl(1-\\frac{x^2}{k^2}\\bigr)\\). Summing over \\(k\\le n\\) and letting \\(n\\to\\infty\\) gives (5).<br><b>(e)</b> The exponential function is continuous, so it may be taken inside the limit:\\[\\frac{\\sin\\pi x}{\\pi x}=\\lim_{n\\to\\infty}\\prod_{k=1}^n\\Bigl(1-\\frac{x^2}{k^2}\\Bigr).\\]Taking logarithms reverses the step, because every factor is positive for \\(0&lt;x&lt;1\\). At \\(x=\\frac12\\),\\[1=\\frac\\pi2\\prod_{n=1}^\\infty\\Bigl(1-\\frac1{4n^2}\\Bigr)=\\frac\\pi2\\prod_{n=1}^\\infty\\frac{(2n-1)(2n+1)}{(2n)^2},\\]and taking the reciprocal gives Wallis’s product.<br><b>Marks</b> · Coefficients 4, continuity at the ends 1, evaluation at the end point 3, bound independent of x 3, conclusion on integration 1, improper integral 3, integrated terms 2, exponentiation 1, Wallis product 2.",
-   "solutionSource": "Independent solution for C07. The university has not released solutions to Sheet 7.",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Series as a tool",
     "Prop 20.6",
@@ -412,28 +412,28 @@
    "solutionFig": null,
    "tutor": {
     "statement": "Consider the function $f(x)=\\cos\\alpha x$ for $-\\pi<x<\\pi$, where $\\alpha$ is not an integer.\n(a) Show that the Fourier series of $f(x)=\\cos\\alpha x$ is\n$$\\cos\\alpha x=\\frac{2\\alpha\\sin\\alpha\\pi}\\pi\\Bigl(\\frac1{2\\alpha^2}-\\frac{\\cos x}{\\alpha^2-1^2}+\\frac{\\cos2x}{\\alpha^2-2^2}+\\ldots\\Bigr)\\tag{2}$$\n(b) Confirm that the periodic extension of the function remains continuous at $x=\\pm\\pi$. Hence, select $x=\\pi$ in (2) to show that the following expression holds\n$$\\cot\\pi x=\\frac{2x}\\pi\\Bigl(\\frac1{2x^2}+\\frac1{x^2-1^2}+\\frac1{x^2-2^2}+\\ldots\\Bigr).\\tag{3}$$\nThis expression resolves $\\cot\\pi x$ into partial fractions!\n(c) Re-write (3) in the form\n$$\\pi\\Bigl(\\cot\\pi x-\\frac1{\\pi x}\\Bigr)=-2x\\Bigl(\\frac1{1^2-x^2}+\\frac1{2^2-x^2}+\\ldots\\Bigr),\\tag{4}$$\nand take $x$ to lie in the interval $0\\le x\\le\\beta<1$. Show that the series (4) converges uniformly in the given interval and can therefore be integrated term-by-term (consider the $n$th term and bound its absolute value by the term of a known convergent series).\n(d) Integrate (4) from 0 to $x$ and show that (careful with improper integrals at $x=0$)\n$$\\log\\Bigl(\\frac{\\sin\\pi x}{\\pi x}\\Bigr)=\\lim_{n\\to\\infty}\\log\\prod_{k=1}^n\\Bigl(1-\\frac{x^2}{k^2}\\Bigr).\\tag{5}$$\n(e) Show that (5) is equivalent to (exponentiate both sides)\n$$\\sin\\pi x=\\pi x\\Bigl(1-\\frac{x^2}{1^2}\\Bigr)\\Bigl(1-\\frac{x^2}{2^2}\\Bigr)\\Bigl(1-\\frac{x^2}{3^2}\\Bigr)\\ldots$$\nShow how your expression above can be used to produce the so-called Wallis’s product\n$$\\frac\\pi2=\\prod_{n=1}^\\infty\\frac{2n}{2n-1}\\cdot\\frac{2n}{2n+1}=\\frac21\\cdot\\frac23\\cdot\\frac43\\cdot\\frac45\\ldots$$",
-    "key": "Evaluate at $\\pi$ to get partial fractions for the cotangent, integrate to get a logarithm, then exponentiate to get a product.",
-    "solution": "(a) $f$ is even, so $b_n=0$. For $n\\ge0$,\n$$a_n=\\frac1\\pi\\int_0^\\pi\\bigl[\\cos(\\alpha+n)x+\\cos(\\alpha-n)x\\bigr]dx$$\n$$=\\frac{(-1)^n\\sin\\alpha\\pi}\\pi\\Bigl(\\frac1{\\alpha+n}+\\frac1{\\alpha-n}\\Bigr)=\\frac{2\\alpha\\sin\\alpha\\pi}\\pi\\cdot\\frac{(-1)^n}{\\alpha^2-n^2}.$$\nSince $\\frac12a_0=\\frac{2\\alpha\\sin\\alpha\\pi}\\pi\\cdot\\frac1{2\\alpha^2}$, this is (2).\n(b) $\\cos(-\\alpha\\pi)=\\cos\\alpha\\pi$, so the two one-sided limits at $\\pm\\pi$ agree and the extension is continuous. The series therefore equals $\\cos\\alpha\\pi$ at $x=\\pi$. There $(-1)^n\\cos n\\pi=1$, so\n$$\\cos\\alpha\\pi=\\frac{2\\alpha\\sin\\alpha\\pi}\\pi\\Bigl(\\frac1{2\\alpha^2}+\\sum_{n\\ge1}\\frac1{\\alpha^2-n^2}\\Bigr).$$\nDivide by $\\sin\\alpha\\pi\\ne0$ and write $x$ for $\\alpha$. This is (3), valid for every non-integer $x$.\n(c) Multiply (3) by $\\pi$ and move $\\frac1x$ to the left. This gives (4). For $0\\le x\\le\\beta<1$ and $n\\ge1$ we have $n^2-x^2\\ge n^2-\\beta^2\\ge n^2(1-\\beta^2)$, so\n$$0\\le\\frac{2x}{n^2-x^2}\\le\\frac{2\\beta}{1-\\beta^2}\\cdot\\frac1{n^2}.$$\nThe bound does not depend on $x$ and its sum converges. So the series converges uniformly on $[0,\\beta]$ and may be integrated term by term.\n(d) Let $0<x<1$ and choose $\\beta$ with $x\\le\\beta<1$. The left side of (4) tends to $0$ as $x\\to0$, so the integral from $0$ is the limit of the integral from $\\delta$:\n$$\\int_\\delta^x\\Bigl(\\pi\\cot\\pi t-\\frac1t\\Bigr)dt=\\log\\frac{\\sin\\pi x}x-\\log\\frac{\\sin\\pi\\delta}\\delta.$$\nAs $\\delta\\to0^+$ we have $\\frac{\\sin\\pi\\delta}\\delta\\to\\pi$, so this tends to $\\log\\frac{\\sin\\pi x}{\\pi x}$.\nOn the right, $\\int_0^x\\frac{-2t}{k^2-t^2}dt=\\log\\frac{k^2-x^2}{k^2}=\\log\\bigl(1-\\frac{x^2}{k^2}\\bigr)$. Summing over $k\\le n$ and letting $n\\to\\infty$ gives (5).\n(e) The exponential function is continuous, so it may be taken inside the limit:\n$$\\frac{\\sin\\pi x}{\\pi x}=\\lim_{n\\to\\infty}\\prod_{k=1}^n\\Bigl(1-\\frac{x^2}{k^2}\\Bigr).$$\nTaking logarithms reverses the step, because every factor is positive for $0<x<1$. At $x=\\frac12$,\n$$1=\\frac\\pi2\\prod_{n=1}^\\infty\\Bigl(1-\\frac1{4n^2}\\Bigr)=\\frac\\pi2\\prod_{n=1}^\\infty\\frac{(2n-1)(2n+1)}{(2n)^2},$$\nand taking the reciprocal gives Wallis’s product.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
-      "text": "Use parity, then turn $\\cos\\alpha x\\cos nx$ into a sum. Why must $\\alpha$ not be an integer?\nAnswer: $2\\cos\\alpha x\\cos nx=\\cos(\\alpha+n)x+\\cos(\\alpha-n)x$. Integration divides by $\\alpha\\pm n$, which must not be $0$."
+      "text": "Use parity, then turn $\\cos\\alpha x\\cos nx$ into a sum. Why must $\\alpha$ not be an integer?"
      },
      {
       "pct": 25,
-      "text": "Simplify $\\sin(\\alpha\\pm n)\\pi$. What is $(-1)^n\\cos n\\pi$?\nAnswer: $\\sin(\\alpha\\pm n)\\pi=(-1)^n\\sin\\alpha\\pi$, so $a_n=\\frac{2\\alpha(-1)^n\\sin\\alpha\\pi}{\\pi(\\alpha^2-n^2)}$. At $x=\\pi$ the signs cancel, because $(-1)^n\\cos n\\pi=1$."
+      "text": "Simplify $\\sin(\\alpha\\pm n)\\pi$. What is $(-1)^n\\cos n\\pi$?"
      },
      {
       "pct": 50,
-      "text": "The comparison test with a bound that does not depend on $x$ (the Weierstrass M-test).\nAnswer: For $0\\le x\\le\\beta$, $\\frac{2x}{n^2-x^2}\\le\\frac{2\\beta}{n^2-\\beta^2}\\le\\frac{2\\beta}{1-\\beta^2}\\cdot\\frac1{n^2}$, and $\\sum\\frac1{n^2}$ converges."
+      "text": "The comparison test with a bound that does not depend on $x$ (the Weierstrass M-test)."
      },
      {
       "pct": 75,
-      "text": "Integrate from $\\delta$ to $x$ first. What is the limit of the lower end as $\\delta\\to0$?\nAnswer: $\\int_\\delta^x\\bigl(\\pi\\cot\\pi t-\\frac1t\\bigr)dt=\\log\\frac{\\sin\\pi x}x-\\log\\frac{\\sin\\pi\\delta}\\delta$, and $\\frac{\\sin\\pi\\delta}\\delta\\to\\pi$."
+      "text": "Integrate from $\\delta$ to $x$ first. What is the limit of the lower end as $\\delta\\to0$?"
      },
      {
       "pct": 90,
-      "text": "Which value of $x$ turns $1-\\frac{x^2}{n^2}$ into a product of the factors in Wallis’s formula?\nAnswer: $x=\\frac12$, because $1-\\frac1{4n^2}=\\frac{(2n-1)(2n+1)}{(2n)^2}$ and $\\sin\\frac\\pi2=1$."
+      "text": "Which value of $x$ turns $1-\\frac{x^2}{n^2}$ into a product of the factors in Wallis’s formula?"
      }
     ]
    }
@@ -453,33 +453,33 @@
     {
      "pct": 0,
      "kw": "(i), (ii) Start",
-     "html": "Which of the products \\(uu_t\\), \\(u^2u_x\\) and \\(uu_{xx}\\) are derivatives of something?<details><summary>Show answer</summary>\\(uu_t=\\frac12(u^2)_t\\) and \\(u^2u_x=\\frac13(u^3)_x\\). The third is \\((uu_x)_x-u_x^2\\).</details>"
+     "html": "Which of the products \\(uu_t\\), \\(u^2u_x\\) and \\(uu_{xx}\\) are derivatives of something?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 30,
      "kw": "(ii) Key step",
-     "html": "What does periodicity do to the integral of an \\(x\\)-derivative over a full period?<details><summary>Show answer</summary>It is \\(0\\). So the \\(u^2u_x\\) term disappears, and \\(\\int uu_{xx}dx=-\\int u_x^2dx\\).</details>"
+     "html": "What does periodicity do to the integral of an \\(x\\)-derivative over a full period?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 55,
      "kw": "(iii) Theorem",
-     "html": "Parseval’s theorem in complex form, applied to \\(u\\) and to \\(u_x\\).<details><summary>Show answer</summary>If \\(u=\\sum\\gamma_n(t)e^{inx}\\) then \\(\\|u\\|^2=\\sum|\\gamma_n|^2\\). The coefficients of \\(u_x\\) are \\(in\\gamma_n\\), so \\(\\|u_x\\|^2=\\sum n^2|\\gamma_n|^2\\).</details>"
+     "html": "Parseval’s theorem in complex form, applied to \\(u\\) and to \\(u_x\\).<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 75,
      "kw": "(iii) Key step",
-     "html": "Compare the two sums term by term. Which \\(n\\) would spoil the comparison?<details><summary>Show answer</summary>Only \\(n=0\\). Zero mean gives \\(\\gamma_0=0\\), and \\(n^2\\ge1\\) for the rest. So \\(\\|u_x\\|^2\\ge\\|u\\|^2\\).</details>"
+     "html": "Compare the two sums term by term. Which \\(n\\) would spoil the comparison?<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     },
     {
      "pct": 90,
      "kw": "(iii) Finish",
-     "html": "Let \\(E=\\|u\\|^2\\). Solve the differential inequality \\(\\frac12E'\\le(1-\\varepsilon)E\\) with an integrating factor.<details><summary>Show answer</summary>\\(\\frac d{dt}\\bigl(e^{2(\\varepsilon-1)t}E\\bigr)\\le0\\), so \\(E(t)\\le E(0)e^{-2(\\varepsilon-1)t}\\to0\\) when \\(\\varepsilon&gt;1\\).</details>"
+     "html": "Let \\(E=\\|u\\|^2\\). Solve the differential inequality \\(\\frac12E'\\le(1-\\varepsilon)E\\) with an integrating factor.<details><summary>Show answer</summary>This question is from a university’s own problem sheet, so the app does not come with its solution.</details>"
     }
    ],
-   "key": "With zero mean, Parseval’s theorem shows that differentiating cannot reduce the norm, so for \\(\\varepsilon&gt;1\\) the diffusion beats the growth.",
+   "key": "",
    "insights": [],
-   "solution": "Assume \\(u\\) is smooth, so that we may differentiate under the integral sign and differentiate Fourier series in \\(x\\) term by term.<br><b>(i)</b> \\(\\frac12\\frac d{dt}\\|u\\|^2=\\frac12\\cdot\\frac1{2\\pi}\\int_{-\\pi}^\\pi\\frac\\partial{\\partial t}(u^2)\\,dx=\\frac1{2\\pi}\\int_{-\\pi}^\\pi uu_t\\,dx\\).<br><b>(ii)</b> Multiply (6) by \\(u\\) and average over \\([-\\pi,\\pi]\\). By periodicity,\\[\\int_{-\\pi}^\\pi u^2u_x\\,dx=\\Bigl[\\tfrac13u^3\\Bigr]_{-\\pi}^\\pi=0,\\]\\[\\int_{-\\pi}^\\pi uu_{xx}\\,dx=\\bigl[uu_x\\bigr]_{-\\pi}^\\pi-\\int_{-\\pi}^\\pi u_x^2\\,dx=-\\int_{-\\pi}^\\pi u_x^2\\,dx.\\]With (i) this gives \\(\\frac12\\frac d{dt}\\|u\\|^2=\\|u\\|^2-\\varepsilon\\|u_x\\|^2\\).<br><b>(iii)</b> Write \\(u(x,t)=\\sum_{n=-\\infty}^\\infty\\gamma_n(t)e^{inx}\\). Then \\(u_x=\\sum in\\gamma_ne^{inx}\\), and Parseval’s theorem gives\\[\\|u\\|^2=\\sum_{n}|\\gamma_n|^2,\\qquad\\|u_x\\|^2=\\sum_nn^2|\\gamma_n|^2.\\]Zero mean says \\(\\gamma_0=\\frac1{2\\pi}\\int_{-\\pi}^\\pi u\\,dx=0\\). For \\(n\\ne0\\) we have \\(n^2\\ge1\\), so \\(\\|u_x\\|^2\\ge\\|u\\|^2\\). Hence\\[\\frac12\\frac d{dt}\\|u\\|^2\\le(1-\\varepsilon)\\|u\\|^2.\\]Multiplying by \\(2e^{2(\\varepsilon-1)t}\\) gives \\(\\frac d{dt}\\bigl(e^{2(\\varepsilon-1)t}\\|u\\|^2\\bigr)\\le0\\), so\\[\\|u(\\cdot,t)\\|\\le\\|u_0\\|e^{-(\\varepsilon-1)t}.\\]For \\(\\varepsilon&gt;1\\) the right side tends to \\(0\\) for any initial profile with finite energy and zero mean. So \\(u\\to0\\) in the energy norm.<br><b>Two remarks.</b> Integrating (6) over a period gives \\(m'=m\\) for the mean \\(m\\). So a zero mean stays zero, but any other mean grows. That is why the hypothesis is needed. Also, the argument shows that the mean square of \\(u\\) tends to \\(0\\). Convergence at every single point needs a further estimate.<br><b>Marks</b> · Part (i) 2, nonlinear term vanishes 1, integration by parts 2, Parseval for u and its derivative 3, use of zero mean 1, differential inequality solved 2, conclusion 1.",
-   "solutionSource": "Independent solution for C07. The university has not released solutions to Sheet 7.",
+   "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
+   "solutionSource": "",
    "themes": [
     "Parseval as an inequality",
     "Thm 20.12",
@@ -488,28 +488,28 @@
    "solutionFig": null,
    "tutor": {
     "statement": "(You may have never seen a partial differential equation but you have learned plenty to be able to solve the following Calculus problem.)\nThe evolution of the wave amplitude $u(x,t)$ in a nonlinear system is given by\n$$u_t+uu_x=u+\\varepsilon u_{xx},\\tag{6}$$\nwhere $\\varepsilon>0$ and subscripts denote partial derivatives, e.g. $u_t=\\frac{\\partial u}{\\partial t}$, $u_{xx}=\\frac{\\partial^2u}{\\partial x^2}$, etc. The wave amplitude is a function of time $t$ and a single spatial variable $x$. In addition, the motion is spatially periodic, that is\n$$u(x+2\\pi,t)=u(x,t),\\qquad x\\in[-\\pi,\\pi].$$\nIn addition, look for zero mean solutions, i.e. solutions that satisfy $\\int_{-\\pi}^\\pi u(x,t)\\,dx=0$. This is a conserved integral of the solutions as you can see by direct integration of equation (6).\nDefine the $L^2$-norm (or “energy” norm) of a function $f(x,t)$ by\n$$\\|f\\|=\\Bigl(\\frac1{2\\pi}\\int_{-\\pi}^\\pi f^2(x,t)\\,dx\\Bigr)^{1/2}.$$\n(i) Show that\n$$\\frac1{2\\pi}\\int_{-\\pi}^\\pi u\\,u_t\\,dx=\\frac12\\frac d{dt}\\|u\\|^2.$$\n(ii) By multiplying (6) by $u(x,t)$ and integrating over $-\\pi\\le x\\le\\pi$, show that\n$$\\frac12\\frac d{dt}\\|u\\|^2=\\|u\\|^2-\\varepsilon\\|u_x\\|^2.$$\n(iii) Use Parseval’s Theorem to find an upper bound of $\\|u\\|^2-\\varepsilon\\|u_x\\|^2$ involving $\\|u\\|^2$, and hence show that when $\\varepsilon>1$ then $u(x,t)\\to0$ as $t\\to\\infty$ starting from fairly arbitrary initial conditions $u(x,0)=u_0(x)$.\n[Footnote to (6): This equation is called the Burgers-Sivashinsky equation that has been analysed by J. Goodman 1994 Stability of the Kuramoto-Sivashinsky and related systems, Communications on Pure and Applied Mathematics, Vol. XLVII, 293–306.]",
-    "key": "With zero mean, Parseval’s theorem shows that differentiating cannot reduce the norm, so for $\\varepsilon>1$ the diffusion beats the growth.",
-    "solution": "Assume $u$ is smooth, so that we may differentiate under the integral sign and differentiate Fourier series in $x$ term by term.\n(i) $\\frac12\\frac d{dt}\\|u\\|^2=\\frac12\\cdot\\frac1{2\\pi}\\int_{-\\pi}^\\pi\\frac\\partial{\\partial t}(u^2)\\,dx=\\frac1{2\\pi}\\int_{-\\pi}^\\pi uu_t\\,dx$.\n(ii) Multiply (6) by $u$ and average over $[-\\pi,\\pi]$. By periodicity,\n$$\\int_{-\\pi}^\\pi u^2u_x\\,dx=\\Bigl[\\tfrac13u^3\\Bigr]_{-\\pi}^\\pi=0,$$\n$$\\int_{-\\pi}^\\pi uu_{xx}\\,dx=\\bigl[uu_x\\bigr]_{-\\pi}^\\pi-\\int_{-\\pi}^\\pi u_x^2\\,dx=-\\int_{-\\pi}^\\pi u_x^2\\,dx.$$\nWith (i) this gives $\\frac12\\frac d{dt}\\|u\\|^2=\\|u\\|^2-\\varepsilon\\|u_x\\|^2$.\n(iii) Write $u(x,t)=\\sum_{n=-\\infty}^\\infty\\gamma_n(t)e^{inx}$. Then $u_x=\\sum in\\gamma_ne^{inx}$, and Parseval’s theorem gives\n$$\\|u\\|^2=\\sum_{n}|\\gamma_n|^2,\\qquad\\|u_x\\|^2=\\sum_nn^2|\\gamma_n|^2.$$\nZero mean says $\\gamma_0=\\frac1{2\\pi}\\int_{-\\pi}^\\pi u\\,dx=0$. For $n\\ne0$ we have $n^2\\ge1$, so $\\|u_x\\|^2\\ge\\|u\\|^2$. Hence\n$$\\frac12\\frac d{dt}\\|u\\|^2\\le(1-\\varepsilon)\\|u\\|^2.$$\nMultiplying by $2e^{2(\\varepsilon-1)t}$ gives $\\frac d{dt}\\bigl(e^{2(\\varepsilon-1)t}\\|u\\|^2\\bigr)\\le0$, so\n$$\\|u(\\cdot,t)\\|\\le\\|u_0\\|e^{-(\\varepsilon-1)t}.$$\nFor $\\varepsilon>1$ the right side tends to $0$ for any initial profile with finite energy and zero mean. So $u\\to0$ in the energy norm.\nTwo remarks. Integrating (6) over a period gives $m'=m$ for the mean $m$. So a zero mean stays zero, but any other mean grows. That is why the hypothesis is needed. Also, the argument shows that the mean square of $u$ tends to $0$. Convergence at every single point needs a further estimate.",
+    "key": "",
+    "solution": "This question is from a university’s own problem sheet, so the app does not come with its solution.",
     "hints": [
      {
       "pct": 0,
-      "text": "Which of the products $uu_t$, $u^2u_x$ and $uu_{xx}$ are derivatives of something?\nAnswer: $uu_t=\\frac12(u^2)_t$ and $u^2u_x=\\frac13(u^3)_x$. The third is $(uu_x)_x-u_x^2$."
+      "text": "Which of the products $uu_t$, $u^2u_x$ and $uu_{xx}$ are derivatives of something?"
      },
      {
       "pct": 30,
-      "text": "What does periodicity do to the integral of an $x$-derivative over a full period?\nAnswer: It is $0$. So the $u^2u_x$ term disappears, and $\\int uu_{xx}dx=-\\int u_x^2dx$."
+      "text": "What does periodicity do to the integral of an $x$-derivative over a full period?"
      },
      {
       "pct": 55,
-      "text": "Parseval’s theorem in complex form, applied to $u$ and to $u_x$.\nAnswer: If $u=\\sum\\gamma_n(t)e^{inx}$ then $\\|u\\|^2=\\sum|\\gamma_n|^2$. The coefficients of $u_x$ are $in\\gamma_n$, so $\\|u_x\\|^2=\\sum n^2|\\gamma_n|^2$."
+      "text": "Parseval’s theorem in complex form, applied to $u$ and to $u_x$."
      },
      {
       "pct": 75,
-      "text": "Compare the two sums term by term. Which $n$ would spoil the comparison?\nAnswer: Only $n=0$. Zero mean gives $\\gamma_0=0$, and $n^2\\ge1$ for the rest. So $\\|u_x\\|^2\\ge\\|u\\|^2$."
+      "text": "Compare the two sums term by term. Which $n$ would spoil the comparison?"
      },
      {
       "pct": 90,
-      "text": "Let $E=\\|u\\|^2$. Solve the differential inequality $\\frac12E'\\le(1-\\varepsilon)E$ with an integrating factor.\nAnswer: $\\frac d{dt}\\bigl(e^{2(\\varepsilon-1)t}E\\bigr)\\le0$, so $E(t)\\le E(0)e^{-2(\\varepsilon-1)t}\\to0$ when $\\varepsilon>1$."
+      "text": "Let $E=\\|u\\|^2$. Solve the differential inequality $\\frac12E'\\le(1-\\varepsilon)E$ with an integrating factor."
      }
     ]
    }

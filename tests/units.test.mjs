@@ -22,3 +22,10 @@ test("every handout has a cover (after changing a PDF, run scripts/make-covers.p
 test("the wiki files every unit under one module (after editing wiki/, run scripts/build-wiki.py)", () => {
   assert.deepEqual(read("wiki.json").pages.flatMap((p) => p.units).sort(), [...codes].sort());
 });
+
+test("the questions of a university's own sheet come without answers: this repo is public", () => {
+  for (const code of ["A06", "A07", "C06", "C07"]) for (const p of read(`units/${code}.json`).problems.filter((p) => typeof p.n === "number")) {
+    assert.match(p.solution + p.tutor.solution, /^(This question is from a university’s own problem sheet[^.]*\.){2}$/, `${p.code} has its solution`);
+    assert.deepEqual([p.key, p.tutor.key, p.insights, p.solutionFig, p.tutor.hints.filter((h) => h.text.includes("\nAnswer: "))], ["", "", [], null, []], `${p.code} gives an answer away`);
+  }
+});
