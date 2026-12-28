@@ -32,13 +32,13 @@ LETTERS = "abcdefghijklmnopqrstuvwxyz"
 
 
 # ---------- what a content.py calls
-def problem(code, label, title, topic, source, D, points, minutes, marks, refs, statement, hints, key, solution, rubric,
-            required=False, sec="", credit="", gap="", check="", route="", fig=None, long=False, useful=False):
+def problem(code, label, title, topic, source, D, points, marks, refs, statement, hints, key, solution, rubric,
+            required=False, sec="", credit="", gap="", check="", route="", fig=None, long=False, useful=False, minutes=None):
     """label: "1", "2" for the sheet's questions and "S1", "S2" for additions. refs: results in the notes, split by |.
     hints: (percent, label, hint, its answer). rubric: "First step 2, second step 3." must add up to marks.
     gap: what the sheet never asks for (additions only). route: a line above the problem. long: it may run over a page.
-    fig: a picture for the solution, with fig.svg and fig.pdf beside content.py."""
-    return dict(code=code, label=label, title=title, topic=topic, source=source, D=D, points=points, minutes=minutes, marks=marks,
+    fig: a picture for the solution, with fig.svg and fig.pdf beside content.py. minutes: not used. Sheets from before 2026-12-28 pass it."""
+    return dict(code=code, label=label, title=title, topic=topic, source=source, D=D, points=points, marks=marks,
                 refs=refs.split("|") if refs else [], statement=statement.strip(), hints=hints, key=key.strip(), solution=solution.strip(),
                 rubric=rubric, required=required, sec=sec, credit=credit, gap=gap, check=check, route=route, fig=fig, long=long, useful=useful)
 
@@ -173,7 +173,7 @@ def handout(t, U, examples, problems, original, extra):
             asked.append(r"\clearpage")
         lead = r"\par\medskip\noindent\alert{%s}\par\nobreak " % tex(q["route"]) if q["route"] else ""
         body = r"\probhead{%s}{\%s{%d}}{}{%s}{%s}\enspace " % (q["code"], weight_command(q), q["points"], q["label"], tex(q["topic"] if q in original else q["source"]))
-        body += tex(q["statement"]) + r"\par\hfill{\small\color{gray}D%d \quad %d min \quad %d marks}" % (q["D"], q["minutes"], q["marks"])
+        body += tex(q["statement"]) + r"\par\hfill{\small\color{gray}D%d \quad %d marks}" % (q["D"], q["marks"])
         asked.append(r"\Needspace{10\baselineskip}" + lead + body if q["long"] else
                      r"\begin{samepage}" + lead + body.replace(r"\par\noindent ", r"\par\nobreak\noindent ") + r"\end{samepage}")
     course = U.get("courseTitle", U["course"])

@@ -75,3 +75,6 @@ The student clarified “make the spade blue please for the useful questions, no
 
 2026-12-27 · Worked example layout and score colour
 The student asked for the same layout as the other examples and a darker blue including “the 5 and the brackets”. Give each complete demonstration its own numbered box, green linked heading and lettered solution underneath. Use dark navy for the entire [5♠] score on useful supplementary problems. This supersedes the earlier glyph-only styling. Review on L07 and the next handout.
+
+2026-12-28 · Explicit standing preference · Study site and all future handouts
+The student asked: “In the future, remove all time estimates from the site”. Show no time beside a problem (“15 min”) and no session length on a cover or in a walkthrough (“First pass (55 minutes)”). Say which problems to do first instead. Advice on spacing, such as a fresh case a day later, stays. The existing handouts were changed the same day. Keep this until the student changes it.

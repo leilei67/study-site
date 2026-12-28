@@ -18,11 +18,11 @@ UNIT = dict(
     recipe="Check the first case. Fix $n$ and assume $P(n)$. Find $P(n)$ inside $P(n+1)$.",
     warning="A step that never uses $P(n)$ is either wrong or shows that induction was not needed.",
     credits="The questions were written as an example.",
-    origNote="Questions 1–2 keep the sheet's wording, order and numbering. Times, spades and marks are for independent study.",
+    origNote="Questions 1–2 keep the sheet's wording, order and numbering. Spades and marks are for independent study.",
     suppNote="S1 practises choosing the first case.",
     keyNote="Suggested marks, for self-marking. Try the ARCH hints before you read a solution.",
     # The cover is LaTeX. Say what to do first, how to reach the red target and what to check.
-    cover=r"""\noindent\textbf{First pass (20 minutes).} Do Questions 1 and 2.
+    cover=r"""\noindent\textbf{First pass.} Do Questions 1 and 2.
 \medskip
 
 \noindent\textbf{Red target.} Add S1 to reach \reqweight{13}.
@@ -42,14 +42,14 @@ EXAMPLES = [
 ]
 
 PROBLEMS = [
-    problem("EXSUM", "1", "A sum", "Sums", "Sheet 1, Q1", D=1, points=3, minutes=5, marks=4, refs="Thm 1.1", required=True,
+    problem("EXSUM", "1", "A sum", "Sums", "Sheet 1, Q1", D=1, points=3, marks=4, refs="Thm 1.1", required=True,
         statement=r"Prove that $1+2+\cdots+n=\frac{n(n+1)}2$ for every $n\ge1$.",
         hints=[(0, "Start", "What does the sum for $n+1$ contain?", "The sum for $n$, and one more term, $n+1$."),
                (60, "Key step", "Add $n+1$ to the formula for $n$.", r"$\frac{n(n+1)}2+(n+1)=\frac{(n+1)(n+2)}2$, which is the formula for $n+1$.")],
         key="The sum for $n+1$ is the sum for $n$ with one more term.",
         solution=r"For $n=1$ both sides are $1$. Assume the formula for $n$. Then $1+\cdots+n+(n+1)=\frac{n(n+1)}2+(n+1)=\frac{(n+1)(n+2)}2$. This is the formula for $n+1$.",
         rubric="First case 1, assumption stated 1, step 2.", credit="Official solution."),
-    problem("EXDIV", "2", "Divisible by 6", "Divisibility", "Sheet 1, Q2", D=2, points=5, minutes=10, marks=6, refs="Thm 1.1", required=True,
+    problem("EXDIV", "2", "Divisible by 6", "Divisibility", "Sheet 1, Q2", D=2, points=5, marks=6, refs="Thm 1.1", required=True,
         statement="(a) Prove that $6$ divides $n^3-n$ for every $n\\ge1$.\n(b) Deduce that $6$ divides $n^3+5n$ for every $n\\ge1$.",
         hints=[(0, "(a) Start", "Subtract the expression for $n$ from the one for $n+1$.", "$(n+1)^3-(n+1)-(n^3-n)=3n^2+3n=3n(n+1)$."),
                (50, "(a) Key step", "Why is $n(n+1)$ even?", "One of two consecutive integers is even. So $6$ divides $3n(n+1)$."),
@@ -57,7 +57,7 @@ PROBLEMS = [
         key="Look at the difference between consecutive cases.",
         solution="(a) For $n=1$ the expression is $0$. Assume that $6$ divides $n^3-n$. The expression for $n+1$ is larger by $3n(n+1)$. One of $n,n+1$ is even, so $6$ divides $3n(n+1)$, and so $6$ divides $(n+1)^3-(n+1)$.\n(b) $n^3+5n=(n^3-n)+6n$, and $6$ divides both terms.",
         rubric="(a) First case 1, difference 2, why it is even 1. (b) Comparison 2.", credit="Official solution."),
-    problem("EXFIRST", "S1", "Where does it start?", "Inequalities", "Classical", D=3, points=5, minutes=12, marks=6, refs="Thm 1.1", required=True,
+    problem("EXFIRST", "S1", "Where does it start?", "Inequalities", "Classical", D=3, points=5, marks=6, refs="Thm 1.1", required=True,
         gap="Both questions start at n = 1 and prove an equality or a divisibility. Neither asks for an inequality or a first case that you must find.",
         route="After Q2. What if you are not told where to start?",
         statement="For which positive integers $n$ is $2^n>n^2$? Prove your answer.",

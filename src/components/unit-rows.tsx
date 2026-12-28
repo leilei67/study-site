@@ -19,11 +19,13 @@ type Module = {
   problems: { code: string; title: string; n: number | string; solved: boolean }[];
 };
 
+const completed = (u: Module) => u.status === "done" || u.status === "stretch", started = (u: Module) => u.status !== "new";
 const filters = {
   All: () => true,
-  "Not started": (u: Module) => u.status === "new",
-  "In progress": (u: Module) => u.status === "started",
-  Completed: (u: Module) => u.status === "done" || u.status === "stretch",
+  Completed: completed,
+  Incomplete: (u: Module) => !completed(u),
+  "Not started": (u: Module) => !started(u),
+  Started: started,
 };
 
 /** Up and down buttons for a unit or a book. */
