@@ -8,9 +8,9 @@ import { STUDY_DIR } from "./library";
 import { OWN } from "./own-units";
 import { tidyPapers } from "./paper-files";
 
-// The website with everyone's problem sheets (study-suite-sheets). Change this address when it goes online.
+// The website with everyone's problem sheets (study-suite-sheets). To use one on this computer, start the app with SHEETS_SITE=http://localhost:3200/database.
 // Only this one is ever asked: a sheet's hints are shown as they come, so a link must not be able to name another.
-export const SITE = (process.env.SHEETS_SITE || "http://localhost:3200").replace(/\/+$/, "");
+export const SITE = (process.env.SHEETS_SITE || "https://otis-suite.vercel.app/database").replace(/\/+$/, "");
 
 // Says to the website who you are. Needed only for sheets that are for Imperial.
 const PASS = path.join(process.cwd(), ".data", "sheets-pass");
