@@ -2,7 +2,7 @@ import "server-only";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { allUnits, type Unit } from "./content";
-import { addTotals, missing, savePaper, type PaperFile } from "./install-papers";
+import { addTotals, missing, paperTitle, savePaper, type PaperFile } from "./install-papers";
 import { install, type Sheet } from "./install-unit";
 import { STUDY_DIR } from "./library";
 import { OWN } from "./own-units";
@@ -31,21 +31,31 @@ export async function catalogue(): Promise<{ email: string | null; sheets: Sheet
   return reply?.ok ? reply.json() : null;
 }
 
-/** The past papers on the website: how many files there are, and the ones that are not in your library. Null when it does not answer. */
-export async function paperCatalogue(): Promise<{ open: boolean; all: number; missing: PaperFile[] } | null> {
+export type PaperCourse = { course: string; papers: number; missing: PaperFile[] };
+/** The past papers on the website by course: how many there are, and the files that are not in your library. Null when it does not answer. */
+export async function paperCatalogue(): Promise<{ open: boolean; courses: PaperCourse[] } | null> {
   const reply = await ask("/api/papers").catch(() => null);
   if (!reply?.ok) return null;
   const { open, papers } = await reply.json() as { open: boolean; papers: PaperFile[] };
   tidyPapers(STUDY_DIR); // so that a paper you put there yourself counts
-  return { open, all: papers.length, missing: missing(STUDY_DIR, papers) };
+  return { open, courses: [...Map.groupBy(papers, (f) => f.course)].map(([course, files]) =>
+    ({ course, papers: new Set(files.map((f) => paperTitle(f.name))).size, missing: missing(STUDY_DIR, files) })) };
 }
 
-/** Downloads every past paper that is not in your library yet, six at a time. */
-export async function getPapers() {
+let last: Promise<unknown> = Promise.resolve();
+/** Downloads the past papers of a course, or of all of them, that are not in your library yet. One download at a time: the next finds what the last one brought. */
+export function getPapers(course?: string): Promise<void> {
+  const mine = last.then(() => download(course));
+  last = mine.catch(() => {});
+  return mine;
+}
+
+/** Six files at a time. */
+async function download(course?: string) {
   const found = await paperCatalogue();
   if (!found) throw new Error("The sheets website did not answer. Check your internet connection.");
   if (!found.open) throw new Error("Past papers are for people at Imperial. Sign in first.");
-  const queue = [...found.missing];
+  const wanted = found.courses.filter((c) => !course || c.course === course).flatMap((c) => c.missing), queue = [...wanted];
   let failed = 0;
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let f = queue.shift(); f; f = queue.shift()) {
@@ -59,8 +69,8 @@ export async function getPapers() {
       }
     }
   }));
-  addTotals(STUDY_DIR, found.missing);
-  if (failed) throw new Error(`${failed} of ${found.missing.length} files did not download. Press the button again to get the rest.`);
+  addTotals(STUDY_DIR, wanted);
+  if (failed) throw new Error(`${failed} of ${wanted.length} files did not download. Press the button again to get the rest.`);
 }
 
 /** Signs the app in, with the pass from a link on the website. */

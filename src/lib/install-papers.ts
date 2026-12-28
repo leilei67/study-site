@@ -7,6 +7,9 @@ import { paperFile } from "./paper-files.ts";
  *  Haskell test starts from. `total` is what the paper is out of. */
 export type PaperFile = { course: string; name: string; size: number; total: number | null };
 
+/** "2025 05 May Exam", from the name of one of its files. */
+export const paperTitle = (name: string) => name.replace(/ - (?:(?:Questions|Solutions)\.pdf|Skeleton .+)$/, "");
+
 /** Where a file goes in the library, or null when its name is not one of a paper. */
 function place(library: string, f: PaperFile): string | null {
   const m = /^(.+) - (?:(?:Questions|Solutions)\.pdf|Skeleton (\w[\w-]{0,59}\.(?:hs|html|txt|pdf)))$/.exec(f.name);
