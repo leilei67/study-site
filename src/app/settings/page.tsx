@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { chooseTracking } from "@/app/study-actions";
 import { ThemePicker } from "@/components/theme";
 import { UnfinishedPicker } from "@/components/unfinished";
+import { Updates } from "@/components/updates";
 import { requireUser } from "@/lib/session";
 import { tracksStudy } from "@/lib/study-days";
 
@@ -31,6 +33,7 @@ export default async function Settings() {
       <p className="small"><Link href="/study-demo">Try the calendar with a made-up day</Link></p>
       <h2>View unfinished parts</h2>
       <UnfinishedPicker />
+      <Suspense><Updates /></Suspense>
     </>
   );
 }

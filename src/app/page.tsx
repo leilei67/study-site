@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { currentMode, StudyMode } from "@/components/study-mode";
 import { requireUser } from "@/lib/session";
 import { getIndex, unitThumb, isCoding } from "@/lib/content";
@@ -6,6 +7,7 @@ import { Stats } from "@/components/statbar";
 import { UnitRows } from "@/components/unit-rows";
 import { MonthsGrid } from "@/components/activity-grid";
 import { activityFor } from "@/lib/activity";
+import { UpdateNotice } from "@/components/updates";
 import { DailyPoints } from "@/components/daily-points";
 import { dailyPoints, levelHistory } from "@/lib/profile-stats";
 import { arrange } from "@/lib/unit-list";
@@ -33,6 +35,7 @@ export default async function Dashboard() {
   const isDropped = (u: { code: string }) => dropped.includes(u.code);
   return (
     <>
+      <Suspense><UpdateNotice /></Suspense>
       <Stats stats={stats} />
       <UnitRows books={arrange(units.filter((u) => !isDropped(u)), order)} dropped={units.filter(isDropped)} mode={<StudyMode mode={mode} />} />
       <div className="showing-up">

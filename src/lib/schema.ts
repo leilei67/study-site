@@ -136,6 +136,8 @@ export const aiChats = pgTable("ai_chats", {
   at: timestamp("at", { withTimezone: true }).notNull(),
 }, (t) => [uniqueIndex("ai_chats_u").on(t.source, t.ext)]);
 
+// Runs on everyone's own data whenever the app starts, also after an update. Only ever add to this list: never drop, rename or empty anything,
+// and write each line so that running it twice does no harm. tests/update.test.mjs checks this.
 export const SCHEMA_SQL = [
   `CREATE TABLE IF NOT EXISTS review_items (id serial PRIMARY KEY, user_id integer NOT NULL, problem text NOT NULL,
      unit text NOT NULL, source text NOT NULL DEFAULT 'button', added_at timestamptz NOT NULL DEFAULT now())`,

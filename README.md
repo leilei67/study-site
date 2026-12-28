@@ -1,7 +1,7 @@
 # Study site
 
 My own local version of `tutor-site`, for problem units and past papers. One person, no login, no
-server: the pages, the database and every file stay in this folder. Only Claude's work needs the internet.
+server: the pages, the database and every file stay in this folder. Only Claude's work, Get sheets and updates need the internet.
 
 ## Start
 
@@ -14,6 +14,20 @@ npm run dev
 Then open <http://localhost:3100>. The site only answers this Mac (`src/lib/local-only.ts`), because it has no login.
 In Safari, File > Add to Dock gives it its own window; the server still has to be running.
 Run one server at a time: two on the same `.data/` can damage the database.
+
+## Updates
+
+When there is a new version on GitHub, the dashboard says so. Press **Update** there or in Settings: the app closes, updates and opens again by itself. If it does not open at all, run `npm run update` in its folder.
+This works for a downloaded zip and for a `git clone` on the branch `main`. `scripts/start.mjs`, which `npm run dev` runs, does it with `scripts/update.mjs`.
+
+- **Your work stays.** `.data`, `library` and `.env` files are not part of a version, and an update never writes there, except for its own notes in `.data`. The database from before the last update is in `.data/before-update`.
+- **If you changed the app's own files,** a zip keeps your change unless the new version changes the same file. Then your file moves to `.data/your-changes`, and Settings says so. In a clone, git stops and names the file.
+- **If the new packages do not install,** the old version comes back.
+
+The app asks GitHub for the list of changes when you open the dashboard, at most every 6 hours, or Settings. It sends nothing about you.
+
+**To send out an update,** run the [checks](#checks), commit, and push to `main`. That is all: everyone's app offers it, with the first line of each commit as what is new, so write those for your friends.
+Keep people's data in `.data` or `library`, and only ever add to `SCHEMA_SQL` in `src/lib/schema.ts`. `tests/update.test.mjs` stops a change that would drop, rename or empty something.
 
 ## Finding your place
 
@@ -28,7 +42,7 @@ Run one server at a time: two on the same `.data/` can damage the database.
 Press **Add** on `/get`, or **Add to my app** on the website, and the sheet is on your dashboard. When someone publishes a new version, the button says **Update**. Updating keeps your work and points, which are stored by problem code, and a problem that is gone from the sheet keeps its page.
 Sheets from Imperial need you to sign in on the website once; the link there signs the app in too (`.data/sheets-pass`).
 
-**Get all past papers** on the same page downloads every paper that you do not have into `library/PPQs`, with what it is out of and the files that a Haskell test starts from. A file that is there is never replaced. This needs the Imperial sign-in too.
+**Add all to my app** on the website's page Past papers downloads every paper that you do not have into `library/PPQs`, with what it is out of and the files that a Haskell test starts from. It starts by itself when the app opens. **Get all past papers** on `/get` does the same, and **Add** beside a course gets only that course. A course that is new on the website shows up there by itself. A file that is there is never replaced. This needs the Imperial sign-in too.
 
 A sheet's files go in `.data/units`, beside the units you made yourself. A unit you made is never replaced. The website's address is in `src/lib/sheets-site.ts`, and the app downloads from nowhere else, because it shows a sheet's hints as they come.
 
