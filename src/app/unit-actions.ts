@@ -8,8 +8,8 @@ import { saveUnitList, unitList } from "@/lib/unit-store";
 
 /** Moves a unit or a book one place up (-1) or down (1) on the dashboard, among the units shown there now. */
 export async function moveUnits(what: Movable, by: -1 | 1) {
-  const user = await requireUser(), mode = await currentMode(), list = await unitList(user.id), units = allUnits();
-  const shown = units.filter((u) => (u.mode ?? "nonuni") === mode && !list.dropped.includes(u.code));
+  const user = await requireUser(), mode = await currentMode(), list = await unitList(user.id);
+  const units = allUnits().filter((u) => (u.mode ?? "nonuni") === mode), shown = units.filter((u) => !list.dropped.includes(u.code));
   await saveUnitList(user.id, { ...list, order: move(units, shown, list.order, what, by) });
   revalidatePath("/");
 }

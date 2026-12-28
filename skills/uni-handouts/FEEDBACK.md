@@ -36,4 +36,42 @@ The student asked for an answer immediately after each hint. Put a separate “S
 The student wants to review their own script alongside the detailed examiner comments from chat. Follow the Study Suite marking prompt. Keep a local PDF beside the questions named `<title> - My answers.pdf`, preserving any existing script. If chat attachments cannot be copied, explain the issue and point to Add my script. Save the same full report in chat and in the marking file. Include the mark, summary, a Markdown table for every part with examiner comments, quoted errors, each deduction, corrected working and targeted practice. Add verified script page references like `[p. 2]` to the relevant headings. Check totals and page links on the next marked paper.
 
 2026-12-24 · Explicit standing preference · Past paper reports and reflections across all university courses
-The student asked for every future examiner's report and reflection to be written in Typst. Save reports as `library/Marking/<course>/<title>.typ`, with Typst markup and maths, following the structure in the Study Suite marking prompt. This replaces the Markdown format in the entry above; its content rules still apply. Compile the file before delivery. Handouts, ARCH hints and marking guides stay in LaTeX, and existing reports are unchanged. Keep this until the student changes it.
+The student asked for every future examiner's report and reflection to be written in Typst. Save reports as `library/PPQs/<course>/<title>/Marking.typ`, with Typst markup and maths, following the structure in the Study Suite marking prompt. This replaces the Markdown format in the entry above; its content rules still apply. Compile the file before delivery. Handouts, ARCH hints and marking guides stay in LaTeX, and existing reports are unchanged. Keep this until the student changes it.
+
+2026-12-26 · Explicit standing preference · Marking and teaching across university courses
+The student asked to preserve this approach for future prompts. Apply it to finished papers and to live practice as appropriate. Check the next report against the script and review the next hint against the student's subsequent attempt.
+
+## Mark a finished paper
+
+1. Locate the attempt before starting. Map subparts to pages or functions, including work continued elsewhere. Ask about apparent gaps and ambiguous symbols that could change credit. Keep later corrections separate unless the student asks for a regrade.
+2. Check the mathematics or code independently. Follow the published allocation. For an unsplit block, state a defensible allocation by observable steps before scoring. Accept equivalent answers. Test a suspected scheme error by direct substitution, proof or a counterexample.
+3. For each part, say which step earned each mark. Trace the consequences of an error before deducting again. For example, a wrong constant in a derivative can cost accuracy while a correct subsequent substitution still earns method credit. Check that the original difficulty remains. Explain any independent later error.
+4. Quote the first faulty line faithfully with its page. If a step is absent, say what is missing. Preserve the student's approach, explain the reason it breaks, then give the shortest rigorous repair and a way to check it. Label improvements that cost no marks.
+5. Choose a concrete redo that tests the decision behind the largest recoverable loss. State a success check the student can use without a solution. Verify each deduction, both score columns, the percentage, the page references and the compiled Typst report against the chat.
+
+## Teach during practice
+
+Read the attempt first. Identify the last justified step and the exact next decision. Ask one question that lets the student make it. If the first hint fails, change representation or try a small counterexample before giving a more direct hint. Once the idea clicks, ask for the shortest rigorous justification and the clue that suggested it.
+
+For example, if the student claims that terms tending to zero prove convergence of a series, first ask which direction of the implication they know. If needed, ask what happens for the harmonic series. Once they identify the logical gap, return to the original terms and ask which comparison they suggest. In a finished report, give the actual comparison and its justification. During practice, wait for the attempt.
+
+2026-12-26 · Explicit standing preference · Past papers across all university courses
+The student asked for one folder for each past paper. Everything about a paper goes in `library/PPQs/<course>/<title>`: the questions, solutions and `<title> - My answers.pdf`, the report as `Marking.typ`, the reflection as `Reflection.typ`, and a Haskell test's `Skeleton` and `My work`. Save nothing about a paper elsewhere. Keep this until the student changes it.
+
+2026-12-27 · Explicit standing preference · All future university handouts
+The student found the Linear algebra Sheet 7 walkthroughs too easy. Give one hard worked example first, then challenging walkthroughs whose individual prompts require mathematical choices. Go beyond the hardest sheet question when doing so teaches a useful technique within the syllabus. Keep every prompt paired with a justified answer in the PDF and ARCH. Review the difficulty after the revised L07 and the next handout. Retain this preference until the student changes it.
+
+2026-12-27 · Explicit standing preference · Textbook selection across courses
+The student asked for interesting textbook exercises, specifically mentioning Axler's Linear Algebra Done Right and other books. Compare several authors, include verified textbook material in each handout where suitable, and identify original extensions and sources. Check the selection on L07 v2 and the next handout. Retain until changed.
+
+2026-12-27 · Explicit standing preference · Worked examples and supplementary practice
+The student requested a fully worked example illustrating the key ideas and said “everything that applies for the walktrhoughs also applies for supplementary practise”. Include a complete concrete demonstration before independent work. Apply the same sourcing, depth and answer checks to supplementary practice. Keep answers separate from the attempts and omit the lined area removed from L07. Check L07 v3 and the next handout.
+
+2026-12-27 · Explicit standing preference · Competition problems and blue labels
+The student requested Putnam and IMC questions and blue labels for useful supplementary work. Check competition papers for suitable problems alongside textbooks. Mark the optional questions most directly useful for the sheet with a blue spade. Review on L07 and the next handout.
+
+2026-12-27 · Display of useful supplements and walkthroughs
+The student clarified “make the spade blue please for the useful questions, not the problem statement” and asked to remove the proof sketch. The student later clarified that the score includes both brackets and the number. Keep standard titles, omit the extra label and leave out the proof-sketch prompt and writing lines. Check L07 and the next handout.
+
+2026-12-27 · Worked example layout and score colour
+The student asked for the same layout as the other examples and a darker blue including “the 5 and the brackets”. Give each complete demonstration its own numbered box, green linked heading and lettered solution underneath. Use dark navy for the entire [5♠] score on useful supplementary problems. This supersedes the earlier glyph-only styling. Review on L07 and the next handout.

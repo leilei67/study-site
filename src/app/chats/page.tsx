@@ -49,7 +49,7 @@ export default async function ChatsPage({ searchParams }: PageProps<"/chats">) {
   const found = query ? searchQuestions(all, query).map((x) => x.q) : [];
   return (
     <>
-      <h1>Chats</h1>
+      <h1>Chats <small className="badge">unfinished</small></h1>
       <p className="muted">Every chat about a unit, sheet or past paper, here, in ChatGPT and in Claude. Paste a question to see whether you have done it already.</p>
       <form className="stack" role="search">
         <label>Find a question or chat<textarea name="q" rows={2} defaultValue={query} placeholder="A few words, or the whole question" maxLength={4000} /></label>

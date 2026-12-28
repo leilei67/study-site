@@ -4,9 +4,11 @@ import path from "node:path";
 import { cardStates, forgottenCards } from "./anki-connect";
 import { refOf } from "./ai-log";
 import { agentsText, chatText, knowText, packText, projectText, teachText, type Pack, type PackQuestion } from "./context-text";
-import { allUnits, getUnit, pdfPath, type Unit } from "./content";
+import { allUnits, getUnit, pdfPath, unitPath, type Unit } from "./content";
 import { getDb, schema } from "./db";
 import type { Folders, HandoutJob } from "./handout-prompt";
+import { haskellStarter } from "./haskell-starter";
+import { readWork } from "./haskell-work";
 import { getProfile } from "./learner/store";
 import { papers, STUDY_DIR, type Paper } from "./library";
 import { chatName, sameSheet, sheetNumber } from "./paper-marks";
@@ -73,11 +75,15 @@ export function projectPrompt(id: string, question?: string): string | null {
 
   const library = path.resolve(STUDY_DIR), file = (role: string) => { const f = paper?.files.find((x) => x.role === role && x.ok); return f && path.join(library, f.path); };
   const solutions = file("Solutions"), arch = unit ? writtenFile(unit.course, unitKey(unit.code)) : undefined;
+  const starter = paper?.section === "PPQs" && haskellStarter(library, paper);
+  const work = starter && readWork(starter);
   const files: [string, string | null | undefined | false][] = [
     ["Sheet", file("Questions")],
+    ["Haskell skeleton (supporting files alongside)", starter && !starter.missing.includes(starter.main) && starter.files[0].path],
+    ["My Haskell code", work && work.changed && work.file],
     ["Handout", unit && pdfPath(unit.code)],
     ["ARCH hints and ARCH solutions, one section for each question", arch],
-    ["ARCH walkthroughs with their solutions, under \"examples\"", arch && unit!.examples.length > 0 && path.join(process.cwd(), "content", "units", `${unit!.code}.json`)],
+    ["ARCH walkthroughs with their solutions, under \"examples\"", arch && unit!.examples.length > 0 && unitPath(unit!.code)],
     ["Official solutions", solutions],
     ["My answers", file("My answers")],
     ["How to teach me", path.join(library, "AI", "how-to-teach-me.md")],

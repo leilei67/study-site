@@ -10,10 +10,11 @@ export function sittingOf(title: string): Sitting {
   return /\bmay\b|resit/i.test(title) ? "May" : "Other";
 }
 
-/** The year is enough to tell papers of one course and sitting apart; anything without one keeps its title. */
+const KNOWN = /\b(?:(?:19|20)\d\d|0\d|jan(?:uary)?|may|interim|mid-?\s?term|haskell|test|exam|resit)\b/gi;
+/** The year is enough to tell papers of one course and sitting apart. A title that says more, like "2024 June Paper 2", or has no year, stays whole. */
 export function shortName(title: string): string {
   const year = title.match(/\b(?:19|20)\d\d\b/)?.[0];
-  return year ? year + (/resit/i.test(title) ? " resit" : "") : title;
+  return year && !title.replace(KNOWN, "").trim() ? year + (/resit/i.test(title) ? " resit" : "") : title;
 }
 
 /** The number in "Sheet 7", "Problem Sheet 7" or "Sheet 7 · Uniform continuity", or null for anything else. */
@@ -27,8 +28,8 @@ export const sameSheet = (a: string, b: string) => sheetId(a) === sheetId(b);
 export function chatName(course: string, title: string): string {
   const sheet = sheetNumber(title);
   if (sheet) return `${course} PS${sheet}`;
-  const sitting = { January: " Jan", Interim: " Interim", May: /resit/i.test(title) ? "" : " May", Other: "" }[sittingOf(title)], paper = /\b(?:19|20)\d\d\b/.test(title);
-  return `${paper && /haskell/i.test(title) ? "Haskell" : course} ${shortName(title).replace("resit", "Resit")}${paper ? sitting : ""}`;
+  const sitting = { January: " Jan", Interim: " Interim", May: /resit/i.test(title) ? "" : " May", Other: "" }[sittingOf(title)], short = shortName(title);
+  return `${course} ${short.replace("resit", "Resit")}${short === title ? "" : sitting}`;
 }
 
 /** The first line of every message for a chat elsewhere. */
@@ -47,8 +48,18 @@ export function parseMark(text: string, total: number | null): Mark | null | { e
 
 /** The ♠ a past paper is worth once its mark is above 0, whatever the mark is. January tests are short, so they are worth less, but not the Haskell ones. */
 export const paperWorth = (title: string) => (sittingOf(title) === "January" && !/haskell/i.test(title) ? 10 : 20);
-/** The ♠ these past papers have earned. */
-export const paperSpades = (papers: { title: string; mark: Mark }[]) => papers.reduce((sum, p) => sum + (p.mark.score > 0 ? paperWorth(p.title) : 0), 0);
+/** The ♠ these past papers have earned. A paper that is marked and upsolved is listed twice, but counts once. */
+export function paperSpades(papers: { course: string; title: string; mark: Mark }[]): number {
+  const earning = new Map(papers.filter((p) => p.mark.score > 0).map((p) => [`${p.course}/${p.title}`, p.title]));
+  return [...earning.values()].reduce((sum, title) => sum + paperWorth(title), 0);
+}
+
+/** Each paper once, on the day it was first marked or upsolved. */
+export function firstDone<T extends { course: string; title: string; at: Date }>(papers: T[]): T[] {
+  const first = new Map<string, T>();
+  for (const p of [...papers].sort((a, b) => +a.at - +b.at)) if (!first.has(`${p.course}/${p.title}`)) first.set(`${p.course}/${p.title}`, p);
+  return [...first.values()];
+}
 
 export const percent = (m: Mark) => Math.round((100 * m.score) / m.total);
 

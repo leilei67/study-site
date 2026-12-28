@@ -4,6 +4,9 @@ import type { psets } from "./schema";
 export type Pset = typeof psets.$inferSelect;
 export const SOLVED = new Set(["solved", "solved-hints"]);
 
+/** Hours of confirmed study that belong to no unit (lib/study-time.ts), such as past papers. */
+export const hoursElsewhere = (work: Pick<Pset, "unit" | "hours">[]) => work.reduce((n, w) => n + (w.unit ? 0 : w.hours), 0);
+
 export function unitProgress(unit: Unit, submissions: Pick<Pset, "results" | "hours">[], marks: Set<string>, started: boolean) {
   const active = new Set(unit.problems.map((p) => p.code));
   const credited = new Set(submissions.flatMap((p) => Object.keys(p.results)

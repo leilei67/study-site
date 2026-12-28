@@ -36,11 +36,19 @@ test("the history has one entry per day of recorded work, with the level and the
 });
 
 test("a past paper adds its spades on the day it was first marked, and none for a mark of 0", () => {
-  const paper = (day, title, score) => ({ title, mark: { score, total: 40 }, at: at(day) });
+  const paper = (day, title, score) => ({ course: "Haskell", title, mark: { score, total: 40 }, at: at(day) });
   const papers = [paper(3, "2020 01 January Test", 20), paper(3, "2021 01 January Test", 0), paper(5, "2024 Haskell January Test", 20)];
   const history = levelHistory(units, [pset("A07", 2, { A: "solved" })], [], papers);
   assert.deepEqual(history.map((h) => [h.at.getDate(), h.spades]), [[2, 4], [3, 14], [5, 34]]);
   assert.deepEqual(dailyPoints(history, at(5)).slice(-4).map((d) => d.spades), [4, 10, 0, 20]);
+});
+
+test("a paper adds its spades once, on the day it was first marked or upsolved", () => {
+  const paper = (day, title) => ({ course: "Calculus", title, mark: { score: 30, total: 40 }, at: at(day) });
+  const marked = [paper(3, "2020 01 January Test")], upsolved = [paper(5, "2020 01 January Test"), paper(5, "2025 05 May Exam")]; // the second has no mark of its own
+  const history = levelHistory(units, [], [], [...marked, ...upsolved]);
+  assert.deepEqual(history.map((h) => [h.at.getDate(), h.spades]), [[3, 10], [5, 30]]);
+  assert.deepEqual(dailyPoints(history, at(6)).slice(-4).map((d) => d.spades), [10, 0, 20, 0]);
 });
 
 test("points per day cover the last two weeks up to today, with zeros on days without any", () => {

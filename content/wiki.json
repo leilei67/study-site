@@ -8,6 +8,10 @@
   {
    "letter": "U",
    "name": "University maths"
+  },
+  {
+   "letter": "X",
+   "name": "Misc"
   }
  ],
  "pages": [
@@ -66,6 +70,28 @@
     "C07"
    ],
    "html": "<h2>Module summary</h2>\n<p>Each submodule goes with one problem sheet. The whole sheet comes first, in its original order. Supplementary problems\nS1, S2, … follow, and cover skills that the sheet leaves unpractised. Every problem has a hint ladder and a worked solution.</p>\n<h2>Submodules</h2>\n<ul>\n<li><strong>C06 · Series, power series and Taylor’s theorem</strong> (chapters 13 to 16, Sheet 6): choosing a convergence test, endpoints\n  of an interval of convergence, combining known series, and proving how good an approximation is. S1 derives Taylor&rsquo;s\n  theorem with a DI table, and its solution links to the DI video.</li>\n<li><strong>C07 · Fourier series</strong> (chapters 17 to 20, Sheet 7): extensions, jumps and uniform convergence. S1–S3 practise complex\n  coefficients, S4–S7 practise Parseval&rsquo;s theorem, and S8 needs both.</li>\n</ul>\n<h2>Notable problems</h2>\n<p><strong>Taylor&rsquo;s theorem from one table</strong> (S1): an important problem in C06. Choose the antiderivative \\(t - x\\), so that every\nboundary term vanishes at \\(t = x\\) and the last row of the table is the remainder.</p>\n<p><strong>When the Lagrange form is too blunt</strong> (S4): an important problem in C06. The Lagrange bound for \\(-\\log(1-x)\\) fails for\n\\(x &gt; \\tfrac12\\), but the integral form works on all of \\([0, 1)\\).</p>\n<p><strong>From cosine to Wallis</strong> (Sheet 7, Q5): an important problem in C07, which goes from the series of \\(\\cos \\alpha x\\) to a\nproduct for \\(\\pi/2\\).</p>\n<p><strong>No integration required</strong> (S8): an important problem in C07. A geometric series gives the complex coefficients of\n\\(1/(5 - 4\\cos x)\\), and Parseval&rsquo;s theorem integrates its square.</p>"
+  },
+  {
+   "slug": "linear-algebra",
+   "subject": "U",
+   "title": "Linear algebra",
+   "icon": "📐",
+   "classification": "First-year university linear algebra",
+   "stub": false,
+   "description": "Units for the Linear Algebra problem sheets: what a choice of basis does to a matrix, and what kernels and images say about a linear map.",
+   "units": [],
+   "html": "<h2>Module summary</h2>\n<p>Each submodule goes with one problem sheet. The whole sheet comes first, in its original order. Supplementary problems\nS1, S2, … follow, and cover skills that the sheet leaves unpractised. Every problem has a hint ladder and a worked solution.</p>\n<h2>Submodules</h2>\n<ul>\n<li><strong>L07 · Bases and linear maps</strong> (chapter 5, Sheet 7): systems with a parameter, coordinates in an ordered basis, the matrix\n  of a map in two bases, kernel, image and rank–nullity, and row and null spaces. S1–S4 are supplementary.</li>\n</ul>\n<h2>Notable problems</h2>\n<p><strong>Two lists of vectors</strong> (Sheet 7, Q6): an important problem in L07. With the right basis on each side, every linear map\nlooks the same as any other of its rank.</p>\n<p><strong>Two descriptions of a map</strong> (Sheet 7, Q7): an important problem in L07, where one map has a different matrix in each pair of bases.</p>\n<p><strong>A moving target</strong> (S1): row reduction keeps the relations between the columns, but not the space that they span.</p>\n<p><strong>How many products?</strong> (S3, Putnam 2003 B1): a question about polynomials that turns out to be about rank.</p>"
+  },
+  {
+   "slug": "sample-course",
+   "subject": "X",
+   "title": "Sample course",
+   "icon": "🐦",
+   "classification": "Sample sheet",
+   "stub": false,
+   "description": "The sample sheet that shows what a handout looks like: four problems on the pigeonhole principle.",
+   "units": [],
+   "html": "<h2>Module summary</h2>\n<p>This sheet belongs to no course. It is a short example of a handout with its hints and solutions, and it needs only one fact:\nif more than \\(n\\) objects go into \\(n\\) boxes, some box holds at least two of them.</p>\n<h2>Submodules</h2>\n<ul>\n<li><strong>PIG · The pigeonhole principle</strong>: choosing boxes so that two objects in the same box have what you want in common.</li>\n</ul>\n<h2>Notable problems</h2>\n<p><strong>At the party</strong> (PIGPARTY) and <strong>A run of terms</strong> (PIGRUN): the required problems in PIG.</p>"
   }
  ]
 }

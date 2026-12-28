@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { average, chatName, paperSpades, parseMark, percent, sameSheet, shortName, sittingOf } from "../src/lib/paper-marks.ts";
+import { average, chatName, firstDone, paperSpades, parseMark, percent, sameSheet, shortName, sittingOf } from "../src/lib/paper-marks.ts";
 
 test("papers are sorted into January, Interim and May by their names", () => {
   for (const [title, sitting, name] of [
@@ -25,19 +25,26 @@ test("the average weighs every paper the same", () => {
 });
 
 test("a paper is worth spades once its mark is above 0, however high it is", () => {
-  const spades = (title, score) => paperSpades([{ title, mark: { score, total: 40 } }]);
+  const spades = (title, score) => paperSpades([{ course: "Analysis", title, mark: { score, total: 40 } }]);
   for (const [title, worth] of [["2020 01 January Test", 10], ["2024 Haskell January Test", 20], ["2024 Haskell Interim Test", 20], ["2025 05 May Exam", 20], ["2026 02 Mid-term", 20], ["2020 Resit", 20]])
     assert.deepEqual([0, 0.5, 40].map((score) => spades(title, score)), [0, worth, worth], title);
   assert.equal(paperSpades([]), 0);
 });
 
+test("a paper that is both marked and upsolved is worth its spades once", () => {
+  const paper = (course, title, score) => ({ course, title, mark: { score, total: 40 } }), haskell = "2023 Haskell January Test", january = "2020 01 January Test";
+  assert.equal(paperSpades([paper("Haskell", haskell, 26), paper("Haskell", haskell, 40)]), 20);
+  assert.equal(paperSpades([paper("Haskell", haskell, 0), paper("Haskell", haskell, 40)]), 20); // the mark of 0 earned nothing
+  assert.equal(paperSpades([paper("Analysis", january, 30), paper("Calculus", january, 30)]), 20); // two papers with one title
+});
+
 test("a chat is named after its sheet or paper", () => {
   for (const [course, title, name] of [
     ["Analysis", "Sheet 6", "Analysis PS6"], ["Analysis", "Problem Sheet 6", "Analysis PS6"], ["Analysis", "Sheet 7 · Uniform continuity", "Analysis PS7"],
-    ["Analysis", "Unseen 7", "Analysis Unseen 7"], ["Computing Practical 1", "Lab 2 Haskell Cryptography", "Computing Practical 1 Lab 2 Haskell Cryptography"],
+    ["Analysis", "Unseen 7", "Analysis Unseen 7"], ["Haskell", "Lab 2 Haskell Cryptography", "Haskell Lab 2 Haskell Cryptography"],
     ["Analysis", "2020 01 January Test", "Analysis 2020 Jan"], ["Calculus", "2026 02 Mid-term", "Calculus 2026 Interim"],
     ["Calculus", "2025 05 May Exam", "Calculus 2025 May"], ["Calculus", "2020 Resit", "Calculus 2020 Resit"],
-    ["Computing Practical 1", "2024 Haskell Interim Test", "Haskell 2024 Interim"],
+    ["Haskell", "2024 Haskell Interim Test", "Haskell 2024 Interim"],
   ]) assert.equal(chatName(course, title), name);
 });
 
@@ -46,4 +53,11 @@ test("a unit is linked to the sheet it was made from", () => {
   assert.ok(sameSheet("Unseen 7 · Compactness", "Unseen 7"));
   for (const [unit, sheet] of [["Sheet 7 · Uniform continuity", "Sheet 17"], ["Sheet 7 · Uniform continuity", "Unseen 7"], ["Logic exercises 10 · Proofs", "Logic exercises 1"]])
     assert.ok(!sameSheet(unit, sheet), `${unit} / ${sheet}`);
+});
+
+test("a paper is done once, on the day it was first marked or upsolved", () => {
+  const paper = (title, day) => ({ course: "Calculus", title, at: new Date(2026, 11, day) });
+  const marked = [paper("2022", 26), paper("2020", 24)], upsolved = [paper("2020", 26), paper("2021", 25), paper("2022", 25)];
+  assert.deepEqual(firstDone([...marked, ...upsolved]).map((p) => [p.title, p.at.getDate()]), [["2020", 24], ["2021", 25], ["2022", 25]]);
+  assert.equal(firstDone([paper("2020", 24), { ...paper("2020", 25), course: "Analysis" }]).length, 2);
 });

@@ -1,0 +1,101 @@
+% The handout. build.py fills in every %%NAME%% from a sheet's content.py. evan.sty is beside this file.
+\documentclass[11pt]{scrartcl}
+% evan.sty's luatex branch registers fallback fonts (Noto Color Emoji, Noto Serif CJK TC) and
+% crashes when they are not installed: keep only the fallbacks that exist on this machine.
+\directlua{
+  local orig = luaotfload.add_fallback
+  luaotfload.add_fallback = function(name, list)
+    local keep = {}
+    for _, spec in ipairs(list) do
+      local base = spec:gsub(":.*", "")
+      local found = fonts.names.resolve(base)
+      if found and (found:lower():find("noto") or false) then table.insert(keep, spec) end
+    end
+    return orig(name, keep)
+  end
+}
+% evan.sty asks for Inconsolata as the monospace font; fall back to Latin Modern Mono if missing.
+\usepackage{fontspec}
+\IfFontExistsTF{Inconsolata}{}{%
+  \NewCommandCopy\origsetmonofont\setmonofont
+  \RenewDocumentCommand\setmonofont{ m o }{\origsetmonofont{Latin Modern Mono}[Scale=MatchLowercase]}}
+\usepackage[sexy,noauthor]{evan}
+\usepackage{needspace}
+\usepackage{graphicx}
+\title{%%TITLE%%}
+\author{%%COURSE%% \textperiodcentered\ %%CODE%%}
+\date{updated %%UPDATED%%}
+\hypersetup{pdftitle={%%PDFTITLE%%},urlcolor=black!50}
+\newcommand{\archbase}{%%BASE%%}
+\newcommand{\club}{\ensuremath{\spadesuit}}
+\definecolor{reqred}{HTML}{C92A2A}
+\definecolor{archgreen}{HTML}{2B8A3E}
+\definecolor{archred}{HTML}{D9302C}
+\newfontfamily\archfont{lmmonolt10-bold.otf}[Scale=MatchLowercase]
+\newcommand{\weight}[1]{\textbf{[#1\club]}}
+\definecolor{usefulblue}{HTML}{163B75}
+\newcommand{\usefulweight}[1]{\textbf{\color{usefulblue}[#1\club]}}
+\newcommand{\reqweight}[1]{\textbf{\color{reqred}[#1\club]}}
+% ARCH logo (a small tower, as on OTIS handouts) + problem code in green, linked to its hints page
+\newcommand{\archlogo}{\tikz[baseline=0pt,x=0.95pt,y=0.95pt,line width=0.55pt,draw=archred,line cap=round]{\draw (0,0)--(2.4,7.6) (6,0)--(3.6,7.6); \fill[archred] (0.75,2.6) rectangle (5.25,3.6); \fill[archred] (1.75,5.6) rectangle (4.25,6.4); \draw (3,7.6)--(3,11);}}
+\newcommand{\margincode}[1]{\leavevmode\llap{\href{\archbase/arch/#1/}{\archlogo\hspace{0.2em}{\color{archgreen}\archfont\fontsize{9}{10}\selectfont #1}}\hspace{1.3em}}}
+\newcommand{\walkhead}[2][Walkthrough]{\Needspace{4\baselineskip}\noindent\margincode{#2}\textbf{\color{ForestGreen!70!black}#1.}}
+\newcommand{\probhead}[5]{\par\medskip\noindent\margincode{#1}#2\ \textbf{#3Problem #4}\ (#5)\ }
+\setlength{\parindent}{1.2em}
+\setkomafont{author}{\Large}  % CMU Serif has no small caps
+
+\begin{document}
+\maketitle
+\ohead{\footnotesize\textbf{%%SHORT%%}}
+\begin{center}
+\begin{minipage}{0.86\textwidth}
+\begin{tcolorbox}[plainbox]
+\textbf{How to use this unit.} Read \S1--\S2, try each walkthrough step before looking at \S4. Try the original questions in \S3 before the supplements. Start the local study site and click any green code to open ARCH. Hints are labelled by how far into the solution they take you; take the smallest one that unsticks you.
+\end{tcolorbox}
+\end{minipage}
+\end{center}
+\bigskip
+\begin{center}
+\textbf{%%HEADER%%}\\[6pt]
+\href{\archbase/unit/%%UNIT%%}{\color{archgreen}\textbf{Open %%UNIT%% in ARCH}}\\[12pt]
+\begin{tabular}{lll}
+%%ROWS%%
+\end{tabular}
+\end{center}
+\bigskip
+%%COVER%%
+\vfill
+\noindent{\small %%CREDITS%% Typeset with Evan Chen's \texttt{evan.sty}.}
+\clearpage
+
+\section{Reading}
+%%READING%%
+
+\section{Lecture notes}
+\subsection{Topics}
+\begin{itemize}
+%%TOPICS%%
+\end{itemize}
+
+\subsection{Basic recipe}
+%%RECIPE%%
+
+\clearpage\subsection{Worked examples}
+%%EXAMPLES%%
+
+\subsection{Warning}
+%%WARNING%%
+
+\clearpage\section{Practice problems}
+\noindent\textbf{Revision target.} The red questions total \reqweight{%%T1%%}. All original questions total \weight{%%ORIGINAL%%}. Click a green \archlogo\ code for hints, each with its own answer.
+
+%%PROBLEMS%%
+
+\bigskip
+\noindent The maximum number of [\club] for this unit is [%%TOTAL%%\club].
+
+\clearpage
+\section{Solutions to the walkthroughs}
+%%SOLUTIONS%%
+
+\end{document}

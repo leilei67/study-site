@@ -30,7 +30,7 @@ export const places = (): Place[] => [
 async function known(): Promise<Known[]> {
   const questions = allQuestions();
   return places().map((p) => ({
-    key: p.key, names: p.paper?.files.flatMap((f) => [`${p.course}/${path.basename(f.path)}`, ...(f.from ? [path.basename(f.from)] : [])]) ?? (p.section === "Problem units" ? [`${p.href.split("/").pop()}.pdf`] : []),
+    key: p.key, names: p.paper?.files.flatMap((f) => [`${p.course}/${path.basename(f.path)}`, ...(p.section === "PPQs" ? [`${p.course}/${p.title}/`] : []), ...(f.from ? [path.basename(f.from)] : [])]) ?? (p.section === "Problem units" ? [`${p.href.split("/").pop()}.pdf`] : []),
     statements: questions.filter((q) => q.parent === p.href).map((q) => q.statement),
   }));
 }

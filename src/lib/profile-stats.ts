@@ -1,7 +1,7 @@
 import { levelOf } from "./levels.ts";
 import { paperSpades, type Mark as PaperMark } from "./paper-marks.ts";
 import type { Problem, Unit } from "./content";
-import { SOLVED, unitProgress, type Pset } from "./work.ts";
+import { hoursElsewhere, SOLVED, unitProgress, type Pset } from "./work.ts";
 
 // The numbers on /profile, worked out from recorded work, marked problems and past paper marks. Nothing here is stored.
 type Mark = { problem: string; at: Date };
@@ -35,7 +35,7 @@ export function longestStreak(days: Iterable<string>, since = ""): number {
   return best;
 }
 
-type MarkedPaper = { title: string; mark: PaperMark; at: Date };
+type MarkedPaper = { course: string; title: string; mark: PaperMark; at: Date };
 export type Standing = { at: Date; level: number; clubs: number; spades: number };
 
 /** My level, ♣ and ♠ at the end of each day with recorded work, as the work stands now: deleted work leaves no trace. */
@@ -44,8 +44,9 @@ export function levelHistory(units: Unit[], psets: Work[], marks: Mark[], papers
   const ends = new Map(times.map((t) => [t.toDateString(), t])); // the last one of a day wins
   return [...ends.values()].map((at) => {
     const marked = new Set(marks.filter((m) => m.at <= at).map((m) => m.problem));
-    const then = units.map((u) => unitProgress(u, psets.filter((p) => p.unit === u.code && p.createdAt <= at), marked, false));
-    const { level, meters: [clubs, , spades] } = levelOf(then, paperSpades(papers.filter((p) => p.at <= at)));
+    const done = psets.filter((p) => p.createdAt <= at);
+    const then = units.map((u) => unitProgress(u, done.filter((p) => p.unit === u.code), marked, false));
+    const { level, meters: [clubs, , spades] } = levelOf(then, paperSpades(papers.filter((p) => p.at <= at)), hoursElsewhere(done));
     return { at, level, clubs: clubs.total, spades: spades.total };
   });
 }

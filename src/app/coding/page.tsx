@@ -6,7 +6,7 @@ import { getIndex, USACO } from "@/lib/content";
 const CODING = ["CSES Problem Set", USACO];
 const JUDGES: Record<string, string> = {
   "CSES Problem Set": "Read the full statement and submit at cses.fi/problemset (1 s, 512 MB).",
-  [USACO]: "Read the full statement and submit at usaco.org. The USACO Bronze page lists every chapter.",
+  [USACO]: "Read the full statement and submit at usaco.org.",
 };
 
 export const metadata: Metadata = { title: "Coding" };

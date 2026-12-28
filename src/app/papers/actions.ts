@@ -5,6 +5,8 @@ import { writeReflection } from "@/lib/paper-reflection";
 import { markingText, paperHref, paperId, papers, paperTotals, saveMarkingText, scriptPath, STUDY_DIR } from "@/lib/library";
 import { withMark } from "@/lib/paper-marking";
 import { parseMark } from "@/lib/paper-marks";
+import { writeUpsolved } from "@/lib/paper-upsolved";
+import { showInPapers } from "@/lib/papers-view";
 import { requireUser } from "@/lib/session";
 
 /** Saves what I got on a past paper, or removes it when the text is empty. The feedback stays. Returns what is wrong with the text, if anything. */
@@ -17,6 +19,29 @@ export async function saveMark(id: string, text: string): Promise<string | null>
   saveMarkingText(paper, withMark(markingText(paper), mark));
   revalidatePath("/", "layout"); // a mark is worth ♠, which the dashboard and the profile show
   return null;
+}
+
+/** Saves what I got after upsolving, or removes it when the text is empty. The real mark stays. Returns what is wrong with the text, if anything. */
+export async function saveUpsolved(id: string, text: string): Promise<string | null> {
+  await requireUser();
+  const paper = papers(["PPQs"]).find((p) => paperId(p) === id);
+  if (!paper) return "This paper is no longer in the folder";
+  const mark = parseMark(text, paperTotals()[id] ?? null);
+  if (mark && "error" in mark) return mark.error;
+  writeUpsolved(STUDY_DIR, paper, mark);
+  revalidatePath("/", "layout"); // it is worth ♠ too
+  return null;
+}
+
+/** Saves what I type over the upsolved mark of a paper with no real mark yet: it is the real mark. An empty text removes the upsolved mark, which is what the box shows. */
+export async function saveFirstMark(id: string, text: string): Promise<string | null> {
+  return text.trim() ? saveMark(id, text) : saveUpsolved(id, text);
+}
+
+/** Shows or hides a type of paper or a course on /papers. Marks are not touched. */
+export async function setShown(key: string, shown: boolean) {
+  await requireUser();
+  await showInPapers(String(key), shown === true);
 }
 
 export async function uploadScript(id: string, form: FormData) {

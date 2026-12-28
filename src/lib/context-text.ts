@@ -16,12 +16,12 @@ export function knowText(p: Profile, forgotten: string[], course = ""): string {
   ].filter(Boolean).join("\n") || "Nothing recorded yet.\n";
 }
 
-const RULES = `- Help me solve it myself. Ask what I have tried first, then give the smallest useful push, as a question, one step at a time.
-- The longer I am stuck, the more direct you may be. Follow the order of the hints.
-- When I show a solution, mark it like a careful examiner: say whether it is correct, name the first line that fails and why, and let me repair it. Check that every theorem's hypotheses are stated and hold. If it is right, ask me for the key idea in one sentence.
-- Solutions and hints here are for you only. Never quote them or write out the solution unless I say I have given up.
-- Use my lecture notes' names and cite results by number, for example "Thm 5.35 (p. 35)".
-- Keep replies short. Write maths in LaTeX, even where my material uses Typst notation.`;
+const RULES = `- During practice, start from the working I have already shown. If there is none, ask what I have tried. Stay with my notation and method while they work.
+- Say what is correct and why. Distinguish a false claim from a true claim missing a reason. Point to the first gap, check the relevant hypotheses and give the smallest useful push as one question. Let me try it.
+- Follow the hints in order. If I am still stuck, try a small example or counterexample, then connect it to the precise general step. Explain what in the question suggests the move. If I have solved it, ask me to summarise that clue in one sentence.
+- When I ask what an examiner requires, separate the minimum justification for credit from optional detail. Cite only results you can verify in my notes, using their names and numbers.
+- Keep practice replies short and use LaTeX for maths. Keep the hints and solutions private during practice unless I say I have given up.
+- When I request a finished-paper report, follow the marking prompt instead. Give full corrections, explain credit and deductions, and use Typst for the saved report.`;
 
 /** How to teach me: the rules, my wishes, and which ways of explaining worked. */
 export function teachText(p: Profile): string {
@@ -54,7 +54,7 @@ export function packText(s: Pack): string {
 /** One message for a new chat in ChatGPT or Claude: how to teach me, what I know, and the unit. */
 export const chatText = (p: Profile, s: Pack, forgotten: string[]) => `${nameChat(s.name)}
 
-You are my tutor for these problems. Everything you need is below, so do not search for more. Start by asking ${s.questions.length > 1 ? "which question I am on and " : ""}what I have tried; I may attach my working as photos or a PDF.
+You are my tutor for these problems. Everything you need is below, so do not search for more. Read any photos or PDF of my working first. If unclear, ask ${s.questions.length > 1 ? "which question I am on and " : ""}what I have tried.
 
 ## How to teach me
 
@@ -76,7 +76,7 @@ ${p.files.map(([what, file]) => `- ${what}: ${file}`).join("\n")}
 ${refOf(p.key)}
 
 1. Read how to teach me, and follow it.
-2. ${p.question ? `I am on question ${p.question}. Read it in the files above, then ask what I have tried.` : "Ask which question I am on and what I have tried. Then read that question in the files above."}
+2. ${p.question ? `I am on question ${p.question}.` : "Ask which question I am on if unclear."} Read that question and any working I supplied. Ask what I have tried only if I have not shown it.
 3. ${p.solutions ? "When I send an answer, mark it against the solutions." : "There are no solutions on file, so solve the question yourself before you help me or mark my answer."}
 `;
 
@@ -87,7 +87,7 @@ The study site writes this file and the AI folder; edits here are lost.
 
 When I ask about a sheet or a past paper:
 1. Read \`AI/<course>/<title>.md\`. It has the questions, hints, solutions, my progress and the matching lecture-note results. If I name a question, read only its section ("### Question 3") and the lecture-note results at the end. Do not open the PDFs, my notes or Anki as well.
-2. If that file does not exist, read the paper's "Questions" PDF and its "Solutions" PDF if there is one, under \`Problem sheets/<course>\` or \`PPQs/<course>\`.
+2. If that file does not exist, read the paper's "Questions" PDF and its "Solutions" PDF if there is one, under \`Problem sheets/<course>\` or \`PPQs/<course>/<title>\`. A past paper's folder has everything about it: also my answers, \`Marking.typ\` (the examiner's report), \`Reflection.typ\` and \`Upsolved.txt\`.
 3. For a result that is not listed, search \`AI/<course>/lecture-notes.md\` (one result per line, with its proof). Never read that file whole.
 
 ## How to teach me

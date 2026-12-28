@@ -79,3 +79,13 @@ test("the project prompt has the chat name and the files", () => {
   assert.ok(projectText({ ...job, question: "2 (A7FOUR)" }).includes("I am on question 2 (A7FOUR)."));
   assert.ok(projectText({ ...job, solutions: false }).includes("no solutions on file"));
 });
+
+test("practice prompts build on supplied work and reserve full corrections for marking", () => {
+  const profile = emptyProfile("Me", "First-year");
+  for (const text of [chatText(profile, pack, []), agentsText("", teachText(profile))]) {
+    assert.match(text, /working I have already shown/);
+    assert.match(text, /false claim from a true claim missing a reason/);
+    assert.match(text, /smallest useful push/);
+    assert.match(text, /finished-paper report.*Typst/);
+  }
+});

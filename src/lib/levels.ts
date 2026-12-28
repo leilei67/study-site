@@ -36,12 +36,12 @@ export const MY_RANK = { title: "Cauchy Whisperer", tier: 4 };
 
 export const rankAt = (level: number) => ranks[Math.min(level, ranks.length - 1)];
 
-/** The level that work on these units, and the ♠ from past papers, add up to. */
-export function levelOf(units: Pick<UnitProgress, "unit" | "clubs" | "hours" | "status">[], paperSpades = 0) {
+/** The level that work on these units, the ♠ from past papers and the hours of study outside units add up to. */
+export function levelOf(units: Pick<UnitProgress, "unit" | "clubs" | "hours" | "status">[], paperSpades = 0, otherHours = 0) {
   const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
   return levelInfo(
     weightedClubs(units.filter((u) => u.unit.mode !== "uni")),
-    sum(units.map((u) => u.hours)),
+    sum(units.map((u) => u.hours)) + otherHours,
     sum(units.filter((u) => u.unit.mode === "uni").map((u) => u.clubs)) + paperSpades,
     units.filter((u) => u.status === "done" || u.status === "stretch").length,
   );

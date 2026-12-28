@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { dropUnit, moveUnits } from "@/app/unit-actions";
+import { Dropdown } from "@/components/dropdown";
 import type { Movable } from "@/lib/unit-list";
 import type { UnitProgress } from "@/lib/work";
 
@@ -48,9 +49,9 @@ export function UnitRows({ books, dropped, mode }: { books: { title: string; uni
       </div>
       <div className="row spread">
         {mode}
-        {managing ? <Link href="/new-handout">+ New handout</Link> : <div className="toggles" role="group" aria-label="Filter units">
-          {(Object.keys(filters) as (keyof typeof filters)[]).map((key) =>
-            <button key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>{key} <span className="count">{books.reduce((n, b) => n + b.units.filter(filters[key]).length, 0)}</span></button>)}
+        {managing ? <Link href="/new-handout">+ New handout</Link> : <div className="units-filter">
+          <Dropdown label="Filter units" value={filter} onChange={(key) => setFilter(key as keyof typeof filters)}
+            options={(Object.keys(filters) as (keyof typeof filters)[]).map((key) => ({ value: key, label: `${key} (${books.reduce((n, b) => n + b.units.filter(filters[key]).length, 0)})` }))} />
         </div>}
       </div>
       {!books.length && dropped.length > 0 && <p className="muted">You dropped every unit here.{!managing && <> <button className="text-action" onClick={() => setManaging(true)}>Add some back</button></>}</p>}

@@ -4,7 +4,7 @@ import path from "node:path";
 import { listAiChats } from "@/lib/ai-chats";
 import { handoutJobs, saveContext, unitFrom } from "@/lib/context";
 import { handoutPrompt } from "@/lib/handout-prompt";
-import { fileHref, papers, STUDY_DIR, type LibFile, type Section } from "@/lib/library";
+import { papers, readHref, STUDY_DIR, type LibFile, type Section } from "@/lib/library";
 import { CopyProject } from "@/app/chats/ai-client";
 import { CopySmall } from "@/components/forms";
 import { openStudyFolder, showInFinder } from "./actions";
@@ -14,7 +14,7 @@ const SECTIONS: Section[] = ["Problem sheets", "Notes"]; // past papers have the
 function Files({ files, notes }: { files: LibFile[]; notes: boolean }) {
   return files.map((f) => (
     <div key={f.path} className="file">
-      {f.ok ? <a href={fileHref(f)} target="_blank">{notes ? "Open" : f.role}</a> : <span className="badge req">{f.role} missing</span>}{" "}
+      {f.ok ? <a href={readHref(f)} target="_blank">{notes ? "Open" : f.role}</a> : <span className="badge req">{f.role} missing</span>}{" "}
       {f.ok && <form action={showInFinder.bind(null, f.path)} className="inline"><button className="linklike small muted" title={f.from ? `Copied from ${f.from}` : undefined}>Show in Finder</button></form>}
     </div>
   ));

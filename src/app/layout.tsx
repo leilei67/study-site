@@ -15,18 +15,22 @@ import "./profile/profile.css";
 import { FrameTitle } from "@/components/frame-title";
 import { NotePopover } from "@/components/note-popover";
 import { Sidebar } from "@/components/sidebar";
+import { StudyPrompt } from "@/components/study-prompt";
+import { StudyTimer } from "@/components/study-timer";
 import { currentTheme } from "@/components/theme";
+import { showsUnfinished } from "@/components/unfinished";
 import { getProfile } from "@/lib/learner/store";
 import { pictureUrl } from "@/lib/picture";
 import { requireUser } from "@/lib/session";
+import { tracksStudy } from "@/lib/study-days";
 import { Avatar } from "./profile/avatar";
 
 const SITE_TITLE = process.env.SITE_TITLE || "♣ Study";
 export const metadata: Metadata = { title: { default: "Study", template: "%s · Study" }, description: "My problem units and past papers" };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [theme, me, picture, user] = await Promise.all([currentTheme(), getProfile(), pictureUrl(), requireUser()]);
-  const name = me.name || user.name;
+  const [theme, unfinished, me, picture, user] = await Promise.all([currentTheme(), showsUnfinished(), getProfile(), pictureUrl(), requireUser()]);
+  const name = me.name || user.name, tracking = await tracksStudy(user.id);
   return (
     <html lang="en" data-theme={theme === "classic" ? undefined : theme}>
       <body>
@@ -37,11 +41,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <span className="me"><Link href="/profile"><Avatar picture={picture} name={name} />{name}</Link></span>
           </div>
           <div className="frame">
-            <div className="maincard"><FrameTitle /><div className="panel">{children}</div></div>
-            <Sidebar />
+            <div className="maincard"><FrameTitle /><div className="panel">{tracking && <StudyPrompt />}{children}</div></div>
+            <Sidebar unfinished={unfinished} />
           </div>
         </div>
         <NotePopover />
+        {tracking && <StudyTimer />}
       </body>
     </html>
   );

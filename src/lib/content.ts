@@ -1,12 +1,16 @@
 import "server-only";
-import { readFileSync, existsSync } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
+import { ownFile, ownUnits, withOwn } from "./own-units";
+import { readJson } from "./read-json";
 
 // Written by ~/.claude/skills/problem-units/scripts/export_site.py. Solutions live here, server-side only.
+// Units made on this Mac are in .data/units instead (own-units.ts).
 const ROOT = path.join(process.cwd(), "content");
 
 export type Hint = { pct: number; kw: string; html: string };
 export type Problem = {
+  useful?: boolean;
   code: string; n: number | string; sec: string; title: string; source: string; link: string | null;
   D: number; points: number; required: boolean; statement: string; hints: Hint[];
   key: string; insights: string[]; solution: string; solutionSource: string; themes: string[]; solutionFig: string | null;
@@ -15,6 +19,7 @@ export type Problem = {
   tutor: { statement: string; key: string; solution: string; program?: string | null; hints: { pct: number; text: string }[] };
 };
 export type Example = {
+  worked?: boolean;
   code: string; n: number; title: string; source: string; statement: string; fig: string | null;
   intro: string; steps: string[]; after: string; solution: string; solutionFig: string | null; program?: string | null;
 };
@@ -26,37 +31,23 @@ export type Unit = {
   reading: string; recipe: string; warning: string; topics: { head: string; text: string }[];
   examples: Example[]; problems: Problem[];
   archivedExamples?: Example[]; archivedProblems?: Problem[];
+  sheetRevision?: number; // of a sheet from the sheets website
 };
 export type UnitSummary = { mode?: "uni" | "nonuni"; code: string; title: string; target: [number, number]; total: number; problems: number; required: number };
 export type Index = { books: { title: string; chapters: { number: number | null; title: string; units: UnitSummary[] }[] }[] };
 
 export const USACO = "USACO Bronze"; // the book's title
-type GuideChapter = { number: number; group: string; id: string; title: string; problems: number; starred: number };
-
-const cache = new Map<string, unknown>();
-function readJson<T>(file: string): T | null {
-  if (cache.has(file) && process.env.NODE_ENV === "production") return cache.get(file) as T;
-  const p = path.join(ROOT, file);
-  if (!existsSync(p)) return null;
-  const v = JSON.parse(readFileSync(p, "utf8")) as T;
-  cache.set(file, v);
-  return v;
-}
 
 export function getIndex(): Index {
-  return readJson<Index>("index.json") ?? { books: [] };
+  return withOwn(readJson<Index>(path.join(ROOT, "index.json")) ?? { books: [] }, ownUnits());
 }
 
 export function getUnit(code: string): Unit | null {
   if (!/^[A-Z0-9]{2,12}$/.test(code)) return null;
-  return readJson<Unit>(`units/${code}.json`);
+  return readJson<Unit>(unitPath(code));
 }
 
-/** The Bronze chapters of the USACO Guide, written by coding/usaco/build.py, each with its unit once that is made. */
-export function usacoChapters() {
-  const made = getIndex().books.find((b) => b.title === USACO)?.chapters ?? [];
-  return (readJson<GuideChapter[]>("usaco.json") ?? []).map((c) => ({ ...c, unit: made.find((m) => m.number === c.number)?.units[0] }));
-}
+export const unitPath = (code: string) => ownFile(`${code}.json`) ?? path.join(ROOT, "units", `${code}.json`);
 
 export function allUnits(): Unit[] {
   return getIndex().books.flatMap((b) => b.chapters.flatMap((c) => c.units.map((u) => getUnit(u.code)!).filter(Boolean)));
@@ -79,7 +70,7 @@ export function findExample(code: string): { unit: Unit; example: Example } | nu
 }
 
 export function pdfPath(code: string): string | null {
-  const p = path.join(ROOT, "pdfs", `${code}.pdf`);
+  const p = ownFile(`${code}.pdf`) ?? path.join(ROOT, "pdfs", `${code}.pdf`);
   return /^[A-Z0-9]{2,12}$/.test(code) && existsSync(p) ? p : null;
 }
 
@@ -90,6 +81,7 @@ export function isCoding(u: Unit): boolean {
 
 /** The unit's picture: one drawn for it (public/figs/unit-<CODE>.svg), else the first walkthrough's diagram, else the first problem's. */
 export function unitThumb(u: Unit): string | null {
+  if (ownFile(`${u.code}.svg`)) return `/figs/${u.code}.svg`;
   const drawn = `/figs/unit-${u.code}.svg`;
   if (existsSync(path.join(process.cwd(), "public", drawn))) return drawn;
   if (u.examples[0]?.fig) return `/figs/${u.examples[0].fig}`;
@@ -102,6 +94,7 @@ export function unitThumb(u: Unit): string | null {
 
 /** A picture of the handout's first page, made by scripts/make-covers.py. */
 export function unitCover(u: Unit): string | null {
+  if (ownFile(`${u.code}.json`)) return ownFile(`${u.code}.png`) && `/figs/${u.code}.png`;
   const cover = `/covers/${u.code}.png`;
   return u.hasPdf && existsSync(path.join(process.cwd(), "public", cover)) ? cover : null;
 }

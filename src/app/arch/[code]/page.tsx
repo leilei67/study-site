@@ -36,22 +36,24 @@ export default async function ProblemPage({ params }: PageProps<"/arch/[code]">)
         <p className="muted small">{example.source}</p>
         <Rich book={unit.book} html={example.statement} className="stmtbox statement" />
         {example.fig && <img className="fig" src={`/figs/${example.fig}`} alt={example.title} />}
-        <h2>Walkthrough</h2>
+        <h2>{example.worked ? "Worked solution" : "Walkthrough"}</h2>
         <Rich book={unit.book} html={example.intro} />
-        {example.steps.map((step, i) => (
+        {!example.worked && example.steps.map((step, i) => (
           <details className="study-panel" key={i}>
             <summary>Step {i + 1}</summary>
             <Rich book={unit.book} html={step} className="statement" />
           </details>
         ))}
         {example.after && <Rich book={unit.book} html={example.after} className="small muted" />}
-        <details className="study-panel proof">
+        {example.worked ? (
+          <Rich book={unit.book} html={example.solution} className="statement" />
+        ) : <details className="study-panel proof">
           <summary>Worked solution</summary>
           {example.solutionFig && example.solutionFig !== example.fig &&
             <img className="fig" src={`/figs/${example.solutionFig}`} alt={`Solution for ${example.title}`} />}
           <Rich book={unit.book} html={example.solution} className="statement" />
           {example.program && <pre className="code"><code>{example.program}</code></pre>}
-        </details>
+        </details>}
         <Link href={next ? `/arch/${next.code}` : `/unit/${unit.code}`}>{next ? `Next warm-up · ${next.title}` : "Back to problems"} →</Link>
       </>
     );

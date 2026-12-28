@@ -4,27 +4,31 @@
 # ///
 """Make public/covers/<CODE>.png, the picture of each handout on its unit page, from content/pdfs/<CODE>.pdf.
 
-Usage: uv run scripts/make-covers.py          (export_site.py also runs it after every export)
+Usage: uv run scripts/make-covers.py               (export_site.py also runs it after every export)
+       uv run scripts/make-covers.py .data/units   for the units made on this Mac (build.py --install runs it)
 
 The cover is the handout's first page. If most of that page is empty, as on a title page, the unit's picture
 (as chosen by unitThumb in src/lib/content.ts) is drawn in the empty part.
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 import pymupdf
 import resvg_py  # MuPDF itself draws SVG gradients black
 
 root = Path(__file__).resolve().parents[1]
+own = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None  # .data/units, where one folder has every file of the units made on this Mac
+units, pdfs, figs, out = [own] * 4 if own else [root / "content" / "units", root / "content" / "pdfs", root / "public" / "figs", root / "public" / "covers"]
 WIDTH = 480  # pixels: twice the size shown on the page
 
 
 def picture(code: str) -> Path | None:
-    figs = root / "public" / "figs"
-    if (figs / f"unit-{code}.svg").exists():
-        return figs / f"unit-{code}.svg"
-    unit = json.loads((root / "content" / "units" / f"{code}.json").read_text(encoding="utf8"))
+    drawn = figs / (f"{code}.svg" if own else f"unit-{code}.svg")
+    if drawn.exists():
+        return drawn
+    unit = json.loads((units / f"{code}.json").read_text(encoding="utf8"))
     if unit["examples"] and unit["examples"][0]["fig"]:
         return figs / unit["examples"][0]["fig"]
     for p in unit["problems"]:
@@ -42,10 +46,9 @@ def empty_part(page: pymupdf.Page) -> pymupdf.Rect:
     return pymupdf.Rect(w * .2, top, w * .8, bottom)
 
 
-out = root / "public" / "covers"
 out.mkdir(parents=True, exist_ok=True)
 made = set()
-for pdf in sorted((root / "content" / "pdfs").glob("*.pdf")):
+for pdf in sorted(pdfs.glob("*.pdf")):
     doc = pymupdf.open(pdf)
     page = doc[0]
     space, fig = empty_part(page), picture(pdf.stem)
@@ -57,6 +60,6 @@ for pdf in sorted((root / "content" / "pdfs").glob("*.pdf")):
     page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom)).save(out / f"{pdf.stem}.png")
     made.add(f"{pdf.stem}.png")
 for old in out.glob("*.png"):
-    if old.name not in made:
+    if not own and old.name not in made:
         old.unlink()
 print(f"{len(made)} covers in {out}")

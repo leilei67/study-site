@@ -9,7 +9,7 @@ test("reflections survive re-marking, stay separate per paper and reject stale e
   const root = mkdtempSync(path.join(tmpdir(), "paper-reflection-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const paper = { course: "Analysis", title: "Specimen paper" };
-  const report = path.join(root, "Marking", paper.course, paper.title + ".md");
+  const report = path.join(root, "PPQs", paper.course, paper.title, "Marking.typ");
   mkdirSync(path.dirname(report), { recursive: true });
   writeFileSync(report, "Mark: 10/40");
   const draft = "Notes\n- First $x$.\n- Then $y$ ≥ $x$.";

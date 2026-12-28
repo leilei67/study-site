@@ -3,10 +3,10 @@ import test from "node:test";
 import { feedbackHtml, markingPrompt, readMarking, withMark } from "../src/lib/paper-marking.ts";
 
 test("the prompt starts with the chat name and has every path", () => {
-  const job = { course: "Analysis", title: "2020 01 January Test", total: 40, saveTo: "/s/r.typ", questions: "/s/q.pdf", solutions: "/s/a.pdf" };
+  const job = { course: "Analysis", title: "2020 01 January Test", total: 40, folder: "/s", saveTo: "/s/r.typ", scriptPath: "/s/script.pdf", questions: "/s/q.pdf", solutions: "/s/a.pdf" };
   const text = markingPrompt(job);
   assert.ok(text.startsWith('Name this chat "Analysis 2020 Jan".'));
-  for (const part of ["Paper: /s/q.pdf", "Mark scheme: /s/a.pdf", "Save the result in: /s/r.typ", "Mark: <my marks>/40"]) assert.ok(text.includes(part), part);
+  for (const part of ["Folder with everything about this paper: /s\n", "Paper: /s/q.pdf", "Mark scheme: /s/a.pdf", "Save the result in: /s/r.typ", "Mark: <my marks>/40"]) assert.ok(text.includes(part), part);
   const bare = markingPrompt({ ...job, total: null, solutions: undefined });
   assert.ok(bare.includes("Mark scheme: none") && bare.includes("Mark: <my marks>/<total>") && !/undefined|null/.test(bare.replace("/dev/null", "")));
 });
@@ -47,9 +47,20 @@ test("reports show examiner comments, script page links, maths, quotes and the o
 });
 
 test("new reports ask for a saved script and all deductions, existing scripts are reused", () => {
-  const job = { course: "Analysis", title: "2021 01 January Test", total: 40, saveTo: "/s/r.typ", questions: "/s/q.pdf", scriptPath: "/s/script.pdf" };
+  const job = { course: "Analysis", title: "2021 01 January Test", total: 40, folder: "/s", saveTo: "/s/r.typ", questions: "/s/q.pdf", scriptPath: "/s/script.pdf" };
   const prompt = markingPrompt(job);
   for (const part of ["Save a copy of my script at: /s/script.pdf", "Examiner's comment", "= Where you lost marks", "= What to practise next", "[p. 1]", '--format html "/s/r.typ"']) assert.ok(prompt.includes(part));
   assert.ok(markingPrompt({ ...job, answers: "/s/already.pdf" }).includes("My answers: /s/already.pdf"));
   assert.ok(!markingPrompt({ ...job, answers: "/s/already.pdf" }).includes("Save a copy"));
+});
+
+test("finished papers distinguish missing evidence, consequential errors and subsequent practice", () => {
+  const job = { course: "Calculus", title: "2022 01 January Test", total: 40, folder: "/s", saveTo: "/s/r.typ", scriptPath: "/s/script.pdf", questions: "/s/q.pdf", solutions: "/s/a.pdf" };
+  const prompt = markingPrompt(job);
+  assert.ok(prompt.startsWith('Name this chat "Calculus 2022 Jan".'));
+  for (const part of ["Check the script path", "page seems missing", "your own split", "credit correct follow-through",
+    "upsolving separate", "last correct line", "omit the quote", "excluding subtotals", "add up to 40"]) assert.ok(prompt.includes(part), part);
+  const saved = markingPrompt({ ...job, answers: "/s/answers.pdf", solutions: undefined });
+  assert.doesNotMatch(saved, /Check the script path|quote the solutions/);
+  assert.match(saved, /Keep that file unchanged/);
 });

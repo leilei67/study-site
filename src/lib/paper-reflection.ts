@@ -1,13 +1,10 @@
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-
-type PaperName = { course: string; title: string };
+import { paperFile, type PaperName } from "./paper-files.ts";
 
 // Use only a paper resolved from the local catalogue, never a path submitted by the browser.
-function reflectionPath(root: string, paper: PaperName) {
-  return path.join(root, "Reflections", paper.course, paper.title + ".typ");
-}
+const reflectionPath = (root: string, paper: PaperName) => paperFile(root, paper, "Reflection.typ");
 
 export function readReflection(root: string, paper: PaperName) {
   try {

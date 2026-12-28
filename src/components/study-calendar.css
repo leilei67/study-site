@@ -1,0 +1,75 @@
+/* One day as a calendar, for correcting the guess of when I studied (study-calendar.tsx). --hour is the height of an hour. */
+.study-cal { border: 1px solid var(--line); border-radius: 6px; background: var(--card); overflow: hidden; }
+.study-cal .cal-day { margin: 0; padding: .5rem .5rem .5rem 4rem; border-bottom: 1px solid var(--line); text-align: center; font: inherit; font-weight: 700; color: var(--ink); }
+.study-cal .cal-scroll { height: min(27rem, 60vh); overflow-y: auto; overscroll-behavior: contain; }
+.study-cal .cal-grid { display: grid; grid-template-columns: 4rem minmax(0, 1fr); }
+.study-cal .cal-hours { border-right: 1px solid var(--line); }
+.study-cal .cal-hours span { display: block; height: var(--hour); padding: .3rem .6rem 0 0; text-align: right; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.study-cal .cal-hours, .study-cal .cal-column { background-image: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px calc(var(--hour) / 2)); }
+.study-cal .cal-column { position: relative; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.study-cal .cal-later { position: absolute; left: 0; right: 0; bottom: 0; background: color-mix(in oklab, var(--soft) 70%, transparent); cursor: default; } /* the rest of today */
+
+.study-cal .cal-block { position: absolute; left: .3rem; right: .6rem; display: flex; gap: .45rem; align-items: flex-start; padding: 0 .5rem; overflow: hidden;
+  border: 1px solid var(--ok); border-left-width: 4px; border-radius: 4px; background: color-mix(in oklab, var(--ok) 24%, var(--card)); color: var(--ink);
+  font-size: .82rem; line-height: 1.05rem; cursor: grab; touch-action: none; }
+.study-cal .cal-block:active { cursor: grabbing; }
+.study-cal .cal-block:focus-within { outline: 2px solid var(--brand2); outline-offset: 1px; }
+.study-cal .cal-block:focus-within:not(.editing) { background: var(--ok); color: var(--card); } /* selected */
+.study-cal .cal-time { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.study-cal .cal-title { position: relative; min-width: 0; padding: 0 .2rem; margin: 0 -.2rem; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: text;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.study-cal .cal-title:hover { background: color-mix(in oklab, var(--ink) 12%, transparent); }
+.study-cal .cal-title.none { font-weight: 400; font-style: italic; opacity: .75; }
+.study-cal .cal-code { flex-shrink: 0; margin-left: auto; padding: 0 .35rem; border: 1px solid currentColor; border-radius: 3px; font: 600 .72rem/.85rem var(--font-mono), monospace; opacity: .8; }
+.study-cal .cal-block.tall { padding-top: .35rem; }
+.study-cal .cal-block.tall .cal-title { white-space: normal; }
+
+/* Typing a title: the prediction is a grey copy of the text behind the input, so both need the same font and place. */
+.study-cal .cal-block.editing { overflow: visible; z-index: 5; cursor: default; }
+.study-cal .cal-edit { position: relative; flex: 1; min-width: 0; }
+.study-cal .cal-edit input { position: relative; display: block; width: 100%; height: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: none !important; /* a dark theme gives inputs a colour, which would hide the prediction */ color: var(--ink); font: inherit; font-weight: 700; line-height: 1.05rem; outline: 0; box-shadow: none; }
+.study-cal .cal-ghost { position: absolute; inset: 0; overflow: hidden; font-weight: 700; line-height: 1.05rem; white-space: pre; color: var(--muted); }
+.study-cal .cal-ghost span { visibility: hidden; }
+.study-cal .cal-titles { position: absolute; top: 1.5rem; left: -.4rem; z-index: 6; width: min(30rem, 100% + .4rem); margin: 0; padding: .25rem; list-style: none; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--card); color: var(--ink); box-shadow: 0 6px 20px #0003; }
+.study-cal .cal-titles li { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem .5rem; border-radius: 4px; cursor: pointer; }
+.study-cal .cal-titles li:hover { background: var(--soft); }
+.study-cal .cal-titles li[aria-selected=true] { background: var(--brand2); color: #fff; }
+.study-cal .cal-titles small { flex-shrink: 0; font-size: .75rem; opacity: .75; }
+.study-cal .cal-titles .cal-keys, .study-cal .cal-titles .cal-keys:hover { background: none; color: var(--muted); font-size: .75rem; cursor: default; border-top: 1px solid var(--line); border-radius: 0; margin-top: .2rem; }
+.study-cal .cal-block i { position: absolute; left: 0; right: 0; height: 5px; cursor: ns-resize; }
+.study-cal .cal-block.tall i { height: 9px; }
+.study-cal .cal-block i[data-part=from] { top: 0; }
+.study-cal .cal-block i[data-part=to] { bottom: 0; }
+.study-cal .cal-block.tall i[data-part=to]::after { content: ""; position: absolute; left: calc(50% - .75rem); bottom: 3px; width: 1.5rem; height: 2px; border-radius: 2px; background: currentColor; opacity: .45; }
+.study-cal + .row { margin-top: .7rem; }
+
+@media (max-width: 600px) {
+  .study-cal .cal-titles { left: auto; right: -.3rem; width: min(15.5rem, 100vw - 8rem); }
+  .study-cal .cal-titles li { gap: .5rem; }
+}
+
+/* /calendar: several days side by side, and the month. Each day is a link to its own page. */
+.study-week { overflow-x: auto; }
+.study-week .study-cal { min-width: calc(4rem + var(--days) * 4.4rem); }
+.study-week .cal-row { display: grid; grid-template-columns: 4rem repeat(var(--days), minmax(0, 1fr)); }
+.study-week .cal-head { padding: .4rem .2rem; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); text-align: center; font-size: .85rem; line-height: 1.3; }
+.study-week .cal-head b { display: block; }
+.study-week .cal-head.today { background: var(--soft); }
+.study-week a.cal-column { display: block; height: calc(var(--hour) * var(--hours)); border-left: 1px solid var(--line); color: inherit; cursor: pointer; }
+.study-week .cal-hours { border-right: 0; }
+.study-week a.cal-column:first-of-type { border-left-color: var(--line); }
+.study-week a.cal-column:hover { background-color: var(--soft); text-decoration: none; }
+.study-week .cal-block { left: .15rem; right: .15rem; display: block; padding: .1rem .3rem; font-size: .75rem; line-height: 1.15; cursor: pointer; }
+.study-week .cal-block > span { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.study-week .cal-block.guess { border-style: dashed; border-left-width: 1px; background: color-mix(in oklab, var(--ok) 9%, var(--card)); }
+.study-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--line); gap: 1px; }
+.study-month > * { min-width: 0; padding: .3rem .4rem; background: var(--card); color: var(--ink); font-size: .8rem; }
+.study-month > span { text-align: center; color: var(--muted); }
+.study-month a { min-height: 5.2rem; background: color-mix(in oklab, var(--ok) calc(var(--fill) * 1%), var(--card)); }
+.study-month a:hover { text-decoration: none; box-shadow: inset 0 0 0 2px var(--brand2); }
+.study-month a.other { opacity: .5; }
+.study-month a.today > b { text-decoration: underline; text-underline-offset: .2em; }
+.study-month a > small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.study-month a > small:first-of-type { font-weight: 700; }
+@media (max-width: 600px) { .study-month > * { padding: .2rem; font-size: .72rem; } .study-month a { min-height: 3.4rem; } .study-month a > small + small { display: none; } }

@@ -1,49 +1,65 @@
 import type { Metadata } from "next";
-import { fileHref, markingText, paperHref, paperId, papers, paperTotals, STUDY_DIR, type Paper } from "@/lib/library";
+import Link from "next/link";
+import { markingText, paperHref, paperId, papers, paperTotals, readHref, STUDY_DIR, type Paper } from "@/lib/library";
 import { fullName, readMarking } from "@/lib/paper-marking";
 import { average, shortName, SITTINGS, sittingOf } from "@/lib/paper-marks";
+import { readUpsolved } from "@/lib/paper-upsolved";
+import { hiddenFromPapers } from "@/lib/papers-view";
 import { requireUser } from "@/lib/session";
-import { saveMark } from "./actions";
-import { MarkBox, RefreshOnReturn } from "./client";
+import { saveFirstMark, saveMark, saveUpsolved, setShown } from "./actions";
+import { MarkBox, RefreshOnReturn, View } from "./client";
 
 const TITLE = { January: "January tests", Interim: "Interim tests", May: "May exams", Other: "Other papers" };
+const SAVE = { mark: saveMark, upsolved: saveFirstMark, both: saveUpsolved }; // by the marks a paper has
 const resit = (p: Paper) => Number(/resit/i.test(p.title));
-const link = (p: Paper, role: string) => { const f = p.files.find((f) => f.role === role && f.ok); return f && fileHref(f); };
+const link = (p: Paper, role: string) => { const f = p.files.find((f) => f.role === role && f.ok); return f && readHref(f); };
 
 export const metadata: Metadata = { title: "Past papers" };
 
 export default async function PastPapers() {
   await requireUser();
-  const all = papers(["PPQs"]), totals = paperTotals();
+  const all = papers(["PPQs"]), totals = paperTotals(), hidden = await hiddenFromPapers();
+  const typeKey = (p: Paper) => `type/${sittingOf(p.title)}`, courseKey = (p: Paper) => `course/${p.course}`;
+  const visible = all.filter((p) => !hidden.includes(typeKey(p)) && !hidden.includes(courseKey(p)));
   const marks = new Map(all.map((p) => [paperId(p), readMarking(markingText(p)).mark]));
   const markOf = (p: Paper) => marks.get(paperId(p)) ?? null;
+  const upsolved = new Map(visible.map((p) => [paperId(p), readUpsolved(STUDY_DIR, p)]));
   const summary = (list: Paper[]) => {
-    const got = list.flatMap((p) => markOf(p) ?? []), mean = average(got);
-    return `${got.length} of ${list.length} done${mean === null ? "" : ` · average ${mean}%`}`;
+    const mean = average(list.flatMap((p) => markOf(p) ?? [])), done = list.filter((p) => markOf(p) || upsolved.get(paperId(p)));
+    return `${done.length} of ${list.length} done${mean === null ? "" : ` · average ${mean}%`}`;
   };
   return (
     <>
       <RefreshOnReturn />
-      <h1>Past papers</h1>
-      {all.length ? <p className="muted small">Open a paper to get it marked, or type your mark and press Enter. Clear the box to remove it.</p>
-        : <p className="card soft">No papers yet. Put them in <code>{STUDY_DIR}/PPQs/&lt;course&gt;</code>, named like “2025 May Exam - Questions.pdf”.</p>}
+      <div className="row spread">
+        <h1>Past papers</h1>
+        {all.length > 0 && <View hidden={hidden} save={setShown} groups={[
+          { name: "Types", options: SITTINGS.filter((s) => all.some((p) => sittingOf(p.title) === s)).map((s) => ({ key: `type/${s}`, label: TITLE[s] })) },
+          { name: "Courses", options: [...new Set(all.map((p) => p.course))].map((c) => ({ key: `course/${c}`, label: c })) },
+        ]} />}
+      </div>
+      {all.length ? <p className="muted small">Open a paper to get it marked, or type your mark and press Enter. Clear the box to remove it. Get more <Link href="/get">from Imperial</Link> or <Link href="/papers/add">add your own</Link>.{[...upsolved.values()].some(Boolean) && <> <b className="upsolved-key">Purple</b> means upsolved.</>}</p>
+        : <div className="card soft"><p>No papers yet.</p><div className="row"><Link className="btn" href="/papers/add">Add your own papers</Link><Link className="btn out" href="/get">Get Imperial’s papers</Link></div></div>}
+      {all.length > 0 && !visible.length && <p className="card soft">Every paper is hidden. Tick a type and a course under “View”.</p>}
       {SITTINGS.map((sitting) => {
-        const here = all.filter((p) => sittingOf(p.title) === sitting);
+        const here = visible.filter((p) => sittingOf(p.title) === sitting);
         if (!here.length) return null;
         return (
           <section key={sitting} className="sitting">
-            <div className="sitting-head"><h2>{TITLE[sitting]}</h2><span className="muted small">{summary(here)}</span></div>
+            <div className="sitting-head"><h2>{sitting === "Other" && here.length === visible.length ? "Papers" : TITLE[sitting]}</h2><span className="muted small">{summary(here)}</span></div>
             <div className="mark-courses">{[...new Set(here.map((p) => p.course))].map((course) => {
               const mine = here.filter((p) => p.course === course).sort((a, b) => resit(a) - resit(b)); // newest first, resits last
               return (
                 <div key={course} className={`mark-course${mine.length < 3 ? " few" : ""}`}>
                   <div className="mark-course-head"><h3>{course}</h3>{mine.length > 2 && <span className="muted small">{summary(mine)}</span>}</div>
-                  <div className="marks">
+                  <div className={`marks${mine.some((p) => shortName(p.title).length > 12) ? " wide" : ""}`}>
                     {mine.map((p) => {
                       const id = paperId(p);
-                      return <MarkBox key={id} name={`${course} ${fullName(p.title)}`} label={shortName(p.title)} total={totals[id] ?? null}
-                        mark={markOf(p)} href={paperHref(p)} solutions={link(p, "Solutions")}
-                        save={saveMark.bind(null, id)} />;
+                      const mark = markOf(p), up = upsolved.get(id) ?? null; // it takes the place of the real mark, which is on the paper's page
+                      const has = !up ? "mark" : mark ? "both" : "upsolved";
+                      return <MarkBox key={`${id} ${has}`} name={`${course} ${fullName(p.title)}`} label={shortName(p.title)} total={totals[id] ?? null}
+                        mark={up ?? mark} other={up && mark} isUpsolved={!!up} href={paperHref(p)} solutions={link(p, "Solutions")}
+                        save={SAVE[has].bind(null, id)} />;
                     })}
                   </div>
                 </div>

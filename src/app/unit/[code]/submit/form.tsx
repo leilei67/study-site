@@ -1,11 +1,12 @@
 "use client";
 import { startTransition, useActionState, useState } from "react";
+import { Dropdown } from "@/components/dropdown";
 import { compressImage } from "@/lib/compress";
 
 type P = { code: string; n: number | string; title: string; points: number; required: boolean; credited: boolean; initial: string; judge: string | null };
 
-export function SubmitForm({ suit, coding, problems, results, action }: {
-  suit: string; coding: boolean; problems: P[]; results: [string, string][];
+export function SubmitForm({ suit, coding, tracked, problems, results, action }: {
+  suit: string; coding: boolean; tracked: boolean; problems: P[]; results: [string, string][];
   action: (prev: string | null, form: FormData) => Promise<string | null>;
 }) {
   const [error, run, pending] = useActionState(action, null);
@@ -41,11 +42,8 @@ export function SubmitForm({ suit, coding, problems, results, action }: {
               <td className="num"><span className={`weight${p.required ? " req" : ""}`}>[{p.points}{suit}]</span></td>
               <td>
                 {p.credited ? <span className="badge ok">already solved</span> : (
-                  <select name={`r_${p.code}`} aria-label={p.title} defaultValue={p.initial}
-                    onChange={(e) => setPicked((x) => ({ ...x, [p.code]: e.target.value }))}>
-                    <option value="">Not attempted</option>
-                    {results.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                  </select>
+                  <Dropdown name={`r_${p.code}`} label={p.title} value={picked[p.code]} onChange={(result) => setPicked((x) => ({ ...x, [p.code]: result }))}
+                    options={[{ value: "", label: "Not attempted" }, ...results.map(([value, label]) => ({ value, label }))]} />
                 )}
               </td>
             </tr>,
@@ -70,8 +68,8 @@ export function SubmitForm({ suit, coding, problems, results, action }: {
         <input type="file" name="photos" accept="image/*" multiple onChange={(e) => setCount(e.target.files?.length ?? 0)} />
       </label>
       {count > 12 && <div className="flash err">Too many photos: pick at most 12.</div>}
-      <label>Hours spent on this unit since you last recorded work
-        <input type="number" name="hours" min="0" max="100" step="0.5" defaultValue="1" style={{ maxWidth: 140 }} />
+      <label>{tracked ? "Extra hours (optional). Time on this site is counted for you, and you check it the next day." : "Hours spent on this unit since you last recorded work"}
+        <input type="number" name="hours" min="0" max="100" step="0.5" defaultValue={tracked ? 0 : 1} style={{ maxWidth: 140 }} />
       </label>
       <label>Notes (optional)<textarea name="note" placeholder="Key ideas, mistakes to avoid…" /></label>
       {error && <div className="flash err">{error}</div>}

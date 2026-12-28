@@ -2,10 +2,11 @@ import "server-only";
 import { desc, eq } from "drizzle-orm";
 import { getDb, schema } from "./db";
 import { allUnits, type Unit } from "./content";
-import { unitProgress, SOLVED } from "./work";
+import { hoursElsewhere, unitProgress, SOLVED } from "./work";
 import { levelOf } from "./levels";
-import { markedPapers } from "./library";
+import { markedPapers, upsolvedPapers } from "./library";
 import { paperSpades } from "./paper-marks";
+import { confirmedStudy } from "./study-days";
 export type { Pset, UnitProgress } from "./work";
 export { SOLVED };
 
@@ -19,18 +20,20 @@ export const RESULT_LABEL: Record<string, string> = Object.fromEntries(RESULTS);
 
 export async function progressFor(user: { id: number }) {
   const db = await getDb();
-  const [psets, hints, marks] = await Promise.all([
+  const [psets, hints, marks, studied] = await Promise.all([
     db.select().from(schema.psets).where(eq(schema.psets.userId, user.id)).orderBy(desc(schema.psets.createdAt)),
     db.select().from(schema.hintViews).where(eq(schema.hintViews.userId, user.id)),
     db.select().from(schema.marks).where(eq(schema.marks.userId, user.id)),
+    confirmedStudy(user.id),
   ]);
   const marked = new Set(marks.map((m) => m.problem));
   const viewed = new Set(hints.map((h) => h.problem));
-  const units = allUnits().map((unit) => unitProgress(unit, psets.filter((p) => p.unit === unit.code),
+  const units = allUnits().map((unit) => unitProgress(unit, [...psets, ...studied].filter((p) => p.unit === unit.code),
     marked, unit.problems.some((p) => viewed.has(p.code))));
   const byUnit = new Map(units.map((u) => [u.unit.code, u]));
-  const papers = markedPapers(), stats = levelOf(units, paperSpades(papers));
-  return { byUnit, psets, marks, papers, hintViews: hints, stats };
+  const papers = markedPapers(), upsolved = upsolvedPapers(), otherHours = hoursElsewhere(studied);
+  const stats = levelOf(units, paperSpades([...papers, ...upsolved]), otherHours);
+  return { byUnit, psets, marks, papers, upsolved, studied, otherHours, hintViews: hints, stats };
 }
 
 /** Clubs a new submission may claim: solved problems not already credited in an accepted pset. */

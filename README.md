@@ -19,30 +19,93 @@ Run one server at a time: two on the same `.data/` can damage the database.
 
 - **`/arch`** finds any problem by the code on its handout, its name, source, unit or topic. Enter opens it when only one is left. Topics are searched but not shown, because they can give the method away.
 - **`/profile`** shows which units each suit's points came from and what the next level needs. `/stats` leads there.
+- **`/get`** adds problem sheets, with their handout, hints and solutions, and all the past papers from the sheets website (`../study-suite-sheets`). See [Get sheets](#get-sheets).
 - **"Manage" on the dashboard** moves units and books up or down, drops units you are not working on and adds them back. A dropped unit keeps its work, points and pages. Uni and Non-uni are managed separately. The arrangement is in the table `unit_lists` (`src/lib/unit-list.ts`), so exporting units again does not undo it.
 - **On a hint page,** Esc goes back to the problem. ← and → only move between hints you have already opened.
 
+## Get sheets
+
+Press **Add** on `/get`, or **Add to my app** on the website, and the sheet is on your dashboard. When someone publishes a new version, the button says **Update**. Updating keeps your work and points, which are stored by problem code, and a problem that is gone from the sheet keeps its page.
+Sheets from Imperial need you to sign in on the website once; the link there signs the app in too (`.data/sheets-pass`).
+
+**Get all past papers** on the same page downloads every paper that you do not have into `library/PPQs`, with what it is out of and the files that a Haskell test starts from. A file that is there is never replaced. This needs the Imperial sign-in too.
+
+A sheet's files go in `.data/units`, beside the units you made yourself. A unit you made is never replaced. The website's address is in `src/lib/sheets-site.ts`, and the app downloads from nowhere else, because it shows a sheet's hints as they come.
+
+To share a unit you made: install it here with `build.py --install`, then run `node scripts/publish.mjs CODE` in `study-suite-sheets`. For new past papers it is `node scripts/papers.mjs`.
+
 ## Past papers
 
-`/papers` tracks marks: one box per paper in `library/PPQs`, sorted by its name into January, Interim (or mid-term) and May (with resits).
+Each past paper has a folder with everything about it, `library/PPQs/<course>/<title>`:
+
+| File | What it is |
+| --- | --- |
+| `<title> - Questions.pdf`, `<title> - Solutions.pdf` | The paper and its solutions |
+| `<title> - My answers.pdf` | Your script |
+| `Marking.typ` | Your mark and the examiner's report |
+| `Reflection.typ` | Your reflection |
+| `Upsolved.txt` | Your upsolved mark |
+| `Skeleton`, `My work` | Haskell January tests: the files you were given, and your copy of them |
+
+**Add your own papers** (`/papers/add`) is for papers from any other school or exam board. It needs no sign-in, and nothing leaves this Mac. Choose the PDFs of one subject. The names that Edexcel, AQA, OCR and Cambridge give their files are turned into a paper's name and into questions or solutions (`src/lib/own-papers.ts`), and you can change both before adding them. Mark schemes count as solutions. Examiners' reports, answer booklets and second copies are left out unless you say otherwise.
+
+You can also put a paper's PDFs in the course's folder yourself, with these names. The site moves them into the paper's folder when you open a page that lists papers. It moves files from the older layout (`Marking`, `Upsolved`, `Reflections`, `PPQs/Haskell/Skeletons` and `PPQs/Haskell/My work`) in the same way. It never replaces a file: if the paper already has one of that name, the loose one stays where it is and is not used. This is in `src/lib/paper-files.ts`.
+
+`/papers` tracks marks: one box per paper, sorted by its name into January, Interim (or mid-term) and May (with resits).
+The **View** button at the top right has a checkbox for each type and course. Untick one to hide it; the choice is kept in a cookie, and marks and ♠ stay. New types and courses start ticked.
 Type `34`, `34/40` or `85%` and press Enter; clear the box to remove the mark. "Sols" opens the solutions, and the rest of the box opens the paper's page.
 `library/paper-totals.json` says what each paper is out of (`"Analysis/2025 05 May Exam": 120`). For a paper that is not listed, type `34/40`.
 
+For Haskell January tests, **Open work folder** opens the paper's `My work` folder in Finder. **Edit my code** edits the same main file on the paper page. Save with ⌘ S or **Save code**. Returning to the page picks up changes from an external editor. The marking prompt uses your saved code once you have edited it. **Download clean ZIP** always uses the original questions PDF and `Skeleton`. Reopening the folder only fills in missing files and leaves your edits intact.
+
 **Marking:** on a paper's page, "Copy marking prompt" copies a message for an AI that can read and write files on this Mac (Claude Code or the ChatGPT app,
-with this folder in its project). It has the chat's name (“Analysis 2020 Jan”), the paths of the paper and its solutions, and where to save the result. Attach your answers, or save them
-as `<title> - My answers.pdf` beside the paper and their path is included. Haskell papers have no solutions, so their prompt points to the `haskell-marking` skill.
+with this folder in its project). It has the chat's name (“Analysis 2020 Jan”), the paths of the paper and its solutions, the paper's folder and where to save the result in it. Attach your answers, or save them
+as `<title> - My answers.pdf` in that folder and their path is included. Haskell papers have no solutions, so their prompt points to the `haskell-marking` skill.
 
 Use **Add my script** before copying the prompt to save one PDF or a set of photos locally. Photos are sorted by filename and combined into a PDF with ImageMagick (`magick`). The optional rotation applies to every photo. **Open my script** opens the saved copy. If you attach answers in chat instead, the prompt asks the marker to save a copy when accessible.
 
-The AI writes a Typst file, `library/Marking/<course>/<title>.typ`, with a line like `Mark: 31/40`, a summary, a table of marks and examiner comments, quotations, corrections and practice suggestions. In a section heading, `[p. 2]` links to that page of the saved script. Typing a mark changes only the mark line, so recheck the breakdown if you edit it.
-Marking a paper again replaces the file. Reports from before 24 December 2026 are `.md` files with LaTeX: they still show, until a `.typ` report for the same paper takes over. The site shows the new mark when you come back to its window. The prompt's text is in `src/lib/paper-marking.ts`.
+The AI writes a Typst file, `Marking.typ` in the paper's folder, with a line like `Mark: 31/40`, a summary, a table of marks and examiner comments, quotations, corrections and practice suggestions. In a section heading, `[p. 2]` links to that page of the saved script. Typing a mark changes only the mark line, so recheck the breakdown if you edit it.
+Marking a paper again replaces the file. Reports from before 24 December 2026 are `Marking.md` files with LaTeX: they still show, until a `Marking.typ` for the same paper takes over. The site shows the new mark when you come back to its window. The prompt's text is in `src/lib/paper-marking.ts`.
 
-**My reflections** on each paper lets you write and edit personal notes before or after marking. Save with the button or ⌘ Enter. They are written in Typst, like the reports, and stored in `library/Reflections/<course>/<title>.typ` on this Mac. Re-marking leaves this file alone.
+**My reflections** on each paper lets you write and edit personal notes before or after marking. Save with the button or ⌘ Enter. They are written in Typst, like the reports, and stored as `Reflection.typ` in the paper's folder. Re-marking leaves this file alone.
+
+**Upsolved mark:** the top box on a paper's page is for what you would get after going back to the questions you missed. It is typed like the mark and stored as `Upsolved.txt` in the paper's folder, so marking the paper again leaves it alone. On `/papers` it takes the place of the mark, with a purple percentage: typing there changes the upsolved mark, and clearing it brings the mark back. If the paper has no mark of its own yet, typing there saves that mark, and clearing the box removes the upsolved mark. The bar is green up to your mark and purple from there to the upsolved mark. An upsolved mark counts the paper as done, but is not in the averages.
 
 **Typst:** `src/lib/typst.ts` runs the `typst` program (0.15 or later, `brew install typst`) to turn both kinds of file into HTML, and keeps only text, tables and maths. A file that does not compile is shown as written, with the error above it. Handouts stay in LaTeX.
 
 **Strength:** a paper with a mark above 0 is worth ♠, whatever the mark is: 10♠ for a January test, 20♠ for a Haskell test or any other paper (`paperWorth` in `src/lib/paper-marks.ts`).
-It counts from the day the paper was first marked. Setting the mark to 0 or clearing it takes the ♠ away again.
+It counts from the day the paper was first marked or upsolved. Setting the mark to 0 or clearing it takes the ♠ away again, unless the paper is upsolved.
+A paper counts once: an upsolved mark earns the ♠ if the paper has no mark of its own, and adds nothing if it has.
+
+## Study time
+
+The site guesses when you studied each day. You can check it on `/calendar` during the day, and the next day a calendar at the top of every page asks about anything you have not saved. Drag a block or its edges
+to change the time, and drag on an empty part to add one. Click a block to select it: Delete removes it, and ⌘C and ⌘V copy it, even to another day. A pasted block goes where the mouse is, or after the block there, and is cut short at the next one.
+So to leave out a break, shorten the block, copy it and paste it after the break. ⌘Z takes back the last change. Ctrl works as well as ⌘. Each saved hour is 1♥, and ♥ are only added when you save.
+
+Click a block's title to change it. As you type, the site predicts what it was, like autocomplete for code: Tab takes the prediction, ↑ and ↓ pick another, Enter keeps your own words and Esc leaves the title alone.
+A title can be a unit, a problem sheet, a past paper or anything else, such as "Maths society talk". A block with a unit's code on it counts towards that unit; the rest are "Other study" on `/profile/points`.
+Predictions put what you did nearest in time first, then titles you used lately (`src/lib/study-suggest.ts`, with the list from `src/lib/study-titles.ts`).
+
+`/calendar` shows your study by month, week or day. Dashed blocks and "h?" are guesses you have not saved. Open today or any earlier day to change it, or to fill it in if the site noticed nothing; this works with tracking off too.
+Today goes up to the current quarter of an hour. You can save it as often as you like: what you do afterwards is added as a new guess, and a guess you removed does not come back.
+`/study-demo` is the calendar with a made-up day, and saves nothing.
+
+**Time Tracking** on `/profile` has the time on each subject: units, sheets and past papers, from the days you saved on the calendar plus any hours typed on "Record work". Guesses are left out, and no other page shows time for now.
+Beside it are the past papers done in the last 1, 2, 4, 8 or 12 weeks, by day up to 4 weeks and by week after that. Each paper is counted once, on the day it was first marked or upsolved, with a line per subject. A subject is a course folder in `library/PPQs`. Its colour is set in `src/lib/subjects.ts` and `globals.css`.
+
+Switch it off on `/settings`: the site then notices and asks nothing. Hours you saved stay.
+
+- **What it notices:** moving the mouse, scrolling, clicking or typing on a unit, handout, question, past paper or saved AI chat; opening a paper, sheet or other file, or a Haskell test's ZIP; and leaving any of these pages, by closing it or going to another tab. It cannot see work in other apps.
+  Files open on `/files/read`, which is the browser's own PDF viewer on a page of the site, because a PDF by itself cannot tell the site when you close it.
+- **The guess** (`src/lib/study-time.ts`): a gap of up to 45 minutes counts, because you may be working on paper; a longer one is a break. A single glance does not count, and neither does flicking through pages.
+  After you open the questions of a sheet or past paper, or a unit's handout, coming back to the same one within 3 hours counts as having worked on it all that time. Closing a paper's PDF counts as coming back to it.
+  This stops once you open a past paper's solutions, and while you are away from a handout that you closed or left for another tab: then only the 45 minutes count. A handout that is still on the screen when the Mac goes to sleep was not left. Blocks start and end on quarters of an hour. Days run from 4 am to 4 am.
+- **Which unit gets the hours:** they are shared by the time spent on each. A problem sheet opened from `/files` counts for its unit, if it has one. Time on past papers and other files is "Other study" on `/profile/points`.
+- **Cost:** the page sends the path it is on: once when you open it, then at most once in 5 minutes and only after you do something, and once when you leave it. A day is one row in the table `study_days`; the switch is in `study_tracking`.
+- **Where it is kept:** only on this computer, in `.data/pglite`, which git ignores. A row has what the site noticed, the blocks you saved, how much it had noticed by then and the hours by unit.
+
+"Record work" still has a box for extra hours. It starts at 0 while tracking is on, so that time is not counted twice.
 
 ## Profile
 
@@ -51,6 +114,7 @@ The foot of the dashboard shows the ♠ (uni) and ♣ (non-uni) earned on each o
 `/profile` is laid out like a Codeforces profile, with OTIS's levels and suits: all the ♣ and ♠ you have earned over time, active days, problems solved at each difficulty (D1 to D6), problems solved in each
 **book**, and problems you tried but have not solved. Below them are your latest results, the ranks you have reached and your past paper marks.
 **Problems**, in the bar at the top, is your favourite problems (`/profile/problems`). Add one with ☆ Favourite on its page.
+**Points**, beside it, is where the points of each suit came from and what its next level needs (`/profile/points`). The four level bars link there.
 Your title and its colour are `MY_RANK` in `src/lib/levels.ts`; your level's own rank is still in the Ranks table.
 The graph changes colour at 25, 100, 225, 400 … points, which take one suit to level 5, 10, 15, 20 ….
 A bar or a slice opens its problems in `/arch` (`/arch?q=D3`, `/arch?q=Analysis`). All of it is worked out from recorded work, marked problems and past paper marks (`src/lib/profile-stats.ts`), so deleting work changes the past too.
@@ -58,7 +122,7 @@ A book appears once it has a unit. Your picture is shrunk to 800 px and kept in 
 
 ## Files
 
-`library/` holds copies of the notes, past papers and problem sheets: `<Notes | PPQs | Problem sheets>/<course>/<file>`. `/files` shows the
+`library/` holds copies of the notes, past papers and problem sheets: `<Notes | Problem sheets>/<course>/<file>`, and a folder for each paper in `PPQs/<course>`. `/files` shows the
 notes and problem sheets and opens the files. A sheet with a unit links to it; any other has "Copy handout prompt". To add a file, put it in its course's folder.
 `Sheet 8 - Questions.pdf`, `Sheet 8 - Solutions.pdf` and `Sheet 8 - My answers.pdf` are shown as one sheet. `library/sources.json`
 records where each copy came from. The folder is not in git.
@@ -118,9 +182,9 @@ The exporter takes every unit in the course folder.
 
 ## USACO Bronze
 
-`/usaco` follows the Bronze chapters of the [USACO Guide](https://usaco.guide/bronze). A finished chapter is a unit with a handout,
+The wiki module `/wiki/P/usaco` follows the Bronze chapters of the [USACO Guide](https://usaco.guide/bronze). A finished chapter is a unit with a handout,
 hints and solutions. It keeps the guide's problems, order, difficulty and tags, and the guide's starred problems are required.
-Basic Complete Search (`BCS`) is made; the page lists the other chapters as not made yet.
+Basic Complete Search (`BCS`) is made. `content/usaco.json` lists every chapter of the guide, and `npm test` checks the finished ones against it.
 
 The sources are in `../coding/usaco`; its README says how to add a chapter. To rebuild one and put it on this site:
 
@@ -139,7 +203,8 @@ Then run `uv run scripts/make-covers.py` here. The solutions PDF stays in `../co
 uv run scripts/build-wiki.py
 ```
 
-A unit that no page lists appears on `/wiki` under "Not in a module yet". Nothing needs unlocking here, unlike in `tutor-site`.
+A unit made on this Mac goes on the page whose title is its course, without being listed there: `linear-algebra.md` has L07 this way. A module without units is not shown. The subject **Misc** (`wiki/X`) is for sheets that belong to no course.
+Any other unit that no page lists appears on `/wiki` under "Not in a module yet". Nothing needs unlocking here, unlike in `tutor-site`.
 
 ## Settings (optional, in `.env.local`)
 
@@ -153,8 +218,8 @@ A unit that no page lists appears on `/wiki` under "Not in a module yet". Nothin
 
 ## Data and backups
 
-`.data/pglite` is the database and `.data/uploads` holds the PDFs and photos. Past-paper marks and feedback are in
-`library/Marking`. None of these is in git. To back up, stop the site and copy `.data` and `library`.
+`.data/pglite` is the database and `.data/uploads` holds the PDFs and photos. Past-paper marks, feedback and
+reflections are in each paper's folder in `library/PPQs`. None of these is in git. To back up, stop the site and copy `.data` and `library`.
 
 ## Relation to tutor-site
 
@@ -182,6 +247,11 @@ npm test && npx tsc --noEmit && npm run lint
 Pick Classic, Plum light or Plum dark on `/settings`; a cookie remembers it. Their colours are in
 `src/app/themes.css`. To add one, add a block there, a swatch, and a name in `src/components/theme.tsx`.
 
+## Unfinished parts
+
+`/coding`, `/chats`, `/learner` and the Anki deck of every unit are not finished, so the sidebar leaves them out until you turn on **View unfinished parts** on `/settings`.
+Their addresses work either way. The list is `UNFINISHED` in `src/components/sidebar.tsx`.
+
 ## Adaptive handouts
 
 Choose Uni or Non-uni on the dashboard. Rank combines both modes. Legacy units retain clubs.
@@ -195,6 +265,20 @@ On **New handout** (`/new-handout`, in the sidebar), choose a sheet and press "C
 chat in Claude Code or the ChatGPT app. It has the chat's name ("Analysis PS8 handout"), the paths of the sheet, its solutions and the lecture notes, and points to the skill. For a sheet that is
 not in `library/` yet, keep "Another sheet" and attach the PDF; the prompt has it saved there. The list leaves out sheets that already have a unit. The prompt's text is in `src/lib/handout-prompt.ts`.
 
+To build the PDF you need TeX Live and uv: `brew install texlive uv`. The builder, the LaTeX template and Evan Chen's `evan.sty` are in `skills/uni-handouts/`:
+
+```bash
+python3 skills/uni-handouts/build.py .data/handouts/<course>/<version> --install
+```
+
+Your sheets are in `.data/handouts/` and your units in `.data/units/`. Git ignores both, so updating the app never touches them. After an update, make them again with the new template:
+
+```bash
+python3 skills/uni-handouts/build.py --update
+```
+
+`--publish` puts a unit in `content/` instead, for the app's next version. `src/lib/own-units.ts` joins the two sets; a unit of your own comes before one of the app's with the same code.
+
 The skill makes the AI do this:
 
 1. **Keep the entire original sheet.** Preserve every question, optional exercise and subpart in order, with its wording, diagrams and numbering. A time budget can set a stopping point without cutting questions.
@@ -203,6 +287,6 @@ The skill makes the AI do this:
 4. **Connect ARCH.** Use the same source for the PDF and local unit. Each green code opens `http://localhost:3100/arch/<CODE>`. Start with a small hint, reveal one idea at a time and offer the answer separately. Keep original codes stable and assign fresh ones to additions.
 5. **Check the result.** Match every original question and subpart across the sheet, PDF, local unit and key. Check each new question against its coverage gap, then verify links, formulas and spade totals. Open the result at `/unit/<UNIT>` and `/pdf/<UNIT>`.
 
-For the next handout, the AI reads your results from `/api/practice?mode=uni&course=Analysis`. Back up `.data/handouts` with the database.
+For the next handout, the AI reads your results from `/api/practice?mode=uni&course=Analysis`. Back up `.data/handouts` and `.data/units` with the database.
 
 The site had its own problem sheets (add a PDF, Claude reads it) until 23 December 2026. That code is at `c6fb227` in the local backup of the old commits; its empty database tables were left alone.

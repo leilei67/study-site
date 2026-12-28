@@ -7,7 +7,7 @@ import { closeGap, forget, importMemory, saveAbout } from "./actions";
 
 const TONE = { secure: "ok", learning: "blue", shaky: "req" } as const;
 
-export const metadata: Metadata = { title: "What Claude knows" };
+export const metadata: Metadata = { title: "What AI knows" };
 
 export default async function LearnerPage() {
   const p = await getProfile();
@@ -15,7 +15,7 @@ export default async function LearnerPage() {
   const told = brief(p, latest);
   return (
     <>
-      <h1>What Claude knows about me</h1>
+      <h1>What AI knows about me <small className="badge">unfinished</small></h1>
       <p className="muted">Built from your marked solutions, results and chats. Only a short extract goes with each message, however much is stored.</p>
 
       <h2>Topics</h2>

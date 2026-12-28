@@ -8,18 +8,20 @@ import { getProfile } from "@/lib/learner/store";
 import { MY_RANK, rankAt } from "@/lib/levels";
 import { paperHref, paperId } from "@/lib/library";
 import { fullName } from "@/lib/paper-marking";
-import { percent } from "@/lib/paper-marks";
+import { firstDone, percent } from "@/lib/paper-marks";
 import { pictureUrl } from "@/lib/picture";
 import { firstSolves, levelHistory, longestStreak, submissions, timeAgo, unsolved } from "@/lib/profile-stats";
 import { progressFor, RESULT_LABEL, SOLVED } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
+import { checkedTime } from "@/lib/study-days";
 import { unitList } from "@/lib/unit-store";
 import { removePicture, savePicture, saveProfile } from "./actions";
 import { Avatar } from "./avatar";
 import { BooksSolved, PointsGraph, ProblemRatings, tier } from "./charts";
 import { PictureForm } from "./picture-form";
-import { Box, Ranks, Suits } from "./suits";
+import { Box, Ranks } from "./suits";
 import { ProfileTabs } from "./tabs";
+import { TimeTracking } from "./time-tracking";
 
 export const metadata: Metadata = { title: "Profile" };
 
@@ -30,10 +32,10 @@ const shortDate = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", m
 /** My profile: Codeforces' layout, fonts and graphs, with OTIS's levels, suit bars and suit colours. */
 export default async function ProfilePage() {
   const user = await requireUser();
-  const [{ byUnit, psets, marks, papers: marked, stats }, activity, me, picture, { dropped }] = await Promise.all([progressFor(user), activityFor(user.id), getProfile(), pictureUrl(), unitList(user.id)]);
+  const [{ byUnit, psets, marks, papers: marked, upsolved, studied, stats }, activity, me, picture, { dropped }, spent] = await Promise.all([progressFor(user), activityFor(user.id), getProfile(), pictureUrl(), unitList(user.id), checkedTime(user.id)]);
   const name = me.name || user.name, now = new Date(), { level } = stats;
   const progress = [...byUnit.values()], units = progress.map((p) => p.unit);
-  const solves = firstSolves(units, psets, marks), left = unsolved(units, psets, marks), history = levelHistory(units, psets, marks, marked);
+  const solves = firstSolves(units, psets, marks), left = unsolved(units, psets, marks), history = levelHistory(units, [...psets, ...studied], marks, [...marked, ...upsolved]);
   const sent = submissions(units, psets, marks);
   const active = progress.filter((p) => p.status === "started" && !dropped.includes(p.unit.code)).map((p) => p.unit.code); // "In progress" on the dashboard
   const gaps = me.gaps.filter((g) => !g.closed).length, days = [...activity.keys()].sort();
@@ -84,9 +86,7 @@ export default async function ProfilePage() {
         </details>
       </section>
 
-      <section className="roundbox" aria-label="Clubs and spades earned"><PointsGraph history={history} solves={solves} papers={marked} /></section>
-
-      <div className="cf-boxes"><Suits stats={stats} units={progress} papers={marked} /></div>
+      <section className="roundbox" aria-label="Clubs and spades earned"><PointsGraph history={history} solves={solves} papers={marked} upsolved={upsolved} /></section>
 
       <section className="roundbox" aria-label="Activity">
         <ActivityGrid counts={activity} />
@@ -95,6 +95,8 @@ export default async function ProfilePage() {
           {periods.map(([label, when, from]) => <div key={label}><dt>in a row {when}</dt><dd>{count(longestStreak(days, dayKey(from)), "day")}</dd></div>)}
         </dl>
       </section>
+
+      <TimeTracking papers={firstDone([...marked, ...upsolved])} spent={spent} now={now} />
 
       <section className="roundbox">
         <h2>Problem Ratings</h2>
@@ -129,7 +131,7 @@ export default async function ProfilePage() {
         <Box title="Past papers" aside={<Link href="/papers">View all →</Link>}>
           {marked.length ? <table className="cf-table">
             <thead><tr><th>When</th><th>Paper</th><th>Mark</th><th>%</th></tr></thead>
-            <tbody>{marked.slice(0, RECENT).map((paper) => (
+            <tbody>{[...marked].sort((a, b) => +b.at - +a.at).slice(0, RECENT).map((paper) => (
               <tr key={paperId(paper)}><td className="nowrap">{shortDate(paper.at)}</td><td className="left"><Link href={paperHref(paper)}>{paper.course} {fullName(paper.title)}</Link></td><td>{paper.mark.score}/{paper.mark.total}</td><td><b>{percent(paper.mark)}</b></td></tr>
             ))}</tbody>
           </table> : <p className="notice">No marks yet.</p>}

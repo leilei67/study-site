@@ -13,19 +13,20 @@ export default async function WikiHome() {
   const wiki = getWiki();
   const { byUnit } = await progressFor(await requireUser());
   const inModule = new Set(wiki.pages.flatMap((m) => m.units));
+  const shown = wiki.pages.filter((m) => m.units.length || m.stub), subjects = wiki.subjects.filter((s) => shown.some((m) => m.subject === s.letter)); // a module can be for units that are not on this Mac
   const loose = allUnits().filter((u) => !inModule.has(u.code));
   return (
     <>
       <h1>📖 Module wiki</h1>
       <div className="wiki-article" dangerouslySetInnerHTML={{ __html: renderMath(wiki.home) }} />
       <nav className="chips" aria-label="Subjects">
-        {wiki.subjects.map((s) => <a key={s.letter} href={`#subj-${s.letter}`}>{s.name}</a>)}
+        {subjects.map((s) => <a key={s.letter} href={`#subj-${s.letter}`}>{s.name}</a>)}
       </nav>
       <StateLegend />
-      {wiki.subjects.map((s) => (
+      {subjects.map((s) => (
         <section key={s.letter} id={`subj-${s.letter}`}>
           <h2 className="subject-head">{s.name}</h2>
-          <WikiList pages={wiki.pages.filter((m) => m.subject === s.letter)} byUnit={byUnit} />
+          <WikiList pages={shown.filter((m) => m.subject === s.letter)} byUnit={byUnit} />
         </section>
       ))}
       {loose.length > 0 && <>

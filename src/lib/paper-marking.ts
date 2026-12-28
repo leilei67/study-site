@@ -2,21 +2,24 @@
 import { chatName, nameChat, type Mark } from "./paper-marks.ts";
 import { escape, textToHtml } from "./latex.ts";
 
-/** "2020 01 January Test" -> "2020 January Test": the month number is only there to sort the files. */
-export const fullName = (title: string) => title.replace(/^(\d{4}) \d\d /, "$1 ");
+/** "2020 01 January Test" -> "2020 January Test": the month number is only there to sort the files. Haskell's files repeat their course, which is always shown beside the name. */
+export const fullName = (title: string) => title.replace(/^(\d{4}) (?:\d\d|Haskell) /, "$1 ");
 
 export type MarkingJob = {
-  course: string; title: string; total: number | null; saveTo: string;
-  questions: string; solutions?: string; answers?: string; scriptPath?: string; rules?: string; // absolute paths
+  course: string; title: string; total: number | null;
+  folder: string; saveTo: string; scriptPath: string; questions: string; skeleton?: string; code?: string; solutions?: string; answers?: string; rules?: string; // absolute paths
 };
 
 export function markingPrompt(p: MarkingJob): string {
   const files = [
+    `Folder with everything about this paper: ${p.folder}`,
     `Paper: ${p.questions}`,
+    p.skeleton && `Original Haskell skeleton (supporting files are beside it): ${p.skeleton}`,
     p.solutions ? `Mark scheme: ${p.solutions}` : "Mark scheme: none. Solve each question yourself first and mark against the marks printed on the paper.",
     p.rules && `Marking rules, read these first: ${p.rules}`,
-    `My answers: ${p.answers ?? "attached to this message, or at a path I give you"}. If you cannot find them, ask me before you start.`,
-    !p.answers && `Save a copy of my script at: ${p.scriptPath ?? p.saveTo.replace(/\.typ$/, " - My answers.pdf")}`,
+    `My answers: ${p.code ?? p.answers ?? "attached to this message, or at a path I give you"}. If you cannot find them, ask me before you start.`,
+    p.code && p.answers && `Additional written answers: ${p.answers}`,
+    !p.code && !p.answers && `Save a copy of my script at: ${p.scriptPath}`,
     `Save the result in: ${p.saveTo}`,
   ];
   return `${nameChat(chatName(p.course, p.title))}
@@ -25,12 +28,12 @@ Mark my answers to a past paper: ${p.course}, ${fullName(p.title)}${p.total ? `,
 
 ${files.filter(Boolean).map((f) => `- ${f}`).join("\n")}
 
-I have finished this paper, so read and quote its solutions freely. Where this folder's instructions say otherwise, follow this message.
+I have finished this paper. Give full corrections${p.solutions ? " and quote the solutions as needed" : ""}. Where this folder's instructions say otherwise, follow this message.
 
-1. Read the whole paper, ${p.solutions ? "the whole mark scheme" : "every mark it prints"} and every page of my answers. Look at a page as an image when its text is missing or garbled. If you cannot read something that changes a mark, ask me.
-2. Mark every part like a strict but fair Imperial examiner. ${p.solutions ? "Use the marks in the mark scheme; where it does not split a part's marks, split them yourself and say so. If the mark scheme is wrong, say so and mark what is right." : "Where the paper does not split a part's marks, split them yourself and say so."} Accept any correct method. Carry an early slip forward and still give the later method marks. A part I left out gets 0.
-3. ${p.answers ? "The site already has my script. Keep that file unchanged." : "Save my script at the script path above. Copy a supplied PDF unchanged, or combine my photos into one upright PDF in question order. Preserve all working, check every page and never overwrite an existing script. If the attachment cannot be saved, tell me I can use Add my script on the paper page and continue marking any readable pages."}
-4. Write a detailed examiner's report as a Typst file, with Typst markup and maths and no LaTeX or Markdown. Replace the result file with it, creating its folder if needed. Give me the same report here, formatted for this chat. Use this Typst structure:
+1. Locate my answers first.${!p.code && !p.answers ? " Check the script path above too, in case I added it after copying this prompt." : ""} Read the whole paper, ${p.solutions ? "the whole mark scheme" : "every mark it prints"} and ${p.code ? "my saved Haskell code, including any local modules it uses. Compare it with the original starter files and mark only my work. Read any additional written answers too" : "every page of my answers"}. Inspect handwriting, diagrams and garbled text as images. Match each part to my working, including continuations. If a page seems missing or a reading affects credit, ask me about the exact gap before finalising. Give 0 for a part I left out. Never count missing evidence as a blank answer.
+2. Mark every part like a strict but fair Imperial examiner. ${p.solutions ? "Use the scheme's allocations. Check the reasoning independently and show why any scheme error needs correcting." : "Use the paper's allocations."} Where the allocation leaves a part unsplit, state your own split and what earns each mark. Accept any valid method and equivalent notation. Award what my working establishes. Separate method, justification and accuracy where applicable. Penalise a slip once, credit correct follow-through and identify any independent later errors. Keep later upsolving separate from the original score, and do not let an earlier report, reflection or upsolved mark in the folder influence it.
+3. ${p.code ? "Leave my work folder and the original files unchanged. Use a temporary copy for testing." : p.answers ? "The site already has my script. Keep that file unchanged." : "Save my script at the script path above. Copy a supplied PDF unchanged, or combine my photos into one upright PDF in question order. Preserve all working, check every page and never overwrite an existing script. If the attachment cannot be saved, tell me I can use Add my script on the paper page and continue marking any readable pages."}
+4. Write a detailed examiner's report as a Typst file, with Typst markup and maths and no LaTeX or Markdown. Save it as the result file, replacing an earlier report of that name. Keep whatever you save in this paper's folder, and leave the other files there unchanged. Give me the same report here, formatted for this chat. Use this Typst structure:
 
 Mark: <my marks>/${p.total ?? "<total>"}
 
@@ -48,18 +51,18 @@ Mark: <my marks>/${p.total ?? "<total>"}
 
 = Where you lost marks
 
-== <part> — <score>/<maximum> [p. 1]
+== <part> — <score>/<maximum> ${p.code ? "<function name>" : "[p. 1]"}
 
 #quote(block: true)[<first incorrect line from my script>]
 
-<Explain each deduction, credit earned and the corrected reasoning. Show the calculation or proof needed.>
+<State which steps earned credit and how many marks each error cost. Explain why the first wrong step fails. From my last correct line, show the shortest complete repair in my notation where possible. Explain how to spot that move next time.>
 
 = What to practise next
 
-- <a specific exercise or proof step to redo>
+- <a short exercise targeting the most costly missed decision and how to check it independently>
 
-Include every part in the table in order. Repeat the deduction section for each part that lost marks. Use the actual script page number in [p. 1], omitting the reference if unknown. Identify omissions instead of inventing quotations. For full marks, replace the deductions section with a worked example of a strong step. Flag any scheme errors and your own mark splits. Replace every <placeholder>. Write maths like $abs(a_n - L) < epsilon$, or with spaces inside the dollars to display it: $ sum_(i=1)^n a_i $. Put code in \`backticks\`, and a backslash before a literal $, #, *, _, @ or <. Use only text, lists, quotes, tables and maths, without images, packages or page settings.
-5. Compile the file and fix every error: typst compile --features html --format html "${p.saveTo}" /dev/null. Then read it back. Check both columns against the part rows${p.total ? `, that the marks available add up to ${p.total},` : ""} and that the saved mark matches the chat.
+Include every part in the table in order. Repeat the deduction section for each part that lost marks. ${p.code ? "Identify the Haskell function and file for each deduction." : "Use the actual script page number in [p. 1], omitting the reference if unknown."} For an omission or a missing justification, describe the gap and omit the quote. Separate optional advice from deductions. For full marks, replace the deductions section with a worked example of a strong step and suggest a harder application. Flag any scheme errors and your own mark splits. Replace every <placeholder>. Write maths like $abs(a_n - L) < epsilon$, or with spaces inside the dollars to display it: $ sum_(i=1)^n a_i $. Put code in \`backticks\`, and a backslash before a literal $, #, *, _, @ or < in prose. Use only text, lists, quotes, tables and maths, without images, packages or page settings.
+5. Compile the file and fix every error: typst compile --features html --format html "${p.saveTo}" /dev/null. Then read it back. Sum the part rows once, excluding subtotals. Check both columns${p.total ? `, that the marks available add up to ${p.total},` : ""} and that the deductions, percentage, total row, opening mark and chat all agree.
 `;
 }
 

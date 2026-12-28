@@ -1,6 +1,7 @@
 import type { Said, Source } from "./ai-log";
 import type { Profile } from "./learner/core";
-import { boolean, pgTable, serial, text, integer, real, timestamp, jsonb, uniqueIndex } from "drizzle-orm/pg-core";
+import type { Block, Ping, Split } from "./study-time";
+import { boolean, pgTable, primaryKey, serial, text, integer, real, timestamp, jsonb, uniqueIndex } from "drizzle-orm/pg-core";
 
 export const hintViews = pgTable("hint_views", {
   id: serial("id").primaryKey(),
@@ -80,6 +81,24 @@ export const reviewItems = pgTable("review_items", {
   addedAt: timestamp("added_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [uniqueIndex("review_items_u").on(t.userId, t.problem)]);
 
+// When I was active on each day (lib/study-time.ts), and what I confirmed: the blocks on the calendar and their hours by
+// unit. Both are null until then. `seen` is the last sign of activity that those blocks were based on, because I can save
+// a day before it is over. It is null on days saved before it existed, which were over.
+export const studyDays = pgTable("study_days", {
+  userId: integer("user_id").notNull(),
+  day: text("day").notNull(), // "YYYY-MM-DD"
+  pings: jsonb("pings").$type<Ping[]>().notNull(),
+  split: jsonb("split").$type<Split>(),
+  blocks: jsonb("blocks").$type<Block[]>(),
+  seen: integer("seen"), // minutes since 1970, like the pings
+}, (t) => [primaryKey({ columns: [t.userId, t.day] })]);
+
+// Whether the site follows my study time. It does until I switch it off on /settings.
+export const studyTracking = pgTable("study_tracking", {
+  userId: integer("user_id").primaryKey(),
+  enabled: boolean("enabled").notNull(),
+});
+
 // How I arrange the units on my dashboard (lib/unit-list.ts): their order, and the ones I dropped from it.
 export const unitLists = pgTable("unit_lists", {
   userId: integer("user_id").primaryKey(),
@@ -147,6 +166,11 @@ export const SCHEMA_SQL = [
   `ALTER TABLE chat_messages ADD COLUMN IF NOT EXISTS meta jsonb NOT NULL DEFAULT '{}'`,
   `CREATE TABLE IF NOT EXISTS learners (user_id integer PRIMARY KEY, profile jsonb NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS unit_lists (user_id integer PRIMARY KEY, unit_order jsonb NOT NULL, dropped jsonb NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS study_days (user_id integer NOT NULL, day text NOT NULL, pings jsonb NOT NULL, split jsonb,
+     PRIMARY KEY (user_id, day))`,
+  `ALTER TABLE study_days ADD COLUMN IF NOT EXISTS blocks jsonb`,
+  `ALTER TABLE study_days ADD COLUMN IF NOT EXISTS seen integer`,
+  `CREATE TABLE IF NOT EXISTS study_tracking (user_id integer PRIMARY KEY, enabled boolean NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS pictures (user_id integer PRIMARY KEY, file text NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS ai_chats (id serial PRIMARY KEY, source text NOT NULL, ext text NOT NULL, title text NOT NULL,
      url text NOT NULL DEFAULT '', paper text NOT NULL DEFAULT '', manual boolean NOT NULL DEFAULT false, said text NOT NULL DEFAULT '',

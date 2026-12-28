@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useOptimistic, useRef, useState, useTransition } from "react";
+import { Dropdown } from "@/components/dropdown";
 import { parseMark, percent, type Mark } from "@/lib/paper-marks";
 
 /** Marking happens in another app, so look for a new mark when I come back to this window. */
@@ -16,11 +17,42 @@ export function RefreshOnReturn() {
   return null;
 }
 
+/** The small button that opens checkboxes for what the page shows. Each one saves as it is ticked. */
+export function View({ groups, hidden, save }: {
+  groups: { name: string; options: { key: string; label: string }[] }[]; hidden: string[];
+  save: (key: string, shown: boolean) => Promise<void>;
+}) {
+  const [now, change] = useOptimistic(hidden, (keys, { key, shown }: { key: string; shown: boolean }) => [...keys.filter((k) => k !== key), ...(shown ? [] : [key])]);
+  const [, start] = useTransition();
+  return (
+    <>
+      <button type="button" className="btn sm out nowrap papers-view-button" popoverTarget="papers-view">View</button>
+      <div id="papers-view" popover="auto" role="dialog" aria-label="Papers to show" className="papers-view">
+        {groups.map(({ name, options }) => (
+          <fieldset key={name}>
+            <legend>{name}</legend>
+            {options.map(({ key, label }) => (
+              <label key={key}>
+                <input type="checkbox" checked={!now.includes(key)} onChange={(e) => {
+                  const shown = e.target.checked;
+                  start(async () => { change({ key, shown }); await save(key, shown); });
+                }} />
+                {label}
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+    </>
+  );
+}
+
 const shown = (m: Mark | null) => (m ? String(m.score) : "");
 
-/** One paper: type the mark, and it saves on Enter or when you leave the box. */
-export function MarkBox({ name, label, total, mark, href, solutions, save }: {
-  name: string; label: string; total: number | null; mark: Mark | null; href?: string; solutions?: string;
+/** One paper: type the mark, and it saves on Enter or when you leave the box. `isUpsolved` says that it holds the upsolved mark, and `other`
+ *  is then the real one, or the other way round. The bar is green up to the real mark and purple from there to the upsolved one. */
+export function MarkBox({ name, label, total, mark, other, isUpsolved, href, solutions, save }: {
+  name: string; label: string; total: number | null; mark: Mark | null; other?: Mark | null; isUpsolved?: boolean; href?: string; solutions?: string;
   save: (text: string) => Promise<string | null>;
 }) {
   const [saved, setSaved] = useState(mark);
@@ -36,6 +68,8 @@ export function MarkBox({ name, label, total, mark, href, solutions, save }: {
     if (text === shown(saved)) setText(shown(mark));
   }
   const outOf = saved?.total ?? total, whole = /[/%]/.test(text);
+  const got = saved ? percent(saved) : 0, reached = other ? percent(other) : 0;
+  const real = isUpsolved ? Math.min(reached, got) : got, gain = (isUpsolved ? got : reached) - real;
 
   function commit() {
     if (text.trim() === shown(saved)) return setError(null);
@@ -52,7 +86,7 @@ export function MarkBox({ name, label, total, mark, href, solutions, save }: {
   }
 
   return (
-    <form className={`mark${saved ? " done" : ""}${error ? " bad" : ""}`} aria-busy={pending}
+    <form className={`mark${isUpsolved ? " upsolved" : ""}${saved ? " done" : ""}${error ? " bad" : ""}`} aria-busy={pending}
       onSubmit={(e) => { e.preventDefault(); input.current?.blur(); }}>
       <div className="mark-top">
         {href ? <Link className="mark-open" href={href} aria-label={name}>{label}</Link> : <span>{label}</span>}
@@ -60,15 +94,15 @@ export function MarkBox({ name, label, total, mark, href, solutions, save }: {
       </div>
       <label className="mark-field">
         <input ref={input} type="text" inputMode="decimal" autoComplete="off" maxLength={12} value={text} placeholder="–"
-          aria-label={`Mark for ${name}`} aria-invalid={!!error} onFocus={(e) => e.target.select()}
+          aria-label={`${isUpsolved ? "Upsolved mark" : "Mark"} for ${name}`} aria-invalid={!!error} onFocus={(e) => e.target.select()}
           onChange={(e) => setText(e.target.value)} onBlur={commit}
           onKeyDown={(e) => { if (e.key === "Escape") { setText(shown(saved)); setError(null); } }} />
         {outOf && !whole && <span>/{outOf}</span>}
       </label>
       {error ? <div className="mark-error" role="alert">{error}</div> : (
         <div className="mark-pct">
-          <div className="mark-bar"><i style={{ width: `${saved ? percent(saved) : 0}%` }} /></div>
-          {saved && <span>{percent(saved)}%</span>}
+          <div className="mark-bar"><i style={{ width: `${real}%` }} />{gain > 0 && <i className="gain" style={{ width: `${gain}%` }} />}</div>
+          {saved && <span>{got}%</span>}
         </div>
       )}
     </form>
@@ -103,10 +137,8 @@ export function AddScript({ save }: { save: (form: FormData) => Promise<string |
           }} />
         {photos && <>
           <ol>{files.map((file, i) => <li key={i}>{file.name}</li>)}</ol>
-          <label>Rotate all photos <select name="rotation" disabled={pending}>
-            <option value="0">Keep orientation</option><option value="270">90° left</option>
-            <option value="90">90° right</option><option value="180">180°</option>
-          </select></label>
+          <label>Rotate all photos <Dropdown name="rotation" label="Rotate all photos" defaultValue="0" disabled={pending} options={[
+            { value: "0", label: "Keep orientation" }, { value: "270", label: "90° left" }, { value: "90", label: "90° right" }, { value: "180", label: "180°" }]} /></label>
         </>}
         <button type="submit" className="btn sm" disabled={!files.length || pending}>{pending ? "Saving…" : "Save script"}</button>
         {error && <p role="alert" className="mark-error">{error}</p>}

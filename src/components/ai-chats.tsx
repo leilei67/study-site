@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { addLink } from "@/app/chats/ai-actions";
 import { AskElsewhere, LinkForm } from "@/app/chats/ai-client";
+import { Dropdown } from "@/components/dropdown";
 import { fmtDate } from "@/components/ui";
 import { listAiChats, NOT_ABOUT, type AiChat, type Place } from "@/lib/ai-chats";
 import { SOURCE_LABEL } from "@/lib/ai-log";
@@ -20,13 +21,8 @@ export function AiChatRow({ c, children }: { c: AiChat; children?: React.ReactNo
 
 export function PaperSelect({ places, value }: { places: Place[]; value: string }) {
   const groups = [...new Set(places.map((p) => `${p.course} · ${p.section}`))].sort();
-  return (
-    <select name="paper" defaultValue={value} aria-label="Unit, sheet or paper">
-      <option value="">Not filed</option>
-      <option value={NOT_ABOUT}>Not about any of these (hide)</option>
-      {groups.map((g) => <optgroup key={g} label={g}>{places.filter((p) => `${p.course} · ${p.section}` === g).map((p) => <option key={p.key} value={p.key}>{p.title}</option>)}</optgroup>)}
-    </select>
-  );
+  return <Dropdown name="paper" defaultValue={value} label="Unit, sheet or paper" options={[{ value: "", label: "Not filed" }, { value: NOT_ABOUT, label: "Not about any of these (hide)" },
+    ...groups.flatMap((group) => places.filter((p) => `${p.course} · ${p.section}` === group).map((p) => ({ value: p.key, label: p.title, group })))]} />;
 }
 
 /** The chats held elsewhere about a unit, and a form to save one. */

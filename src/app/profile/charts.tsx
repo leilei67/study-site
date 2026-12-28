@@ -27,7 +27,7 @@ function dateTicks(from: number, to: number): Date[] {
 const bandStart = (band: number) => (5 * band) ** 2;
 
 /** All the ♣ and ♠ I have earned over time, drawn like Codeforces' rating graph: colour bands, a gold line and a red ring on the highest point, which is the newest because points only go up. */
-export function PointsGraph({ history, solves, papers }: { history: Standing[]; solves: Solve[]; papers: MarkedPaper[] }) {
+export function PointsGraph({ history, solves, papers, upsolved }: { history: Standing[]; solves: Solve[]; papers: MarkedPaper[]; upsolved: MarkedPaper[] }) {
   if (!history.length) return <p className="notice">Your graph starts with your first solved problem or marked past paper.</p>;
   const H = 250, left = 36, right = W - 14, top = 6, bottom = H - 24;
   const total = (h?: Standing) => (h ? h.clubs + h.spades : 0), last = total(history[history.length - 1]);
@@ -37,7 +37,8 @@ export function PointsGraph({ history, solves, papers }: { history: Standing[]; 
   const x = (t: number) => left + ((right - left) * (t - from)) / (to - from), y = (points: number) => bottom - ((bottom - top) * points) / max;
   const about = (h: Standing, i: number) => {
     const that = (x: { at: Date }) => x.at.toDateString() === h.at.toDateString();
-    const did = [...solves.filter(that).map((s) => `Solved ${s.title}`), ...papers.filter(that).map((p) => `Marked ${p.course} ${fullName(p.title)}`)];
+    const name = (p: MarkedPaper) => `${p.course} ${fullName(p.title)}`;
+    const did = [...solves.filter(that).map((s) => `Solved ${s.title}`), ...papers.filter(that).map((p) => `Marked ${name(p)}`), ...upsolved.filter(that).map((p) => `Upsolved ${name(p)}`)];
     const work = did.length ? `${did[0]}${did.length > 1 ? ` and ${did.length - 1} more` : ""}` : "Recorded work";
     return `= ${total(h)} (+${total(h) - total(history[i - 1])}): ${h.clubs}♣ ${h.spades}♠\nLevel ${h.level}, ${rankAt(h.level)}\n${work}\n${cfDate(h.at)}`;
   };

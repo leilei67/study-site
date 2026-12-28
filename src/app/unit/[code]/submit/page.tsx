@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/session";
 import { getUnit, isCoding } from "@/lib/content";
+import { tracksStudy } from "@/lib/study-days";
 import { progressFor, RESULTS } from "@/lib/progress";
 import { submitPset } from "@/app/pset-actions";
 import { SubmitForm } from "./form";
@@ -26,7 +27,7 @@ export default async function Submit({ params }: PageProps<"/unit/[code]/submit"
       <div className="crumbs"><Link href={`/unit/${code}`}>{unit.chapterTitle}</Link></div>
       <h1>Record work</h1>
       <p className="muted">Results and hours count straight away. Photos are optional. Target {unit.target[0]}{suit}, max {unit.total}{suit}.</p>
-      <SubmitForm suit={suit} coding={isCoding(unit)}
+      <SubmitForm suit={suit} coding={isCoding(unit)} tracked={await tracksStudy(user.id)}
         problems={unit.problems.map(({ code, n, title, points, required, link }) => ({
           code, n, title, points, required, judge: link, credited: prog.credited.has(code),
           initial: prog.marked.has(code) ? (hinted.has(code) ? "solved-hints" : "solved") : "",

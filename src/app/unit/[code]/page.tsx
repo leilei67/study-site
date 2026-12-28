@@ -38,7 +38,7 @@ export default async function UnitPage({ params }: PageProps<"/unit/[code]">) {
     <>
       <div className="unit-top">
         <div className="grow">
-          <div className="crumbs"><Link href={guided ? "/usaco" : "/books"}>{unit.book}</Link> {unit.chapter !== null && <> › Chapter {unit.chapter}</>}{mod && <> · <Link href={moduleHref(mod)}>Wiki: {mod.title}</Link></>}</div>
+          <div className="crumbs"><Link href="/books">{unit.book}</Link> {unit.chapter !== null && <> › Chapter {unit.chapter}</>}{mod && <> · <Link href={moduleHref(mod)}>Wiki: {mod.title}</Link></>}</div>
           <h1>{unit.chapterTitle} <span className="badge">{unit.code}</span></h1>
           <p>{prog.solved.size}/{unit.problems.length} solved · {prog.clubs}/{unit.target[0]}{suit} · <span title="Points for solving every problem in the handout">max {unit.total}{suit}</span></p>
           <ClubBar suit={suit} clubs={prog.clubs} target={unit.target} total={unit.total} />
@@ -53,7 +53,7 @@ export default async function UnitPage({ params }: PageProps<"/unit/[code]">) {
       </div>
       {unit.mode === "uni" && <p>Complete the required problems and reach {unit.target[0]}♠. Stretch target {unit.target[1]}♠.</p>}
       <h2 className="sec-title">Problems</h2>
-      <p className="small muted">Marking a problem solved earns its points. Record work to add hours and photos.</p>
+      <p className="small muted">Marking a problem solved earns its points. Record work to add results and photos.</p>
       {guided ? <GuideTable unit={unit} progress={prog} review={review} /> : <table className="t problems">
         <thead><tr><th>#</th><th>Problem</th><th className="hide-sm">Source</th><th className="num">{suit}</th><th>You</th></tr></thead>
         <tbody>

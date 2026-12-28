@@ -17,7 +17,7 @@ export function Meters({ stats }: { stats: Info }) {
   return (
     <div className="stats4">
       {stats.meters.map((m) => (
-        <Link className={`sbar c-${m.kind}`} key={m.kind} href={`/profile#${m.kind}`} title={`Where my ${m.name} came from`}>
+        <Link className={`sbar c-${m.kind}`} key={m.kind} href={`/profile/points#${m.kind}`} title={`Where my ${m.name} came from`}>
           <span className="ico" aria-hidden>{m.icon}</span>
           <div className="track"><div className="fill" style={{ width: `${100 * (m.fraction + .4) / 1.4}%` }}>{m.total}{m.symbol}</div></div>
           <div className="cap"><b>{m.level} {m.name}</b><span>/ {m.next}{m.symbol}</span></div>

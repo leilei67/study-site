@@ -58,8 +58,10 @@ html[data-theme=plum-dark] {
   .btn.gray, .btn.dark { background: transparent; border-color: var(--mint-line); color: var(--ink); }
   .btn.out { background: transparent; color: var(--ink); border-color: var(--mint-line); }
   .btn.danger { color: var(--accent); border-color: var(--accent); }
-  .toggles [aria-pressed=true], .hint-steps a[aria-current] { background: var(--brand2); border-color: var(--brand2); color: var(--on); }
-  input:not([type=checkbox], [type=radio]), textarea, select { background: var(--card); color: var(--ink); border-color: var(--mint-line); }
+  .toggles [aria-pressed=true], .hint-steps a[aria-current], .dropdown-list .on, .dropdown-list .on:hover { background: var(--brand2); border-color: var(--brand2); color: var(--on); }
+  .dropdown-list b { color: var(--link); }
+  .dropdown-list .on b { color: inherit; }
+  input:not([type=checkbox], [type=radio]), textarea { background: var(--card); color: var(--ink); border-color: var(--mint-line); }
   ::placeholder { color: var(--muted); opacity: 1; }
 
   /* boxes and lists */
@@ -90,6 +92,7 @@ html[data-theme=plum-dark] {
   .badge.ok { background: var(--ok-bg); color: var(--ok); }
   .badge.warn { background: var(--warn-bg); color: var(--warn); }
   .badge.blue { background: var(--info-bg); color: var(--info); }
+  .weight.useful { color: #82aaf2; }
   .lvl.easy { --hue: #7fdcae; } .lvl.medium { --hue: #8db8ff; } .lvl.hard { --hue: #cfa6ff; } .lvl.very-hard { --hue: #ff9aa5; }
   .star { color: var(--link); }
 
@@ -99,6 +102,8 @@ html[data-theme=plum-dark] {
   .module-list { background: none; }
 
   .activity .day { background: var(--sunk); }
+  .subject0 { --suit: #00a888; } .subject1 { --suit: #e76624; } .subject2 { --suit: #9887ef; } .subject3 { --suit: #338ced; } .subject4 { --suit: #d28e05; }
+  .subject5 { --suit: #e24d8b; } .subject6 { --suit: #0aac23; } .subject7 { --suit: #eb6263; }
   .activity .l1 { background: color-mix(in oklab, var(--brand2) 28%, var(--card)); }
   .activity .l2 { background: color-mix(in oklab, var(--brand2) 50%, var(--card)); }
   .activity .l3 { background: color-mix(in oklab, var(--brand2) 74%, var(--card)); }

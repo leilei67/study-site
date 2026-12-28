@@ -13,7 +13,7 @@ export default async function Past() {
   return (
     <>
       <h1>Past unit work</h1>
-      {psets.length === 0 ? <p>Nothing recorded yet. Open a <Link href="/books">problem unit</Link> and choose “Record work” to save your hours, results and photos. Problems you only marked solved are under “Solved” on <Link href="/arch">Find a problem</Link>.</p> : (
+      {psets.length === 0 ? <p>Nothing recorded yet. Open a <Link href="/books">problem unit</Link> and choose “Record work” to save your results and photos. Problems you only marked solved are under “Solved” on <Link href="/arch">Find a problem</Link>.</p> : (
         <table className="t">
           <thead><tr><th>Unit</th><th>Date</th><th className="num">Points</th><th className="num">♥</th></tr></thead>
           <tbody>
@@ -28,6 +28,7 @@ export default async function Past() {
           </tbody>
         </table>
       )}
+      <p className="small">Study time is on the <Link href="/calendar">study calendar</Link>.</p>
     </>
   );
 }

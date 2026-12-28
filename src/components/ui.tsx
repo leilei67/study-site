@@ -7,8 +7,11 @@ export function LatexText({ text, className }: { text: string; className?: strin
   return <div className={className} dangerouslySetInnerHTML={{ __html: renderMath(textToHtml(text)) }} />;
 }
 
-export function Weight({ p, suit = "♣" }: { suit?: string; p: Pick<Problem, "points" | "required"> }) {
-  return <span className={`weight${p.required ? " req" : ""}`} title={p.required ? "Important problem" : undefined}>[{p.points}{suit}]</span>;
+export function Weight({ p, suit = "♣" }: { suit?: string; p: Pick<Problem, "points" | "required" | "useful"> }) {
+  const useful = p.useful && !p.required && suit === "♠";
+  const style = p.required ? " req" : useful ? " useful" : "";
+  const title = p.required ? "Important problem" : useful ? "Useful supplementary problem" : undefined;
+  return <span className={"weight" + style} title={title}>[{p.points}{suit}]</span>;
 }
 
 /** Progress toward the unit target: tick at t1 (~40% of the unit's clubs, enough to move on) and t2 (stretch). */
