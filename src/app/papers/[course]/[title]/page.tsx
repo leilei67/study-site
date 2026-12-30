@@ -63,19 +63,22 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
               {!starter.missing.length && <a className="btn sm" href={starterUrl} download>Download clean ZIP</a>}
             </div>
           </div>
-          <HaskellWork key={id} title={paper.title} name={starter.main} text={work?.text} changed={work?.changed} />
+          <HaskellWork key={id} title={paper.title} modules={work?.modules.map(({ name, text }) => ({ name, text }))} changed={work?.changed} />
+          {starter.hasTests && <p className="small muted">Save your code, then run <code>cabal test</code> in <strong>My work</strong> to check it against the supplied tests.</p>}
         </section>
       )}
       <CopyPrompt label="Copy marking prompt" hint={instruction}
         done={`Copied. Paste it into a new project chat. ${instruction}`} text={markingPrompt({
         course: paper.course, title: paper.title, total, folder: folderPath(paper), saveTo: markingPath(paper), noFile: NO_FILE, scriptPath: scriptPath(paper), questions: where("Questions") ?? "missing, ask me for it",
-        skeleton: starter && !starter.missing.includes(starter.main) ? starter.files[0].path : undefined,
-        code: work?.changed ? work.file : undefined,
+        skeleton: starter && !starter.missing.includes(starter.main) ? (starter.editable.length > 1 ? path.join(folderPath(paper), "Skeleton") : starter.files[0].path) : undefined,
+        code: work?.changed ? (work.modules.length > 1 ? work.folder : work.file) : undefined,
         solutions: where("Solutions"), answers: where("My answers"), rules: /haskell/i.test(id) && existsSync(HASKELL_RULES) ? HASKELL_RULES : undefined,
       }) + "\n6. Experimental AI dashboard. After finalising the original mark, follow " + path.resolve("skills/learning.md") +
         " to preserve my working in Transcript.typ and record strengths, mistakes and follow-ups in Learning.json in the same paper folder. Respect any no-spoilers request throughout. Do not use my history to assign marks.\n"}>
         {questions && !starter && <a className="btn out" href={readHref(questions)} target="_blank">Open paper</a>}
-        {solutions && <a className="btn out" href={readHref(solutions)} target="_blank">Open solutions</a>}
+        {solutions && <a className="btn out" href={readHref(solutions)} target="_blank">{starter?.year === "2026" ? "Worked solutions (unofficial)" : "Open solutions"}</a>}
+        {starter?.year === "2026" && existsSync(path.join(folderPath(paper), "Sudoku2026.zip")) &&
+          <a className="btn out" href={starterUrl + "?solutions=1"} download>Download solution code</a>}
         {script && <a className="btn out" href={script} target="_blank">Open my script</a>}
       </CopyPrompt>
       {!script && !work?.changed && <AddScript save={uploadScript.bind(null, id)} />}

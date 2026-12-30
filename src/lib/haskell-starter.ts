@@ -22,17 +22,39 @@ const tests: Record<string, [string, string, ...string[]]> = {
   2023: ["Cryptic Clue Solving", "Solver.hs", "Types.hs", "Examples.hs", "Clues.hs", "WordData.hs", "thesaurus.txt"],
   2024: ["Symbolic Integration", "Int.hs", "Types.hs", "Examples.hs", "Utilities.hs"],
   2025: ["Recursive-Descent Parsing", "Parser.hs", "Types.hs", "Examples.hs", "Lexer.hs"],
+  2026: ["Sudoku Solving", "src/Data/Sudoku.hs", "src/Helpers.hs", "src/BruteSolver.hs",
+    "src/Data/Tri.hs", "src/PencilSolver.hs", "src/Examples.hs"],
 };
 
 export function haskellStarter(library: string, paper: { course: string; title: string }) {
   if (paper.course !== "Haskell") return null;
   const year = /^(\d{4}) Haskell January Test$/.exec(paper.title)?.[1];
   if (!year || !tests[year]) return null;
-  const [topic, main, ...helpers] = tests[year];
+  const [topic, original, ...helpers] = tests[year];
   const root = path.resolve(library), spec = paperFile(root, paper, paper.title + " - Questions.pdf"), folder = paperFile(root, paper, "Skeleton");
   const regular = (file: string) => lstatSync(file, { throwIfNoEntry: false })?.isFile();
   if (!regular(spec) || !lstatSync(folder, { throwIfNoEntry: false })?.isDirectory()) return null;
-  const files = [main, ...helpers].map(name => ({ name, path: path.join(folder, name) }));
-  const missing = files.filter(f => !regular(f.path)).map(f => f.name);
-  return { year, topic, spec, main, files, missing };
+  // Project Haskell names the older templates after the module imported by the tests.
+  // Keep supporting libraries that only have Imperial's original template.hs.
+  const moduleFile = year === "2019" ? "SOL.hs" : year === "2020" ? "Tries.hs" : "Exam.hs";
+  const main = original === "template.hs" && regular(path.join(folder, moduleFile)) ? moduleFile : original;
+  const entry = (name: string) => ({ name, path: path.join(folder, name) });
+  const files = [main, ...helpers].map(entry);
+  const testDir = lstatSync(path.join(folder, "test"), { throwIfNoEntry: false });
+  const sudoku = year === "2026";
+  const editable = sudoku ? files.filter(f => f.name !== "src/Examples.hs").map(f => f.name) : [main];
+  const testFiles = sudoku ? ["test/Tests.hs", "test/IC/TestSuite.hs", "sudoku.cabal", "cabal.project"].map(entry)
+    : testDir?.isDirectory() && main !== "template.hs"
+    ? ["test/Main.hs", "test/Harness.hs", "cabal.project", `january${year}.cabal`, "README.txt"].map(entry)
+    : [];
+  const bundle = [{ name: "spec.pdf", path: spec }, ...files, ...testFiles];
+  const missing = bundle.filter(f => {
+    let dir = folder;
+    for (const part of f.name.split("/").slice(0, -1)) {
+      dir = path.join(dir, part);
+      if (!lstatSync(dir, { throwIfNoEntry: false })?.isDirectory()) return true;
+    }
+    return !regular(f.path);
+  }).map(f => f.name);
+  return { year, topic, spec, main, editable, files, bundle, hasTests: testFiles.length > 0 && !missing.length, missing };
 }

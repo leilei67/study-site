@@ -82,11 +82,11 @@ export function projectPrompt(id: string, question?: string): string | null {
   const files: [string, string | null | undefined | false][] = [
     ["Sheet", file("Questions")],
     ["Haskell skeleton (supporting files alongside)", starter && !starter.missing.includes(starter.main) && starter.files[0].path],
-    ["My Haskell code", work && work.changed && work.file],
+    ["My Haskell code", work && work.changed && (work.modules.length > 1 ? work.folder : work.file)],
     ["Handout", unit && pdfPath(unit.code)],
     ["ARCH hints and ARCH solutions, one section for each question", arch],
     ["ARCH walkthroughs with their solutions, under \"examples\"", arch && unit!.examples.length > 0 && unitPath(unit!.code)],
-    ["Official solutions", solutions],
+    [starter && starter.year === "2026" ? "Unofficial worked solutions" : "Official solutions", solutions],
     ["My answers", file("My answers")],
     ["My original transcript", paper?.section === "PPQs" && existsSync(transcriptPath(library,paper)) && transcriptPath(library,paper)],
     ["Practice profile", existsSync(path.join(library,"AI","what-i-know.md")) && path.join(library,"AI","what-i-know.md")],

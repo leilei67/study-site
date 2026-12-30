@@ -22,12 +22,12 @@ export async function openWorkFolder(title: string) {
   }
 }
 
-export async function saveHaskell(title: string, original: string, text: string) {
+export async function saveHaskell(title: string, name: string, original: string, text: string) {
   await requireUser();
   const paper = { course: "Haskell", title };
   const starter = haskellStarter(STUDY_DIR, paper);
   if (!starter || typeof original !== "string" || typeof text !== "string") return "Invalid paper or code.";
-  const error = writeWork(starter, original, text);
+  const error = writeWork(starter, original, text, name);
   if (!error) revalidatePath(paperHref(paper));
   return error;
 }
