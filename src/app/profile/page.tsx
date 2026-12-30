@@ -17,7 +17,7 @@ import { checkedTime } from "@/lib/study-days";
 import { unitList } from "@/lib/unit-store";
 import { removePicture, savePicture, saveProfile } from "./actions";
 import { Avatar } from "./avatar";
-import { BooksSolved, PointsGraph, ProblemRatings, tier } from "./charts";
+import { BooksSolved, ProblemRatings, tier } from "./charts";
 import { PictureForm } from "./picture-form";
 import { Box, Ranks } from "./suits";
 import { ProfileTabs } from "./tabs";
@@ -85,8 +85,6 @@ export default async function ProfilePage() {
           </form>
         </details>
       </section>
-
-      <section className="roundbox" aria-label="Clubs and spades earned"><PointsGraph history={history} solves={solves} papers={marked} upsolved={upsolved} /></section>
 
       <section className="roundbox" aria-label="Activity">
         <ActivityGrid counts={activity} />

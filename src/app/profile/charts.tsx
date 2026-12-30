@@ -26,7 +26,8 @@ function dateTicks(from: number, to: number): Date[] {
 /** Where the graph changes colour: the points that take one suit to level 0, 5, 10, 15, … (a suit's level is the square root of its points). */
 const bandStart = (band: number) => (5 * band) ** 2;
 
-/** All the ♣ and ♠ I have earned over time, drawn like Codeforces' rating graph: colour bands, a gold line and a red ring on the highest point, which is the newest because points only go up. */
+/** All the ♣ and ♠ I have earned over time, drawn like Codeforces' rating graph: colour bands, a gold line and a red ring on the highest point, which is the newest because points only go up.
+ *  It is off /profile for now, so nothing uses it. */
 export function PointsGraph({ history, solves, papers, upsolved }: { history: Standing[]; solves: Solve[]; papers: MarkedPaper[]; upsolved: MarkedPaper[] }) {
   if (!history.length) return <p className="notice">Your graph starts with your first solved problem or marked past paper.</p>;
   const H = 250, left = 36, right = W - 14, top = 6, bottom = H - 24;

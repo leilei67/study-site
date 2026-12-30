@@ -123,14 +123,14 @@ Switch it off on `/settings`: the site then notices and asks nothing. Hours you 
 
 ## Profile
 
-The foot of the dashboard shows the ♠ (uni) and ♣ (non-uni) earned on each of the last 14 days, beside your active days this month and last month. They add up to the same totals as the graph on `/profile`.
+The foot of the dashboard shows the ♠ (uni) and ♣ (non-uni) earned on each of the last 14 days, beside your active days this month and last month. They add up to the same totals as on `/profile/points`.
 
-`/profile` is laid out like a Codeforces profile, with OTIS's levels and suits: all the ♣ and ♠ you have earned over time, active days, problems solved at each difficulty (D1 to D6), problems solved in each
+`/profile` is laid out like a Codeforces profile, with OTIS's levels and suits: active days, problems solved at each difficulty (D1 to D6), problems solved in each
 **book**, and problems you tried but have not solved. Below them are your latest results, the ranks you have reached and your past paper marks.
 **Problems**, in the bar at the top, is your favourite problems (`/profile/problems`). Add one with ☆ Favourite on its page.
 **Points**, beside it, is where the points of each suit came from and what its next level needs (`/profile/points`). The four level bars link there.
 Your title and its colour are `MY_RANK` in `src/lib/levels.ts`; your level's own rank is still in the Ranks table.
-The graph changes colour at 25, 100, 225, 400 … points, which take one suit to level 5, 10, 15, 20 ….
+The graph of all the ♣ and ♠ you have earned over time is off the page for now. Its code is still there: `PointsGraph` in `src/app/profile/charts.tsx`.
 A bar or a slice opens its problems in `/arch` (`/arch?q=D3`, `/arch?q=Analysis`). All of it is worked out from recorded work, marked problems and past paper marks (`src/lib/profile-stats.ts`), so deleting work changes the past too.
 A book appears once it has a unit. Your picture is shrunk to 800 px and kept in `.data/uploads/picture`. The name and bio are the ones on `/learner`, which Claude reads.
 
