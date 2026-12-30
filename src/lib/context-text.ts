@@ -52,7 +52,7 @@ export function packText(s: Pack): string {
 }
 
 /** One message for a new chat in ChatGPT or Claude: how to teach me, what I know, and the unit. */
-export const chatText = (p: Profile, s: Pack, forgotten: string[]) => `${nameChat(s.name)}
+export const chatText = (p: Profile, s: Pack, forgotten: string[], practice = "") => `${nameChat(s.name)}
 
 You are my tutor for these problems. Everything you need is below, so do not search for more. Read any photos or PDF of my working first. If unclear, ask ${s.questions.length > 1 ? "which question I am on and " : ""}what I have tried.
 
@@ -62,7 +62,7 @@ ${teachText(p)}
 ## What I know
 
 ${knowText(p, forgotten, s.course)}
-${packText(s)}`;
+${practice && practice + "\n"}${packText(s)}`;
 
 export type Project = { name: string; about: string; key: string; question: string; files: [what: string, path: string][]; solutions: boolean };
 

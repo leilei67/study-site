@@ -9,6 +9,7 @@ import { getDb, schema } from "./db";
 import type { Folders, HandoutJob } from "./handout-prompt";
 import { haskellStarter } from "./haskell-starter";
 import { readWork } from "./haskell-work";
+import { teachingBrief, transcriptPath } from "./learner/paper-store";
 import { getProfile } from "./learner/store";
 import { papers, STUDY_DIR, type Paper } from "./library";
 import { chatName, sameSheet, sheetNumber } from "./paper-marks";
@@ -55,7 +56,7 @@ async function unitPack(code: string, only?: string): Promise<Pack | null> {
 /** The first message for a chat elsewhere about a unit, or about one of its questions. */
 export async function chatContext(id: string, question?: string): Promise<string | null> {
   const p = await unitPack(id, question);
-  return p?.questions.length ? chatText(await getProfile(), p, await forgottenCards()) : null;
+  return p?.questions.length ? chatText(await getProfile(), p, await forgottenCards(), teachingBrief(STUDY_DIR,p.course)) : null;
 }
 
 /** The file below that this site wrote about a unit: its questions, hints and solutions. */
@@ -87,6 +88,8 @@ export function projectPrompt(id: string, question?: string): string | null {
     ["ARCH walkthroughs with their solutions, under \"examples\"", arch && unit!.examples.length > 0 && unitPath(unit!.code)],
     ["Official solutions", solutions],
     ["My answers", file("My answers")],
+    ["My original transcript", paper?.section === "PPQs" && existsSync(transcriptPath(library,paper)) && transcriptPath(library,paper)],
+    ["Practice profile", existsSync(path.join(library,"AI","what-i-know.md")) && path.join(library,"AI","what-i-know.md")],
     ["How to teach me", path.join(library, "AI", "how-to-teach-me.md")],
   ];
   return projectText({
@@ -114,7 +117,7 @@ function put(file: string, text: string) {
 
 async function write() {
   const dir = path.join(STUDY_DIR, "AI"), p = await getProfile();
-  const know = knowText(p, await forgottenCards()), teach = teachText(p);
+  const know = [knowText(p, await forgottenCards()), teachingBrief(STUDY_DIR)].filter(Boolean).join("\n"), teach = teachText(p);
   put(path.join(dir, "what-i-know.md"), know);
   put(path.join(dir, "how-to-teach-me.md"), teach);
   put(path.join(STUDY_DIR, "AGENTS.md"), agentsText(know, teach));

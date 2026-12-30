@@ -16,7 +16,7 @@ const GROUPS: [string, [icon: string, label: string, href: string, also?: string
     ["📝", "New handout", "/new-handout"],
   ]],
   ["Library", [["🎯", "Past papers", "/papers"], ["📁", "Files", "/files"]]],
-  ["Review", [["💬", "Chats", "/chats"], ["🧠", "What AI knows", "/learner"], ["🃏", "Download Anki deck", "/anki/all"]]],
+  ["Review", [["🔬", "AI dashboard", "/ai"], ["💬", "Chats", "/chats"], ["🧠", "What AI knows", "/learner"], ["🃏", "Download Anki deck", "/anki/all"]]],
 ];
 const UNFINISHED = ["/coding", "/chats", "/learner", "/anki/all"]; // only here once "View unfinished parts" is on in the settings
 
@@ -64,7 +64,7 @@ export function Sidebar({ unfinished }: { unfinished: boolean }) {
         <div key={group}>
           <div className="sec">{group}</div>
           {links.map(([icon, label, href, also = []]) => {
-            const text = <><span aria-hidden>{icon}</span><div>{label}{UNFINISHED.includes(href) && <small>unfinished</small>}</div></>;
+            const text = <><span aria-hidden>{icon}</span><div>{label}{href === "/ai" && <small>experimental</small>}{UNFINISHED.includes(href) && <small>unfinished</small>}</div></>;
             if (href.startsWith("/anki")) return <a key={href} href={href} download>{text}</a>;
             return <Link key={href} href={href} aria-current={[href, ...also].some((base) => under(path, base)) ? "page" : undefined}>{text}</Link>;
           })}

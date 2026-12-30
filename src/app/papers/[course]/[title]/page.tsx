@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { transcriptHref } from "@/lib/learner/transcript";
+import { transcriptPath } from "@/lib/learner/paper-store";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
@@ -70,12 +72,17 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
         skeleton: starter && !starter.missing.includes(starter.main) ? starter.files[0].path : undefined,
         code: work?.changed ? work.file : undefined,
         solutions: where("Solutions"), answers: where("My answers"), rules: /haskell/i.test(id) && existsSync(HASKELL_RULES) ? HASKELL_RULES : undefined,
-      })}>
+      }) + "\n6. Experimental AI dashboard. After finalising the original mark, follow " + path.resolve("skills/learning.md") +
+        " to preserve my working in Transcript.typ and record strengths, mistakes and follow-ups in Learning.json in the same paper folder. Respect any no-spoilers request throughout. Do not use my history to assign marks.\n"}>
         {questions && !starter && <a className="btn out" href={readHref(questions)} target="_blank">Open paper</a>}
         {solutions && <a className="btn out" href={readHref(solutions)} target="_blank">Open solutions</a>}
         {script && <a className="btn out" href={script} target="_blank">Open my script</a>}
       </CopyPrompt>
       {!script && !work?.changed && <AddScript save={uploadScript.bind(null, id)} />}
+      <div className="row small">
+        <Link href="/ai">AI dashboard · experimental</Link>
+        {existsSync(transcriptPath(STUDY_DIR,paper)) && <Link href={transcriptHref(paper)}>Read my transcript</Link>}
+      </div>
       <div className="paper-result">
         <div className="paper-marks">
           <MarkBox name={`${paper.course} ${name}`} label="Upsolved mark" total={total ?? mark?.total ?? null}

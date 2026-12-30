@@ -17,3 +17,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 <!-- END:nextjs-agent-upgrade -->
 
 For university handouts and practice feedback, read skills/uni-handouts/SKILL.md and its shared FEEDBACK.md.
+
+For personalised tutoring and paper follow-ups use skills/learning.md. During marking read the learner history only after independently scoring the submitted work.
