@@ -73,9 +73,9 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
         {starter?.year === "2026" && existsSync(path.join(folderPath(paper), "Sudoku2026.zip")) &&
           <a className="btn out" href={starterUrl + "?solutions=1"} download>Download solution code</a>}
         {script && <a className="btn out" href={script} target="_blank">Open my script</a>}
+        {transcribed && <Link className="btn out" href={transcriptHref(paper)}>View transcript</Link>}
       </CopyPrompt>
       {!script && !transcribed && !work?.changed && <AddScript save={uploadScript.bind(null, id)} />}
-      {transcribed && <div className="row small"><Link href={transcriptHref(paper)}>Read my transcript</Link></div>}
       <div className="paper-result">
         <div className="paper-marks">
           <MarkBox name={`${paper.course} ${name}`} label="Upsolved mark" total={total ?? mark?.total ?? blitz.mark?.total ?? null}

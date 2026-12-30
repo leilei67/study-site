@@ -18,6 +18,7 @@ test("maths prompts request a checked original transcript for both attached and 
     const prompt = markingPrompt(paper);
     for (const part of ["original working at: /my paper/Transcript.typ", "== 1(b)(ii) [p. 3]", "mistakes, crossed-out work and incomplete attempts", "corrections and upsolves separate", "every submitted page", 'html "/my paper/Transcript.typ" /dev/null', "/site/skills/learning.md", "Learning.json"]) assert.ok(prompt.includes(part), part);
   }
+  assert.ok(!markingPrompt(job).includes("Add my script")); // the paper page hides it once there is a transcript
   const windows = markingPrompt({ ...job, saveTo: "C:\\papers\\Marking.typ", noFile: "NUL" });
   assert.ok(windows.includes('html "C:\\papers\\Transcript.typ" NUL'));
 });
