@@ -73,6 +73,9 @@ Type `34`, `34/40` or `85%` and press Enter; clear the box to remove the mark. "
 
 For Haskell January tests, **Open work folder** opens the paper's `My work` folder in Finder or File Explorer. **Edit my code** edits the same main file on the paper page. Save with ⌘ S, Ctrl S or **Save code**. Returning to the page picks up changes from an external editor. The marking prompt uses your saved code once you have edited it. **Download clean ZIP** always uses the original questions PDF and `Skeleton`. Reopening the folder only fills in missing files and leaves your edits intact.
 
+**Marking without copying:** in Claude Code or the ChatGPT app, with this folder as the project, say "mark Analysis 2024 Jan". The skill `skills/mark-paper` gets the paper's marking prompt from the site, so the site must be open.
+It asks `/api/marking?paper=Analysis 2024 Jan`, which answers with the text of the copy button (`src/lib/marking-message.ts`). A name that fits several papers, or none, gets a list to choose from (`src/lib/paper-find.ts`).
+
 **Marking:** on a paper's page, "Copy marking prompt" copies a message for an AI that can read and write files on this computer (Claude Code or the ChatGPT app,
 with this folder in its project). It has the chat's name (“Analysis 2020 Jan”), the paths of the paper and its solutions, the paper's folder and where to save the result in it. Attach your answers, or save them
 as `<title> - My answers.pdf` in that folder and their path is included. Haskell papers have no solutions, so their prompt points to the `haskell-marking` skill.

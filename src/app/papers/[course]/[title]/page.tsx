@@ -2,19 +2,18 @@ import type { Metadata } from "next";
 import { transcriptHref } from "@/lib/learner/transcript";
 import { transcriptPath } from "@/lib/learner/paper-store";
 import { existsSync } from "node:fs";
-import { homedir } from "node:os";
 import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { fileHref, folderPath, markedInLatex, markingPath, markingText, paperHref, paperId, papers, paperTotals, readHref, scriptPath, STUDY_DIR } from "@/lib/library";
+import { fileHref, folderPath, markedInLatex, markingText, paperHref, paperId, papers, paperTotals, readHref, STUDY_DIR } from "@/lib/library";
 import { haskellStarter } from "@/lib/haskell-starter";
 import { readWork } from "@/lib/haskell-work";
 import { HaskellWork } from "../../haskell-work";
-import { blitzPath, canBlitz, readBlitz } from "@/lib/paper-blitz";
-import { feedbackHtml, fullName, markingPrompt, readMarking } from "@/lib/paper-marking";
+import { canBlitz, readBlitz } from "@/lib/paper-blitz";
+import { markingMessage } from "@/lib/marking-message";
+import { feedbackHtml, fullName, readMarking } from "@/lib/paper-marking";
 import { readReflection } from "@/lib/paper-reflection";
 import { readUpsolved } from "@/lib/paper-upsolved";
-import { NO_FILE } from "@/lib/platform";
 import { renderMath } from "@/lib/rich";
 import { requireUser } from "@/lib/session";
 import { typstHtml } from "@/lib/typst";
@@ -27,8 +26,6 @@ export async function generateMetadata({ params }: PageProps<"/papers/[course]/[
   return { title: `${decodeURIComponent(course)} ${fullName(decodeURIComponent(title))}` };
 }
 
-const HASKELL_RULES = path.join(homedir(), ".claude/skills/haskell-marking/SKILL.md");
-
 export default async function PastPaper({ params }: PageProps<"/papers/[course]/[title]">) {
   await requireUser();
   const { course, title } = await params, id = paperId({ course: decodeURIComponent(course), title: decodeURIComponent(title) });
@@ -37,7 +34,6 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
   const starter = haskellStarter(STUDY_DIR, paper), starterUrl = paperHref(paper) + "/starter";
   const work = starter && readWork(starter);
   const file = (role: string) => paper.files.find((f) => f.role === role && f.ok);
-  const where = (role: string) => { const f = file(role); return f && path.join(path.resolve(STUDY_DIR), f.path); };
   const questions = file("Questions"), solutions = file("Solutions"), total = paperTotals()[id] ?? null;
   const { mark, feedback } = readMarking(markingText(paper)), blitz = readBlitz(STUDY_DIR, paper), name = fullName(paper.title);
   const upsolved = readUpsolved(STUDY_DIR, paper), reflection = readReflection(STUDY_DIR, paper);
@@ -70,13 +66,7 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
         </section>
       )}
       <CopyPrompt label="Copy marking prompt" hint={instruction}
-        done={`Copied. Paste it into a new project chat. ${instruction}`} text={markingPrompt({
-        course: paper.course, title: paper.title, total, folder: folderPath(paper), saveTo: markingPath(paper), noFile: NO_FILE, saveBlitzTo: canBlitz(paper) ? blitzPath(STUDY_DIR, paper) : undefined, scriptPath: scriptPath(paper), questions: where("Questions") ?? "missing, ask me for it",
-        skeleton: starter && !starter.missing.includes(starter.main) ? (starter.editable.length > 1 ? path.join(folderPath(paper), "Skeleton") : starter.files[0].path) : undefined,
-        code: work?.changed ? (work.modules.length > 1 ? work.folder : work.file) : undefined,
-        solutions: where("Solutions"), answers: where("My answers"), rules: /haskell/i.test(id) && existsSync(HASKELL_RULES) ? HASKELL_RULES : undefined,
-      }) + "\n6. Experimental AI dashboard. After finalising the original mark, follow " + path.resolve("skills/learning.md") +
-        " to preserve my working in Transcript.typ and record strengths, mistakes and follow-ups in Learning.json in the same paper folder. Respect any no-spoilers request throughout. Do not use my history to assign marks.\n"}>
+        done={`Copied. Paste it into a new project chat. ${instruction}`} text={markingMessage(paper)}>
         {questions && !starter && <a className="btn out" href={readHref(questions)} target="_blank">Open paper</a>}
         {solutions && <a className="btn out" href={readHref(solutions)} target="_blank">{starter?.year === "2026" ? "Worked solutions (unofficial)" : "Open solutions"}</a>}
         {starter?.year === "2026" && existsSync(path.join(folderPath(paper), "Sudoku2026.zip")) &&
