@@ -47,7 +47,7 @@ export default async function GetSheets({ searchParams }: PageProps<"/get">) {
           <p>{asked.subject} · {asked.problems} problems with hints and solutions</p>
           {asked.state === "add" || asked.state === "update" ? <GetButton codes={[asked.code]} pass={pass} next="unit" label={asked.state === "add" ? "Add to my app" : "Update"} busy="Getting it…" />
             : asked.state === "shut" ? <p>This sheet is for people at Imperial. <a href={`${SITE}/app?sheet=${asked.code}`}>Sign in on the website</a> to get it.</p>
-            : <p>{asked.state === "mine" ? "You have your own version, made on this Mac." : "You already have it."} <Link href={`/unit/${asked.code}`}>Open it</Link></p>}
+            : <p>{asked.state === "mine" ? "You have your own version, made on this computer." : "You already have it."} <Link href={`/unit/${asked.code}`}>Open it</Link></p>}
         </div>
       ) : pass && !wanted && (
         <div className="card soft">

@@ -1,10 +1,10 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
 import path from "node:path";
 import { cache } from "react";
 import { namedCard, noteLink, parseCards, type NoteCard } from "./note-cards";
+import { ankiRoot } from "./platform";
 
 // My lecture notes, as the card files of the lecture-flashcards skill: <NOTES_DIR>/<course>/ch<N>_cards.py.
 const NOTES_DIR = process.env.NOTES_DIR || path.resolve(process.cwd(), "..", "..", "JMC-Anki");
@@ -23,12 +23,12 @@ export function noteCourses(): string[] {
 /** Every result, example and past mistake in a course's cards. Read once per page. */
 export const noteCards = cache((course: string): NoteCard[] => {
   const dir = path.join(NOTES_DIR, slug(course) || "-");
-  return cardFiles(dir).flatMap((file) => parseCards(readFileSync(path.join(dir, file), "utf8")));
+  return cardFiles(dir).flatMap((file) => parseCards(readFileSync(path.join(dir, file), "utf8").replace(/\r\n/g, "\n")));
 });
 
 /** A file the cards use, from the media folder of any Anki profile. */
 function mediaFile(name: string): string | null {
-  const root = path.join(homedir(), "Library", "Application Support", "Anki2");
+  const root = ankiRoot();
   const dirs = process.env.NOTES_PDF_DIR ? [process.env.NOTES_PDF_DIR]
     : existsSync(root) ? readdirSync(root).map((profile) => path.join(root, profile, "collection.media")) : [];
   return dirs.map((d) => path.join(d, name)).find((f) => existsSync(f)) ?? null;

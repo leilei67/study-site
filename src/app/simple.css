@@ -1,0 +1,63 @@
+/* The simple view (src/components/view.tsx): <html data-view=simple>. Works on top of any theme, so it only uses their variables. */
+html[data-view=simple] {
+  --button-radius: 8px; --font-serif: var(--font-sans);
+  body { background: var(--card); font-size: 1.05rem; }
+  .wrap { max-width: 46rem; padding: 0 1.1rem 4rem; }
+
+  /* one column without frames */
+  .frame { display: block; }
+  .maincard, .panel { padding: 0; border: 0; border-radius: 0; background: none; }
+  .panel { overflow-x: visible; }
+  .maincard > .title { display: none; }
+  h1, h1.archcode { font-size: 1.6rem; color: var(--ink); }
+  h2, h3 { color: var(--ink); font-weight: 600; }
+  .sec-title { border: 0; }
+
+  /* the menu */
+  .simple-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .2rem; margin-bottom: 1.6rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  .simple-nav > a, .simple-nav summary { padding: .4rem .6rem; border-radius: 8px; color: var(--ink); cursor: pointer; list-style: none; }
+  .simple-nav summary::-webkit-details-marker { display: none; }
+  .simple-nav > a:hover, .simple-nav summary:hover { background: var(--soft); text-decoration: none; }
+  .simple-nav [aria-current=page] { font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+  .simple-nav details { position: relative; margin-left: auto; }
+  .simple-more { position: absolute; right: 0; z-index: 20; width: 14rem; padding: .4rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); box-shadow: 0 8px 28px #0003; }
+  .simple-more :is(a, .mode) { display: block; width: 100%; padding: .4rem .6rem; border: 0; border-radius: 6px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .simple-more :is(a, .mode):hover { background: var(--soft); text-decoration: none; }
+  .simple-more hr { margin: .4rem 0; border: 0; border-top: 1px solid var(--line); }
+
+  /* the unit list */
+  .simple-next { display: grid; gap: .1rem; margin: 1rem 0 1.6rem; padding: 1rem 1.2rem; border-radius: 10px; background: var(--brand2); color: #fff; }
+  .simple-next b { font-size: 1.2rem; }
+  .simple-next:hover { text-decoration: none; filter: brightness(1.08); }
+  .simple-list { margin: 0; padding: 0; list-style: none; }
+  .simple-list li { border-top: 1px solid var(--line); }
+  .simple-list li:last-child { border-bottom: 1px solid var(--line); }
+  .simple-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .8rem .3rem; color: var(--ink); }
+  .simple-list a:hover { background: var(--soft); text-decoration: none; }
+  .simple-list a > :last-child { flex-shrink: 0; }
+
+  /* one colour of button; the rest are outlines */
+  .btn { padding: .45rem .9rem; }
+  .btn.sm { padding: .35rem .75rem; font-size: .92rem; }
+  .btn.green, .btn.red:not(.danger), .btn.dark, .btn.gray { background: var(--brand2); border-color: var(--brand2); color: #fff; }
+  .btn.out { background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn.out:hover { border-color: var(--muted); }
+
+  /* problems and hints */
+  .stmtbox { padding: 1.1rem 1.2rem; border: 1px solid var(--line); background: var(--soft); font-size: 1.1rem; }
+  .hint-row { grid-template-columns: 6rem 1fr auto; border-color: var(--line); background: none; color: var(--ink); }
+  .hint-row:hover, .hint-row:focus-visible { border-color: var(--muted); background: var(--soft); }
+  .hint-pct, .archhint .hp { color: var(--ink); }
+  .archhint { border-color: var(--line); background: var(--soft); }
+  .card { padding: 1rem; }
+  table.t { border-width: 1px 0; border-radius: 0; background: none; }
+  table.t th { background: none; }
+  .problems .hide-sm, .problems .arch, .simple-ai #ai { display: none; }
+}
+@media (max-width: 560px) {
+  html[data-view=simple] {
+    .simple-list a, .simple-list a > * { display: block; }
+    .hint-row { grid-template-columns: 1fr auto; }
+    .simple-nav > a, .simple-nav summary { padding-inline: .4rem; }
+  }
+}

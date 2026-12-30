@@ -8,7 +8,7 @@ import { git, isClone, REPO, version } from "./version.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url)), here = (...p) => path.join(ROOT, ...p);
 const DOWNLOADS = process.env.STUDY_UPDATES || `https://codeload.github.com/${REPO}/tar.gz`;
-const YOURS = /^(\.data|library|node_modules|\.next|\.git|\.env[^/]*)(\/|$)/; // never touched, whatever a version has in it
+const YOURS = /^(\.data|library|node_modules|\.next|\.git|\.env[^/]*)([\\/]|$)/; // never touched, whatever a version has in it
 const LOCK = "package-lock.json";
 
 /** What is in a file, or null when there is none. A link is where it leads. */

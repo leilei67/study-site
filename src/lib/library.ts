@@ -26,7 +26,7 @@ export const fileHref = (f: LibFile) => `/files/open/${f.path.split("/").map(enc
 export const readHref = (f: LibFile) => fileHref(f).replace("/files/open/", "/files/read/");
 
 const courseFiles = (dir: string) => readdirSync(dir, { withFileTypes: true })
-  .filter((f) => !f.name.startsWith(".") && (f.isFile() || f.isSymbolicLink())).map((f) => f.name);
+  .filter((f) => !/^(\.|desktop\.ini$|thumbs\.db$)/i.test(f.name) && (f.isFile() || f.isSymbolicLink())).map((f) => f.name);
 const hashes = new Map<string, string>();
 
 /** A paper's key: chats are filed under it, so it stays the same when the file is renamed or moved. */
@@ -80,9 +80,9 @@ const natural = new Intl.Collator("en", { numeric: true });
 /** The files of each sheet or paper of a course, by title. A paper's folder also holds files that are not listed, such as its mark. */
 function filesByTitle(section: Section, course: string): Map<string, string[]> {
   const dir = path.join(STUDY_DIR, section, course), groups = new Map<string, string[]>();
-  const add = (title: string, file: string) => groups.set(title, [...(groups.get(title) ?? []), path.join(section, course, file)]);
+  const add = (title: string, file: string) => groups.set(title, [...(groups.get(title) ?? []), `${section}/${course}/${file}`]);
   if (section !== "PPQs") for (const f of courseFiles(dir)) add(splitName(f).title, f);
-  else for (const title of foldersIn(dir)) for (const f of courseFiles(path.join(dir, title))) if (splitName(f).title === title) add(title, path.join(title, f));
+  else for (const title of foldersIn(dir)) for (const f of courseFiles(path.join(dir, title))) if (splitName(f).title === title) add(title, `${title}/${f}`);
   return groups;
 }
 

@@ -66,7 +66,7 @@ ${packText(s)}`;
 
 export type Project = { name: string; about: string; key: string; question: string; files: [what: string, path: string][]; solutions: boolean };
 
-/** One message for a chat that can open files on this Mac: what to call it, and where everything is. */
+/** One message for a chat that can open files on this computer: what to call it, and where everything is. */
 export const projectText = (p: Project) => `${nameChat(p.name)}
 
 Help me with ${p.about}. These are the files:

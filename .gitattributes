@@ -1,1 +1,4 @@
 version.txt export-subst
+# The launchers only work with the line endings of their own system.
+*.command text eol=lf
+*.cmd text eol=crlf

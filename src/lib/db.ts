@@ -6,7 +6,7 @@ import { drizzle, type PgliteDatabase } from "drizzle-orm/pglite";
 import { PGlite } from "@electric-sql/pglite";
 import * as schema from "./schema";
 
-// Everything is on this Mac: an embedded Postgres (PGlite) in .data/pglite. Only one server may open it at a time.
+// Everything is on this computer: an embedded Postgres (PGlite) in .data/pglite. Only one server may open it at a time.
 type DB = PgliteDatabase<typeof schema>;
 
 async function connect(): Promise<DB> {

@@ -91,7 +91,7 @@ export function readSession(kind: "claude-code" | "chatgpt-app", id: string, jso
       if (text.startsWith("# AGENTS.md instructions")) continue;
       const attached = text.match(/^# Files mentioned by the user:([\s\S]*?)\n## My request[^\n]*\n/);
       if (attached) {
-        files.push(...[...attached[1].matchAll(/^## (.+?): \//gm)].map((m) => m[1]));
+        files.push(...[...attached[1].matchAll(/^## (.+?): (?:\/|[a-z]:[\\/])/gim)].map((m) => m[1]));
         text = text.slice(attached[0].length).trim() || "(files only)";
       }
     }
@@ -115,7 +115,7 @@ export function matchPaper(said: string, known: Known[], alike: (a: string, b: s
   const only = (keys: string[]) => { const s = [...new Set(keys)]; return s.length === 1 ? s[0] : ""; };
   const refs = [...said.matchAll(new RegExp(REF, "g"))].map((m) => m[1]).filter((k) => known.some((p) => p.key === k));
   if (refs.length) return only(refs);
-  const low = said.toLowerCase();
+  const low = said.toLowerCase().replace(/\\/g, "/"); // Windows paths too
   const named = known.filter((p) => p.names.some((n) => {
     for (let i = low.indexOf(n.toLowerCase()); i >= 0; i = low.indexOf(n.toLowerCase(), i + 1)) if (i === 0 || /[\s/"'`(]/.test(low[i - 1])) return true;
     return false;

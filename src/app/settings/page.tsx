@@ -5,6 +5,7 @@ import { chooseTracking } from "@/app/study-actions";
 import { ThemePicker } from "@/components/theme";
 import { UnfinishedPicker } from "@/components/unfinished";
 import { Updates } from "@/components/updates";
+import { ViewPicker } from "@/components/view";
 import { requireUser } from "@/lib/session";
 import { tracksStudy } from "@/lib/study-days";
 
@@ -20,6 +21,8 @@ export default async function Settings() {
   return (
     <>
       <h1>Settings</h1>
+      <h2>View</h2>
+      <ViewPicker />
       <h2>Theme</h2>
       <ThemePicker />
       <h2>Study time tracking</h2>

@@ -1,11 +1,10 @@
 "use server";
 
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
 import { revalidatePath } from "next/cache";
 import { haskellStarter } from "@/lib/haskell-starter";
 import { prepareWork, writeWork } from "@/lib/haskell-work";
 import { paperHref, STUDY_DIR } from "@/lib/library";
+import { showInFileManager } from "@/lib/platform";
 import { requireUser } from "@/lib/session";
 
 export async function openWorkFolder(title: string) {
@@ -15,7 +14,7 @@ export async function openWorkFolder(title: string) {
   if (!starter) return "This paper is no longer available.";
   try {
     const folder = prepareWork(starter);
-    await promisify(execFile)("open", [folder]);
+    showInFileManager(folder);
     revalidatePath(paperHref(paper));
     return null;
   } catch {

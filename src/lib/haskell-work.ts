@@ -42,7 +42,7 @@ export function readWork(starter: Starter) {
 
 export function writeWork(starter: Starter, original: string, text: string) {
   const work = readWork(starter);
-  if (!work) return "Your working file is unavailable. Check your folder in Finder.";
+  if (!work) return "Your working file is unavailable. Check your work folder.";
   if (work.text !== original) return "The file changed elsewhere. Copy your draft before reloading the saved version.";
   const temp = path.join(work.folder, "." + randomUUID() + ".tmp");
   try {

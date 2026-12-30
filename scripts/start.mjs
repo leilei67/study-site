@@ -1,6 +1,6 @@
 // Runs study-suite. When someone presses Update in it, closes it, updates this folder and opens it again.
-// `npm run dev` and "Start study site.command" start this. What comes after `npm run dev --` goes to next dev.
-import { spawn } from "node:child_process";
+// `npm run dev`, "Start study site.command" and "Start study site.cmd" start this. What comes after `npm run dev --` goes to next dev.
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,7 +22,9 @@ for (;;) {
   while (code === undefined && !existsSync(wanted)) await sleep(500);
   if (closing || code !== undefined) process.exit(await site);
   await sleep(1000); // so that the page hears that its button worked
-  running.kill("SIGTERM");
+  // On Windows a signal only ends the first process, and the server it started would keep the port and the database.
+  if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(running.pid), "/T", "/F"]);
+  else running.kill("SIGTERM");
   await site;
   rmSync(wanted, { force: true });
   if (closing) process.exit(0);

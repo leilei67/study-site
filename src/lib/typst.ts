@@ -2,17 +2,17 @@
 import { execFile } from "node:child_process";
 import { escape } from "./latex.ts";
 import { scriptLinks } from "./paper-marking.ts";
+import { emptyFolder, INSTALL_TYPST, toolEnv } from "./platform.ts";
 
 const PREAMBLE = "#set heading(offset: 1)\n"; // "=" is a section below the page's own h2
-// Nothing in the file can read other files here: this folder is always empty on a Mac.
-const ARGS = ["compile", "--features", "html", "--format", "html", "--diagnostic-format", "short", "--root", "/var/empty", "-", "-"];
+// Nothing in the file can read other files here, because the root is an empty folder.
+const args = () => ["compile", "--features", "html", "--format", "html", "--diagnostic-format", "short", "--root", emptyFolder(), "-", "-"];
 
 function compile(source: string): Promise<{ html: string } | { error: string }> {
   return new Promise((resolve) => {
-    const env = { ...process.env, PATH: [process.env.PATH, "/opt/homebrew/bin", "/usr/local/bin"].join(":") };
-    const child = execFile("typst", ARGS, { env, timeout: 10_000, maxBuffer: 20_000_000 }, (failed, html, stderr) => {
+    const child = execFile("typst", args(), { env: toolEnv(), timeout: 10_000, maxBuffer: 20_000_000, windowsHide: true }, (failed, html, stderr) => {
       if (!failed) return resolve({ html });
-      if (failed.code === "ENOENT") return resolve({ error: "Typst is not installed. Run: brew install typst" });
+      if (failed.code === "ENOENT") return resolve({ error: `Typst is not installed. Run: ${INSTALL_TYPST}` });
       const m = stderr.match(/:(\d+):\d+: error: (.*)/), line = m && (PREAMBLE + source).split("\n")[Number(m[1]) - 1]?.trim();
       resolve({ error: m ? `${m[2]}${line ? `, in the line “${line}”` : ""}` : "Typst could not read this file" });
     });

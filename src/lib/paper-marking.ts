@@ -8,6 +8,7 @@ export const fullName = (title: string) => title.replace(/^(\d{4}) (?:\d\d|Haske
 export type MarkingJob = {
   course: string; title: string; total: number | null;
   folder: string; saveTo: string; scriptPath: string; questions: string; skeleton?: string; code?: string; solutions?: string; answers?: string; rules?: string; // absolute paths
+  noFile?: string; // the system's /dev/null
 };
 
 export function markingPrompt(p: MarkingJob): string {
@@ -62,7 +63,7 @@ Mark: <my marks>/${p.total ?? "<total>"}
 - <a short exercise targeting the most costly missed decision and how to check it independently>
 
 Include every part in the table in order. Repeat the deduction section for each part that lost marks. ${p.code ? "Identify the Haskell function and file for each deduction." : "Use the actual script page number in [p. 1], omitting the reference if unknown."} For an omission or a missing justification, describe the gap and omit the quote. Separate optional advice from deductions. For full marks, replace the deductions section with a worked example of a strong step and suggest a harder application. Flag any scheme errors and your own mark splits. Replace every <placeholder>. Write maths like $abs(a_n - L) < epsilon$, or with spaces inside the dollars to display it: $ sum_(i=1)^n a_i $. Put code in \`backticks\`, and a backslash before a literal $, #, *, _, @ or < in prose. Use only text, lists, quotes, tables and maths, without images, packages or page settings.
-5. Compile the file and fix every error: typst compile --features html --format html "${p.saveTo}" /dev/null. Then read it back. Sum the part rows once, excluding subtotals. Check both columns${p.total ? `, that the marks available add up to ${p.total},` : ""} and that the deductions, percentage, total row, opening mark and chat all agree.
+5. Compile the file and fix every error: typst compile --features html --format html "${p.saveTo}" ${p.noFile ?? "/dev/null"}. Then read it back. Sum the part rows once, excluding subtotals. Check both columns${p.total ? `, that the marks available add up to ${p.total},` : ""} and that the deductions, percentage, total row, opening mark and chat all agree.
 `;
 }
 

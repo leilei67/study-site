@@ -31,9 +31,9 @@ export function HaskellWork({ title, name, text, changed }: {
     <>
       <div className="row small" style={{ marginTop: ".75rem" }}>
         <button type="button" className="btn sm out" disabled={pending} onClick={() => {
-          start(async () => setError(await openWorkFolder(title).catch(() => "Could not open Finder.")));
+          start(async () => setError(await openWorkFolder(title).catch(() => "Could not open the folder.")));
         }}>Open work folder</button>
-        <span role="status" className="muted">{dirty ? "Unsaved changes" : changed ? "Your code is saved on this Mac" : "Your copy is separate from the clean ZIP"}</span>
+        <span role="status" className="muted">{dirty ? "Unsaved changes" : changed ? "Your code is saved on this computer" : "Your copy is separate from the clean ZIP"}</span>
       </div>
       {(text !== undefined || dirty) && (
         <details className="small" style={{ marginTop: ".6rem" }}>
@@ -53,7 +53,7 @@ export function HaskellWork({ title, name, text, changed }: {
             }} />
           <div className="row">
             <button className="btn sm" type="button" disabled={pending || !dirty || conflict} onClick={save}>Save code</button>
-            <span className="muted">⌘ S to save</span>
+            <span className="muted">⌘ or Ctrl S to save</span>
             {dirty && <button type="button" className="linklike" disabled={pending} onClick={() => {
               if (window.confirm("Discard unsaved changes and reload your file from disk?")) {
                 setDraft(null);

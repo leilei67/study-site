@@ -10,7 +10,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/files/open/[...path
   const parts = (await ctx.params).path; // decoded already, unlike those of a page
   const file = libraryFile(parts.join("/"));
   const bytes = file && await readFile(file).catch(() => null);
-  if (!bytes) return new Response("This file cannot be opened. It was moved, or macOS does not let the site read its folder.", { status: 404 });
+  if (!bytes) return new Response("This file cannot be opened. It was moved, or this computer does not let the site read its folder.", { status: 404 });
   // The browser's own PDF viewer cannot tell the site when I scroll, but /files/read, the page around it, tells when I leave.
   // After the questions, coming back to the same paper later counts as having worked on it (study-time.ts).
   after(async () => noteStudy((await requireUser()).id, ...signOfFile(parts)));

@@ -11,6 +11,7 @@ import { HaskellWork } from "../../haskell-work";
 import { feedbackHtml, fullName, markingPrompt, readMarking } from "@/lib/paper-marking";
 import { readReflection } from "@/lib/paper-reflection";
 import { readUpsolved } from "@/lib/paper-upsolved";
+import { NO_FILE } from "@/lib/platform";
 import { renderMath } from "@/lib/rich";
 import { requireUser } from "@/lib/session";
 import { typstHtml } from "@/lib/typst";
@@ -65,7 +66,7 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
       )}
       <CopyPrompt label="Copy marking prompt" hint={instruction}
         done={`Copied. Paste it into a new project chat. ${instruction}`} text={markingPrompt({
-        course: paper.course, title: paper.title, total, folder: folderPath(paper), saveTo: markingPath(paper), scriptPath: scriptPath(paper), questions: where("Questions") ?? "missing, ask me for it",
+        course: paper.course, title: paper.title, total, folder: folderPath(paper), saveTo: markingPath(paper), noFile: NO_FILE, scriptPath: scriptPath(paper), questions: where("Questions") ?? "missing, ask me for it",
         skeleton: starter && !starter.missing.includes(starter.main) ? starter.files[0].path : undefined,
         code: work?.changed ? work.file : undefined,
         solutions: where("Solutions"), answers: where("My answers"), rules: /haskell/i.test(id) && existsSync(HASKELL_RULES) ? HASKELL_RULES : undefined,

@@ -27,7 +27,7 @@ type About = { id: string; question?: string };
 const contextUrl = ({ id, question }: About, files = false) =>
   `/api/context/${id}?${new URLSearchParams({ ...(question ? { question } : {}), ...(files ? { files: "1" } : {}) })}`;
 
-/** Copies a short message for a chat that can open files on this Mac: the chat's name and where the sheet, hints and solutions are. */
+/** Copies a short message for a chat that can open files on this computer: the chat's name and where the sheet, hints and solutions are. */
 export function CopyProject({ short, ...about }: About & { short?: boolean }) {
   const name = short ? "Copy prompt" : "Copy project prompt", [label, setLabel] = useState(name);
   const copy = () => copyFrom(contextUrl(about, true)).then(() => setLabel("Copied ✓"), () => setLabel("Not copied, try again"));
@@ -48,7 +48,7 @@ export function AskElsewhere({ id, question }: About) {
   }
   return (
     <>
-      <div className="row"><CopyProject id={id} question={question} /><span className="small muted">For a project on this Mac: the chat name and the file paths.</span></div>
+      <div className="row"><CopyProject id={id} question={question} /><span className="small muted">For a project on this computer: the chat name and the file paths.</span></div>
       <div className="row ask-sites">
         {SITES.map((s) => <button key={s[0]} className="btn sm out" onClick={() => copy(s)}>Ask {s[0]}</button>)}
         <button className="btn sm out" onClick={() => copy()}>Copy context only</button>
