@@ -7,7 +7,7 @@ import { duration } from "@/lib/study-time";
 import { between, lastDays, lastWeeks, subjectColor, timeBySubject } from "@/lib/subjects";
 import { Timeframe } from "./timeframe";
 
-/** Past papers by the day they were first marked or upsolved, and time by subject: only what I confirmed on the calendar (checkedTime in lib/study-days.ts), never a guess. */
+/** Past papers by the day they were first marked, upsolved or blitzed, and time by subject: only what I confirmed on the calendar (checkedTime in lib/study-days.ts), never a guess. */
 export function TimeTracking({ papers, spent, now }: { papers: MarkedPaper[]; spent: Map<string, { hours: number }>; now: Date }) {
   const subjects = [...new Set(fileTitles("PPQs").map((p) => p.course))], color = (s: string) => subjectColor(s, subjects);
   const name = (p: MarkedPaper) => chatName(p.course, p.title);
@@ -42,7 +42,7 @@ export function TimeTracking({ papers, spent, now }: { papers: MarkedPaper[]; sp
           <p className="notice">{most > 0 ? "Units, sheets and past papers, on the days you confirmed." : <>Nothing confirmed yet. Time counts here once you save its day on the <Link href="/calendar">study calendar</Link>.</>}</p>
         </section>
       </div>
-      <p className="notice">A paper counts once, on the day you first saved its mark or its upsolved mark. Choose a day to see which papers.</p>
+      <p className="notice">A paper counts once, on the day you first saved its mark, upsolved mark or blitz mark. Choose a day to see which papers.</p>
     </section>
   );
 }

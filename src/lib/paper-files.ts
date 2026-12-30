@@ -4,7 +4,7 @@ import { splitName } from "./ai-log.ts";
 
 // Everything about a past paper is in one folder, library/PPQs/<course>/<title>:
 //   <title> - Questions.pdf, <title> - Solutions.pdf and <title> - My answers.pdf
-//   Marking.typ, Reflection.typ and Upsolved.txt
+//   Marking.typ, Reflection.typ, Upsolved.txt and Blitz.typ
 //   Skeleton and My work, two folders for a Haskell January test
 // The PDFs keep the paper's name, because they are also attached to chats and opened on their own.
 

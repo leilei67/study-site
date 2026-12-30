@@ -3,7 +3,7 @@
 :root {
   --font-sans: "Noto Sans"; --font-serif: "Roboto Slab"; --font-mono: "Inconsolata";
   --bg: #dee; --card: #fff; --ink: #212529; --muted: #59636d; --line: #ced4da;
-  --brand: #5266c0; --brand-dark: #2233b2; --mint: #72fee1; --mint-line: #2e8b57; --purple: #8f008f;
+  --brand: #5266c0; --brand-dark: #2233b2; --mint: #72fee1; --mint-line: #2e8b57; --purple: #8f008f; --blitz: #0d6efd;
   --brand2: #0d6efd; --accent: #bb202f; --ok: #198754; --soft: #eef6ff; --radius: 10px; --button-radius: 3px;
 }
 * { box-sizing: border-box; }
@@ -539,8 +539,10 @@ form.inline { display: inline; }
 .mark .mark-field input::placeholder { color: var(--muted); font-weight: 400; }
 .mark-pct { display: flex; align-items: center; gap: .35rem; height: 1.1rem; font-size: .76rem; font-weight: 700; color: var(--ok); }
 .mark.upsolved .mark-pct, .upsolved-key { color: var(--purple); }
+.mark.blitz:not(.upsolved) .mark-pct, .blitz-key { color: var(--blitz); }
 .mark-bar { display: flex; flex: 1; height: 5px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
 .mark-bar i { height: 100%; background: var(--ok); transition: width .25s cubic-bezier(.2, .8, .2, 1); }
+.mark.blitz .mark-bar i:not(.gain) { background: var(--blitz); }
 .mark-bar i:last-child { border-radius: 0 999px 999px 0; }
 .mark-bar .gain { min-width: 4px; background: var(--purple); } /* one mark must still show */
 .add-papers { display: grid; gap: .8rem; }

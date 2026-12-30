@@ -59,6 +59,7 @@ Each past paper has a folder with everything about it, `library/PPQs/<course>/<t
 | `Marking.typ` | Your mark and the examiner's report |
 | `Reflection.typ` | Your reflection |
 | `Upsolved.txt` | Your upsolved mark |
+| `Blitz.typ` | Haskell papers only: your blitz mark, and the examiner's report on the blitz |
 | `Skeleton`, `My work` | Haskell January tests: the files you were given, and your copy of them |
 
 **Add your own papers** (`/papers/add`) is for papers from any other school or exam board. It needs no sign-in, and nothing leaves this computer. Choose the PDFs of one subject. The names that Edexcel, AQA, OCR and Cambridge give their files are turned into a paper's name and into questions or solutions (`src/lib/own-papers.ts`), and you can change both before adding them. Mark schemes count as solutions. Examiners' reports, answer booklets and second copies are left out unless you say otherwise.
@@ -85,11 +86,15 @@ Marking a paper again replaces the file. Reports from before 24 December 2026 ar
 
 **Upsolved mark:** the top box on a paper's page is for what you would get after going back to the questions you missed. It is typed like the mark and stored as `Upsolved.txt` in the paper's folder, so marking the paper again leaves it alone. On `/papers` it takes the place of the mark, with a purple percentage: typing there changes the upsolved mark, and clearing it brings the mark back. If the paper has no mark of its own yet, typing there saves that mark, and clearing the box removes the upsolved mark. The bar is green up to your mark and purple from there to the upsolved mark. An upsolved mark counts the paper as done, but is not in the averages.
 
+**Blitz:** a Haskell paper done against the clock, aiming for 70% of the marks in under half the time (`BLITZ_GOAL` in `src/lib/paper-marks.ts`). Type the mark in the box "Blitz mark" on the paper's page. Papers of other courses do not have that box (`canBlitz` in `src/lib/paper-blitz.ts`). It is stored in `Blitz.typ`, so it never replaces your mark. The bar is blue, and full at 70%. Hover over the words "Blitz mark" to see the mark to aim for. On `/papers` a blitz shows until the paper has a mark of its own: typing there saves that mark, and clearing the box removes the blitz mark. If you upsolve after a blitz, the bar is blue up to the blitz mark and purple from there.
+To have one marked, copy the marking prompt and add that it was a blitz: the report then goes in `Blitz.typ`. A blitz counts the paper as done, but is not in the averages. It earns half the ♠: see **Strength** below.
+
 **Typst:** `src/lib/typst.ts` runs the `typst` program (0.15 or later, `brew install typst` on a Mac, `winget install --id Typst.Typst` on Windows) to turn both kinds of file into HTML, and keeps only text, tables and maths. A file that does not compile is shown as written, with the error above it. Handouts stay in LaTeX.
 
 **Strength:** a paper with a mark above 0 is worth ♠, whatever the mark is: 10♠ for a January test, 20♠ for a Haskell test or any other paper (`paperWorth` in `src/lib/paper-marks.ts`).
 It counts from the day the paper was first marked or upsolved. Setting the mark to 0 or clearing it takes the ♠ away again, unless the paper is upsolved.
 A paper counts once: an upsolved mark earns the ♠ if the paper has no mark of its own, and adds nothing if it has.
+A blitz mark earns half: 10♠. The other 10♠ come on the day you mark or upsolve that paper. A blitz after that adds nothing.
 
 ## Study time
 
@@ -106,7 +111,7 @@ Today goes up to the current quarter of an hour. You can save it as often as you
 `/study-demo` is the calendar with a made-up day, and saves nothing.
 
 **Time Tracking** on `/profile` has the time on each subject: units, sheets and past papers, from the days you saved on the calendar plus any hours typed on "Record work". Guesses are left out, and no other page shows time for now.
-Beside it are the past papers done in the last 1, 2, 4, 8 or 12 weeks, by day up to 4 weeks and by week after that. Each paper is counted once, on the day it was first marked or upsolved, with a line per subject. A subject is a course folder in `library/PPQs`. Its colour is set in `src/lib/subjects.ts` and `globals.css`.
+Beside it are the past papers done in the last 1, 2, 4, 8 or 12 weeks, by day up to 4 weeks and by week after that. Each paper is counted once, on the day it was first marked, upsolved or blitzed, with a line per subject. A subject is a course folder in `library/PPQs`. Its colour is set in `src/lib/subjects.ts` and `globals.css`.
 
 Switch it off on `/settings`: the site then notices and asks nothing. Hours you saved stay.
 

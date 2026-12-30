@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { saveScript } from "@/lib/paper-script";
 import { writeReflection } from "@/lib/paper-reflection";
 import { markingText, paperHref, paperId, papers, paperTotals, saveMarkingText, scriptPath, STUDY_DIR } from "@/lib/library";
+import { canBlitz, writeBlitz } from "@/lib/paper-blitz";
 import { withMark } from "@/lib/paper-marking";
 import { parseMark } from "@/lib/paper-marks";
 import { writeUpsolved } from "@/lib/paper-upsolved";
@@ -36,6 +37,24 @@ export async function saveUpsolved(id: string, text: string): Promise<string | n
 /** Saves what I type over the upsolved mark of a paper with no real mark yet: it is the real mark. An empty text removes the upsolved mark, which is what the box shows. */
 export async function saveFirstMark(id: string, text: string): Promise<string | null> {
   return text.trim() ? saveMark(id, text) : saveUpsolved(id, text);
+}
+
+/** Saves what I got in a blitz, or removes it when the text is empty. Its report and the real mark stay. Returns what is wrong with the text, if anything. */
+export async function saveBlitz(id: string, text: string): Promise<string | null> {
+  await requireUser();
+  const paper = papers(["PPQs"]).find((p) => paperId(p) === id);
+  if (!paper) return "This paper is no longer in the folder";
+  if (!canBlitz(paper)) return "Only Haskell papers can be blitzed";
+  const mark = parseMark(text, paperTotals()[id] ?? null);
+  if (mark && "error" in mark) return mark.error;
+  writeBlitz(STUDY_DIR, paper, mark);
+  revalidatePath("/", "layout"); // it is worth ♠ too
+  return null;
+}
+
+/** The same as saveFirstMark, for a paper that has only a blitz mark. */
+export async function saveMarkAfterBlitz(id: string, text: string): Promise<string | null> {
+  return text.trim() ? saveMark(id, text) : saveBlitz(id, text);
 }
 
 /** Shows or hides a type of paper or a course on /papers. Marks are not touched. */

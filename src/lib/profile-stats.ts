@@ -35,7 +35,7 @@ export function longestStreak(days: Iterable<string>, since = ""): number {
   return best;
 }
 
-type MarkedPaper = { course: string; title: string; mark: PaperMark; at: Date };
+type MarkedPaper = { course: string; title: string; mark: PaperMark; at: Date; blitz?: boolean };
 export type Standing = { at: Date; level: number; clubs: number; spades: number };
 
 /** My level, ♣ and ♠ at the end of each day with recorded work, as the work stands now: deleted work leaves no trace. */

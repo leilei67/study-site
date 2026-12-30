@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, 
 import path from "node:path";
 import { splitName } from "./ai-log";
 import { foldersIn, paperFile, paperFolder, tidyPapers } from "./paper-files";
+import { blitzPath, readBlitz } from "./paper-blitz";
 import { readMarking } from "./paper-marking";
 import type { Mark } from "./paper-marks";
 import { readUpsolved, upsolvedPath } from "./paper-upsolved";
@@ -108,7 +109,7 @@ export function papers(sections: readonly Section[] = SECTIONS): Paper[] {
     })));
 }
 
-export type MarkedPaper = Paper & { mark: Mark; at: Date };
+export type MarkedPaper = Paper & { mark: Mark; at: Date; blitz?: boolean };
 /** Every past paper with a mark, and when it was first marked: the day its (older) marking file was made, because later marks are written into the same file. */
 export function markedPapers(): MarkedPaper[] {
   return papers(["PPQs"]).flatMap((p) => {
@@ -122,6 +123,14 @@ export function upsolvedPapers(): MarkedPaper[] {
   return papers(["PPQs"]).flatMap((p) => {
     const mark = readUpsolved(STUDY_DIR, p);
     return mark ? [{ ...p, mark, at: statSync(upsolvedPath(STUDY_DIR, p)).birthtime }] : [];
+  });
+}
+
+/** Every past paper with a blitz mark, and when it was first blitzed. */
+export function blitzedPapers(): MarkedPaper[] {
+  return papers(["PPQs"]).flatMap((p) => {
+    const { mark } = readBlitz(STUDY_DIR, p);
+    return mark ? [{ ...p, mark, at: statSync(blitzPath(STUDY_DIR, p)).birthtime, blitz: true }] : [];
   });
 }
 

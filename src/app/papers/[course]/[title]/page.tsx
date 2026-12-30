@@ -10,6 +10,7 @@ import { fileHref, folderPath, markedInLatex, markingPath, markingText, paperHre
 import { haskellStarter } from "@/lib/haskell-starter";
 import { readWork } from "@/lib/haskell-work";
 import { HaskellWork } from "../../haskell-work";
+import { blitzPath, canBlitz, readBlitz } from "@/lib/paper-blitz";
 import { feedbackHtml, fullName, markingPrompt, readMarking } from "@/lib/paper-marking";
 import { readReflection } from "@/lib/paper-reflection";
 import { readUpsolved } from "@/lib/paper-upsolved";
@@ -17,7 +18,7 @@ import { NO_FILE } from "@/lib/platform";
 import { renderMath } from "@/lib/rich";
 import { requireUser } from "@/lib/session";
 import { typstHtml } from "@/lib/typst";
-import { saveMark, saveReflection, saveUpsolved, uploadScript } from "../../actions";
+import { saveBlitz, saveMark, saveReflection, saveUpsolved, uploadScript } from "../../actions";
 import { AddScript, MarkBox, PaperReflection, RefreshOnReturn } from "../../client";
 import { CopyPrompt } from "@/components/forms";
 
@@ -38,11 +39,12 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
   const file = (role: string) => paper.files.find((f) => f.role === role && f.ok);
   const where = (role: string) => { const f = file(role); return f && path.join(path.resolve(STUDY_DIR), f.path); };
   const questions = file("Questions"), solutions = file("Solutions"), total = paperTotals()[id] ?? null;
-  const { mark, feedback } = readMarking(markingText(paper)), name = fullName(paper.title);
+  const { mark, feedback } = readMarking(markingText(paper)), blitz = readBlitz(STUDY_DIR, paper), name = fullName(paper.title);
   const upsolved = readUpsolved(STUDY_DIR, paper), reflection = readReflection(STUDY_DIR, paper);
   const answers = file("My answers"), script = answers && fileHref(answers);
-  const [report, reflectionHtml] = await Promise.all([
-    markedInLatex(paper) ? renderMath(feedbackHtml(feedback, script)) : typstHtml(feedback, script), typstHtml(reflection, script)]);
+  const [marked, blitzReport, reflectionHtml] = await Promise.all([
+    markedInLatex(paper) ? renderMath(feedbackHtml(feedback, script)) : typstHtml(feedback, script), typstHtml(blitz.feedback, script), typstHtml(reflection, script)]);
+  const report = feedback ? marked : blitzReport; // a blitz's report has the page to itself until there is a real one
   const [summary, ...sections] = report.split(/(?=<h3>)/);
   const details = sections.join("");
   const instruction = work?.changed ? "The prompt uses your last saved code. Save any edits before copying."
@@ -69,7 +71,7 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
       )}
       <CopyPrompt label="Copy marking prompt" hint={instruction}
         done={`Copied. Paste it into a new project chat. ${instruction}`} text={markingPrompt({
-        course: paper.course, title: paper.title, total, folder: folderPath(paper), saveTo: markingPath(paper), noFile: NO_FILE, scriptPath: scriptPath(paper), questions: where("Questions") ?? "missing, ask me for it",
+        course: paper.course, title: paper.title, total, folder: folderPath(paper), saveTo: markingPath(paper), noFile: NO_FILE, saveBlitzTo: canBlitz(paper) ? blitzPath(STUDY_DIR, paper) : undefined, scriptPath: scriptPath(paper), questions: where("Questions") ?? "missing, ask me for it",
         skeleton: starter && !starter.missing.includes(starter.main) ? (starter.editable.length > 1 ? path.join(folderPath(paper), "Skeleton") : starter.files[0].path) : undefined,
         code: work?.changed ? (work.modules.length > 1 ? work.folder : work.file) : undefined,
         solutions: where("Solutions"), answers: where("My answers"), rules: /haskell/i.test(id) && existsSync(HASKELL_RULES) ? HASKELL_RULES : undefined,
@@ -88,13 +90,14 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
       </div>
       <div className="paper-result">
         <div className="paper-marks">
-          <MarkBox name={`${paper.course} ${name}`} label="Upsolved mark" total={total ?? mark?.total ?? null}
-            mark={upsolved} isUpsolved save={saveUpsolved.bind(null, id)} />
+          <MarkBox name={`${paper.course} ${name}`} label="Upsolved mark" total={total ?? mark?.total ?? blitz.mark?.total ?? null}
+            mark={upsolved} other={mark ?? blitz.mark} isUpsolved isBlitz={!mark && !!blitz.mark} save={saveUpsolved.bind(null, id)} />
           <MarkBox name={`${paper.course} ${name}`} label="Mark" total={total} mark={mark} other={upsolved} save={saveMark.bind(null, id)} />
+          {canBlitz(paper) && <MarkBox name={`${paper.course} ${name}`} label="Blitz mark" total={total ?? mark?.total ?? null} mark={blitz.mark} isBlitz save={saveBlitz.bind(null, id)} />}
         </div>
         <section>
-          <h2>Feedback</h2>
-          {feedback ? <div className="prose" dangerouslySetInnerHTML={{ __html: summary }} />
+          <h2>{!feedback && blitz.feedback ? "Blitz feedback" : "Feedback"}</h2>
+          {report ? <div className="prose" dangerouslySetInnerHTML={{ __html: summary }} />
             : <p className="muted">None yet. It appears here after the paper is marked.</p>}
           {feedback && !mark && <p className="small muted">The feedback came without a mark, so type it in the box.</p>}
         </section>
@@ -103,6 +106,7 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
         <div className="prose" dangerouslySetInnerHTML={{ __html: reflectionHtml }} />
       </PaperReflection>
       {details && <div className="prose paper-report" dangerouslySetInnerHTML={{ __html: details }} />}
+      {feedback && blitz.feedback && <details><summary>Blitz feedback</summary><div className="prose paper-report" dangerouslySetInnerHTML={{ __html: blitzReport }} /></details>}
     </>
   );
 }

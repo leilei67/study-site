@@ -1,5 +1,5 @@
 // Getting a past paper marked by an AI outside this site: the message to paste, and the file it leaves behind. Plain functions.
-import { chatName, nameChat, type Mark } from "./paper-marks.ts";
+import { BLITZ_GOAL, chatName, nameChat, type Mark } from "./paper-marks.ts";
 import { escape, textToHtml } from "./latex.ts";
 
 /** "2020 01 January Test" -> "2020 January Test": the month number is only there to sort the files. Haskell's files repeat their course, which is always shown beside the name. */
@@ -7,7 +7,7 @@ export const fullName = (title: string) => title.replace(/^(\d{4}) (?:\d\d|Haske
 
 export type MarkingJob = {
   course: string; title: string; total: number | null;
-  folder: string; saveTo: string; scriptPath: string; questions: string; skeleton?: string; code?: string; solutions?: string; answers?: string; rules?: string; // absolute paths
+  folder: string; saveTo: string; saveBlitzTo?: string; scriptPath: string; questions: string; skeleton?: string; code?: string; solutions?: string; answers?: string; rules?: string; // absolute paths
   noFile?: string; // the system's /dev/null
 };
 
@@ -23,6 +23,7 @@ export function markingPrompt(p: MarkingJob): string {
     p.code && p.answers && `Additional written answers: ${p.answers}`,
     !p.code && !p.answers && `Save a copy of my script at: ${p.scriptPath}`,
     `Save the result in: ${p.saveTo}`,
+    p.saveBlitzTo && `Only if I say that this was a blitz (${BLITZ_GOAL}% of the marks in under half the time): mark the answers I attach, if I attach any, and use ${p.saveBlitzTo} as the result file in every step below. Leave the other result file alone.`,
   ];
   return `${nameChat(chatName(p.course, p.title))}
 
@@ -33,7 +34,7 @@ ${files.filter(Boolean).map((f) => `- ${f}`).join("\n")}
 I have finished this paper. Give full corrections${p.solutions ? " and quote the solutions as needed" : ""}. Where this folder's instructions say otherwise, follow this message.
 
 1. Locate my answers first.${!p.code && !p.answers ? " Check the script path above too, in case I added it after copying this prompt." : ""} Read the whole paper, ${reference ? "the unofficial worked solutions" : p.solutions ? "the whole mark scheme" : "every mark it prints"} and ${p.code ? "my saved Haskell code, including any local modules it uses. Compare it with the original starter files and mark only my work. Read any additional written answers too" : "every page of my answers"}. Inspect handwriting, diagrams and garbled text as images. Match each part to my working, including continuations. If a page seems missing or a reading affects credit, ask me about the exact gap before finalising. Give 0 for a part I left out. Never count missing evidence as a blank answer.
-2. Mark every part like a strict but fair Imperial examiner. ${p.solutions && !reference ? "Use the scheme's allocations. Check the reasoning independently and show why any scheme error needs correcting." : "Use the paper's allocations."} Where the allocation leaves a part unsplit, state your own split and what earns each mark. Accept any valid method and equivalent notation. Award what my working establishes. Separate method, justification and accuracy where applicable. Penalise a slip once, credit correct follow-through and identify any independent later errors. Keep later upsolving separate from the original score, and do not let an earlier report, reflection or upsolved mark in the folder influence it.
+2. Mark every part like a strict but fair Imperial examiner. ${p.solutions && !reference ? "Use the scheme's allocations. Check the reasoning independently and show why any scheme error needs correcting." : "Use the paper's allocations."} Where the allocation leaves a part unsplit, state your own split and what earns each mark. Accept any valid method and equivalent notation. Award what my working establishes. Separate method, justification and accuracy where applicable. Penalise a slip once, credit correct follow-through and identify any independent later errors. Keep later upsolving separate from the original score, and do not let an earlier report, reflection, upsolved mark or blitz in the folder influence it.
 3. ${p.code ? "Leave my work folder and the original files unchanged. Use a temporary copy for testing." : p.answers ? "The site already has my script. Keep that file unchanged." : "Save my script at the script path above. Copy a supplied PDF unchanged, or combine my photos into one upright PDF in question order. Preserve all working, check every page and never overwrite an existing script. If the attachment cannot be saved, tell me I can use Add my script on the paper page and continue marking any readable pages."}
 4. Write a detailed examiner's report as a Typst file, with Typst markup and maths and no LaTeX or Markdown. Save it as the result file, replacing an earlier report of that name. Keep whatever you save in this paper's folder, and leave the other files there unchanged. Give me the same report here, formatted for this chat. Use this Typst structure:
 

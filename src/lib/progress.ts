@@ -4,7 +4,7 @@ import { getDb, schema } from "./db";
 import { allUnits, type Unit } from "./content";
 import { hoursElsewhere, unitProgress, SOLVED } from "./work";
 import { levelOf } from "./levels";
-import { markedPapers, upsolvedPapers } from "./library";
+import { blitzedPapers, markedPapers, upsolvedPapers } from "./library";
 import { paperSpades } from "./paper-marks";
 import { confirmedStudy } from "./study-days";
 export type { Pset, UnitProgress } from "./work";
@@ -31,9 +31,9 @@ export async function progressFor(user: { id: number }) {
   const units = allUnits().map((unit) => unitProgress(unit, [...psets, ...studied].filter((p) => p.unit === unit.code),
     marked, unit.problems.some((p) => viewed.has(p.code))));
   const byUnit = new Map(units.map((u) => [u.unit.code, u]));
-  const papers = markedPapers(), upsolved = upsolvedPapers(), otherHours = hoursElsewhere(studied);
-  const stats = levelOf(units, paperSpades([...papers, ...upsolved]), otherHours);
-  return { byUnit, psets, marks, papers, upsolved, studied, otherHours, hintViews: hints, stats };
+  const papers = markedPapers(), upsolved = upsolvedPapers(), blitzed = blitzedPapers(), otherHours = hoursElsewhere(studied);
+  const stats = levelOf(units, paperSpades([...papers, ...upsolved, ...blitzed]), otherHours);
+  return { byUnit, psets, marks, papers, upsolved, blitzed, studied, otherHours, hintViews: hints, stats };
 }
 
 /** Clubs a new submission may claim: solved problems not already credited in an accepted pset. */

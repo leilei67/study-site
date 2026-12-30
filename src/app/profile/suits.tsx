@@ -22,9 +22,9 @@ export function Box({ title, aside, id, className = "", children }: { title: Rea
 }
 
 /** Where each suit's points came from and what its next level needs (OTIS-WEB's stats page). */
-export function Suits({ stats, units, papers, upsolved, otherHours }: { stats: ReturnType<typeof levelInfo>; units: UnitProgress[]; papers: MarkedPaper[]; upsolved: MarkedPaper[]; otherHours: number }) {
+export function Suits({ stats, units, papers, upsolved, blitzed, otherHours }: { stats: ReturnType<typeof levelInfo>; units: UnitProgress[]; papers: MarkedPaper[]; upsolved: MarkedPaper[]; blitzed: MarkedPaper[]; otherHours: number }) {
   const solved = (u: UnitProgress) => `${u.solved.size} of ${u.unit.problems.length} solved`;
-  const earning = (list: MarkedPaper[]) => list.filter((p) => paperSpades([p])).length, fromPapers = paperSpades([...papers, ...upsolved]);
+  const earning = (list: MarkedPaper[]) => list.filter((p) => paperSpades([p])).length, fromPapers = paperSpades([...papers, ...upsolved, ...blitzed]);
   const log: Record<string, { rule: string; rows: Row[] }> = {
     club: {
       rule: "Solve problems in non-uni units. D units count 1.3× and Z units 1.5×.",
@@ -34,7 +34,7 @@ export function Suits({ stats, units, papers, upsolved, otherHours }: { stats: R
       }),
     },
     heart: { rule: "Study. The site guesses when you did, and you check it the next day. You can also add hours when you record work.", rows: units.filter((u) => u.hours).map((u) => ({ u, got: `${round(u.hours)}♥` })) },
-    spade: { rule: "Solve problems in university units, and get a past paper marked: 10♠ for a January test, 20♠ for a Haskell test or any other paper. A paper counts once, marked or upsolved.", rows: units.filter((u) => u.unit.mode === "uni" && u.clubs).map((u) => ({ u, got: `${u.clubs}♠`, note: solved(u) })) },
+    spade: { rule: "Solve problems in university units, and get a past paper marked: 10♠ for a January test, 20♠ for a Haskell test or any other paper. A paper counts once, marked or upsolved. A blitz of a Haskell paper earns 10♠, and the other 10♠ come when you mark or upsolve that paper.", rows: units.filter((u) => u.unit.mode === "uni" && u.clubs).map((u) => ({ u, got: `${u.clubs}♠`, note: solved(u) })) },
     diam: {
       rule: "Reach a unit’s target. Each unit counts once.",
       rows: [
@@ -45,7 +45,7 @@ export function Suits({ stats, units, papers, upsolved, otherHours }: { stats: R
   };
   const others: Record<string, { href: string; name: string; note: string; got: string } | false> = {
     heart: otherHours > 0 && { href: "/calendar", name: "Other study", note: "Past papers, sheets without a unit and your own titles", got: `${round(otherHours)}♥` },
-    spade: fromPapers > 0 && { href: "/papers", name: "Past papers", note: `${earning(papers)} marked, ${earning(upsolved)} upsolved`, got: `${fromPapers}♠` },
+    spade: fromPapers > 0 && { href: "/papers", name: "Past papers", note: `${earning(papers)} marked, ${earning(upsolved)} upsolved${earning(blitzed) ? `, ${earning(blitzed)} blitzed` : ""}`, got: `${fromPapers}♠` },
   };
   return stats.meters.map((m) => { const other = others[m.kind]; return (
     <Box key={m.kind} id={m.kind} className={`suit c-${m.kind}`} title={`${m.name}: ${m.level}`} aside={`${round(m.next - m.total)}${m.symbol} to ${m.level + 1}`}>

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { markingText, paperHref, paperId, papers, paperTotals, readHref, STUDY_DIR, type Paper } from "@/lib/library";
+import { readBlitz } from "@/lib/paper-blitz";
 import { fullName, readMarking } from "@/lib/paper-marking";
-import { average, shortName, SITTINGS, sittingOf } from "@/lib/paper-marks";
+import { average, BLITZ_GOAL, shortName, SITTINGS, sittingOf } from "@/lib/paper-marks";
 import { readUpsolved } from "@/lib/paper-upsolved";
 import { hiddenFromPapers } from "@/lib/papers-view";
 import { requireUser } from "@/lib/session";
-import { saveFirstMark, saveMark, saveUpsolved, setShown } from "./actions";
+import { saveFirstMark, saveMark, saveMarkAfterBlitz, saveUpsolved, setShown } from "./actions";
 import { MarkBox, RefreshOnReturn, View } from "./client";
 
 const TITLE = { January: "January tests", Interim: "Interim tests", May: "May exams", Other: "Other papers" };
-const SAVE = { mark: saveMark, upsolved: saveFirstMark, both: saveUpsolved }; // by the marks a paper has
+const SAVE = { mark: saveMark, upsolved: saveFirstMark, both: saveUpsolved, blitz: saveMarkAfterBlitz }; // by the marks a paper has
 const resit = (p: Paper) => Number(/resit/i.test(p.title));
 const link = (p: Paper, role: string) => { const f = p.files.find((f) => f.role === role && f.ok); return f && readHref(f); };
 
@@ -24,8 +25,9 @@ export default async function PastPapers() {
   const marks = new Map(all.map((p) => [paperId(p), readMarking(markingText(p)).mark]));
   const markOf = (p: Paper) => marks.get(paperId(p)) ?? null;
   const upsolved = new Map(visible.map((p) => [paperId(p), readUpsolved(STUDY_DIR, p)]));
+  const blitzed = new Map(visible.map((p) => [paperId(p), readBlitz(STUDY_DIR, p).mark]));
   const summary = (list: Paper[]) => {
-    const mean = average(list.flatMap((p) => markOf(p) ?? [])), done = list.filter((p) => markOf(p) || upsolved.get(paperId(p)));
+    const mean = average(list.flatMap((p) => markOf(p) ?? [])), done = list.filter((p) => markOf(p) || upsolved.get(paperId(p)) || blitzed.get(paperId(p)));
     return `${done.length} of ${list.length} done${mean === null ? "" : ` · average ${mean}%`}`;
   };
   return (
@@ -38,7 +40,7 @@ export default async function PastPapers() {
           { name: "Courses", options: [...new Set(all.map((p) => p.course))].map((c) => ({ key: `course/${c}`, label: c })) },
         ]} />}
       </div>
-      {all.length ? <p className="muted small">Open a paper to get it marked, or type your mark and press Enter. Clear the box to remove it. Get more <Link href="/get">from Imperial</Link> or <Link href="/papers/add">add your own</Link>.{[...upsolved.values()].some(Boolean) && <> <b className="upsolved-key">Purple</b> means upsolved.</>}</p>
+      {all.length ? <p className="muted small">Open a paper to get it marked, or type your mark and press Enter. Clear the box to remove it. Get more <Link href="/get">from Imperial</Link> or <Link href="/papers/add">add your own</Link>.{[...upsolved.values()].some(Boolean) && <> <b className="upsolved-key">Purple</b> means upsolved.</>}{[...blitzed.values()].some(Boolean) && <> <b className="blitz-key">Blue</b> means a <span title={`${BLITZ_GOAL}% of the marks in under half the time`}>blitz</span>.</>}</p>
         : <div className="card soft"><p>No papers yet.</p><div className="row"><Link className="btn" href="/papers/add">Add your own papers</Link><Link className="btn out" href="/get">Get Imperial’s papers</Link></div></div>}
       {all.length > 0 && !visible.length && <p className="card soft">Every paper is hidden. Tick a type and a course under “View”.</p>}
       {SITTINGS.map((sitting) => {
@@ -56,9 +58,10 @@ export default async function PastPapers() {
                     {mine.map((p) => {
                       const id = paperId(p);
                       const mark = markOf(p), up = upsolved.get(id) ?? null; // it takes the place of the real mark, which is on the paper's page
-                      const has = !up ? "mark" : mark ? "both" : "upsolved";
+                      const blitz = mark ? null : blitzed.get(id) ?? null; // it stands in for a real mark until there is one
+                      const has = up ? (mark ? "both" : "upsolved") : blitz ? "blitz" : "mark";
                       return <MarkBox key={`${id} ${has}`} name={`${course} ${fullName(p.title)}`} label={shortName(p.title)} total={totals[id] ?? null}
-                        mark={up ?? mark} other={up && mark} isUpsolved={!!up} href={paperHref(p)} solutions={link(p, "Solutions")}
+                        mark={up ?? mark ?? blitz} other={up && (mark ?? blitz)} isUpsolved={!!up} isBlitz={!!blitz} href={paperHref(p)} solutions={link(p, "Solutions")}
                         save={SAVE[has].bind(null, id)} />;
                     })}
                   </div>

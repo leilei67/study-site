@@ -48,18 +48,25 @@ export function parseMark(text: string, total: number | null): Mark | null | { e
 
 /** The ♠ a past paper is worth once its mark is above 0, whatever the mark is. January tests are short, so they are worth less, but not the Haskell ones. */
 export const paperWorth = (title: string) => (sittingOf(title) === "January" && !/haskell/i.test(title) ? 10 : 20);
-/** The ♠ these past papers have earned. A paper that is marked and upsolved is listed twice, but counts once. */
-export function paperSpades(papers: { course: string; title: string; mark: Mark }[]): number {
-  const earning = new Map(papers.filter((p) => p.mark.score > 0).map((p) => [`${p.course}/${p.title}`, p.title]));
-  return [...earning.values()].reduce((sum, title) => sum + paperWorth(title), 0);
+/** The ♠ these past papers have earned. A paper that is marked and upsolved is listed twice, but counts once. A blitz earns half, and marking or upsolving that paper earns the rest. */
+export function paperSpades(papers: { course: string; title: string; mark: Mark; blitz?: boolean }[]): number {
+  const earned = new Map<string, number>();
+  for (const p of papers) if (p.mark.score > 0) {
+    const id = `${p.course}/${p.title}`;
+    earned.set(id, Math.max(earned.get(id) ?? 0, paperWorth(p.title) / (p.blitz ? 2 : 1)));
+  }
+  return [...earned.values()].reduce((sum, spades) => sum + spades, 0);
 }
 
-/** Each paper once, on the day it was first marked or upsolved. */
+/** Each paper once, on the day it was first marked, upsolved or blitzed. */
 export function firstDone<T extends { course: string; title: string; at: Date }>(papers: T[]): T[] {
   const first = new Map<string, T>();
   for (const p of [...papers].sort((a, b) => +a.at - +b.at)) if (!first.has(`${p.course}/${p.title}`)) first.set(`${p.course}/${p.title}`, p);
   return [...first.values()];
 }
+
+/** What a blitz aims for, in percent of the marks, in under half the time. */
+export const BLITZ_GOAL = 70;
 
 export const percent = (m: Mark) => Math.round((100 * m.score) / m.total);
 

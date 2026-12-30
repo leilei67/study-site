@@ -51,6 +51,13 @@ test("a paper adds its spades once, on the day it was first marked or upsolved",
   assert.deepEqual(dailyPoints(history, at(6)).slice(-4).map((d) => d.spades), [10, 0, 20, 0]);
 });
 
+test("a blitz adds half its spades on its day, and the first real mark adds the rest on its own", () => {
+  const paper = (day, title, blitz) => ({ course: "Haskell", title, mark: { score: 21, total: 30 }, at: at(day), blitz });
+  const history = levelHistory(units, [], [], [paper(6, "2025 Haskell January Test"), paper(3, "2025 Haskell January Test", true), paper(5, "2020 Haskell January Test"), paper(6, "2020 Haskell January Test", true)]);
+  assert.deepEqual(history.map((h) => [h.at.getDate(), h.spades]), [[3, 10], [5, 30], [6, 40]]);
+  assert.deepEqual(dailyPoints(history, at(6)).slice(-4).map((d) => d.spades), [10, 0, 20, 10]);
+});
+
 test("points per day cover the last two weeks up to today, with zeros on days without any", () => {
   const psets = [pset("A07", 22, { B: "solved" }), pset("DPA", 20, { C: "solved" }), pset("A07", 2, { A: "solved" })];
   const days = dailyPoints(levelHistory(units, psets, [{ problem: "A", at: at(20) }]), at(22, 9));

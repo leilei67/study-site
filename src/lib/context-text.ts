@@ -87,7 +87,7 @@ The study site writes this file and the AI folder; edits here are lost.
 
 When I ask about a sheet or a past paper:
 1. Read \`AI/<course>/<title>.md\`. It has the questions, hints, solutions, my progress and the matching lecture-note results. If I name a question, read only its section ("### Question 3") and the lecture-note results at the end. Do not open the PDFs, my notes or Anki as well.
-2. If that file does not exist, read the paper's "Questions" PDF and its "Solutions" PDF if there is one, under \`Problem sheets/<course>\` or \`PPQs/<course>/<title>\`. A past paper's folder has everything about it: also my answers, \`Marking.typ\` (the examiner's report), \`Reflection.typ\` and \`Upsolved.txt\`.
+2. If that file does not exist, read the paper's "Questions" PDF and its "Solutions" PDF if there is one, under \`Problem sheets/<course>\` or \`PPQs/<course>/<title>\`. A past paper's folder has everything about it: also my answers, \`Marking.typ\` (the examiner's report), \`Reflection.typ\`, \`Upsolved.txt\` and, for Haskell, \`Blitz.typ\` (the same paper done in under half the time).
 3. For a result that is not listed, search \`AI/<course>/lecture-notes.md\` (one result per line, with its proof). Never read that file whole.
 
 ## How to teach me

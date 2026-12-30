@@ -1,14 +1,14 @@
 import "server-only";
 import { eq, inArray } from "drizzle-orm";
 import { getDb, schema } from "./db";
-import { markedPapers, upsolvedPapers } from "./library";
+import { blitzedPapers, markedPapers, upsolvedPapers } from "./library";
 
 const day = (d: Date) => {
   const x = new Date(d);
   return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
 };
 
-/** Things I did per day (hints and solutions opened, tutor messages, submissions, review-bank adds, past papers marked or upsolved). */
+/** Things I did per day (hints and solutions opened, tutor messages, submissions, review-bank adds, past papers marked, upsolved or blitzed). */
 export async function activityFor(userId: number): Promise<Map<string, number>> {
   const db = await getDb();
   const [marks, hints, sols, psets, review, chats] = await Promise.all([
@@ -30,7 +30,7 @@ export async function activityFor(userId: number): Promise<Map<string, number>> 
   sols.forEach((r) => add(r.at));
   review.forEach((r) => add(r.at));
   psets.forEach((r) => add(r.at, 3));
-  [...markedPapers(), ...upsolvedPapers()].forEach((p) => add(p.at, 3));
+  [...markedPapers(), ...upsolvedPapers(), ...blitzedPapers()].forEach((p) => add(p.at, 3));
   msgs.filter((m) => m.role === "user").forEach((m) => add(m.at));
   return counts;
 }

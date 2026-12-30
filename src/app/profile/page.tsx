@@ -32,10 +32,10 @@ const shortDate = (d: Date) => d.toLocaleDateString("en-GB", { day: "2-digit", m
 /** My profile: Codeforces' layout, fonts and graphs, with OTIS's levels, suit bars and suit colours. */
 export default async function ProfilePage() {
   const user = await requireUser();
-  const [{ byUnit, psets, marks, papers: marked, upsolved, studied, stats }, activity, me, picture, { dropped }, spent] = await Promise.all([progressFor(user), activityFor(user.id), getProfile(), pictureUrl(), unitList(user.id), checkedTime(user.id)]);
+  const [{ byUnit, psets, marks, papers: marked, upsolved, blitzed, studied, stats }, activity, me, picture, { dropped }, spent] = await Promise.all([progressFor(user), activityFor(user.id), getProfile(), pictureUrl(), unitList(user.id), checkedTime(user.id)]);
   const name = me.name || user.name, now = new Date(), { level } = stats;
   const progress = [...byUnit.values()], units = progress.map((p) => p.unit);
-  const solves = firstSolves(units, psets, marks), left = unsolved(units, psets, marks), history = levelHistory(units, [...psets, ...studied], marks, [...marked, ...upsolved]);
+  const solves = firstSolves(units, psets, marks), left = unsolved(units, psets, marks), history = levelHistory(units, [...psets, ...studied], marks, [...marked, ...upsolved, ...blitzed]);
   const sent = submissions(units, psets, marks);
   const active = progress.filter((p) => p.status === "started" && !dropped.includes(p.unit.code)).map((p) => p.unit.code); // "In progress" on the dashboard
   const gaps = me.gaps.filter((g) => !g.closed).length, days = [...activity.keys()].sort();
@@ -94,7 +94,7 @@ export default async function ProfilePage() {
         </dl>
       </section>
 
-      <TimeTracking papers={firstDone([...marked, ...upsolved])} spent={spent} now={now} />
+      <TimeTracking papers={firstDone([...marked, ...upsolved, ...blitzed])} spent={spent} now={now} />
 
       <section className="roundbox">
         <h2>Problem Ratings</h2>

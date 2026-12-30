@@ -18,8 +18,8 @@ import { unitList } from "@/lib/unit-store";
 export default async function Dashboard() {
   const user = await requireUser();
   const mode = await currentMode(), simple = await simpleView();
-  const { byUnit, psets, marks, papers, upsolved, studied, stats } = await progressFor(user);
-  const history = levelHistory([...byUnit.values()].map((p) => p.unit), [...psets, ...studied], marks, [...papers, ...upsolved]);
+  const { byUnit, psets, marks, papers, upsolved, blitzed, studied, stats } = await progressFor(user);
+  const history = levelHistory([...byUnit.values()].map((p) => p.unit), [...psets, ...studied], marks, [...papers, ...upsolved, ...blitzed]);
   const activity = await activityFor(user.id);
   const { order, dropped } = await unitList(user.id);
   const units = getIndex().books.flatMap((b) => b.chapters.flatMap((c) => c.units.flatMap(({ code }) => {

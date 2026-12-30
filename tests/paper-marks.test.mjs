@@ -38,6 +38,15 @@ test("a paper that is both marked and upsolved is worth its spades once", () => 
   assert.equal(paperSpades([paper("Analysis", january, 30), paper("Calculus", january, 30)]), 20); // two papers with one title
 });
 
+test("a blitz is worth half the spades, topped up to all of them by a mark or an upsolved mark", () => {
+  const paper = (title, score, blitz) => ({ course: "Haskell", title, mark: { score, total: 30 }, blitz }), jan = "2024 Haskell January Test";
+  assert.deepEqual([jan, "2024 Haskell Interim Test"].map((title) => paperSpades([paper(title, 21, true)])), [10, 10]);
+  assert.equal(paperSpades([paper(jan, 21, true), paper(jan, 30)]), 20);
+  assert.equal(paperSpades([paper(jan, 30), paper(jan, 21, true)]), 20); // in either order
+  assert.equal(paperSpades([paper(jan, 21, true), paper(jan, 0)]), 10); // a mark of 0 adds nothing
+  assert.equal(paperSpades([paper(jan, 0, true)]), 0);
+});
+
 test("a chat is named after its sheet or paper", () => {
   for (const [course, title, name] of [
     ["Analysis", "Sheet 6", "Analysis PS6"], ["Analysis", "Problem Sheet 6", "Analysis PS6"], ["Analysis", "Sheet 7 · Uniform continuity", "Analysis PS7"],

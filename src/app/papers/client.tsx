@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useOptimistic, useRef, useState, useTransition } from "react";
 import { Dropdown } from "@/components/dropdown";
-import { parseMark, percent, type Mark } from "@/lib/paper-marks";
+import { BLITZ_GOAL, parseMark, percent, type Mark } from "@/lib/paper-marks";
 
 /** Marking happens in another app, so look for a new mark when I come back to this window. */
 export function RefreshOnReturn() {
@@ -50,9 +50,10 @@ export function View({ groups, hidden, save }: {
 const shown = (m: Mark | null) => (m ? String(m.score) : "");
 
 /** One paper: type the mark, and it saves on Enter or when you leave the box. `isUpsolved` says that it holds the upsolved mark, and `other`
- *  is then the real one, or the other way round. The bar is green up to the real mark and purple from there to the upsolved one. */
-export function MarkBox({ name, label, total, mark, other, isUpsolved, href, solutions, save }: {
-  name: string; label: string; total: number | null; mark: Mark | null; other?: Mark | null; isUpsolved?: boolean; href?: string; solutions?: string;
+ *  is then the real one, or the other way round. The bar is green up to the real mark and purple from there to the upsolved one.
+ *  `isBlitz` says that the mark before upsolving is from a blitz: the bar is blue up to it. The blitz mark's own bar is full at what a blitz aims for. */
+export function MarkBox({ name, label, total, mark, other, isUpsolved, isBlitz, href, solutions, save }: {
+  name: string; label: string; total: number | null; mark: Mark | null; other?: Mark | null; isUpsolved?: boolean; isBlitz?: boolean; href?: string; solutions?: string;
   save: (text: string) => Promise<string | null>;
 }) {
   const [saved, setSaved] = useState(mark);
@@ -70,6 +71,8 @@ export function MarkBox({ name, label, total, mark, other, isUpsolved, href, sol
   const outOf = saved?.total ?? total, whole = /[/%]/.test(text);
   const got = saved ? percent(saved) : 0, reached = other ? percent(other) : 0;
   const real = isUpsolved ? Math.min(reached, got) : got, gain = (isUpsolved ? got : reached) - real;
+  const isOwnBlitz = isBlitz && !isUpsolved, full = isOwnBlitz ? BLITZ_GOAL : 100; // a blitz's bar is full once it reaches its goal
+  const goal = isOwnBlitz ? `Aim for ${outOf ? `${Math.ceil((outOf * BLITZ_GOAL) / 100)}/${outOf}` : `${BLITZ_GOAL}%`} in under half the time` : undefined;
 
   function commit() {
     if (text.trim() === shown(saved)) return setError(null);
@@ -86,22 +89,22 @@ export function MarkBox({ name, label, total, mark, other, isUpsolved, href, sol
   }
 
   return (
-    <form className={`mark${isUpsolved ? " upsolved" : ""}${saved ? " done" : ""}${error ? " bad" : ""}`} aria-busy={pending}
+    <form className={`mark${isBlitz ? " blitz" : ""}${isUpsolved ? " upsolved" : ""}${saved ? " done" : ""}${error ? " bad" : ""}`} aria-busy={pending}
       onSubmit={(e) => { e.preventDefault(); input.current?.blur(); }}>
       <div className="mark-top">
-        {href ? <Link className="mark-open" href={href} aria-label={name}>{label}</Link> : <span>{label}</span>}
+        {href ? <Link className="mark-open" href={href} aria-label={name}>{label}</Link> : <span title={goal}>{label}</span>}
         {solutions && <a className="mark-sols" href={solutions} target="_blank" aria-label={`${name} solutions`}>Sols</a>}
       </div>
       <label className="mark-field">
         <input ref={input} type="text" inputMode="decimal" autoComplete="off" maxLength={12} value={text} placeholder="–"
-          aria-label={`${isUpsolved ? "Upsolved mark" : "Mark"} for ${name}`} aria-invalid={!!error} onFocus={(e) => e.target.select()}
+          aria-label={`${isUpsolved ? "Upsolved mark" : isBlitz ? "Blitz mark" : "Mark"} for ${name}`} aria-invalid={!!error} onFocus={(e) => e.target.select()}
           onChange={(e) => setText(e.target.value)} onBlur={commit}
           onKeyDown={(e) => { if (e.key === "Escape") { setText(shown(saved)); setError(null); } }} />
         {outOf && !whole && <span>/{outOf}</span>}
       </label>
       {error ? <div className="mark-error" role="alert">{error}</div> : (
         <div className="mark-pct">
-          <div className="mark-bar"><i style={{ width: `${real}%` }} />{gain > 0 && <i className="gain" style={{ width: `${gain}%` }} />}</div>
+          <div className="mark-bar"><i style={{ width: `${Math.min(100, (real / full) * 100)}%` }} />{gain > 0 && <i className="gain" style={{ width: `${gain}%` }} />}</div>
           {saved && <span>{got}%</span>}
         </div>
       )}
