@@ -8,7 +8,7 @@ const THEMES = {
   "plum-dark": ["Plum dark", "Classic, on deep plum"],
 };
 
-/** What the switch at the top of the page turns each theme into. */
+/** What the switch in the simple view's menu turns each theme into. */
 const OTHER: Record<string, string> = { classic: "dark", dark: "classic", "plum-light": "plum-dark", "plum-dark": "plum-light" };
 
 const known = (value: unknown) => (typeof value === "string" && Object.hasOwn(THEMES, value) ? value : "classic");

@@ -10,8 +10,9 @@ async function choose(form: FormData) {
   (await cookies()).set("view", form.get("view") === "simple" ? "simple" : "full", { path: "/", maxAge: 31536000, sameSite: "lax" });
 }
 
-export function ViewSwitch({ simple }: { simple: boolean }) {
-  return <form action={choose}><button className="mode" name="view" value={simple ? "full" : "simple"}>{simple ? "Full view" : "Simple view"}</button></form>;
+/** The way back, in the simple view's menu. */
+export function FullViewButton() {
+  return <form action={choose}><button className="mode" name="view" value="full">Full view</button></form>;
 }
 
 const VIEWS = [["full", "Full", "Everything: levels, pictures, sidebar and activity"], ["simple", "Simple", "Only units, problems, hints and papers, on a plain page"]];

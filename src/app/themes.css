@@ -13,11 +13,6 @@
 .swatch.plum-light { background: linear-gradient(90deg, #5266c0 50%, #d5ccf0 50%); }
 .swatch.plum-dark { background: linear-gradient(90deg, #5266c0 50%, #211c38 50%); border-color: #fff8; }
 
-/* The light/dark switch at the top of every page */
-.userpill { align-items: center; gap: .9rem; }
-.userpill .mode { margin: 0; color: inherit; font-size: .88rem; }
-.userpill .mode:hover { text-decoration: underline; }
-
 /* Plum: Classic with its mint page, frame and sidebar swapped for the lavender and plum of haskell-prep.vercel.app */
 html[data-theme=plum-light] {
   --bg: #f4f2f9; --mint: #d5ccf0; --mint-line: #5e5086; --side: #ebe7f4; --side-line: #c9bfe2;

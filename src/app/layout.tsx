@@ -20,7 +20,7 @@ import { StudyPrompt } from "@/components/study-prompt";
 import { StudyTimer } from "@/components/study-timer";
 import { currentTheme, ModeSwitch } from "@/components/theme";
 import { showsUnfinished } from "@/components/unfinished";
-import { simpleView, ViewSwitch } from "@/components/view";
+import { FullViewButton, simpleView } from "@/components/view";
 import { getProfile } from "@/lib/learner/store";
 import { pictureUrl } from "@/lib/picture";
 import { requireUser } from "@/lib/session";
@@ -37,12 +37,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" data-theme={theme === "classic" ? undefined : theme} data-view={simple ? "simple" : undefined}>
       <body>
         <div className="wrap">
-          {simple ? <SimpleNav unfinished={unfinished}><ModeSwitch theme={theme} /><ViewSwitch simple /></SimpleNav> : <>
+          {simple ? <SimpleNav unfinished={unfinished}><ModeSwitch theme={theme} /><FullViewButton /></SimpleNav> : <>
           <header className="banner"><Link href="/">{SITE_TITLE}</Link></header>
           <div className="userpill">
             <a className="menu" href="#side">☰ Menu</a>
-            <ViewSwitch simple={false} />
-            <ModeSwitch theme={theme} />
             <span className="me"><Link href="/profile"><Avatar picture={picture} name={name} />{name}</Link></span>
           </div></>}
           <div className="frame">

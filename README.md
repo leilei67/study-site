@@ -263,7 +263,7 @@ npm test && npx tsc --noEmit && npm run lint
 
 ## Themes
 
-Switch between light and dark at the top of any page, or pick Classic, Dark, Plum light or Plum dark on `/settings`; a cookie remembers it. Their colours are in
+Pick Classic, Dark, Plum light or Plum dark on `/settings`; a cookie remembers it. Their colours are in
 `src/app/themes.css`. To add one, add a block there, a swatch, and a name in `src/components/theme.tsx`.
 
 ## Unfinished parts
@@ -273,7 +273,7 @@ Their addresses work either way. The list is `UNFINISHED` in `src/components/sid
 
 ## Simple view
 
-"Simple view" at the top of any page swaps the frame, sidebar, levels and pictures for one plain column with a short menu. It lists Uni and Non-uni
+**Simple**, under View on `/settings`, swaps the frame, sidebar, levels and pictures for one plain column with a short menu. It lists Uni and Non-uni
 units together and starts with the problem to do next. The other pages are under "More", with the way back to the full view; unfinished parts are left out there too. It works with every theme.
 Favourites, adding to Anki, points and managing units are only in the full view. A cookie remembers the choice. See `src/components/view.tsx` and `src/app/simple.css`.
 
