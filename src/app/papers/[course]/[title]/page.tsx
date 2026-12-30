@@ -37,7 +37,7 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
   const questions = file("Questions"), solutions = file("Solutions"), total = paperTotals()[id] ?? null;
   const { mark, feedback } = readMarking(markingText(paper)), blitz = readBlitz(STUDY_DIR, paper), name = fullName(paper.title);
   const upsolved = readUpsolved(STUDY_DIR, paper), reflection = readReflection(STUDY_DIR, paper);
-  const answers = file("My answers"), script = answers && fileHref(answers);
+  const answers = file("My answers"), script = answers && fileHref(answers), transcribed = existsSync(transcriptPath(STUDY_DIR, paper));
   const [marked, blitzReport, reflectionHtml] = await Promise.all([
     markedInLatex(paper) ? renderMath(feedbackHtml(feedback, script)) : typstHtml(feedback, script), typstHtml(blitz.feedback, script), typstHtml(reflection, script)]);
   const report = feedback ? marked : blitzReport; // a blitz's report has the page to itself until there is a real one
@@ -46,6 +46,7 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
   const instruction = work?.changed ? "The prompt uses your last saved code. Save any edits before copying."
     : script ? "The prompt includes your saved script."
     : work ? "Save your code here or in your work folder before copying the marking prompt."
+    : transcribed ? "Attach your answers in the chat."
     : "Add your script here first or attach your answers in the chat.";
   return (
     <>
@@ -73,11 +74,8 @@ export default async function PastPaper({ params }: PageProps<"/papers/[course]/
           <a className="btn out" href={starterUrl + "?solutions=1"} download>Download solution code</a>}
         {script && <a className="btn out" href={script} target="_blank">Open my script</a>}
       </CopyPrompt>
-      {!script && !work?.changed && <AddScript save={uploadScript.bind(null, id)} />}
-      <div className="row small">
-        <Link href="/ai">AI dashboard · experimental</Link>
-        {existsSync(transcriptPath(STUDY_DIR,paper)) && <Link href={transcriptHref(paper)}>Read my transcript</Link>}
-      </div>
+      {!script && !transcribed && !work?.changed && <AddScript save={uploadScript.bind(null, id)} />}
+      {transcribed && <div className="row small"><Link href={transcriptHref(paper)}>Read my transcript</Link></div>}
       <div className="paper-result">
         <div className="paper-marks">
           <MarkBox name={`${paper.course} ${name}`} label="Upsolved mark" total={total ?? mark?.total ?? blitz.mark?.total ?? null}
