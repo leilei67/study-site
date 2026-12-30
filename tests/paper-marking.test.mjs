@@ -9,7 +9,27 @@ test("the prompt starts with the chat name and has every path", () => {
   for (const part of ["Folder with everything about this paper: /s\n", "Paper: /s/q.pdf", "Mark scheme: /s/a.pdf", "Save the result in: /s/r.typ", "this was a blitz (70% of the marks in under half the time)", "use /s/b.typ as the result file", "Mark: <my marks>/40"]) assert.ok(text.includes(part), part);
   assert.ok(!markingPrompt({ ...job, saveBlitzTo: undefined }).includes("this was a blitz")); // only Haskell papers can be blitzed
   const bare = markingPrompt({ ...job, total: null, solutions: undefined });
-  assert.ok(bare.includes("Mark scheme: none") && bare.includes("Mark: <my marks>/<total>") && !/undefined|null/.test(bare.replace("/dev/null", "")));
+  assert.ok(bare.includes("Mark scheme: none") && bare.includes("Mark: <my marks>/<total>") && !/undefined|null/.test(bare.replaceAll("/dev/null", "")));
+});
+
+test("maths prompts request a checked original transcript for both attached and saved scripts", () => {
+  const job = { course: "Calculus", title: "2024 01 January Test", total: 30, folder: "/my paper", saveTo: "/my paper/Marking.typ", scriptPath: "/my paper/script.pdf", questions: "/my paper/q.pdf", learningGuide: "/site/skills/learning.md" };
+  for (const paper of [job, { ...job, course: "Analysis", answers: job.scriptPath }]) {
+    const prompt = markingPrompt(paper);
+    for (const part of ["original working at: /my paper/Transcript.typ", "== 1(b)(ii) [p. 3]", "mistakes, crossed-out work and incomplete attempts", "corrections and upsolves separate", "every submitted page", 'html "/my paper/Transcript.typ" /dev/null', "/site/skills/learning.md", "Learning.json"]) assert.ok(prompt.includes(part), part);
+  }
+  const windows = markingPrompt({ ...job, saveTo: "C:\\papers\\Marking.typ", noFile: "NUL" });
+  assert.ok(windows.includes('html "C:\\papers\\Transcript.typ" NUL'));
+});
+
+test("Haskell prompts keep source files and omit the maths transcript even without a starter", () => {
+  const job = { course: "Haskell", title: "2025 Haskell January Test", total: 30, folder: "/s", saveTo: "/s/Marking.typ", saveBlitzTo: "/s/Blitz.typ", scriptPath: "/s/script.pdf", questions: "/s/q.pdf" };
+  for (const paper of [job, { ...job, code: "/s/My work/SOL.hs", skeleton: "/s/Skeleton/SOL.hs" }]) {
+    const prompt = markingPrompt(paper);
+    assert.doesNotMatch(prompt, /transcript/i);
+    assert.match(prompt, /Skip this step for a blitz/);
+    assert.match(prompt, /Learning.json/);
+  }
 });
 
 test("the mark is read however the AI writes its line, and an impossible one is ignored", () => {

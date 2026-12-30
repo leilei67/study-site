@@ -19,6 +19,6 @@ export function markingMessage(paper: Paper): string {
     skeleton: starter && !starter.missing.includes(starter.main) ? (starter.editable.length > 1 ? path.join(folderPath(paper), "Skeleton") : starter.files[0].path) : undefined,
     code: work?.changed ? (work.modules.length > 1 ? work.folder : work.file) : undefined,
     solutions: where("Solutions"), answers: where("My answers"), rules: /haskell/i.test(id) && existsSync(HASKELL_RULES) ? HASKELL_RULES : undefined,
-  }) + "\n6. Experimental AI dashboard. After finalising the original mark, follow " + path.resolve("skills/learning.md") +
-    " to preserve my working in Transcript.typ and record strengths, mistakes and follow-ups in Learning.json in the same paper folder. Respect any no-spoilers request throughout. Do not use my history to assign marks.\n";
+    learningGuide: path.resolve("skills/learning.md"),
+  });
 }
